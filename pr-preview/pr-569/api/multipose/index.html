@@ -3776,8 +3776,8 @@ every pose) is the canonical world space — see
 affines are identical and the probe positions are instead held by a space transform
 in <code>da.vd.transforms</code> (e.g. a stack of NIfTI DataArrays whose <code>qform</code>
 frames differ across poses), rebase onto that frame first with
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a>, e.g.
-<code>da.vd.apply("qform")</code>, before calling this function.</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>.vd.set_world_space</code></a>, e.g.
+<code>da.vd.set_world_space("qform")</code>, before calling this function.</p>
 <p>The swept voxel dimension is detected from <code>da</code>'s own geometry: the per-pose
 translation's dominant direction (via <abbr title="Singular Value Decomposition">SVD</abbr>) is matched against each voxel
 dimension's world-space direction, and the best-aligned dimension is used. The

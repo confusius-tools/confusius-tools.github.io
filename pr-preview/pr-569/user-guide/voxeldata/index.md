@@ -126,4 +126,4 @@ fUSI recordings are usually in millimeters, the default of every ConfUSIus loade
 
 Registration transforms are handled separately from `.vd.transforms`. `register_volume` returns the estimated transform explicitly but does not store it in `.vd.transforms`.
 
-To make one of these spaces the world space, for example to express a NIfTI recording in its `qform` space, use `data.vd.apply("qform")`; see [Switching World Spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces>).
+To make one of these spaces the world space, for example to express a NIfTI recording in its `qform` space, use `data.vd.set_world_space("qform")`; see [Switching World Spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces>).

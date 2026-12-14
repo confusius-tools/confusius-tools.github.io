@@ -3778,7 +3778,7 @@ see <a href="../confusius_xarray_101/">ConfUSIus and Xarray 101</a>.</p>
 <p>This is a static anatomical reference, with vessels that can serve as alignment
 landmarks. Display it in the source's metric <code>qform</code> space, as in
 <a href="../../registration/register_volume_same_subject/">two-session registration</a>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">image_qform</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">image_qform</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_world_space</span><span class="p">(</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">plotter</span> <span class="o">=</span> <span class="n">image_qform</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">db</span><span class="p">()</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">volume</span><span class="p">(</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">cbar_label</span><span class="o">=</span><span class="s2">&quot;Power Doppler (dB)&quot;</span><span class="p">,</span>
@@ -3805,7 +3805,7 @@ analyses and cross-study meta-analyses, taking each study's acquisition and
 processing differences into account. See the <a href="../../../../citing/">citing page</a>
 for source references and licenses.</p>
 <hr />
-<p><strong>Total running time:</strong> 3.6 s</p>
+<p><strong>Total running time:</strong> 3.9 s</p>
 <p><a class="md-button md-button--primary" href="https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py">Launch in Binder</a> <a class="md-button" href="../dataset_collection.py">Download .py</a> <a class="md-button" href="../dataset_collection.ipynb">Download .ipynb</a></p>
 
 

@@ -1207,7 +1207,7 @@ Raises:
 > - If `sform_code > 0`: sform is used as the primary affine; an identity `"sform"` entry is written. When `qform_code > 0` as well, a `"qform"` entry is also stored as secondary.
 > - Else, if only `qform_code > 0`: qform is used as the primary affine; only an identity `"qform"` entry is written.
 >
-> The primary form's identity entry is what keeps that form recoverable after `apply` re-anchors the world frame elsewhere: it is re-expressed along with the other entries, so `save_nifti` can still write the original header form.
+> The primary form's identity entry is what keeps that form recoverable after `set_world_space` re-anchors the world frame elsewhere: it is re-expressed along with the other entries, so `save_nifti` can still write the original header form.
 >
 > If both codes are zero, a warning is emitted, coordinates are built from `pixdim` only (origin 0, step = voxel size), and `da.vd.transforms` stays empty.
 >
@@ -1298,7 +1298,7 @@ Raises:
 >
 > Both formats use the same world coordinate system: the Iconeus laboratory space, reordered to ConfUSIus `(z, y, x)` conventions (millimeters) and rotated by 90° about the y-axis so that typical coronal recordings have `z` elevation, `y` depth, and `x` lateral. This space is shared across poses and scans, while each pose retains its own voxel-to-world geometry.
 >
-> `da.vd.transforms` contains `lab` (identity) and `probe` (relative to the first probe pose). These can be applied with `da.vd.apply(...)`. If `bps_path` is provided, `brain` is also stored, mapping world coordinates to native Iconeus brain coordinates.
+> `da.vd.transforms` contains `lab` (identity) and `probe` (relative to the first probe pose). These can be applied with `da.vd.apply_affine(...)`. If `bps_path` is provided, `brain` is also stored, mapping world coordinates to native Iconeus brain coordinates.
 >
 > Provenance metadata (`iconeus_*`, `software_version`, `device_serial_number`) are preserved in `da.attrs`. Acquisition datetimes use ISO 8601, with SCAN v1 timestamps assumed to be UTC. SCAN v2 additionally exposes acquisition parameters such as probe specifications, transmit frequency, plane-wave angles, and processing settings.
 >
@@ -1481,6 +1481,6 @@ Examples:
 ...     spacing=(0.4, 0.1, 0.1),
 ... )
 >>> cf.io.save_nifti(da, "output.nii.gz")
->>> da = da.vd.set_transform("template", np.eye(4))
+>>> da = da.vd.assign_transforms(template=np.eye(4))
 >>> cf.io.save_nifti(da, "output.nii.gz", sform="template")
 ```

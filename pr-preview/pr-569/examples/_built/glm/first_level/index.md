@@ -164,7 +164,7 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >     # 2. Apply the `qform` frame to have metric world coordinates. It is
 >     #    applied in full (rotation included), since it settles which world axis
 >     #    (z/y/x) each voxel axis ends up mapping to.
->     da = da.vd.apply("qform")
+>     da = da.vd.set_world_space("qform")
 >
 >     # 3. `qform` (checked empirically) lands elevation on world "x",
 >     #    depth on world "z", and lateral on world "y" -- a 3-cycle, not a pairwise
@@ -175,7 +175,7 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >     permute_zyx_cycle[1, 0] = 1  # y <- old z (depth)
 >     permute_zyx_cycle[2, 1] = 1  # x <- old y (lateral)
 >     permute_zyx_cycle[3, 3] = 1
->     da = da.vd.apply(permute_zyx_cycle)
+>     da = da.vd.apply_affine(permute_zyx_cycle)
 >
 >     # 4. Flip "x" (lateral). Swapping the k/j labels in step 1 left the direction
 >     #    matrix improper (det -1, a reflection); the cyclic permutation of step 3
@@ -308,7 +308,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x73aca05c5010>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7553c5c016f0>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -323,7 +323,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...10\>, beta=6.7) |
+|  | hrf\_model | functools.par...f0\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -342,7 +342,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x73ac3c405950\>, \<confusius.gl...x73ac9a36afd0\>, \<confusius.gl...x73ac3c28c050\>, \<confusius.gl...x73ac3c0e19d0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x75534f191d10\>, \<confusius.gl...x75534f1dc640\>, \<confusius.gl...x75534f1d0830\>, \<confusius.gl...x75534cd6d9d0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -454,7 +454,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 99.6 s
+**Total running time:** 96.8 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.ipynb>)
 

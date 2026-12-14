@@ -4267,7 +4267,7 @@ explanation.</p>
 <li><strong>Coordinates</strong>: timestamps, integer voxel labels (<code>k</code>, <code>j</code>, <code>i</code>), and world
   positions, typically in seconds and millimeters. The world coordinates <code>z</code>, <code>y</code>, and
   <code>x</code> are derived from the voxel labels and the voxel-to-world geometry (via the
-  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/geometry/#voxeldata.geometry.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a> shown under <code>Indexes</code>) and
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/voxel-to-world-index/#voxeldata.index.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a> shown under <code>Indexes</code>) and
   enable slicing to work in physical units rather than array indices.</li>
 <li><strong>Attributes</strong>: acquisition metadata as a flat key-value dictionary. Attributes are
   preserved through most ConfUSIus operations, and some are required for certain
@@ -4452,7 +4452,7 @@ covers geometry, extraction, and reconstruction:</p>
 <td><a href="#reading-geometry">Read the geometry</a> of the voxel grid.</td>
 </tr>
 <tr>
-<td><code>.vd.transforms</code>, <code>.vd.set_transform</code>, <code>.vd.remove_transform</code>, <code>.vd.apply</code>, <code>.vd.get_relative_transform</code></td>
+<td><code>.vd.transforms</code>, <code>.vd.assign_transforms</code>, <code>.vd.drop_transforms</code>, <code>.vd.set_world_space</code>, <code>.vd.apply_affine</code>, <code>.vd.get_relative_transform</code></td>
 <td>Manage <a href="#reference-spaces">reference spaces</a> and switch world space.</td>
 </tr>
 <tr>
@@ -4580,23 +4580,23 @@ example recording is such a case: its time steps vary between 0.300 and 0.387 s,
 <h3 id="reference-spaces">Reference spaces<a class="headerlink" href="#reference-spaces" title="Permanent link">&para;</a></h3>
 <p>Space transforms mapping the world space to <a href="../voxeldata/#reference-spaces">reference
 spaces</a> are read from <code>.vd.transforms</code> and managed with
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_transform"><code>set_transform</code></a> and
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.remove_transform"><code>remove_transform</code></a>.
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>apply</code></a> re-expresses the world
-coordinates through an affine—either a <code>(4, 4)</code> array, or the name of a space whose transform is stored
-in <code>.vd.transforms</code>, which then <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces">becomes the world
-space</a>:</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_transforms"><code>assign_transforms</code></a> and
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms"><code>drop_transforms</code></a>.
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a> makes a stored space <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces">the world
+space</a>,
+and <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine"><code>apply_affine</code></a> moves the grid by any <code>(4, 4)</code> world-space
+affine:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">list</span><span class="p">(</span><span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">transforms</span><span class="p">)</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># [&#39;qform&#39;]</span>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># By name: the &quot;qform&quot; reference space becomes the world space.</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">in_qform</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># The &quot;qform&quot; reference space becomes the world space.</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">in_qform</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_world_space</span><span class="p">(</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
 </span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># By array: apply an arbitrary (4, 4) world-space affine directly.</span>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">shifted</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">my_affine</span><span class="p">)</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Move the grid by an arbitrary (4, 4) world-space affine.</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">shifted</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">apply_affine</span><span class="p">(</span><span class="n">my_affine</span><span class="p">)</span>
 </span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
 </span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="c1"># Add a space of your own.</span>
-</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_transform</span><span class="p">(</span><span class="s2">&quot;lab&quot;</span><span class="p">,</span> <span class="n">world_to_lab</span><span class="p">)</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">assign_transforms</span><span class="p">(</span><span class="n">lab</span><span class="o">=</span><span class="n">world_to_lab</span><span class="p">)</span>
 </span></code></pre></div>
 <p>To compute the affine relating two DataArrays' world spaces through a space they both
 carry (e.g. a shared <code>"lab"</code> from two poses of the same acquisition), use

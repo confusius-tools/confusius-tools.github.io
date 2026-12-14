@@ -5306,7 +5306,7 @@
 </tr>
 <tr>
 <td><code>.fusi.affine.apply()</code></td>
-<td><code>.vd.apply()</code></td>
+<td><code>.vd.set_world_space()</code> for a space name, <code>.vd.apply_affine()</code> for a matrix</td>
 </tr>
 <tr>
 <td><code>.fusi.affine.to(other, via=...)</code></td>
@@ -5354,13 +5354,18 @@
 </tr>
 <tr>
 <td><code>attrs["affines"][name]</code></td>
-<td><code>.vd.transforms[name]</code>, <code>.vd.set_transform()</code>, <code>.vd.remove_transform()</code></td>
+<td><code>.vd.transforms[name]</code>, <code>.vd.assign_transforms()</code>, <code>.vd.drop_transforms()</code></td>
 </tr>
 </tbody>
 </table>
 <p><code>FUSIAffineAccessor</code>, <code>FUSIExtractAccessor</code>, <code>check_mask_dtype</code>, and
 <code>check_spatial_alignment</code> are removed without deprecation; the last two are in
 <code>voxeldata</code>.
+- <code>ensure_mask</code> and <code>ensure_labels</code> are renamed
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_mask&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_mask"><code>canonicalize_mask</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_labels&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_labels"><code>canonicalize_labels</code></a>, matching
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a>
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
 - Space transforms live on the VoxelData index
   (<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms"><code>.vd.transforms</code></a>) instead of
   <code>attrs["affines"]</code>, and their keys name the target space without the <code>world_to_</code>
@@ -6106,8 +6111,8 @@
   plain, non-indexed atlas shape.</li>
 <li>Split <code>validate_mask</code>/<code>validate_labels</code> into a pure check (<code>mask</code>/<code>data</code> must
   already be canonical VoxelData; returns <code>None</code>) and new
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;ensure_mask&lt;/span&gt;" href="../api/validation/#confusius.validation.ensure_mask"><code>ensure_mask</code></a>/
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;ensure_labels&lt;/span&gt;" href="../api/validation/#confusius.validation.ensure_labels"><code>ensure_labels</code></a> (canonicalize via
+  <code>ensure_mask</code>/
+  <code>ensure_labels</code> (canonicalize via
   <code>ensure_voxeldata</code>, then validate; returns the canonicalized/coerced array) —
   mirroring <code>validate_voxeldata</code>/<code>ensure_voxeldata</code>. Callers that relied on
   <code>validate_mask</code>/<code>validate_labels</code>'s return value should switch to

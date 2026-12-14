@@ -32,15 +32,15 @@ Modules:
 
 Functions:
 
+- **`canonicalize_labels`** –
+
+  Canonicalize and validate labels, including acquisition defaults.
+- **`canonicalize_mask`** –
+
+  Canonicalize and validate a mask, including acquisition defaults.
 - **`canonicalize_voxeldata`** –
 
   Return a canonical, acquisition-validated VoxelData array.
-- **`ensure_labels`** –
-
-  Canonicalize and validate labels, including acquisition defaults.
-- **`ensure_mask`** –
-
-  Canonicalize and validate a mask, including acquisition defaults.
 - **`ensure_time_aligned`** –
 
   Return `value` as a `(time, ...)` DataArray aligned with `signals`.
@@ -72,56 +72,10 @@ Functions:
 
   Validate a DataArray against the VoxelData model without modifying it.
 
-### canonicalize\_voxeldata
+### canonicalize\_labels
 
 ```python
-canonicalize_voxeldata(
-    data: DataArray, **validate_kwargs: Any
-) -> DataArray
-```
-
-Return a canonical, acquisition-validated VoxelData array.
-
-Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension and places `(k, j, i)` last; other dimensions and coordinates keep their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. The result is checked with validate\_voxeldata, including any consumer-specific requirements passed through `validate_kwargs`.
-
-Parameters:
-
-- #### **`data`**
-
-  (`DataArray`) –
-
-  DataArray to canonicalize and validate.
-- #### **`**validate_kwargs`**
-
-  (`Any`, default: `{}` ) –
-
-  Keyword arguments forwarded to validate\_voxeldata.
-
-Returns:
-
-- `DataArray` –
-
-  Canonicalized VoxelData array satisfying the requested checks.
-
-Raises:
-
-- `TypeError` –
-
-  If `data` is not an `xarray.DataArray`.
-- `ValueError` –
-
-  If a native voxel dimension is absent and has no scalar coordinate from which to restore it, its same-named coordinate is not scalar, or validation fails.
-
-Warns:
-
-- `UserWarning` –
-
-  If missing `time` or `slice_time` acquisition metadata is defaulted.
-
-### ensure\_labels
-
-```python
-ensure_labels(
+canonicalize_labels(
     labels: DataArray,
     data: DataArray,
     labels_name: str = "labels",
@@ -163,10 +117,10 @@ Raises:
 
   If model, voxel grid, or acquisition metadata are invalid.
 
-### ensure\_mask
+### canonicalize\_mask
 
 ```python
-ensure_mask(
+canonicalize_mask(
     mask: DataArray,
     data: DataArray,
     mask_name: str = "mask",
@@ -221,6 +175,52 @@ Raises:
 - `ValueError` –
 
   If model, grid, dimensions, or acquisition metadata are invalid.
+
+### canonicalize\_voxeldata
+
+```python
+canonicalize_voxeldata(
+    data: DataArray, **validate_kwargs: Any
+) -> DataArray
+```
+
+Return a canonical, acquisition-validated VoxelData array.
+
+Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension and places `(k, j, i)` last; other dimensions and coordinates keep their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. The result is checked with validate\_voxeldata, including any consumer-specific requirements passed through `validate_kwargs`.
+
+Parameters:
+
+- #### **`data`**
+
+  (`DataArray`) –
+
+  DataArray to canonicalize and validate.
+- #### **`**validate_kwargs`**
+
+  (`Any`, default: `{}` ) –
+
+  Keyword arguments forwarded to validate\_voxeldata.
+
+Returns:
+
+- `DataArray` –
+
+  Canonicalized VoxelData array satisfying the requested checks.
+
+Raises:
+
+- `TypeError` –
+
+  If `data` is not an `xarray.DataArray`.
+- `ValueError` –
+
+  If a native voxel dimension is absent and has no scalar coordinate from which to restore it, its same-named coordinate is not scalar, or validation fails.
+
+Warns:
+
+- `UserWarning` –
+
+  If missing `time` or `slice_time` acquisition metadata is defaulted.
 
 ### ensure\_time\_aligned
 

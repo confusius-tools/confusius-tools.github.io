@@ -927,7 +927,7 @@ Raises:
 >
 > The Labels layer is initialised with the same `scale` and `translate` parameters as the image layer so that the napari canvas shows a consistent world coordinate frame regardless of voxel spacing or data origin.
 >
-> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with `.vd.apply` without resampling voxels; labels must be transformed consistently when changing frames.
+> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with `.vd.apply_affine` without resampling voxels; labels must be transformed consistently when changing frames.
 
 Examples:
 

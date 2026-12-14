@@ -6794,7 +6794,7 @@ operate on world positions, not grid indices.</p>
   identity <code>"qform"</code> entry is written.</li>
 </ul>
 <p>The primary form's identity entry is what keeps that form recoverable after
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>apply</code></a> re-anchors the world
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a> re-anchors the world
 frame elsewhere: it is re-expressed along with the other entries, so
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> can still write the original header form.</p>
 <p>If both codes are zero, a warning is emitted, coordinates are built from <code>pixdim</code>
@@ -6945,7 +6945,7 @@ and <code>x</code> lateral. This space is shared across poses and scans, while e
 retains its own voxel-to-world geometry.</p>
 <p><code>da.vd.transforms</code> contains <code>lab</code> (identity) and <code>probe</code>
 (relative to the first probe pose). These can be applied with
-<code>da.vd.apply(...)</code>. If <code>bps_path</code> is provided, <code>brain</code> is also
+<code>da.vd.apply_affine(...)</code>. If <code>bps_path</code> is provided, <code>brain</code> is also
 stored, mapping world coordinates to native Iconeus brain coordinates.</p>
 <p>Provenance metadata (<code>iconeus_*</code>, <code>software_version</code>, <code>device_serial_number</code>) are
 preserved in <code>da.attrs</code>. Acquisition datetimes use ISO 8601, with SCAN v1 timestamps
@@ -7304,7 +7304,7 @@ field.</p>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">... </span>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span><span class="p">)</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_nifti</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_transform</span><span class="p">(</span><span class="s2">&quot;template&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">assign_transforms</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_nifti</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">,</span> <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;template&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 

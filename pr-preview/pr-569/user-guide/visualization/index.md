@@ -241,7 +241,7 @@ plotter.add_contours(label_map)
 
 For oblique or sheared data, painting takes place on an axis-aligned display grid. Extraction maps the painted labels back onto `mean_vol`'s original voxel grid using nearest-neighbor interpolation, with zero background outside the display grid. Label IDs are preserved, but boundaries can change and thin regions can disappear.
 
-Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known transform can be applied afterward to both the image and extracted labels using `.vd.apply` without resampling.
+Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known transform can be applied afterward to both the image and extracted labels using `.vd.apply_affine` without resampling.
 
 ## Static Volume Plots
 

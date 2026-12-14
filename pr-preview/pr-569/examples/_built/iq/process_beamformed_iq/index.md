@@ -241,7 +241,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7fc1d0645a90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x72b5d2f5a3c0>
     ```
 - [x] Attributes: (9)
 
