@@ -2,7 +2,9 @@
 
 ## validation
 
-Data validation utilities for confusius.
+Data validation utilities for ConfUSIus.
+
+These validators add fUSI acquisition checks, such as time metadata and one affine per `pose`, on top of VoxelData's `validate_voxeldata`.
 
 Modules:
 

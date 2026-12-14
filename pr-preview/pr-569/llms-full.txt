@@ -11163,14 +11163,6 @@ Complete reference documentation for the ConfUSIus API. Please refer to the [use
 
 # `confusius.io`
 
-## Zarr persistence
-
-The generic `load` and `save` functions delegate Zarr array persistence to VoxelData, sharing its geometry, native voxel labels, units, and named-frame representation. ConfUSIus retains acquisition-aware validation before saving and atlas colormap restoration after loading. NIfTI and acquisition formats remain ConfUSIus implementations; NetCDF is available through VoxelData directly, with `voxeldata.save` and `voxeldata.load_array`, not through this dispatcher.
-
-ConfUSIus loads Zarr stores as Dask arrays whose chunks follow the stored chunks. Pass `chunks=None` for backend lazy indexing without Dask arrays. Stores containing multiple data variables require an explicit `variable` selection. Incremental Zarr writes (`append_dim`, `region`, or modes `a`, `a-`, `r+`) are rejected by VoxelData to avoid inconsistent geometry metadata; save the complete array.
-
-Atlas Dataset persistence and streaming AUTC conversion retain their specialized storage layouts and are not routed through VoxelData's single-array writer.
-
 ## io
 
 Loading and saving utilities for fUSI data.
@@ -20488,7 +20480,9 @@ Warns:
 
 ## validation
 
-Data validation utilities for confusius.
+Data validation utilities for ConfUSIus.
+
+These validators add fUSI acquisition checks, such as time metadata and one affine per `pose`, on top of VoxelData's `validate_voxeldata`.
 
 Modules:
 
@@ -23387,6 +23381,8 @@ Raises:
 ## xarray
 
 Xarray extensions for fUSI data analysis.
+
+Geometry (affines, space transforms, world units) lives on VoxelData's `.vd` accessor; `.fusi` adds fUSI analysis.
 
 Modules:
 
@@ -26412,8 +26408,6 @@ Examples:
 >>> data = xr.DataArray([1, 4, 9, 16])
 >>> power_scale(data, exponent=0.5)  # Square root
 ```
-
-Geometry lives on the `.vd` accessor of the VoxelData package, documented under [VoxelData geometry](<https://confusius.tools/pr-preview/pr-569/api/voxeldata/index.md>).
 
 # Examples
 

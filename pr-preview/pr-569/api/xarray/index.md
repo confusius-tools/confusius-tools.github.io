@@ -4,6 +4,8 @@
 
 Xarray extensions for fUSI data analysis.
 
+Geometry (affines, space transforms, world units) lives on VoxelData's `.vd` accessor; `.fusi` adds fUSI analysis.
+
 Modules:
 
 - **`accessors`** –
@@ -3028,5 +3030,3 @@ Examples:
 >>> data = xr.DataArray([1, 4, 9, 16])
 >>> power_scale(data, exponent=0.5)  # Square root
 ```
-
-Geometry lives on the `.vd` accessor of the VoxelData package, documented under [VoxelData geometry](<https://confusius.tools/pr-preview/pr-569/api/voxeldata/index.md>).

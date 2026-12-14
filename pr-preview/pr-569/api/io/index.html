@@ -1577,17 +1577,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#zarr-persistence" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Zarr persistence
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#confusius.io" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3736,17 +3725,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#zarr-persistence" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Zarr persistence
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#confusius.io" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4110,20 +4088,6 @@
 
 
 <h1 id="confusiusio"><code>confusius.io</code><a class="headerlink" href="#confusiusio" title="Permanent link">&para;</a></h1>
-<h2 id="zarr-persistence">Zarr persistence<a class="headerlink" href="#zarr-persistence" title="Permanent link">&para;</a></h2>
-<p>The generic <code>load</code> and <code>save</code> functions delegate Zarr array persistence to
-VoxelData, sharing its geometry, native voxel labels, units, and named-frame
-representation. ConfUSIus retains acquisition-aware validation before saving and
-atlas colormap restoration after loading. NIfTI and acquisition formats remain
-ConfUSIus implementations; NetCDF is available through VoxelData directly, with
-<code>voxeldata.save</code> and <code>voxeldata.load_array</code>, not through this dispatcher.</p>
-<p>ConfUSIus loads Zarr stores as Dask arrays whose chunks follow the stored chunks.
-Pass <code>chunks=None</code> for backend lazy indexing without Dask arrays. Stores containing
-multiple data variables require an explicit <code>variable</code> selection. Incremental
-Zarr writes (<code>append_dim</code>, <code>region</code>, or modes <code>a</code>, <code>a-</code>, <code>r+</code>) are rejected by
-VoxelData to avoid inconsistent geometry metadata; save the complete array.</p>
-<p>Atlas Dataset persistence and streaming <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> conversion retain their specialized
-storage layouts and are not routed through VoxelData's single-array writer.</p>
 
 
 <div class="doc doc-object doc-module">
