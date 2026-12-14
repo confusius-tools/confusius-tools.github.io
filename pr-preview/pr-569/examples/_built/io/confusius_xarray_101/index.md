@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7afaba85c980>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7b1f4dc40ad0>
     ```
 - [ ] Attributes: (24)
 
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7afb20286490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7b1fb0652490>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7afab81d3390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7b1f4b317110>
     ```
 - [ ] Attributes: (24)
 
@@ -1378,7 +1378,7 @@ mean_db_masked.fusi.save(
 
 ---
 
-**Total running time:** 7.3 s
+**Total running time:** 9.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.ipynb>)
 
