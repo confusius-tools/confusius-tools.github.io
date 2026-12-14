@@ -3980,10 +3980,10 @@
 
 
 <h1 id="signal-extraction">Signal extraction<a class="headerlink" href="#signal-extraction" title="Permanent link">&para;</a></h1>
-<p>Mask extraction, label aggregation, and reconstruction are implemented by the
-standalone <a href="https://github.com/confusius-tools/voxeldata"><code>voxeldata</code></a> package. Use
-the <code>.vd</code> accessor methods, or import the functions below from <code>voxeldata</code>; ConfUSIus
-does not re-export them.</p>
+<p>Mask extraction, label aggregation, and reconstruction are implemented by the standalone
+<a href="https://github.com/confusius-tools/voxeldata"><code>voxeldata</code></a> package. Use the <code>.vd</code>
+accessor methods, or import the functions below from <code>voxeldata</code>; ConfUSIus does not
+re-export them.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">signals</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">extract_with_mask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">regions</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">extract_with_labels</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">volume</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">unmask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
