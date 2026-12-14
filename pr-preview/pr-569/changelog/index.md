@@ -56,6 +56,8 @@ Current development version for the next ConfUSIus release.
 ### 📚 Documentation
 
 - The Working with Xarray page is now a short introduction to Xarray for new users, with accessor tables pointing to the relevant ConfUSIus and VoxelData guides ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The Input/Output guide is shorter and follows The VoxelData Model and Working with Xarray in the user guide. Saving multi-pose data to NIfTI is explained under Saving to NIfTI ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The home page shows the DOI badge of the ConfUSIus preprint ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 
 ### 🖼 Napari plugin
 
