@@ -3867,12 +3867,15 @@
 
 <h1 id="the-voxeldata-model">The VoxelData Model<a class="headerlink" href="#the-voxeldata-model" title="Permanent link">&para;</a></h1>
 <p>ConfUSIus represents all spatial data, from beamformed <abbr title="In-phase and Quadrature">IQ</abbr> and <abbr title="Functional Ultrasound Imaging">fUSI</abbr> recordings to atlas
-volumes, decomposition maps, and displacement fields, as <strong>VoxelData arrays</strong>:
+volumes, decomposition maps, and displacement fields, as <strong>VoxelData arrays</strong>. VoxelData
+arrays are
 <a href="https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html#core-data-structures">xarray.DataArray</a>
 objects whose voxels are located in physical space by a voxel-to-world index. The model
-comes from the <a href="https://confusius.tools/voxeldata/">VoxelData</a> package, whose
-<a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/">user guide</a> explains its dimensions, geometry, spaces, world units, and selection
-by world coordinate. This page covers what ConfUSIus adds for <abbr title="Functional Ultrasound Imaging">fUSI</abbr> data.</p>
+is defined by the <a href="https://confusius.tools/voxeldata/">VoxelData</a> package, which
+ConfUSIus extends with <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-specific conventions for time, probe poses, and world units
+(see VoxelData's <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/">user
+guide</a> for the full
+model). This page covers what ConfUSIus adds for <abbr title="Functional Ultrasound Imaging">fUSI</abbr> data.</p>
 <p>Importing ConfUSIus registers two accessors on every DataArray: VoxelData's <strong><code>.vd</code></strong>
 for geometry, extraction, and reconstruction, and <strong><code>.fusi</code></strong> for <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-specific
 operations.</p>
@@ -3938,20 +3941,18 @@ have these usual meanings:</p>
 </table>
 <p>VoxelData <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#dimension-ordering">orders the voxel
 dimensions</a>
-<code>(k, j, i)</code> so that NIfTI-style data maps onto NumPy without copying, and keeps them last
-so that flattening them gives a <code>(samples, features)</code> matrix. For <abbr title="Functional Ultrasound Imaging">fUSI</abbr>, this order also
-puts the imaging plane, depth <code>j</code> by lateral <code>i</code>, last: tools that display the last two
-axes, such as napari, show <code>(time, k, j, i)</code> data as correctly oriented <code>(j, i)</code> slices
-with <code>time</code> and <code>k</code> sliders. For coronal acquisitions, it also matches the
-anterior–posterior, superior–inferior, left–right axes of
-<a href="https://brainglobe.info">BrainGlobe</a> atlases.</p>
+<code>(k, j, i)</code> so that NIfTI-style data maps onto NumPy without copying, and keeps them
+last so that flattening them gives a <code>(samples, features)</code> matrix. For <abbr title="Functional Ultrasound Imaging">fUSI</abbr>, this order
+also puts the imaging plane, depth <code>j</code> by lateral <code>i</code>, last: tools that display the last
+two axes, such as napari, show <code>(time, k, j, i)</code> data as correctly oriented <code>(j, i)</code>
+slices with <code>time</code> and <code>k</code> sliders.</p>
 <h3 id="probe-poses">Probe Poses<a class="headerlink" href="#probe-poses" title="Permanent link">&para;</a></h3>
-<p>ConfUSIus reserves <strong><code>pose</code></strong> for probe positions. A <code>pose</code> dimension is always a
-<a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions">geometry dimension</a>: the array carries one affine per pose,
-shared by every time point and other leading dimension. Identical matrices are allowed,
-but a single shared affine is rejected; use another dimension name for axes that are
-not probe positions. Unlike generic VoxelData, ConfUSIus infers the geometry dimension
-from the name <code>pose</code>:</p>
+<p>ConfUSIus reserves <strong><code>pose</code></strong> for probe positions<sup id="fnref:pose"><a class="footnote-ref" href="#fn:pose">1</a></sup>. A <code>pose</code> dimension is always a
+<a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions">geometry
+dimension</a>:
+the array carries one affine per pose, shared by every time point and other leading
+dimension. Unlike generic VoxelData, ConfUSIus infers the geometry dimension from the
+name <code>pose</code>:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pose_affines</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
@@ -3965,9 +3966,7 @@ from the name <code>pose</code>:</p>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">multipose</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">geometry_dims</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="go">(&#39;pose&#39;,)</span>
 </span></code></pre></div>
-<p>Select a pose before selecting by world coordinate, and relabel poses with
-<code>.vd.assign_geometry_coords(pose=[...])</code> rather than <code>.assign_coords()</code>. See the
-<a href="../multipose/">Multi-Pose Imaging guide</a> for a full example.</p>
+<p>See the <a href="../multipose/">Multi-Pose Imaging guide</a> for a full example.</p>
 <h3 id="time-metadata">Time Metadata<a class="headerlink" href="#time-metadata" title="Permanent link">&para;</a></h3>
 <p>ConfUSIus requires three attributes on a <code>time</code> coordinate, which generic VoxelData
 does not:</p>
@@ -3994,151 +3993,158 @@ does not:</p>
 </tbody>
 </table>
 <h3 id="creating-and-validating-voxeldata-arrays">Creating and Validating VoxelData Arrays<a class="headerlink" href="#creating-and-validating-voxeldata-arrays" title="Permanent link">&para;</a></h3>
-<p>To build a VoxelData array from raw arrays (NumPy, CuPy, etc.), use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>. If you then modified a
-VoxelData array and want to check that it still satisfies the VoxelData model and the
-<abbr title="Functional Ultrasound Imaging">fUSI</abbr> requirements above, use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a>.</p>
-<p>ConfUSIus consumers use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> to restore voxel
-dimensions collapsed by <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a>, fill in missing acquisition
-metadata, and validate the array.</p>
+<p>Use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> to build a VoxelData array
+from raw arrays (NumPy, CuPy, etc.), and
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> to check that an array
+you modified still satisfies the VoxelData model and the <abbr title="Functional Ultrasound Imaging">fUSI</abbr> requirements above.</p>
+<p>ConfUSIus functions call
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> on their
+inputs. It restores voxel dimensions collapsed by <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a>,
+fills in missing acquisition metadata, and validates the array.</p>
 <h2 id="temporal-conventions">Temporal Conventions<a class="headerlink" href="#temporal-conventions" title="Permanent link">&para;</a></h2>
-<p>The <code>time</code> coordinate marks when each volume was acquired, in the units named by its
-<code>units</code> attribute (seconds, typically). Because a volume is acquired over a nonzero
-window rather than instantaneously, <code>time</code> alone doesn't say which point of that window
-the value refers to—<code>volume_acquisition_reference</code> disambiguates this: <code>"start"</code>,
-<code>"center"</code>, or <code>"end"</code> of the acquisition window. <code>volume_acquisition_duration</code> gives
-the window's length, in the same units as <code>time</code>. Together, these three attributes let
-downstream code (e.g. <abbr title="General Linear Model">GLM</abbr> <abbr title="Hemodynamic Response Function">HRF</abbr> convolution) reconstruct the exact acquisition window of
-every volume rather than treating <code>time</code> as an instantaneous sample.</p>
-<p>The rest of this section covers how these definitions adapt for <a href="../multipose/">multi-pose
-data</a>, where poses making up one volume are swept through sequentially
-rather than acquired simultaneously.</p>
+<p>A volume is acquired over a window of time, not at an instant, so a <code>time</code> value alone
+doesn't say which point of that window it marks. <code>volume_acquisition_reference</code> says
+which (<code>"start"</code>, <code>"center"</code>, or <code>"end"</code>), and <code>volume_acquisition_duration</code> gives the
+window's length. With <code>time</code>, they give the exact acquisition window of every volume.</p>
+<p>These attributes always describe the acquisition of the array's own <code>(k, j, i)</code> grid.
+In <a href="../multipose/">multi-pose data</a>, where the poses of one volume are acquired one
+after another, that grid covers one pose before consolidation and the whole sweep
+after it.</p>
 <h3 id="unconsolidated-multi-pose-data">Unconsolidated Multi-Pose Data<a class="headerlink" href="#unconsolidated-multi-pose-data" title="Permanent link">&para;</a></h3>
-<p>While a VoxelData array still carries a <code>pose</code> dimension, <code>time</code> may be pose-dependent
-with shape <code>(time, pose)</code> instead of the plain 1D coordinate above. <code>time</code> then
-describes each pose's acquisition timestamp. Poses acquired simultaneously may share a
-plain 1D <code>time</code> coordinate.</p>
-<p>In this shape, <code>volume_acquisition_duration</code> and <code>volume_acquisition_reference</code> describe
-<strong>one pose's own <code>(k, j, i)</code> acquisition window</strong>, not the time it takes to sweep
-through every pose. Resolving a single real timestamp requires selecting a scalar <code>pose</code>
-first, which reduces <code>time</code> back to the plain 1D case. Until then, select along <code>time</code>
-by position with <code>.isel</code>: label-based <code>.sel(time=...)</code> raises on a pose-dependent
-<code>time</code>.</p>
+<p>While an array still has a <code>pose</code> dimension, <code>time</code> can depend on the pose, with dims
+<code>(time, pose)</code>, and give each pose's own timestamps. Poses acquired simultaneously can
+share a 1D <code>time</code> coordinate.</p>
+<p>Here, the <code>(k, j, i)</code> grid is one pose, so <code>volume_acquisition_duration</code> and
+<code>volume_acquisition_reference</code> describe one pose's acquisition window. To get 1D
+timestamps, select a single <code>pose</code> first. Until then,
+select along <code>time</code> by position with <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a>:
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel"><code>.sel(time=...)</code></a> raises on a pose-dependent <code>time</code>.</p>
 <h3 id="consolidated-multi-pose-data">Consolidated Multi-Pose Data<a class="headerlink" href="#consolidated-multi-pose-data" title="Permanent link">&para;</a></h3>
 <p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;consolidate_poses&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.consolidate_poses"><code>consolidate_poses</code></a> merges <code>pose</code> into the
-sweep voxel dimension the poses were stepped along (<code>i</code>, <code>j</code>, or <code>k</code>, detected
-automatically), so the result has no <code>pose</code> dimension left. Two things happen to
-timing:</p>
+voxel dimension the poses were stepped along (<code>i</code>, <code>j</code>, or <code>k</code>, detected automatically),
+so the result has no <code>pose</code> dimension left. This changes timing in two ways:</p>
 <ul>
-<li><code>time</code> becomes an ordinary whole-array 1D coordinate again, but
-  <code>volume_acquisition_duration</code>/<code>volume_acquisition_reference</code> are recomputed to
-  describe the full sweep across every pose—from the earliest pose's onset to the
-  latest pose's offset—rather than one pose's window.</li>
-<li>Each slice's own real timestamp survives separately as a new <code>slice_time</code> coordinate,
-  with dims <code>(time, &lt;sweep_dim&gt;)</code> (or a single dim when <code>time</code> is scalar or absent),
-  inheriting the pre-consolidation <code>time</code>'s <code>volume_acquisition_duration</code>/
-  <code>volume_acquisition_reference</code>. <code>slice_time</code> requires the same three attributes as
-  <code>time</code> and <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> fills in
-  missing ones the same way, defaulting <code>volume_acquisition_duration</code> from the median
-  consecutive gap between slices along <code>&lt;sweep_dim&gt;</code>.</li>
+<li><code>time</code> becomes a 1D coordinate again. The <code>(k, j, i)</code> grid now spans every pose, so
+  <code>volume_acquisition_duration</code> and <code>volume_acquisition_reference</code> are recomputed for
+  the full sweep, from the earliest pose's onset to the latest pose's offset.</li>
+<li>Each slice keeps its own timestamp in a new <code>slice_time</code> coordinate, with dims
+  <code>(time, &lt;sweep_dim&gt;)</code>, or a single dimension when <code>time</code> is scalar or absent. It
+  inherits the <code>volume_acquisition_duration</code> and <code>volume_acquisition_reference</code> of
+  <code>time</code> before consolidation. <code>slice_time</code> requires the same three attributes as
+  <code>time</code>, and <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a>
+  fills in missing ones the same way, taking the default <code>volume_acquisition_duration</code>
+  from the median gap between consecutive slices along <code>&lt;sweep_dim&gt;</code>.</li>
 </ul>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> checks that every
-slice's <code>slice_time</code> falls within its own volume's acquisition window, as defined by
-<code>time</code> and its <code>volume_acquisition_duration</code>/<code>volume_acquisition_reference</code>.</p>
-<p>This doesn't forbid overlap between consecutive volumes:
-<code>volume_acquisition_duration</code> may exceed the spacing between <code>time</code> values, for example
-with sliding-window beamformed <abbr title="In-phase and Quadrature">IQ</abbr> processing. It only constrains a slice against its
-own volume's window.</p>
+<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> checks that each slice's
+<code>slice_time</code> falls within its volume's acquisition window, given by <code>time</code>,
+<code>volume_acquisition_duration</code>, and <code>volume_acquisition_reference</code>. Consecutive volumes
+may still overlap: <code>volume_acquisition_duration</code> can exceed the spacing between <code>time</code>
+values, for example with sliding-window beamformed <abbr title="In-phase and Quadrature">IQ</abbr> processing.</p>
 <h3 id="slice-timing-correction">Slice Timing Correction<a class="headerlink" href="#slice-timing-correction" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_slice_timings&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.correct_slice_timings"><code>correct_slice_timings</code></a> uses <code>slice_time</code>
-(or an unconsolidated pose-dependent <code>time</code>) to resample each slice's or pose's time
-series onto the shared, whole-array <code>time</code> reference—working on both unconsolidated and
-consolidated data. See the <a href="../multipose/#pose-consolidation">Multi-Pose Imaging guide</a>
-for a full example.</p>
+<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_slice_timings&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.correct_slice_timings"><code>correct_slice_timings</code></a> resamples each
+slice's or pose's time series onto the whole-array <code>time</code> coordinate. It reads
+<code>slice_time</code> in consolidated data and the pose-dependent <code>time</code> in unconsolidated data.
+See the <a href="../multipose/#pose-consolidation">Multi-Pose Imaging guide</a> for a full example.</p>
 <h2 id="spatial-conventions">Spatial Conventions<a class="headerlink" href="#spatial-conventions" title="Permanent link">&para;</a></h2>
-<p>VoxelData locates an array through <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#spaces">array, voxel, world, and reference
-spaces</a>. This section covers the spaces ConfUSIus
-loaders use.</p>
+<p>VoxelData places an array in four kinds of space: <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#array-space">array</a>,
+<a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-space">voxel</a>, <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-space">world</a>, and
+<a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces">reference</a> spaces, defined in <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#spaces">VoxelData's
+guide</a>. This section covers how ConfUSIus loaders set the world and
+reference spaces.</p>
 <h3 id="world-space">World Space<a class="headerlink" href="#world-space" title="Permanent link">&para;</a></h3>
 <p>World space is whatever space the voxel-to-world affine currently encodes. A freshly
 loaded recording is typically expressed in scanner space: the space of the first
-acquired probe pose, with origin at the probe surface and axes along lateral,
-depth, and elevation. Once the data is resampled or registered, world space becomes
-whatever space that operation targeted instead: an atlas template (e.g. Allen CCFv3),
-another recording's grid, or any other space you choose.</p>
-<p>World coordinates are set when attaching a
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/voxel-to-world-index/#voxeldata.index.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a> to the DataArray.
-Different loaders derive them in different ways:</p>
+acquired probe pose, with origin at the probe surface and axes along lateral, depth,
+and elevation. After resampling or registration, world space is the space that
+operation targeted: an atlas template (e.g. Allen CCFv3), another recording's grid, or
+any other space you choose.</p>
+<p>Each loader sets the world coordinates in its own way when it attaches the
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/voxel-to-world-index/#voxeldata.index.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a>:</p>
 <ul>
 <li><strong>EchoFrame</strong>: Lateral and axial coordinates are read from the acquisition metadata
   file.</li>
-<li><strong><abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr></strong>: Spacing must be supplied explicitly to
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a>—<abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> files carry
-  no spacing metadata of their own. Origin is optional and defaults to a probe-centered,
-  surface-referenced position when omitted.</li>
+<li><strong><abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr></strong>: <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> files carry no spacing metadata, so pass the spacing to
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a>. The origin is
+  optional and defaults to a probe-centered, surface-referenced position.</li>
 <li><strong>Iconeus SCAN</strong>: Coordinates are derived from Iconeus' laboratory space, reordered
   and rotated by 90 degrees about the axial axis so typical coronal recordings have <code>z</code>
   elevation, <code>y</code> depth, and <code>x</code> lateral. The laboratory space's axial axis is flipped so
   that it is always positive and increases with depth.</li>
-<li><strong>NIfTI</strong>: Coordinates are derived from the "best" affine transformation found in the
-  file header, or from whichever one <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.load_nifti"><code>load_nifti</code></a>'s
-  <code>coordinate_affine</code> argument selects explicitly.</li>
+<li><strong>NIfTI</strong>: Coordinates are derived from the "best" affine in the file header, or from
+  the one chosen by passing
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;coordinate_affine&lt;/code&gt;&lt;/b&gt;" href="../../api/io/#confusius.io.load_nifti(coordinate_affine)"><code>coordinate_affine</code></a> to
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>cf.load</code></a>.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">The "best" NIfTI affine</p>
-<p>NIfTI files can store two affine transforms in their header: <code>qform</code> and a
-<code>sform</code>, each with an associated integer code indicating whether the affine is
-valid (<code>code &gt; 0</code>) and which space it points to.</p>
+<p>A NIfTI header can store two affines, a <code>qform</code> and an <code>sform</code>, each with an integer
+code that says whether the affine is valid (<code>code &gt; 0</code>) and which space it points
+to.</p>
 <ul>
-<li><code>qform</code> cannot contain shears and is typically used to encode transforms from
-  voxel space to scanner space. </li>
-<li><code>sform</code> can be any arbitrary affine transformation and is typically used to encode
-  transforms from voxel space to "standard" reference spaces, such as a recording's
-  world space or an atlas space.</li>
+<li><code>qform</code> can't contain shears and typically maps voxel space to scanner space.</li>
+<li><code>sform</code> can be any affine and typically maps voxel space to a "standard"
+  reference space, such as a recording's world space or an atlas space.</li>
 </ul>
-<p>By default, ConfUSIus follows the <a href="https://nipy.org/nibabel/nifti_images.html#choosing-the-image-affine">same logic as
-NiBabel</a>: if
-<code>sform_code &gt; 0</code> the <code>sform</code> is used to define the world coordinates; otherwise, if
-<code>qform_code &gt; 0</code> the <code>qform</code> is used. If both codes are zero a warning is emitted
-and coordinates fall back to a diagonal affine built from the NIfTI <code>pixdim</code> field.
-Pass <code>coordinate_affine="sform"</code>/<code>"qform"</code> to force one explicitly.</p>
+<p>By default, ConfUSIus chooses <a href="https://nipy.org/nibabel/nifti_images.html#choosing-the-image-affine">like
+NiBabel</a>: the
+<code>sform</code> if <code>sform_code &gt; 0</code>, otherwise the <code>qform</code> if <code>qform_code &gt; 0</code>. If both
+codes are zero, ConfUSIus warns and builds a diagonal affine from the NIfTI <code>pixdim</code>
+field. Pass <code>coordinate_affine="sform"</code> or <code>"qform"</code> to choose one explicitly.</p>
 </div>
-<p>Hand-constructed DataArrays get whatever voxel-to-world affine the user provides via
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>.</p>
+<p>Arrays built with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> use the
+voxel-to-world affine you pass.</p>
 <h3 id="world-units">World Units<a class="headerlink" href="#world-units" title="Permanent link">&para;</a></h3>
 <p><abbr title="Functional Ultrasound Imaging">fUSI</abbr> recordings are usually in millimeters, the default of every ConfUSIus loader;
 NIfTI files keep the unit declared in their header. Arrays in different <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-units">world
-units</a> cannot be combined: convert one with
+units</a>
+cannot be combined: convert one with
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units</code></a>
 first.</p>
 <h3 id="reference-spaces">Reference Spaces<a class="headerlink" href="#reference-spaces" title="Permanent link">&para;</a></h3>
-<p><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces">Space transforms</a>
-relate an array's world space to other named spaces. Several loaders populate
-<code>.vd.transforms</code> automatically:</p>
+<p><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces">Space
+transforms</a>
+in <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms"><code>.vd.transforms</code></a> map world
+coordinates to other named spaces. Loaders store an identity entry for the space they
+use as world space, so it stays reachable after you <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces">switch world
+spaces</a>,
+plus the other spaces the file describes:</p>
 <ul>
-<li><strong>NIfTI</strong>: The world space is whichever affine (<code>sform</code> or <code>qform</code>) was selected; its
-  own entry (<code>"sform"</code> or <code>"qform"</code>) is the identity. When the other one is also
-  valid, it is stored under the other key, so the world space can be switched between
-  the two. <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a> can write any
-  space transform in <code>.vd.transforms</code> back to the header via its <code>qform=</code>/<code>sform=</code>
-  arguments, defaulting to <code>"qform"</code>/<code>"sform"</code> when not specified. It composes the
-  stored transform with the current voxel-to-world affine at save time.</li>
-<li><strong>Iconeus SCAN</strong>: <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_scan&lt;/span&gt;" href="../../api/io/#confusius.io.load_scan"><code>load_scan</code></a> uses the modified Iconeus
-  laboratory space (see <a href="#world-space">World Space</a>) as world space, so its
-  <code>"lab"</code> entry is the identity. A <code>"probe"</code> entry maps world
-  coordinates to the first pose's probe space (<code>z</code> elevation, <code>y</code> depth, <code>x</code> lateral),
-  so the world space can be switched to the probe and back. When <code>bps_path</code> is supplied,
-  the <code>"brain"</code> entry maps world coordinates to the Iconeus brain space defined
-  by the BPS file.</li>
+<li>
+<p><strong>NIfTI</strong>: The selected affine defines the world space, so its entry (<code>"sform"</code> or
+  <code>"qform"</code>) is the identity. The other one is stored too, if valid.</p>
+<div class="admonition note">
+<p class="admonition-title">Space transforms aren't NIfTI header affines</p>
+<p>The header's <code>qform</code> and <code>sform</code> map voxels to world coordinates, while a
+space transform maps world coordinates to another space: with the <code>sform</code>
+selected, the <code>"qform"</code> entry is <code>qform @ inv(sform)</code>. Saving to NIfTI with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>cf.save</code></a> does the reverse, composing the entries named
+by its <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;qform&lt;/code&gt;&lt;/b&gt;" href="../../api/io/#confusius.io.save_nifti(qform)"><code>qform</code></a> and
+<a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;sform&lt;/code&gt;&lt;/b&gt;" href="../../api/io/#confusius.io.save_nifti(sform)"><code>sform</code></a> arguments with the voxel-to-world
+affine.</p>
+</div>
+</li>
+<li>
+<p><strong>Iconeus SCAN</strong>: The modified Iconeus laboratory space (see <a href="#world-space">World
+  Space</a>) is the world space, so its <code>"lab"</code> entry is the identity. A
+  <code>"probe"</code> entry maps world coordinates to the first pose's probe space (<code>z</code>
+  elevation, <code>y</code> depth, <code>x</code> lateral). If you pass
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;bps_path&lt;/code&gt;&lt;/b&gt;" href="../../api/io/#confusius.io.load_scan(bps_path)"><code>bps_path</code></a> to <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>cf.load</code></a>, a
+  <code>"brain"</code> entry maps them to the Iconeus brain space defined by the BPS file.</p>
+</li>
 </ul>
-<p>Registration transforms are handled separately from <code>.vd.transforms</code>.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volume&lt;/span&gt;" href="../../api/registration/#confusius.registration.register_volume"><code>register_volume</code></a> returns the estimated
-transform explicitly but does not store it in <code>.vd.transforms</code>.</p>
-<p>To make one of these spaces the world space, for example to express a NIfTI recording
-in its <code>qform</code> space, use <code>data.vd.set_world_space("qform")</code>; see <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces">Switching World
-Spaces</a>.</p>
+<p>To make one of these spaces the world space, use for example
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>data.vd.set_world_space("qform")</code></a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:pose">
+<p>As in robotics and computer vision, a pose is a position together with an
+orientation: here, where the probe is and how it is oriented. In multi-pose <abbr title="Functional Ultrasound Imaging">fUSI</abbr>,
+typically the probe moves through several poses to cover a larger field of view; see
+the <a href="../multipose/">Multi-Pose Imaging guide</a>.&#160;<a class="footnote-backref" href="#fnref:pose" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
