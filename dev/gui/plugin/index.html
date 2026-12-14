@@ -3999,7 +3999,7 @@ introduction, click <strong>Take a Tour</strong> in the sidebar header.</p>
 <h2 id="data-io-panel">Data I/O Panel<a class="headerlink" href="#data-io-panel" title="Permanent link">&para;</a></h2>
 <p>The Data I/O Panel handles loading and saving fUSI files and loading behavioral videos
 without leaving the viewer.</p>
-<p><a class="glightbox" data-title="ConfUSIus Data I/O panel" data-type="image" href="../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png"><img alt="ConfUSIus Data I/O panel" src="../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Data I/O panel" data-type="image" href="../../images/gui/plugin-data-io.png"><img alt="ConfUSIus Data I/O panel" src="../../images/gui/plugin-data-io.png" /></a></p>
 <h3 id="loading-data">Loading data<a class="headerlink" href="#loading-data" title="Permanent link">&para;</a></h3>
 <p>Use <strong>Load Data</strong> for both fUSI files and behavioral videos. When loading fUSI files,
 enable <strong>Load lazily</strong> beforehand to keep large fUSI arrays Dask-backed. This option is
@@ -4040,7 +4040,7 @@ frame indices and the reported frame rate, not individual frame timestamps.
 Irregular fUSI or video sampling can therefore misalign the displayed frames. Do not
 rely on frame-accurate synchronization in these cases.</p>
 </div>
-<p><a class="glightbox" data-title="ConfUSIus playing a video in sync with a fUSI recording" data-type="image" href="../../../shared-assets/34832b6c78a9ef31e8a4db34ff8a049b2330017e768e5e9426e57a95e1167f0a.gif"><img alt="ConfUSIus playing a video in sync with a fUSI recording" src="../../../shared-assets/34832b6c78a9ef31e8a4db34ff8a049b2330017e768e5e9426e57a95e1167f0a.gif" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus playing a video in sync with a fUSI recording" data-type="image" href="../../images/gui/plugin-video.gif"><img alt="ConfUSIus playing a video in sync with a fUSI recording" src="../../images/gui/plugin-video.gif" /></a></p>
 <p>The video layers are listed in a <strong>video layer list</strong> dock under napari's own layer
 list, so they behave like any other napari layers. Available controls are:</p>
 <table>
@@ -4129,14 +4129,14 @@ the first time you click <strong>Show Signal Plot</strong>.</p>
 <dd>Hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> and move the mouse over the canvas. The plot updates live with the
   single-voxel signal at the cursor position.</dd>
 </dl>
-<p><a class="glightbox" data-title="ConfUSIus Signals panel — hover mode" data-type="image" href="../../../shared-assets/a0bd3e88d2c2ef94614d3a42884b45d1eb4718ef6a777bdff7032a4bb4a550a6.png"><img alt="ConfUSIus Signals panel — hover mode" src="../../../shared-assets/a0bd3e88d2c2ef94614d3a42884b45d1eb4718ef6a777bdff7032a4bb4a550a6.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Signals panel — hover mode" data-type="image" href="../../images/gui/plugin-signals.png"><img alt="ConfUSIus Signals panel — hover mode" src="../../images/gui/plugin-signals.png" /></a></p>
 <dl>
 <dt><strong>Points</strong></dt>
 <dd>Select a Points layer from the dropdown (or click <strong>+</strong> to create one). Each point
   is plotted as a separate line colored by its face color. Add or remove points in
   napari and the plot updates automatically.</dd>
 </dl>
-<p><a class="glightbox" data-title="ConfUSIus Signals panel — points mode" data-type="image" href="../../../shared-assets/058d8fae88226d460d6fc8aee95a7342c929addfa9139693d07406f852d6ba8d.png"><img alt="ConfUSIus Signals panel — points mode" src="../../../shared-assets/058d8fae88226d460d6fc8aee95a7342c929addfa9139693d07406f852d6ba8d.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Signals panel — points mode" data-type="image" href="../../images/gui/plugin-signals-points.png"><img alt="ConfUSIus Signals panel — points mode" src="../../images/gui/plugin-signals-points.png" /></a></p>
 <dl>
 <dt><strong>Labels</strong></dt>
 <dd>Select a Labels layer from the dropdown (or click <strong>+</strong> to create one). The mean
@@ -4144,7 +4144,7 @@ the first time you click <strong>Show Signal Plot</strong>.</p>
   colored by the label's color in the napari colormap. This is useful for quickly
   comparing region-averaged signals after painting ROIs with napari's brush tool.</dd>
 </dl>
-<p><a class="glightbox" data-title="ConfUSIus Signals panel — labels mode" data-type="image" href="../../../shared-assets/29be1ac8363de6238ce448b90f731620e2caa8fabfee99351ec032ce1b973a6e.png"><img alt="ConfUSIus Signals panel — labels mode" src="../../../shared-assets/29be1ac8363de6238ce448b90f731620e2caa8fabfee99351ec032ce1b973a6e.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Signals panel — labels mode" data-type="image" href="../../images/gui/plugin-signals-labels.png"><img alt="ConfUSIus Signals panel — labels mode" src="../../images/gui/plugin-signals-labels.png" /></a></p>
 <p>In Points and Labels modes, the <strong>Reference</strong> dropdown selects which image layer to
 extract signals from. It defaults to <strong>All image layers</strong>, which plots each layer as a
 separate line (distinguished by line style).</p>
@@ -4230,7 +4230,7 @@ events</a>
 convention (<code>onset</code>, <code>duration</code>, and an optional <code>trial_type</code>). Annotated events shade
 the <a href="#signals-panel">signal plot</a> and are named in the time overlay while they are
 active.</p>
-<p><a class="glightbox" data-title="Creating events with the Start/End workflow" data-type="image" href="../../../shared-assets/fe1c620898c5c1cfc4d4e43fdeadf702824faaefb2ea44d6f8cbfeb4f2893009.gif"><img alt="Creating events with the Start/End workflow" src="../../../shared-assets/fe1c620898c5c1cfc4d4e43fdeadf702824faaefb2ea44d6f8cbfeb4f2893009.gif" /></a></p>
+<p><a class="glightbox" data-title="Creating events with the Start/End workflow" data-type="image" href="../../images/gui/plugin-events-create.gif"><img alt="Creating events with the Start/End workflow" src="../../images/gui/plugin-events-create.gif" /></a></p>
 <h3 id="annotating-events">Annotating events<a class="headerlink" href="#annotating-events" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Type a name for the event in the <strong>Event</strong> field (defaults to <code>event</code>).</li>
@@ -4280,7 +4280,7 @@ the <code>fit</code> method of a <a class="autorefs autorefs-internal" title="&l
 </table>
 <h2 id="qc-panel">QC Panel<a class="headerlink" href="#qc-panel" title="Permanent link">&para;</a></h2>
 <p>The QC Panel computes quality control metrics for a selected image layer.</p>
-<p><a class="glightbox" data-title="ConfUSIus QC panel" data-type="image" href="../../../shared-assets/20f07ef11ada3bfc146e1abfc33add8202ed021c359949cc28d5037b7208d41d.png"><img alt="ConfUSIus QC panel" src="../../../shared-assets/20f07ef11ada3bfc146e1abfc33add8202ed021c359949cc28d5037b7208d41d.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus QC panel" data-type="image" href="../../images/gui/plugin-qc.png"><img alt="ConfUSIus QC panel" src="../../images/gui/plugin-qc.png" /></a></p>
 <p>Select a layer from the <strong>Layer</strong> dropdown, check the metrics you want, and click
 <strong>Compute</strong>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Temporal metrics</label><label for="__tabbed_1_2">Spatial metrics</label></div>
@@ -4467,7 +4467,7 @@ large-scale and local deformation at once.</p>
 different days. ConfUSIus keeps the original layers untouched, adds dedicated preview
 layers for inspection, and stores the final registered result as a new layer when the
 run completes.</p>
-<p><a class="glightbox" data-title="ConfUSIus Registration panel — rigid between-session angiography run" data-type="image" href="../../../shared-assets/c833dc91dbaa364479f8373610e1724463234f014f95479a60d836910e04e232.gif"><img alt="ConfUSIus Registration panel — rigid between-session angiography run" src="../../../shared-assets/c833dc91dbaa364479f8373610e1724463234f014f95479a60d836910e04e232.gif" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Registration panel — rigid between-session angiography run" data-type="image" href="../../images/gui/plugin-registration.gif"><img alt="ConfUSIus Registration panel — rigid between-session angiography run" src="../../images/gui/plugin-registration.gif" /></a></p>
 <h3 id="within-scan">Within-scan<a class="headerlink" href="#within-scan" title="Permanent link">&para;</a></h3>
 <p>Use <strong>Within-scan</strong> for motion correction inside a single time series.</p>
 <ol>
@@ -4596,7 +4596,7 @@ run completes.</p>
 <p>This workflow returns a <code>Motion corrected</code> layer and updates the progress bar as frames
 finish. The animation below uses a short open-field recording chunk and shows the result
 filling in progressively.</p>
-<p><a class="glightbox" data-title="ConfUSIus Registration panel — within-scan motion correction" data-type="image" href="../../../shared-assets/680df4f036142285ec197efea8d0b9654e9f9b72134175b7494c714cb89770c7.gif"><img alt="ConfUSIus Registration panel — within-scan motion correction" src="../../../shared-assets/680df4f036142285ec197efea8d0b9654e9f9b72134175b7494c714cb89770c7.gif" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Registration panel — within-scan motion correction" data-type="image" href="../../images/gui/plugin-registration-volumewise.gif"><img alt="ConfUSIus Registration panel — within-scan motion correction" src="../../images/gui/plugin-registration-volumewise.gif" /></a></p>
 
 
 
