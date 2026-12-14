@@ -4028,10 +4028,8 @@ single grid: <code>multipose.sel(pose=1).vd.geometry_dims</code> is <code>()</co
 <p>ConfUSIus reserves <strong><code>pose</code></strong> for probe positions. A <code>pose</code> dimension is always a
 geometry dimension: the array carries one affine per pose, shared by every time point
 and other leading dimension. Identical matrices are allowed, but a single shared
-affine is rejected. Generic VoxelData arrays may declare other dependencies, such as
-<code>geometry_dims=("time", "view")</code> with <code>(ntime, nview, 4, 4)</code> affines. Timestamps may
-depend on nonspatial dimensions too, independently of geometry (see <a href="#temporal-conventions">Temporal
-Conventions</a>).</p>
+affine is rejected. Timestamps may depend on nonspatial dimensions too, independently
+of geometry (see <a href="#temporal-conventions">Temporal Conventions</a>).</p>
 <div class="admonition warning">
 <p class="admonition-title">Selecting and relabeling geometry dimensions</p>
 <p>For the dimensions listed in <code>data.vd.geometry_dims</code>:</p>
@@ -4153,8 +4151,6 @@ attributes from requirement 3 above have the following meanings:</p>
 </tr>
 </tbody>
 </table>
-<p>The world coordinates have a unit of their own, which belongs to the index rather than
-to the <code>time</code> coordinate or the DataArray attributes; see <a href="#world-units">World units</a>.</p>
 <h3 id="creating-and-validating-voxeldata-arrays">Creating and Validating VoxelData Arrays<a class="headerlink" href="#creating-and-validating-voxeldata-arrays" title="Permanent link">&para;</a></h3>
 <p>To build a VoxelData array from raw arrays (NumPy, CuPy, etc.), use
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>. If you then modified a
@@ -4446,8 +4442,7 @@ world units. The <code>volume</code> above has voxel centers at depths (<code>y<
 <p>ConfUSIus stores affine transformations relating the DataArray's current world space to
 any number of other named spaces on the VoxelData index. Read them through
 <code>data.vd.transforms</code> (or <code>data.vd.transforms[name]</code> for one space); add or remove them with
-<code>data.vd.set_transform(name, matrix)</code> and <code>data.vd.remove_transform(name)</code>. Mutators return
-a new DataArray unless <code>inplace=True</code> is specified. Reference spaces can be an atlas
+<code>data.vd.set_transform(name, matrix)</code> and <code>data.vd.remove_transform(name)</code>. Reference spaces can be an atlas
 space, a scanner or lab space, another recording's world space, or a space the data has
 already moved away from (e.g. the raw probe-relative space a recording started in).
 Space transforms are expressed in the array's <a href="#world-units">world units</a>: a transform
