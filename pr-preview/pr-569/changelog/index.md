@@ -53,6 +53,10 @@ Current development version for the next ConfUSIus release.
 - Axial velocity estimation with a `spatial_kernel` larger than the volume filters with the largest odd kernel that fits each axis, without SciPy warning that the kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - `create_voxeldata` with a single timestamp and neither `dt` nor `volume_acquisition_duration` raises an error asking for one of them, instead of reporting that the `time` coordinate lacks `volume_acquisition_duration` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 
+### 📚 Documentation
+
+- The Working with Xarray page is now a short introduction to Xarray for new users, with accessor tables pointing to the relevant ConfUSIus and VoxelData guides ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+
 ### 🖼 Napari plugin
 
 - Zarr stores holding several variables, such as atlases, open as one layer per variable from the Data I/O panel, drag and drop, and the `confusius` command, with label maps on top. Only the first variable was opened ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
