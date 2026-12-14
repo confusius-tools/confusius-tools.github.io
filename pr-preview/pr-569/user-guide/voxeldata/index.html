@@ -996,7 +996,7 @@
   <a href="#world-units" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        World units
+        World Units
       </span>
     </span>
   </a>
@@ -1007,7 +1007,7 @@
   <a href="#selecting-by-world-coordinate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Selecting by world coordinate
+        Selecting by World Coordinate
       </span>
     </span>
   </a>
@@ -3786,7 +3786,7 @@
   <a href="#world-units" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        World units
+        World Units
       </span>
     </span>
   </a>
@@ -3797,7 +3797,7 @@
   <a href="#selecting-by-world-coordinate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Selecting by world coordinate
+        Selecting by World Coordinate
       </span>
     </span>
   </a>
@@ -3959,7 +3959,7 @@
 <a href="https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html#core-data-structures">xarray.DataArray</a>
 whose voxels are located in physical space by a voxel-to-world index. The model comes
 from the modality-independent
-<a href="https://github.com/confusius-tools/voxeldata"><code>voxeldata</code></a> package. ConfUSIus uses it
+<a href="https://confusius.tools/voxeldata/">VoxelData</a> package. ConfUSIus uses it
 for beamformed <abbr title="In-phase and Quadrature">IQ</abbr> and <abbr title="Functional Ultrasound Imaging">fUSI</abbr> recordings, atlas volumes, decomposition maps, and
 displacement fields. Importing ConfUSIus registers two accessors on every DataArray:
 VoxelData's <strong><code>.vd</code></strong> for geometry, extraction, and reconstruction, and <strong><code>.fusi</code></strong>
@@ -4107,14 +4107,10 @@ usual meanings, but their order is flexible:</p>
 order of leading dimensions. Both <code>(time, pose, k, j, i)</code> and
 <code>(pose, time, k, j, i)</code> are valid, as are arrays with extra leading dimensions.
 Validation checks validity without changing the order.</p>
-<p>When a stable order is useful, ConfUSIus's
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> places
-extra axes first, keeps <code>time</code> and <code>pose</code> in their input order, and places
-<code>(k, j, i)</code> last. It also fills in and validates acquisition metadata. The generic
-<code>data.vd.canonicalize()</code> uses <code>(...extra_dims, time, k, j, i)</code>, where <code>pose</code> is an
-extra dimension like any other. Both preserve the relative order of extra dimensions
-and restore scalar-selected voxel dimensions without inserting absent nonspatial
-dimensions.</p>
+<p>When a stable order is useful,
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> places extra
+dimensions first, then <code>time</code> and <code>pose</code> in their input order, then <code>(k, j, i)</code>, and
+fills in acquisition metadata.</p>
 <p>Keeping spatial dimensions last has practical benefits:</p>
 <ul>
 <li><strong>Spatial blocks:</strong> the last axes describe one volume. Use named selection such
@@ -4167,8 +4163,7 @@ VoxelData array and want to check that it still satisfies the VoxelData model, u
 <p>ConfUSIus consumers use
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> to restore voxel
 dimensions collapsed by <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a>, fill in missing acquisition
-metadata, and validate the array. Canonicalization preserves the relative order of the
-acquisition axes.</p>
+metadata, and validate the array.</p>
 <h2 id="temporal-conventions">Temporal Conventions<a class="headerlink" href="#temporal-conventions" title="Permanent link">&para;</a></h2>
 <p>The <code>time</code> coordinate marks when each volume was acquired, in the units named by its
 <code>units</code> attribute (seconds, typically). Because a volume is acquired over a nonzero
@@ -4239,8 +4234,7 @@ coordinate systems:</p>
 <p>For most recordings, one voxel-to-world affine defines one world grid for the whole
 DataArray. A recording with a <code>pose</code> dimension always carries one affine per pose,
 even when the matrices are identical. Its world coordinates then depend on <code>pose</code>:
-select a pose before <a href="#selecting-by-world-coordinate">selecting by world coordinate</a>.
-Consolidating a spatial sweep requires distinct grid positions along the sweep axis.</p>
+select a pose before <a href="#selecting-by-world-coordinate">selecting by world coordinate</a>.</p>
 <p>Each space feeds the next: array position gets a voxel label, a voxel label gets a world
 coordinate, and a world coordinate can reach any number of reference spaces:</p>
 <pre class="mermaid"><code>---
@@ -4348,11 +4342,6 @@ world-space coordinates:</p>
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a>, or
 replaced outright with
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>.vd.set_voxel_to_world</code></a>.</p>
-<p>Scalar spatial selection, such as <code>data.isel(k=0)</code>, removes a required voxel
-dimension. Every <code>.vd</code> method that changes geometry, such as <code>.vd.apply()</code> or
-<code>.vd.set_transform()</code>, restores it automatically; with <code>inplace=True</code> they raise
-instead. A scalar-selected <code>pose</code> is not restored; it selects one probe pose and
-its geometry.</p>
 <p>That raw mapping is rarely what you want directly, though: most tools that consume
 world-space geometry think in <a href="#array-space">array space</a>, not in whatever labels the
 <code>(k, j, i)</code> coordinates happen to carry after upstream cropping or striding. If you
@@ -4386,7 +4375,7 @@ are two <em>sampled voxels</em> apart. Together, <code>origin</code>/<code>spaci
 world coordinates from array position rather than from labels:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>world = origin + direction @ (spacing * array_position)
 </span></code></pre></div>
-<h3 id="world-units">World units<a class="headerlink" href="#world-units" title="Permanent link">&para;</a></h3>
+<h3 id="world-units">World Units<a class="headerlink" href="#world-units" title="Permanent link">&para;</a></h3>
 <p>World coordinates, voxel spacing, origins, and <a href="#reference-spaces">reference spaces</a> of
 one array share a single length unit. It is stored on the <code>VoxelToWorldIndex</code> and read
 with <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.world_units"><code>.vd.world_units</code></a>;
@@ -4421,19 +4410,12 @@ not to convert.</p>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Don't set attributes on world coordinates directly</p>
-<p>World coordinates <code>(z, y, x)</code> are always derived fresh from the
-<code>VoxelToWorldIndex</code>; any operation that touches the index (<code>.isel</code>,
-<code>.assign_coords</code>, etc.) regenerates them, including their <code>.attrs</code>, from the index's
-own state. Mutating <code>data.coords["z"].attrs[...]</code> directly is unsupported: the
-mutation is silently discarded the next time the coordinate is rebuilt. The index
-does write <code>units</code> onto each world coordinate's <code>.attrs</code> too, purely so external
-packages that read it from there still see it — but some xarray operations that
-combine several arrays (e.g. <code>xr.where</code>, which only keeps attrs from its <code>x</code>
-argument) can drop that copy from the result without touching the index's own
-<code>units</code>. Always trust <code>.vd.world_units</code>, never <code>.coords["z"].attrs["units"]</code>,
-when correctness matters.</p>
+<p>World coordinates <code>(z, y, x)</code> are regenerated from the <code>VoxelToWorldIndex</code>
+whenever the index is touched, so edits to their <code>.attrs</code> are discarded. Read the
+unit from <code>.vd.world_units</code>, not from <code>.coords["z"].attrs["units"]</code>, which some
+xarray operations drop.</p>
 </div>
-<h3 id="selecting-by-world-coordinate">Selecting by world coordinate<a class="headerlink" href="#selecting-by-world-coordinate" title="Permanent link">&para;</a></h3>
+<h3 id="selecting-by-world-coordinate">Selecting by World Coordinate<a class="headerlink" href="#selecting-by-world-coordinate" title="Permanent link">&para;</a></h3>
 <p><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel"><code>.sel</code></a> accepts the world coordinates <code>z</code>, <code>y</code>, and <code>x</code>, in
 world units. The <code>volume</code> above has voxel centers at depths (<code>y</code>) 2.0, 2.2, ..., 3.0:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">volume</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mf">2.1</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">))</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s2">&quot;j&quot;</span><span class="p">]</span>  <span class="c1"># A range keeps the voxels inside it.</span>
