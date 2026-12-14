@@ -99,7 +99,7 @@ Volume plots take VoxelData arrays and draw them in world space automatically. T
 
 VoxelData arrays have voxel dimensions `k`, `j`, `i`. Their world coordinates `z`, `y`, `x` are derived from the voxel-to-world affine and each have shape `(k, j, i)` (see [VoxelData](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/index.md>)). Plots are drawn in world space, which has a few consequences:
 
-- `slice_mode` and `slice_coords` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>). Only napari's `dim_order` takes voxel dimension names.
+- `slice_mode` and `slice_coords` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). Only napari's `dim_order` takes voxel dimension names.
 - `data["z"].values` is a 3D array, not a 1D axis. For an axis-aligned volume, read the world position of each slice along one line of voxels:
 
   ```python

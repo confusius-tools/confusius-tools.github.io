@@ -10,7 +10,7 @@ Multiple fUSI systems support this approach, including Iconeus, EchoFrame, and A
 
 A pose is a probe position, so `pose` is always a geometry dimension: the array holds one voxel-to-world affine per pose, and `data.vd.geometry_dims` is `("pose",)`.
 
-- **Geometry**: World coordinates `(z, y, x)` have dimensions `(pose, k, j, i)`. Poses may have identical affines, but a `pose` dimension sharing a single `(4, 4)` affine is rejected; use another dimension name for axes that are not probe positions. See [Geometry Dimensions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>).
+- **Geometry**: World coordinates `(z, y, x)` have dimensions `(pose, k, j, i)`. Poses may have identical affines, but a `pose` dimension sharing a single `(4, 4)` affine is rejected; use another dimension name for axes that are not probe positions. See [Probe Poses](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#probe-poses>).
 - **Timing**: When poses are acquired sequentially, their timestamps differ. The time coordinate then has dimensions `(time, pose)` rather than `(time,)`. Selecting one pose gives its 1D time coordinate:
 
   ```python
@@ -18,7 +18,7 @@ A pose is a probe position, so `pose` is always a geometry dimension: the array 
   pwd.isel(pose=0).time  # (time,) in seconds, for pose 0 only.
   ```
 
-Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#temporal-conventions>) for what the timestamps and their attributes describe in each case. - **Dimension order**: Only the trailing `(k, j, i)` order is fixed. `time`, `pose`, and other leading dimensions keep the order you give them; stacking separate poses gives `(time, pose, k, j, i)`. - **Pose labels**: Any unique values, such as integers or names. Relabel poses with `.vd.assign_geometry_coords(pose=[...])` rather than `.assign_coords()`, which cannot update the geometry.
+Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#temporal-conventions>) for what the timestamps and their attributes describe in each case. - **Dimension order**: Only the trailing `(k, j, i)` order is fixed. `time`, `pose`, and other leading dimensions keep the order you give them or the order of the file; stacking separate poses gives `(pose, time, k, j, i)`. - **Pose labels**: Any unique values, such as integers or names. Relabel poses with `.vd.assign_geometry_coords(pose=[...])` rather than `.assign_coords()`, which cannot update the geometry.
 
 These differences matter when selecting data by position or time and when processing the recording as a single volume. We'll cover these topics in the sections below.
 
@@ -146,7 +146,7 @@ For other formats, you can build a multi-pose array in either of two ways.
   names = ["one", "two", "three", "four"]
   poses = [cf.load(f"pose-{name}.nii.gz") for name in names]
   multipose = stack_poses(poses, pose=names)
-  # Dimensions: (time, pose, k, j, i)
+  # Dimensions: (pose, time, k, j, i)
   ```
 
 Without `pose`, the poses are labeled `0`, `1`, and so on. If the poses have different timestamps, `stack_poses` automatically creates a `(time,   pose)` time coordinate instead of a shared 1D coordinate.
@@ -174,7 +174,7 @@ Because each pose has its own grid, other operations need more care:
   subset = pose0.sel(time=slice(10, 60))
   ```
 
-The same holds for `.vd.origin` and, with per-pose timestamps, `.vd.dt`. See [Selecting by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>). - **Masks and label maps** need a `pose` dimension of their own, such as `(pose, k, j,   i)`. A single `(k, j, i)` map is only accepted when every pose has the same grid. - **Reducing over `pose`**, as in `pwd.mean("pose")`, returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead. - **A single spatial grid** is required by [registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>) and by a NIfTI file. Use a single pose or a [consolidated volume](<#pose-consolidation>), or save one NIfTI file per pose with `{chunk}`.
+The same holds for `.vd.origin` and, with per-pose timestamps, `.vd.dt`. See [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). - **Masks and label maps** need a `pose` dimension of their own, such as `(pose, k, j,   i)`. A single `(k, j, i)` map is only accepted when every pose has the same grid. - **Reducing over `pose`**, as in `pwd.mean("pose")`, returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead. - **A single spatial grid** is required by [registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>) and by a NIfTI file. Use a single pose or a [consolidated volume](<#pose-consolidation>), or save one NIfTI file per pose with `{chunk}`.
 
 ## Slice Timing Correction
 

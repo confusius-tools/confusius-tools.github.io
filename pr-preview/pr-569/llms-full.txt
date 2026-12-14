@@ -919,84 +919,15 @@ Quick reference for converting between formats:
 
 # The VoxelData Model
 
-## VoxelData Arrays
+ConfUSIus represents all spatial data, from beamformed IQ and fUSI recordings to atlas volumes, decomposition maps, and displacement fields, as **VoxelData arrays**: [xarray.DataArray](<https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html#core-data-structures>) objects whose voxels are located in physical space by a voxel-to-world index. The model comes from the [VoxelData](<https://confusius.tools/voxeldata/>) package, whose [user guide](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/>) explains its dimensions, geometry, spaces, world units, and selection by world coordinate. This page covers what ConfUSIus adds for fUSI data.
 
-A **VoxelData array** is an [xarray.DataArray](<https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html#core-data-structures>) whose voxels are located in physical space by a voxel-to-world index. The model comes from the modality-independent [VoxelData](<https://confusius.tools/voxeldata/>) package. ConfUSIus uses it for beamformed IQ and fUSI recordings, atlas volumes, decomposition maps, and displacement fields. Importing ConfUSIus registers two accessors on every DataArray: VoxelData's **`.vd`** for geometry, extraction, and reconstruction, and **`.fusi`** for fUSI analysis, plotting, scaling, and saving.
+Importing ConfUSIus registers two accessors on every DataArray: VoxelData's **`.vd`** for geometry, extraction, and reconstruction, and **`.fusi`** for fUSI analysis, plotting, scaling, and saving.
 
-A VoxelData array satisfies these requirements:
-
-1. Dimensions `(*nonspatial_dims, k, j, i)`: the voxel dimensions are mandatory and last. Optional `time`, `pose`, and any other leading dimensions may appear in any order.
-2. A **`VoxelToWorldIndex`** that derives the world coordinates `(z, y, x)` from the voxel labels, through one `(4, 4)` voxel-to-world affine or through a stack of affines indexed by [geometry dimensions](<#geometry-dimensions>).
-3. For fUSI time series, attributes `units`, `volume_acquisition_reference`, and `volume_acquisition_duration` on `time`. These acquisition requirements belong to ConfUSIus, not to the generic VoxelData model.
-
-A small array built with `create_voxeldata` shows the pieces:
-
-```pycon
->>> import numpy as np
->>> import confusius as cf
->>> data = cf.create_voxeldata(
-...     np.zeros((5, 2, 4, 6)),
-...     dims=("time", "k", "j", "i"),
-...     dt=0.6,
-...     spacing=(0.4, 0.05, 0.1),
-... )
->>> data.dims
-('time', 'k', 'j', 'i')
->>> data.coords
-Coordinates:
-  * time     (time) float64 40B 0.0 0.6 1.2 1.8 2.4
-  * k        (k) int64 16B 0 1
-  * j        (j) int64 32B 0 1 2 3
-  * i        (i) int64 48B 0 1 2 3 4 5
-  * z        (k, j, i) float64 384B -0.2 -0.2 -0.2 -0.2 -0.2 ... 0.2 0.2 0.2 0.2
-  * y        (k, j, i) float64 384B 0.025 0.025 0.025 ... 0.175 0.175 0.175
-  * x        (k, j, i) float64 384B -0.25 -0.15 -0.05 0.05 ... 0.05 0.15 0.25
-```
-
-`k`, `j`, and `i` hold integer voxel labels. `z`, `y`, and `x` are not stored: the index computes them from the labels and the affine whenever they are read, so they stay correct through slicing, cropping, and reordering.
-
-### Geometry Dimensions
-
-Most arrays describe one grid: a single `(4, 4)` affine places every volume, whatever the leading dimensions are. Some arrays hold several grids, such as a recording acquired at several probe positions. Their affines form a stack, and the **geometry dimensions** name the nonspatial dimensions that index it:
-
-```pycon
->>> data.vd.geometry_dims  # One grid.
-()
->>> pose_affines = np.stack([np.diag([0.4, 0.05, 0.1, 1.0])] * 3)
->>> pose_affines[:, 0, 3] = [0.0, 0.4, 0.8]  # Each pose is shifted along z.
->>> multipose = cf.create_voxeldata(
-...     np.zeros((5, 3, 1, 4, 6)),
-...     dims=("time", "pose", "k", "j", "i"),
-...     dt=0.6,
-...     voxel_to_world=pose_affines,
-... )
->>> multipose.vd.geometry_dims
-('pose',)
->>> multipose.vd.voxel_to_world.shape
-(3, 4, 4)
->>> multipose.coords["z"].dims
-('pose', 'k', 'j', 'i')
-```
-
-The world coordinates of `multipose` depend on `pose`. Selecting one pose leaves a single grid: `multipose.sel(pose=1).vd.geometry_dims` is `()`.
-
-ConfUSIus reserves **`pose`** for probe positions. A `pose` dimension is always a geometry dimension: the array carries one affine per pose, shared by every time point and other leading dimension. Identical matrices are allowed, but a single shared affine is rejected. Timestamps may depend on nonspatial dimensions too, independently of geometry (see [Temporal Conventions](<#temporal-conventions>)).
-
-> [!WARNING]
->
-> **Selecting and relabeling geometry dimensions**
->
-> For the dimensions listed in `data.vd.geometry_dims`:
->
-> - Select or reorder with `.isel()` or `.sel()`.
-> - Relabel with `.vd.assign_geometry_coords(pose=[...])`.
-> - Do not use `.reindex()`, alignment that changes their labels, or `.assign_coords()`. Xarray cannot update the world index in these cases, and the next `.vd` access raises.
->
-> `.vd.reindex_voxels()` and `.vd.reindex_voxels_like()` act on voxel labels and are unaffected.
+## fUSI Data
 
 ### Dimension Ordering
 
-Only the trailing `(k, j, i)` order is required. Leading dimensions have these usual meanings, but their order is flexible:
+A VoxelData array has dimensions `(*nonspatial_dims, k, j, i)`: only the trailing `(k, j, i)` order is fixed, and other dimensions keep the order you give them. In fUSI data, dimensions have these usual meanings:
 
 | Dimension | Coordinate dtype | Optional | Typical axis meaning | Typical size |
 | --- | --- | --- | --- | --- |
@@ -1007,20 +938,32 @@ Only the trailing `(k, j, i)` order is required. Leading dimensions have these u
 | `j` | int | No | Axial / depth | Tens to hundreds |
 | `i` | int | No | Lateral | Tens to hundreds |
 
-`create_voxeldata` preserves the relative order of leading dimensions. Both `(time, pose, k, j, i)` and `(pose, time, k, j, i)` are valid, as are arrays with extra leading dimensions. Validation checks validity without changing the order.
+This voxel order matches [BrainGlobe](<https://brainglobe.info>) atlases (e.g. Allen CCFv3), and plotting `(time, k, j, i)` directly yields a correctly oriented `(j, i)` slice with `time` and `k` sliders, since many Python tools (e.g. napari) display the last two axes.
 
-When a stable order is useful, `canonicalize_voxeldata` places extra dimensions first, then `time` and `pose` in their input order, then `(k, j, i)`, and fills in acquisition metadata.
+### Probe Poses
 
-Keeping spatial dimensions last has practical benefits:
+ConfUSIus reserves **`pose`** for probe positions. A `pose` dimension is always a [geometry dimension](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions>): the array carries one affine per pose, shared by every time point and other leading dimension. Identical matrices are allowed, but a single shared affine is rejected; use another dimension name for axes that are not probe positions. Unlike generic VoxelData, ConfUSIus infers the geometry dimension from the name `pose`:
 
-- **Spatial blocks:** the last axes describe one volume. Use named selection such as `data.isel(time=t, pose=g)` rather than assuming what the first array axis means.
-- **`(samples, features)` for free:** flattening the trailing `(k, j, i)` axes gives a `(time, space)` matrix without copy, matching the [scikit-learn](<https://scikit-learn.org/stable/>)/ [statsmodels](<https://www.statsmodels.org/stable/index.html>) convention for statistical analysis. `.vd.extract_with_mask` does this for the voxels of a mask, and `.vd.unmask` restores the volume.
-- **Atlas-aligned:** `(k, j, i)` follows the same orientation as [BrainGlobe](<https://brainglobe.info>) atlases (e.g. Allen CCFv3).
-- **Visualization-ready:** plotting `(time, k, j, i)` directly yields a correctly oriented `(j, i)` slice with `time`/`k` sliders, since many Python tools (e.g., napari) expect the last two axes as the display axes.
+```pycon
+>>> import numpy as np
+>>> import confusius as cf
+>>> pose_affines = np.stack([np.diag([0.4, 0.05, 0.1, 1.0])] * 3)
+>>> pose_affines[:, 0, 3] = [0.0, 0.4, 0.8]  # Each pose is shifted along z.
+>>> multipose = cf.create_voxeldata(
+...     np.zeros((3, 5, 1, 4, 6)),
+...     dims=("pose", "time", "k", "j", "i"),
+...     dt=0.6,
+...     voxel_to_world=pose_affines,
+... )
+>>> multipose.vd.geometry_dims
+('pose',)
+```
 
-### Metadata
+Select a pose before selecting by world coordinate, and relabel poses with `.vd.assign_geometry_coords(pose=[...])` rather than `.assign_coords()`. See the [Multi-Pose Imaging guide](<https://confusius.tools/pr-preview/pr-569/user-guide/multipose/index.md>) for a full example.
 
-The `units`, `volume_acquisition_reference`, and `volume_acquisition_duration` attributes from requirement 3 above have the following meanings:
+### Time Metadata
+
+ConfUSIus requires three attributes on a `time` coordinate, which generic VoxelData does not:
 
 | Attribute | Meaning |
 | --- | --- |
@@ -1030,7 +973,7 @@ The `units`, `volume_acquisition_reference`, and `volume_acquisition_duration` a
 
 ### Creating and Validating VoxelData Arrays
 
-To build a VoxelData array from raw arrays (NumPy, CuPy, etc.), use `create_voxeldata`. If you then modified a VoxelData array and want to check that it still satisfies the VoxelData model, use `validate_voxeldata`.
+To build a VoxelData array from raw arrays (NumPy, CuPy, etc.), use `create_voxeldata`. If you then modified a VoxelData array and want to check that it still satisfies the VoxelData model and the fUSI requirements above, use `validate_voxeldata`.
 
 ConfUSIus consumers use `canonicalize_voxeldata` to restore voxel dimensions collapsed by `.isel`, fill in missing acquisition metadata, and validate the array.
 
@@ -1063,64 +1006,11 @@ This doesn't forbid overlap between consecutive volumes: `volume_acquisition_dur
 
 ## Spatial Conventions
 
-To localize a VoxelData array in physical space, ConfUSIus works with four kinds of coordinate systems:
-
-- **Array space**: the dense, zero-based array position along each spatial dimension.
-- **Voxel space**: the `(k, j, i)` coordinate labels attached to the underlying array storage, coinciding with array space only when voxel labels themselves start at `0` and increase by `1`.
-- **World space**: derived from voxel space through the DataArray's voxel-to-world affine transformation(s) and exposed as the coordinates `(z, y, x)`.
-- **Reference spaces**: any coordinate system (atlas, scanner, etc.) linked to the world space through affine transforms stored in `.vd.transforms`.
-
-For most recordings, one voxel-to-world affine defines one world grid for the whole DataArray. A recording with a `pose` dimension always carries one affine per pose, even when the matrices are identical. Its world coordinates then depend on `pose`: select a pose before [selecting by world coordinate](<#selecting-by-world-coordinate>).
-
-Each space feeds the next: array position gets a voxel label, a voxel label gets a world coordinate, and a world coordinate can reach any number of reference spaces:
-
-```
----
-config:
-  layout: elk
----
-flowchart LR
-    A["<b>Array space</b>"]
-    V["<b>Voxel space</b>"]
-    P["<b>World space</b>"]
-    W1["<b>Scanner space</b>"]
-    ellipsis{{"..."}}
-    W2["<b>Atlas space</b>"]
-
-    A -->|"integer labels"| V
-    V -->|"VoxelToWorldIndex"| P
-    P -->|".vd.transforms"| W1
-    P -->|".vd.transforms"| W2
-    P --> ellipsis
-
-    ellipsis@{ shape: text }
-```
-
-### Array Space
-
-The array space defines the dense, zero-based position along each spatial dimension: position `0` is always the array's first stored element, position `dim_size - 1` its last, and every position in between is contiguous. In Xarray, `.isel` indexes by array position. If you're used to NumPy, think of array space as the "axis index" of each dimension, for example `data[0, 0, 0]` is the first voxel in array space, `data[-1, -1, -1]` the last.
-
-### Voxel Space
-
-The voxel space is defined by the DataArray's `(k, j, i)` coordinate labels, indexed by label with `.sel`. Labels coincide with array space for a freshly built DataArray, but the two diverge once a DataArray is cropped or strided from a larger one:
-
-```pycon
->>> cropped = data.isel(i=slice(3, 6))
->>> cropped.coords["i"].values
-array([3, 4, 5])
->>> cropped.isel(i=0).coords["i"].item()  # Array position 0's label.
-3
->>> cropped.sel(i=3).coords["i"].item()   # The voxel labeled 3.
-3
-```
-
-Use `reindex_voxels` to rebase voxel labels back to dense array-space positions—see [Rebasing voxel coordinates to dense positions](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/#rebasing-voxel-coordinates-to-dense-positions>) in Working with Xarray.
+VoxelData locates an array through [array, voxel, world, and reference spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#spaces>). This section covers the spaces ConfUSIus loaders use.
 
 ### World Space
 
-The world space is defined by the DataArray's voxel-to-world affine transformation (or transformations, for multi-pose data) contained in the `VoxelToWorldIndex` and exposed as coordinates `(z, y, x)`. For single-pose data these coordinates are arrays with shape `(k, j, i)`. For multi-pose data they are pose-dependent with shape `(pose, k, j, i)`, so selecting in world space requires a scalar `pose` first. They are expressed in the array's [world units](<#world-units>), millimeters by default.
-
-World space is not tied to any one physical space—it's whatever space the DataArray's voxel-to-world affine currently encodes, and that changes over the course of a pipeline. A freshly loaded recording is typically expressed in scanner space: the space of the first acquired probe pose, with origin at the probe surface and axes along lateral, depth, and elevation. Once the data is resampled or registered, world space becomes whatever space that operation targeted instead: an atlas template (e.g. Allen CCFv3), another recording's grid, or any other space you choose.
+World space is whatever space the voxel-to-world affine currently encodes. A freshly loaded recording is typically expressed in scanner space: the space of the first acquired probe pose, with origin at the probe surface and axes along lateral, depth, and elevation. Once the data is resampled or registered, world space becomes whatever space that operation targeted instead: an atlas template (e.g. Allen CCFv3), another recording's grid, or any other space you choose.
 
 World coordinates are set when attaching a `VoxelToWorldIndex` to the DataArray. Different loaders derive them in different ways:
 
@@ -1142,145 +1032,20 @@ World coordinates are set when attaching a `VoxelToWorldIndex` to the DataArray.
 
 Hand-constructed DataArrays get whatever voxel-to-world affine the user provides via `create_voxeldata`.
 
-#### Voxel-to-World Affine
-
-The voxel-to-world affine is a `(4, 4)` homogeneous matrix (or a `(pose, 4, 4)` stack for multi-pose data) mapping `(k, j, i)` voxel-space coordinates to `(z, y, x)` world-space coordinates:
-
-```text
-[z, y, x, 1] = voxel_to_world @ [k_label, j_label, i_label, 1]
-```
-
-The voxel-to-world affine can be read with `.vd.voxel_to_world`, or replaced outright with `.vd.set_voxel_to_world`.
-
-That raw mapping is rarely what you want directly, though: most tools that consume world-space geometry think in [array space](<#array-space>), not in whatever labels the `(k, j, i)` coordinates happen to carry after upstream cropping or striding. If you specifically need the affine mapping array space to world space (that packages like NiBabel or the NIfTI format expect) call `reindex_voxels` first: it rebases the voxel space to the array space and updates `voxel_to_world` to match, so the affine you then read off directly maps dense array positions instead of labels.
-
-#### Origin, Spacing, Direction
-
-`.vd.origin`, `.vd.spacing`, and `.vd.direction` (see [Reading Geometry](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/#reading-geometry>) in Working with Xarray) describe the same voxel-to-world affine, but anchored to array space rather than voxel labels. They are the typical parameters used to describe a world-space grid in neuroimaging tools like ITK:
-
-- **origin**: world position of the array space's origin. Keyed by world axis (`z`/`y`/`x`).
-- **spacing**: world distance covered by one array-space step. Keyed by voxel axis (`k`/`j`/`i`).
-- **direction**: `(3, 3)` matrix of unit world-space direction vectors, one per array-space axis: columns are voxel axes (`k`/`j`/`i`), rows are world axes (`z`/`y`/`x`). Direction flips sign on an axis whose labels run descending (e.g. after `.isel(dim=slice(None, None, -1))`).
-
-For example, if `k`'s coordinates are `[0, 2, 4]` (every other voxel was kept, e.g. by `.isel(k=slice(None, None, 2))`) and the voxel-to-world affine's scale along `k` is `0.1`, then `data.vd.spacing["k"]` is `0.2`, not `0.1`: consecutive array positions are two *sampled voxels* apart. Together, `origin`/`spacing`/`direction` reconstruct world coordinates from array position rather than from labels:
-
-```text
-world = origin + direction @ (spacing * array_position)
-```
-
 ### World Units
 
-World coordinates, voxel spacing, origins, and [reference spaces](<#reference-spaces>) of one array share a single length unit. It is stored on the `VoxelToWorldIndex` and read with `.vd.world_units`; millimeters are the default for fUSI recordings. Units of the signal values and of `time` are separate metadata and are not checked.
-
-Operations that combine arrays compare their world units and raise when they differ: arithmetic and alignment, mask and label extraction, registration, resampling, and `.vd.get_relative_transform`. Convert one array explicitly with `.vd.convert_world_units`, which rescales the affine and the space transforms so every voxel stays at the same physical place. `.vd.set_world_units` only relabels the unit and leaves the numbers untouched: use it to correct a wrong label, not to convert.
-
-```pycon
->>> volume = cf.create_voxeldata(
-...     np.zeros((6, 6, 10)),
-...     dims=("k", "j", "i"),
-...     spacing=(0.1, 0.2, 0.3),
-...     origin=(1.0, 2.0, 3.0),
-... )
->>> volume.vd.world_units
-'mm'
->>> micro = volume.vd.convert_world_units("um")
->>> micro.vd.spacing
-{'k': 100.0, 'j': 200.0, 'i': 300.0}
->>> volume.vd.set_world_units("um").vd.spacing  # Relabeled only.
-{'k': 0.1, 'j': 0.2, 'i': 0.3}
->>> volume + micro
-Traceback (most recent call last):
-    ...
-ValueError: Cannot automatically align VoxelToWorldIndex-backed arrays with different world coordinates or units using join='inner'. Resample one array onto the other's grid, or convert its units with .vd.convert_world_units() first.
-```
-
-> [!WARNING]
->
-> **Don't set attributes on world coordinates directly**
->
-> World coordinates `(z, y, x)` are regenerated from the `VoxelToWorldIndex` whenever the index is touched, so edits to their `.attrs` are discarded. Read the unit from `.vd.world_units`, not from `.coords["z"].attrs["units"]`, which some xarray operations drop.
-
-### Selecting by World Coordinate
-
-`.sel` accepts the world coordinates `z`, `y`, and `x`, in world units. The `volume` above has voxel centers at depths (`y`) 2.0, 2.2, ..., 3.0:
-
-```pycon
->>> volume.sel(y=slice(2.1, 2.7)).sizes["j"]  # A range keeps the voxels inside it.
-3
->>> volume.sel(y=2.2).dims  # An exact value must be a voxel center.
-('k', 'i')
->>> volume.sel(y=2.25, method="nearest").coords["j"].item()
-1
->>> volume.sel(y=2.25)
-Traceback (most recent call last):
-    ...
-KeyError: "World coordinate y=2.25 not found along dimension 'j'."
-```
-
-A few rules apply:
-
-- A value that is not a voxel center raises `KeyError` unless `method="nearest"` is given. `tolerance` then bounds the accepted distance along each world axis.
-- Points outside the grid never match, even with `method="nearest"`.
-- Ranges, lists, and single-axis selections need an axis-aligned grid (`data.vd.is_axis_aligned`). On an oblique grid a world axis does not follow one voxel dimension, so a selection must give all three coordinates of a point, with `method="nearest"`.
-- Geometry dimensions come first, in a separate call: `multipose.sel(pose=1).sel(y=slice(0.0, 0.1))`. Selecting `pose` and a world coordinate in the same `.sel` call raises.
+fUSI recordings are usually in millimeters, the default of every ConfUSIus loader; NIfTI files keep the unit declared in their header. Arrays in different [world units](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-units>) cannot be combined: convert one with `.vd.convert_world_units` first.
 
 ### Reference Spaces
 
-ConfUSIus stores affine transformations relating the DataArray's current world space to any number of other named spaces on the VoxelData index. Read them through `data.vd.transforms` (or `data.vd.transforms[name]` for one space); add or remove them with `data.vd.set_transform(name, matrix)` and `data.vd.remove_transform(name)`. Reference spaces can be an atlas space, a scanner or lab space, another recording's world space, or a space the data has already moved away from (e.g. the raw probe-relative space a recording started in). Space transforms are expressed in the array's [world units](<#world-units>): a transform has no unit of its own, so supply its translation in those units.
+[Space transforms](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces>) relate an array's world space to other named spaces. Several loaders populate `.vd.transforms` automatically:
 
-A space counts as a "reference space" rather than *the* world space only because reaching it currently takes an affine. `.vd.apply` can turn any one of them into the world space itself (see [Switching World Spaces](<#switching-world-spaces>)). Each reference space is stored in `.vd.transforms` as a homogeneous affine matrix in `(z, y, x)` convention that maps a world-space point to the corresponding point in the reference space. Most are plain `(4, 4)` matrices; for multi-pose data they may also be stacked `(pose, 4, 4)` affines with one entry per pose.
-
-Several loaders populate `.vd.transforms` automatically:
-
-- **NIfTI**: The world space is whichever affine (`sform` or `qform`) was selected; its own entry (`"sform"` or `"qform"`) is the identity. When the other one is also valid, it is stored under the other key, so the world space can be switched between the two. `save_nifti` can write any space transform in `.vd.transforms` back to the header via its `qform=`/`sform=` arguments, defaulting to `"qform"`/`"sform"` when not specified.
+- **NIfTI**: The world space is whichever affine (`sform` or `qform`) was selected; its own entry (`"sform"` or `"qform"`) is the identity. When the other one is also valid, it is stored under the other key, so the world space can be switched between the two. `save_nifti` can write any space transform in `.vd.transforms` back to the header via its `qform=`/`sform=` arguments, defaulting to `"qform"`/`"sform"` when not specified. It composes the stored transform with the current voxel-to-world affine at save time.
 - **Iconeus SCAN**: `load_scan` uses the modified Iconeus laboratory space (see [World Space](<#world-space>)) as world space, so its `"lab"` entry is the identity. A `"probe"` entry maps world coordinates to the first pose's probe space (`z` elevation, `y` depth, `x` lateral), so the world space can be switched to the probe and back. When `bps_path` is supplied, the `"brain"` entry maps world coordinates to the Iconeus brain space defined by the BPS file.
 
 Registration transforms are handled separately from `.vd.transforms`. `register_volume` returns the estimated transform explicitly but does not store it in `.vd.transforms`.
 
-> [!NOTE]
->
-> **Why store affines as world → reference instead of voxel → reference?**
->
-> A voxel → reference affine breaks the moment the voxel space is reindexed—via `reindex_voxels` or when saving to NIfTI. A world → reference affine doesn't have this problem: it operates on world coordinate values, which stay physically correct through reindexing. `save_nifti` reconstructs the voxel → reference NIfTI affine it needs by composing the stored world → reference affine with the DataArray's current voxel → world affine at save time.
-
-## Switching World Spaces
-
-To switch a DataArray's world space to one of its reference spaces, apply the affine that relates them: `.vd.apply` takes a `(4, 4)` affine (or a key into `.vd.transforms`) and re-expresses the DataArray's world coordinates in that space, which becomes the new world space. For multi-pose data, applying a single affine broadcasts it over every pose, while a stacked affine is applied pose-by-pose.
-
-Take the `sform`/`qform` example from [Reference Spaces](<#reference-spaces>). A NIfTI file with `sform_code > 0` anchors its world space to the `sform` space, and the relationship to the `qform` space (a 90° rotation in the `(z, y)` plane, here) is carried by the `qform` space transform in `.vd.transforms`:
-
-```pycon
->>> da.coords["z"].values.flatten()
-array([-1., -1., -1., -1.,  0.,  0.,  0.,  0.,  1.,  1.,  1.,  1.])
->>> da.coords["y"].values.flatten()
-array([0.5, 1.5, 2.5, 3.5, 0.5, 1.5, 2.5, 3.5, 0.5, 1.5, 2.5, 3.5])
->>> da.vd.transforms["qform"]
-array([[ 0., -1.,  0.,  0.],
-       [ 1.,  0.,  0.,  0.],
-       [ 0.,  0.,  1.,  0.],
-       [ 0.,  0.,  0.,  1.]])
-```
-
-Applying `qform` absorbs the rotation into the DataArray's voxel-to-world affine, and the derived `z`/`y` coordinates change accordingly. The `qform` space becomes the new world space, so `"qform"` is now the identity. The `sform` entry, identity before, now holds the inverse rotation, so the `sform` space stays recoverable.
-
-```pycon
->>> da_q = da.vd.apply("qform")
->>> da_q.coords["z"].values.flatten()
-array([-0.5, -1.5, -2.5, -3.5, -0.5, -1.5, -2.5, -3.5, -0.5, -1.5, -2.5,
-       -3.5])
->>> da_q.coords["y"].values.flatten()
-array([-1., -1., -1., -1.,  0.,  0.,  0.,  0.,  1.,  1.,  1.,  1.])
->>> da_q.vd.transforms
-{'sform': array([[ 0.,  1.,  0.,  0.],
-       [-1.,  0.,  0.,  0.],
-       [ 0.,  0.,  1.,  0.],
-       [ 0.,  0.,  0.,  1.]]), 'qform': array([[1., 0., 0., 0.],
-       [0., 1., 0., 0.],
-       [0., 0., 1., 0.],
-       [0., 0., 0., 1.]])}
-```
-
-See [Geometry with `.vd`](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/#geometry-with-vd>) in Working with Xarray for the rest of the `.vd` geometry API (`set_voxel_to_world`, `get_relative_transform`, `translate`, `rotate`, `zoom`, `flip`, and voxel reindexing).
+To make one of these spaces the world space, for example to express a NIfTI recording in its `qform` space, use `data.vd.apply("qform")`; see [Switching World Spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces>).
 
 # Working with Xarray
 
@@ -1423,7 +1188,7 @@ first_50_volumes = pwd.isel(time=slice(0, 50))  # first 50 volumes, by position.
 band = pwd.sel(y=slice(3, 5))                   # depths 3-5 mm, by coordinate.
 ```
 
-Selection by world coordinate follows a few rules of its own, such as when a value must match a voxel center exactly; see [Selecting by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>).
+Selection by world coordinate follows a few rules of its own, such as when a value must match a voxel center exactly; see [Selecting by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>).
 
 > [!WARNING]
 >
@@ -1456,7 +1221,7 @@ The collapsed voxel dimension is not lost: `.vd` geometry methods and `canonical
 
 ## Creating VoxelData arrays from Raw Arrays
 
-Use `create_voxeldata` when you already have a NumPy, Dask, or array-like object and want to create a VoxelData array. This is useful when you have raw data from a custom acquisition system or a non-standard file format. The function will attach VoxelData dimensions, coordinates, and metadata. The constructor preserves leading dimension order and places `(k, j, i)` last. ConfUSIus canonicalization groups extra dimensions first and retains the relative order of `time` and `pose`.
+Use `create_voxeldata` when you already have a NumPy, Dask, or array-like object and want to create a VoxelData array. This is useful when you have raw data from a custom acquisition system or a non-standard file format. The function will attach VoxelData dimensions, coordinates, and metadata. The constructor preserves leading dimension order and places `(k, j, i)` last.
 
 ```python
 import confusius as cf
@@ -1497,7 +1262,7 @@ multipose = cf.create_voxeldata(
 )
 ```
 
-See [Geometry Dimensions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>) for the resulting geometry and the [Multi-Pose Data guide](<https://confusius.tools/pr-preview/pr-569/user-guide/multipose/index.md>) for a full example.
+See [Probe Poses](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#probe-poses>) for the resulting geometry and the [Multi-Pose Data guide](<https://confusius.tools/pr-preview/pr-569/user-guide/multipose/index.md>) for a full example.
 
 ### Beamformed IQ Data
 
@@ -1559,7 +1324,7 @@ The `.vd` accessor inspects and changes the geometry described in [The VoxelData
 
 ### Reading Geometry
 
-`.vd.spacing`, `.vd.origin`, and `.vd.direction` describe the voxel-to-world affine in the form most imaging tools expect; see [World Space](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#world-space>) for how the three combine.
+`.vd.spacing`, `.vd.origin`, and `.vd.direction` describe the voxel-to-world affine in the form most imaging tools expect; see [Origin, Spacing, Direction](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#origin-spacing-direction>) for how the three combine.
 
 - `.vd.spacing` returns the step size along each voxel dimension as a dictionary in world units:
 
@@ -1601,7 +1366,7 @@ Time sampling is read with `.vd.dt`. It returns `None` for irregular sampling or
 
 ### Reference spaces
 
-Space transforms mapping the world space to [reference spaces](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#reference-spaces>) are read from `.vd.transforms` and managed with `set_transform` and `remove_transform`. `apply` re-expresses the world coordinates through an affine—either a `(4, 4)` array, or the name of a space whose transform is stored in `.vd.transforms`, which then [becomes the world space](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#switching-world-spaces>):
+Space transforms mapping the world space to [reference spaces](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#reference-spaces>) are read from `.vd.transforms` and managed with `set_transform` and `remove_transform`. `apply` re-expresses the world coordinates through an affine—either a `(4, 4)` array, or the name of a space whose transform is stored in `.vd.transforms`, which then [becomes the world space](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces>):
 
 ```python
 list(pwd.vd.transforms)
@@ -1684,7 +1449,7 @@ pwd_um.vd.spacing
 # {'k': 400.0000059604645, 'j': 48.31999912858009, 'i': 100.00000149011612}
 ```
 
-The labels of a [geometry dimension](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>) such as `pose` are tied to the affines. Select or reorder them with `.isel()`/`.sel()`, and relabel them with `assign_geometry_coords` rather than `.assign_coords()`:
+The labels of a [geometry dimension](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions>) such as `pose` are tied to the affines. Select or reorder them with `.isel()`/`.sel()`, and relabel them with `assign_geometry_coords` rather than `.assign_coords()`:
 
 ```python
 multipose = multipose.vd.assign_geometry_coords(pose=["left", "center", "right"])
@@ -1856,7 +1621,7 @@ A single NIfTI file stores one spatial affine. Multi-pose data is therefore eith
 # Creates sub-01_task-awake_pose-0_pwd.nii.gz, sub-01_task-awake_pose-1_pwd.nii.gz, ...
 multipose.fusi.save("sub-01_task-awake_pose-{chunk}_pwd.nii.gz")
 
-# Loads every pose back into one (time, pose, k, j, i) array.
+# Loads every pose back into one (pose, time, k, j, i) array.
 multipose = cf.load("sub-01_task-awake_pose-{chunk}_pwd.nii.gz")
 ```
 
@@ -1922,7 +1687,7 @@ Multiple fUSI systems support this approach, including Iconeus, EchoFrame, and A
 
 A pose is a probe position, so `pose` is always a geometry dimension: the array holds one voxel-to-world affine per pose, and `data.vd.geometry_dims` is `("pose",)`.
 
-- **Geometry**: World coordinates `(z, y, x)` have dimensions `(pose, k, j, i)`. Poses may have identical affines, but a `pose` dimension sharing a single `(4, 4)` affine is rejected; use another dimension name for axes that are not probe positions. See [Geometry Dimensions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>).
+- **Geometry**: World coordinates `(z, y, x)` have dimensions `(pose, k, j, i)`. Poses may have identical affines, but a `pose` dimension sharing a single `(4, 4)` affine is rejected; use another dimension name for axes that are not probe positions. See [Probe Poses](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#probe-poses>).
 - **Timing**: When poses are acquired sequentially, their timestamps differ. The time coordinate then has dimensions `(time, pose)` rather than `(time,)`. Selecting one pose gives its 1D time coordinate:
 
   ```python
@@ -1930,7 +1695,7 @@ A pose is a probe position, so `pose` is always a geometry dimension: the array 
   pwd.isel(pose=0).time  # (time,) in seconds, for pose 0 only.
   ```
 
-Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#temporal-conventions>) for what the timestamps and their attributes describe in each case. - **Dimension order**: Only the trailing `(k, j, i)` order is fixed. `time`, `pose`, and other leading dimensions keep the order you give them; stacking separate poses gives `(time, pose, k, j, i)`. - **Pose labels**: Any unique values, such as integers or names. Relabel poses with `.vd.assign_geometry_coords(pose=[...])` rather than `.assign_coords()`, which cannot update the geometry.
+Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#temporal-conventions>) for what the timestamps and their attributes describe in each case. - **Dimension order**: Only the trailing `(k, j, i)` order is fixed. `time`, `pose`, and other leading dimensions keep the order you give them or the order of the file; stacking separate poses gives `(pose, time, k, j, i)`. - **Pose labels**: Any unique values, such as integers or names. Relabel poses with `.vd.assign_geometry_coords(pose=[...])` rather than `.assign_coords()`, which cannot update the geometry.
 
 These differences matter when selecting data by position or time and when processing the recording as a single volume. We'll cover these topics in the sections below.
 
@@ -2058,7 +1823,7 @@ For other formats, you can build a multi-pose array in either of two ways.
   names = ["one", "two", "three", "four"]
   poses = [cf.load(f"pose-{name}.nii.gz") for name in names]
   multipose = stack_poses(poses, pose=names)
-  # Dimensions: (time, pose, k, j, i)
+  # Dimensions: (pose, time, k, j, i)
   ```
 
 Without `pose`, the poses are labeled `0`, `1`, and so on. If the poses have different timestamps, `stack_poses` automatically creates a `(time,   pose)` time coordinate instead of a shared 1D coordinate.
@@ -2086,7 +1851,7 @@ Because each pose has its own grid, other operations need more care:
   subset = pose0.sel(time=slice(10, 60))
   ```
 
-The same holds for `.vd.origin` and, with per-pose timestamps, `.vd.dt`. See [Selecting by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>). - **Masks and label maps** need a `pose` dimension of their own, such as `(pose, k, j,   i)`. A single `(k, j, i)` map is only accepted when every pose has the same grid. - **Reducing over `pose`**, as in `pwd.mean("pose")`, returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead. - **A single spatial grid** is required by [registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>) and by a NIfTI file. Use a single pose or a [consolidated volume](<#pose-consolidation>), or save one NIfTI file per pose with `{chunk}`.
+The same holds for `.vd.origin` and, with per-pose timestamps, `.vd.dt`. See [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). - **Masks and label maps** need a `pose` dimension of their own, such as `(pose, k, j,   i)`. A single `(k, j, i)` map is only accepted when every pose has the same grid. - **Reducing over `pose`**, as in `pwd.mean("pose")`, returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead. - **A single spatial grid** is required by [registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>) and by a NIfTI file. Use a single pose or a [consolidated volume](<#pose-consolidation>), or save one NIfTI file per pose with `{chunk}`.
 
 ## Slice Timing Correction
 
@@ -2698,7 +2463,7 @@ Volume plots take VoxelData arrays and draw them in world space automatically. T
 
 VoxelData arrays have voxel dimensions `k`, `j`, `i`. Their world coordinates `z`, `y`, `x` are derived from the voxel-to-world affine and each have shape `(k, j, i)` (see [VoxelData](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/index.md>)). Plots are drawn in world space, which has a few consequences:
 
-- `slice_mode` and `slice_coords` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>). Only napari's `dim_order` takes voxel dimension names.
+- `slice_mode` and `slice_coords` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). Only napari's `dim_order` takes voxel dimension names.
 - `data["z"].values` is a 3D array, not a 1D axis. For an axis-aligned volume, read the world position of each slice along one line of voxels:
 
   ```python
@@ -12246,7 +12011,7 @@ Returns:
   - v1 `3Dscan` → `(pose, k, j, i)`.
   - v1 `4Dscan`/`4DscanCustom` → `(time, pose, k, j, i)`.
   - v2 single-pose → `(time, k, j, i)`.
-  - v2 multi-pose → `(time, pose, k, j, i)`.
+  - v2 multi-pose → `(pose, time, k, j, i)`.
   - v2 dim6 payloads prepend a `dim6` dimension.
 
   World coordinates `z`, `y`, `x` are in millimeters. The `time` coordinate is in seconds. For v1/v2 multi-pose time series, `time` is pose-dependent (`(time, pose)`-shaped), holding each pose's own acquisition timestamps directly.
@@ -13886,7 +13651,7 @@ This function is primarily intended for consolidating multi-pose fUSI volumes ac
 scan_3d = load_scan("recording.scan")       # dims: (pose, k, j, i)
 volume  = consolidate_poses(scan_3d)        # dims: (k, j, i)
 
-scan_4d = load_scan("recording_4d.scan")    # dims: (time, pose, k, j, i)
+scan_4d = load_scan("recording_4d.scan")    # SCAN v2 dims: (pose, time, k, j, i)
 volume  = consolidate_poses(scan_4d)        # dims: (time, k, j, i)
 ```
 
@@ -16023,7 +15788,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Input data array to visualize. Must carry a `VoxelToWorldIndex` (native voxel dimensions `(..., time, pose, k, j, i)` deriving world `z/y/x` coordinates). Use `dim_order` to specify a different displayed spatial ordering. Can be image data or label/mask data (e.g., ROIs, segmentations). Arrays with a `pose` dimension are split into one layer per pose, each positioned using its own voxel-to-world affine.
+  Input data array to visualize. Must carry a `VoxelToWorldIndex` (native voxel dimensions `(..., k, j, i)` deriving world `z/y/x` coordinates). Use `dim_order` to specify a different displayed spatial ordering. Can be image data or label/mask data (e.g., ROIs, segmentations). Arrays with a `pose` dimension are split into one layer per pose, each positioned using its own voxel-to-world affine.
 - #### **`show_colorbar`**
 
   (`bool`, default: `True` ) –
@@ -20362,7 +20127,7 @@ canonicalize_voxeldata(
 
 Return a canonical, acquisition-validated VoxelData array.
 
-Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension, then orders all extra dimensions first, followed by the input order of `time` and `pose`, then `(k, j, i)`. It preserves coordinate values and their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. The result is checked with validate\_voxeldata, including any consumer-specific requirements passed through `validate_kwargs`.
+Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension and places `(k, j, i)` last; other dimensions and coordinates keep their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. The result is checked with validate\_voxeldata, including any consumer-specific requirements passed through `validate_kwargs`.
 
 Parameters:
 
@@ -24145,7 +23910,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_24415/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_24487/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -24362,7 +24127,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x72f68334a470>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x76b190cda250>
     ```
 - [ ] Attributes: (26)
 
@@ -24758,7 +24523,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 12.4 s
+**Total running time:** 9.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 
@@ -24827,7 +24592,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_25938/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_26011/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -25095,7 +24860,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7e35d41402f0>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x73377af18130>
     ```
   - region
 
@@ -25214,7 +24979,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x7e35d40ae270\>
+  \<matplotlib.colors.Normalize object at 0x7337801d6510\>
 
 ## Plot the seed maps
 
@@ -25250,7 +25015,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 12.8 s
+**Total running time:** 10.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_seed_map.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_seed_map.ipynb>)
 
@@ -25594,7 +25359,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7946a302a210>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x707fb578e210>
     ```
 - [ ] Attributes: (20)
 
@@ -25987,7 +25752,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x79469dbe3310>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x707fb02d2eb0>
     ```
 - [ ] Attributes: (22)
 
@@ -26147,7 +25912,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 74.1 s
+**Total running time:** 46.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.ipynb>)
 
@@ -26495,7 +26260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7775a0074190>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7b7d4ec50190>
     ```
 - [ ] Attributes: (24)
 
@@ -26861,7 +26626,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 235.7 s
+**Total running time:** 160.3 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/02_fastica_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/fastica_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/fastica_single_recording.ipynb>)
 
@@ -27203,7 +26968,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7b85b3cac190>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x70ee71c08190>
     ```
 - [ ] Attributes: (24)
 
@@ -27597,7 +27362,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 250.1 s
+**Total running time:** 168.2 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/nmf_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/nmf_single_recording.ipynb>)
 
@@ -27945,7 +27710,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x73e83ca4c190>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x71ef1c8b4190>
     ```
 - [ ] Attributes: (24)
 
@@ -28333,7 +28098,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 231.2 s
+**Total running time:** 163.8 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/pca_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/pca_single_recording.ipynb>)
 
@@ -28651,7 +28416,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x734b09f50f60>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x73aca05c5010>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -28666,7 +28431,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...60\>, beta=6.7) |
+|  | hrf\_model | functools.par...10\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -28685,7 +28450,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x734a90f95950\>, \<confusius.gl...x734ae7393bb0\>, \<confusius.gl...x734a90ff0290\>, \<confusius.gl...x734a90c45bf0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x73ac3c405950\>, \<confusius.gl...x73ac9a36afd0\>, \<confusius.gl...x73ac3c28c050\>, \<confusius.gl...x73ac3c0e19d0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -28797,7 +28562,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 122.5 s
+**Total running time:** 99.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.ipynb>)
 
@@ -29164,7 +28929,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x703506474190>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x76ca5c218190>
     ```
 - [ ] Attributes: (20)
 
@@ -29395,7 +29160,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 28.7 s
+**Total running time:** 18.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level_continuous.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level_continuous.ipynb>)
 
@@ -29463,7 +29228,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_7310/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_7216/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -29677,7 +29442,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7e5ebc5162c0>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7a97d50222c0>
     ```
 - [ ] Attributes: (1)
 
@@ -29718,7 +29483,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 5.4 s
+**Total running time:** 3.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/interoperability/nilearn.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/interoperability/nilearn.ipynb>)
 
@@ -29986,7 +29751,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7aad2ac94050>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x702da34942f0>
     ```
 - [ ] Attributes: (24)
 
@@ -30406,7 +30171,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7aad90bca490>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x702e00d9e490>
     ```
 - [ ] Attributes: (24)
 
@@ -30762,7 +30527,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7aad28376e90>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x702da0c0ee90>
     ```
 - [ ] Attributes: (24)
 
@@ -31104,7 +30869,7 @@ mean_db_masked.fusi.save(
 
 ---
 
-**Total running time:** 8.8 s
+**Total running time:** 7.1 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.ipynb>)
 
@@ -31445,7 +31210,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7bb0b1334d60>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7a4eab630d60>
     ```
   - time
 
@@ -31726,7 +31491,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7bb0a88d40c0>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7a4e9cce80c0>
     ```
 - [ ] Attributes: (6)
 
@@ -31798,7 +31563,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 46.8 s
+**Total running time:** 34.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/create_voxeldata_from_mat.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/create_voxeldata_from_mat.ipynb>)
 
@@ -31924,13 +31689,13 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 6.0 s
+**Total running time:** 3.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/dataset_collection.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/dataset_collection.ipynb>)
 
 # Transforms 101
 
-A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#world-space>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-to-world-affine>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
 
 In this example, we'll transform one `z` slice of the mouse fUSI template from Pepe, Mariani et al. (2026)[^/pr-preview/pr-569/examples/_built/io/transforms_101/#collection], keeping the full template as a fixed background.
 
@@ -32136,7 +31901,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7cac83a83110>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7cfa52fab110>
     ```
 - [ ] Attributes: (4)
 
@@ -32538,7 +32303,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 25.0 s
+**Total running time:** 18.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.ipynb>)
 
@@ -32787,7 +32552,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7a41702f9550>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7fc1d0645a90>
     ```
 - [x] Attributes: (9)
 
@@ -32910,7 +32675,7 @@ plt.show()
 
 ---
 
-**Total running time:** 9.6 s
+**Total running time:** 8.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.ipynb>)
 
@@ -32984,19 +32749,32 @@ xarray.DataArray
 
 'sub-cp230420a\_ses-1MEDISOses5\_task-rest\_acq-3dfusi\_probe-linear\_chunk-0\_pwd'
 
-- time: 1500
 - pose: 4
+- time: 1500
 - k: 1
 - j: 82
 - i: 128
 
 - [ ]
 
-  dask.array\<chunksize=(1500, 1, 1, 82, 128), meta=np.ndarray\>
+  dask.array\<chunksize=(1, 1500, 1, 82, 128), meta=np.ndarray\>
 
-  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1500, 4, 1, 82, 128) </td>                         <td> (1500, 1, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 18 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
+  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (4, 1500, 1, 82, 128) </td>                         <td> (1, 1500, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 17 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
 - [x] Coordinates: (8)
 
+  - pose
+
+    (pose)
+
+    int64
+
+    0 1 2 3
+
+    ☐ ☐
+
+    ```
+    array([0, 1, 2, 3])
+    ```
   - time
 
     (time, pose)
@@ -33027,19 +32805,6 @@ xarray.DataArray
            [3.5928e+03, 3.5934e+03, 3.5940e+03, 3.5946e+03],
            [3.5952e+03, 3.5958e+03, 3.5964e+03, 3.5970e+03],
            [3.5976e+03, 3.5982e+03, 3.5988e+03, 3.5994e+03]], shape=(1500, 4))
-    ```
-  - pose
-
-    (pose)
-
-    int64
-
-    0 1 2 3
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3])
     ```
   - k
 
@@ -33199,7 +32964,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af233118110>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x79b86bc9fe90>
     ```
 - [ ] Attributes: (24)
 
@@ -33649,7 +33414,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af22c5e7070>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x79b864db78c0>
     ```
 - [ ] Attributes: (24)
 
@@ -33764,7 +33529,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 13.3 s
+**Total running time:** 9.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.ipynb>)
 
@@ -34047,7 +33812,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x77c0c7928640>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x70c7c3e302b0>
     ```
 - [ ] Attributes: (26)
 
@@ -34258,7 +34023,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 92.6 s
+**Total running time:** 64.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/03_register_to_allen_fusi_template.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_to_allen_fusi_template.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_to_allen_fusi_template.ipynb>)
 
@@ -34506,7 +34271,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7bb3321c2fd0>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7e6340006fd0>
     ```
 - [ ] Attributes: (22)
 
@@ -34783,7 +34548,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7bb32f96b240>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7e633d75f020>
     ```
 - [ ] Attributes: (22)
 
@@ -34982,49 +34747,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-2.814e-13 3.572e-14 1.931e-14 -1.813e-13 ... -872.4 -1.73e+03 -156.3
+  \-4.084e-13 9.314e-14 1.867e-13 -1.753e-13 ... -816.5 -228.2 -251.4
 
   ```
-  array([[[[-2.81359871e-13,  3.57154210e-14,  1.93135472e-14, ...,
-            -4.25945384e-13, -9.88331401e-13, -1.39712439e-14],
-           [-6.98726761e-14, -4.42150499e-15, -1.30988933e-14, ...,
-            -1.99788720e-13, -4.30244546e-14,  6.23014767e-15],
-           [-2.39070964e-13, -1.20334679e-13, -1.44211694e-13, ...,
-            -1.01418316e-13,  4.52614301e-14,  4.08791348e-14],
+  array([[[[-4.08395294e-13,  9.31392406e-14,  1.86727563e-13, ...,
+            -3.94001451e-13, -5.06477434e-13, -7.15291179e-14],
+           [-5.53059506e-14, -3.91957227e-15, -2.27545004e-14, ...,
+            -1.86212192e-13, -4.92581497e-14,  1.28920546e-14],
+           [-1.09330248e-12, -1.58682500e-13, -1.50172024e-13, ...,
+            -8.78365394e-14,  4.06186807e-14,  4.06311957e-14],
            ...,
-           [-6.13301228e-13, -2.92629403e-14,  3.42671146e-13, ...,
-             2.06266911e-13,  1.12757612e-13,  1.62594591e-14],
-           [ 1.96162365e-13,  1.02800183e-13,  4.32736793e-13, ...,
-             1.34918134e-13,  1.01910428e-13,  3.62213417e-14],
-           [ 3.74933135e-12,  1.70592072e-12,  9.07606647e-13, ...,
-             3.22066838e-13,  4.18382140e-13,  5.24619184e-13]],
+           [-1.33084055e-13,  8.05893112e-15,  3.50726478e-13, ...,
+             1.87044036e-13,  1.60048714e-13,  4.14829572e-14],
+           [ 1.16016536e-13,  8.75186525e-14,  2.31949817e-13, ...,
+             1.45583781e-13,  2.13283173e-13,  4.50416316e-12],
+           [ 3.12083721e-13,  1.96419739e-13,  2.71033914e-13, ...,
+             3.48823091e-13,  4.64393987e-13,  1.99029072e-11]],
 
-          [[-3.29702220e-16,  4.18519298e-17,  2.26319387e-17, ...,
-            -4.99129951e-16, -1.15814332e-15, -1.63717380e-17],
-           [-8.18779747e-17, -5.18119376e-18, -1.53495030e-17, ...,
-            -2.34115776e-16, -5.04167781e-17,  7.30059162e-18],
-           [-2.80147369e-16, -1.41010197e-16, -1.68989684e-16, ...,
-            -1.18843685e-16,  5.30381035e-17,  4.79028563e-17],
+          [[-4.78564460e-16,  1.09142126e-16,  2.18810493e-16, ...,
+            -4.61697513e-16, -5.93498758e-16, -8.38190210e-17],
+           [-6.48084412e-17, -4.59302058e-18, -2.66641055e-17, ...,
+            -2.18206572e-16, -5.77215267e-17,  1.51071260e-17],
+           [-1.28115020e-15, -1.85946817e-16, -1.75974098e-16, ...,
+            -1.02928331e-16,  4.75976519e-17,  4.76123171e-17],
   ...
-            -8.83737378e-02, -6.28286586e-02, -1.01361206e-02],
-           [ 3.16978713e-02,  4.61643242e-02,  1.59206117e-01, ...,
-            -1.23326492e-01, -8.36597627e-02, -1.00337229e-02],
-           [ 5.00436836e-02,  1.19029172e-01,  1.25409104e-01, ...,
-            -1.02233777e+00, -2.02690983e+00, -1.83208345e-01]],
+            -8.69527972e-02, -6.36154258e-02, -9.28355539e-03],
+           [ 1.24551828e-01,  5.51816266e-02,  9.01024293e-02, ...,
+            -1.24360610e-01, -8.10091605e-02, -2.95763360e-02],
+           [ 2.87875469e+00,  2.13740684e+00, -7.65367259e-02, ...,
+            -9.56846715e-01, -2.67361828e-01, -2.94585850e-01]],
 
-          [[ 2.72995101e+03,  3.27386990e+02, -3.48679300e+02, ...,
-            -2.29645555e+02, -6.66457021e+00,  9.01605474e+01],
-           [ 1.80493186e+02,  4.50859918e+01, -9.12856818e+01, ...,
-            -7.68390967e+01,  1.16526948e+01,  6.10066689e+01],
-           [-5.98592806e+02,  6.04678518e+01,  5.93163372e+01, ...,
-            -9.33620249e+01,  1.69547711e+01,  2.82070259e+01],
+          [[ 3.77682916e+04, -1.11261657e+03, -4.94686576e+02, ...,
+            -2.42133584e+02,  2.58005397e+02,  6.07778050e+05],
+           [-1.89781035e+03,  3.20049079e+00, -9.12084100e+01, ...,
+            -5.91921674e+01,  1.11689064e+02,  1.01305586e+03],
+           [-5.94390944e+02,  1.81920201e+02,  5.57526888e+01, ...,
+            -1.11188063e+02,  2.01710936e+01,  2.77904465e+01],
            ...,
-           [-6.13428537e+02,  1.04003929e+02,  2.26593814e+02, ...,
-            -7.54160027e+01, -5.36164521e+01, -8.64991928e+00],
-           [ 2.70501940e+01,  3.93955137e+01,  1.35862636e+02, ...,
-            -1.05243835e+02, -7.13932107e+01, -8.56253552e+00],
-           [ 4.27060636e+01,  1.01576605e+02,  1.07021085e+02, ...,
-            -8.72438224e+02, -1.72971565e+03, -1.56345550e+02]]]],
+           [-1.66716683e+01,  5.36784063e+01,  1.93088246e+02, ...,
+            -7.42034064e+01, -5.42878601e+01, -7.92236069e+00],
+           [ 1.06289507e+02,  4.70906607e+01,  7.68912261e+01, ...,
+            -1.06126326e+02, -6.91312510e+01, -2.52397270e+01],
+           [ 2.45665807e+03,  1.82401109e+03, -6.53145840e+01, ...,
+            -8.16549758e+02, -2.28160094e+02, -2.51392421e+02]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -35179,7 +34944,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7bb32d77cad0>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7e6327038a60>
     ```
 - [x] Attributes: (3)
 
@@ -35206,7 +34971,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8932
+Rigid + B-spline final metric: -0.8951
 ```
 
 ```python
@@ -35292,7 +35057,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 59.0 s
+**Total running time:** 57.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_volume_same_subject.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_volume_same_subject.ipynb>)
 
@@ -35658,7 +35423,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x71478f310410>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x76ec09b3c410>
     ```
 - [ ] Attributes: (20)
 
@@ -35861,7 +35626,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 36.1 s
+**Total running time:** 26.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/volumewise_motion_correction.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/volumewise_motion_correction.ipynb>)
 
@@ -35899,7 +35664,7 @@ Current development version for the next ConfUSIus release.
   | `ensure_voxeldata()` | `canonicalize_voxeldata()` |
   | `attrs["affines"][name]` | `.vd.transforms[name]`, `.vd.set_transform()`, `.vd.remove_transform()` |
 
-  `FUSIAffineAccessor`, `FUSIExtractAccessor`, `check_mask_dtype`, and `check_spatial_alignment` are removed without deprecation; the last two are in `voxeldata`. - Space transforms live on the VoxelData index (`.vd.transforms`) instead of `attrs["affines"]`, and their keys name the target space without the `world_to_` prefix: NIfTI headers load as `qform` and `sform`, and SCAN recordings carry `lab`, `probe`, and `brain`. `create_voxeldata` and `canonicalize_voxeldata` move transforms left in `attrs["affines"]` onto the index, renamed the same way, with a `FutureWarning` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Leading dimensions keep their input order: `create_voxeldata` no longer moves them to `(..., time, pose, k, j, i)`, and validation accepts any order. `canonicalize_voxeldata` and Zarr saving place extra dimensions first ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `.vd` extraction neither fills in missing acquisition metadata nor validates fUSI timing; call `canonicalize_voxeldata` first when that is needed ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Relabel poses with `.vd.assign_geometry_coords()`: `.assign_coords(pose=...)` and `.reindex()` along `pose` on multi-pose data raise at the next geometry access instead of returning mismatched geometry ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `stack_poses` requires every pose to carry the same space transform names. A transform that differs between poses is stacked per pose instead of taken from the first pose ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Arrays in different world units no longer combine silently: arithmetic, extraction, `.vd.get_relative_transform()`, and plot overlays or contours raise. Convert one with `.vd.convert_world_units()` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Zarr atlases, recordings with per-pose geometry, and recordings holding space transforms written by an earlier version must be upgraded with the [metadata migration script](<https://confusius.tools/pr-preview/pr-569/downloads/migrate_voxeldata_zarr.py>) (`python migrate_voxeldata_zarr.py store.zarr`, store closed). Only metadata changes. Without it, atlases and per-pose recordings fail to load, and other recordings load without their space transforms, with a warning ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Loading a Zarr store with several data variables without `variable=` returns the first one with a warning; ConfUSIus 0.12.0 will require `variable=` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `smooth_volume` only smooths `k`, `j`, and `i`: a scalar `fwhm` no longer smooths `pose`, and a `fwhm` dict naming any other dimension raises ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+  `FUSIAffineAccessor`, `FUSIExtractAccessor`, `check_mask_dtype`, and `check_spatial_alignment` are removed without deprecation; the last two are in `voxeldata`. - Space transforms live on the VoxelData index (`.vd.transforms`) instead of `attrs["affines"]`, and their keys name the target space without the `world_to_` prefix: NIfTI headers load as `qform` and `sform`, and SCAN recordings carry `lab`, `probe`, and `brain`. `create_voxeldata` and `canonicalize_voxeldata` move transforms left in `attrs["affines"]` onto the index, renamed the same way, with a `FutureWarning` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Leading dimensions keep their input order: `create_voxeldata`, `canonicalize_voxeldata`, and saving no longer move them to `(..., time, pose, k, j, i)`, and validation accepts any order. Multi-pose SCAN v2 files and `stack_poses`, including chunked NIfTI loading, now return `(pose, time, k, j, i)`, the order of the data in memory. `canonicalize_voxeldata` and Zarr saving place extra dimensions first ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `.vd` extraction neither fills in missing acquisition metadata nor validates fUSI timing; call `canonicalize_voxeldata` first when that is needed ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Relabel poses with `.vd.assign_geometry_coords()`: `.assign_coords(pose=...)` and `.reindex()` along `pose` on multi-pose data raise at the next geometry access instead of returning mismatched geometry ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `stack_poses` requires every pose to carry the same space transform names. A transform that differs between poses is stacked per pose instead of taken from the first pose ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Arrays in different world units no longer combine silently: arithmetic, extraction, `.vd.get_relative_transform()`, and plot overlays or contours raise. Convert one with `.vd.convert_world_units()` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Zarr atlases, recordings with per-pose geometry, and recordings holding space transforms written by an earlier version must be upgraded with the [metadata migration script](<https://confusius.tools/pr-preview/pr-569/downloads/migrate_voxeldata_zarr.py>) (`python migrate_voxeldata_zarr.py store.zarr`, store closed). Only metadata changes. Without it, atlases and per-pose recordings fail to load, and other recordings load without their space transforms, with a warning ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - Loading a Zarr store with several data variables without `variable=` returns the first one with a warning; ConfUSIus 0.12.0 will require `variable=` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)). - `smooth_volume` only smooths `k`, `j`, and `i`: a scalar `fwhm` no longer smooths `pose`, and a `fwhm` dict naming any other dimension raises ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 
 ### ✨ Enhancements
 

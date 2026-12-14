@@ -139,7 +139,7 @@ first_50_volumes = pwd.isel(time=slice(0, 50))  # first 50 volumes, by position.
 band = pwd.sel(y=slice(3, 5))                   # depths 3-5 mm, by coordinate.
 ```
 
-Selection by world coordinate follows a few rules of its own, such as when a value must match a voxel center exactly; see [Selecting by world coordinate](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#selecting-by-world-coordinate>).
+Selection by world coordinate follows a few rules of its own, such as when a value must match a voxel center exactly; see [Selecting by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>).
 
 > [!WARNING]
 >
@@ -172,7 +172,7 @@ The collapsed voxel dimension is not lost: `.vd` geometry methods and `canonical
 
 ## Creating VoxelData arrays from Raw Arrays
 
-Use `create_voxeldata` when you already have a NumPy, Dask, or array-like object and want to create a VoxelData array. This is useful when you have raw data from a custom acquisition system or a non-standard file format. The function will attach VoxelData dimensions, coordinates, and metadata. The constructor preserves leading dimension order and places `(k, j, i)` last. ConfUSIus canonicalization groups extra dimensions first and retains the relative order of `time` and `pose`.
+Use `create_voxeldata` when you already have a NumPy, Dask, or array-like object and want to create a VoxelData array. This is useful when you have raw data from a custom acquisition system or a non-standard file format. The function will attach VoxelData dimensions, coordinates, and metadata. The constructor preserves leading dimension order and places `(k, j, i)` last.
 
 ```python
 import confusius as cf
@@ -213,7 +213,7 @@ multipose = cf.create_voxeldata(
 )
 ```
 
-See [Geometry Dimensions](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>) for the resulting geometry and the [Multi-Pose Data guide](<https://confusius.tools/pr-preview/pr-569/user-guide/multipose/index.md>) for a full example.
+See [Probe Poses](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#probe-poses>) for the resulting geometry and the [Multi-Pose Data guide](<https://confusius.tools/pr-preview/pr-569/user-guide/multipose/index.md>) for a full example.
 
 ### Beamformed IQ Data
 
@@ -275,7 +275,7 @@ The `.vd` accessor inspects and changes the geometry described in [The VoxelData
 
 ### Reading Geometry
 
-`.vd.spacing`, `.vd.origin`, and `.vd.direction` describe the voxel-to-world affine in the form most imaging tools expect; see [World Space](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#world-space>) for how the three combine.
+`.vd.spacing`, `.vd.origin`, and `.vd.direction` describe the voxel-to-world affine in the form most imaging tools expect; see [Origin, Spacing, Direction](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#origin-spacing-direction>) for how the three combine.
 
 - `.vd.spacing` returns the step size along each voxel dimension as a dictionary in world units:
 
@@ -317,7 +317,7 @@ Time sampling is read with `.vd.dt`. It returns `None` for irregular sampling or
 
 ### Reference spaces
 
-Space transforms mapping the world space to [reference spaces](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#reference-spaces>) are read from `.vd.transforms` and managed with `set_transform` and `remove_transform`. `apply` re-expresses the world coordinates through an affine—either a `(4, 4)` array, or the name of a space whose transform is stored in `.vd.transforms`, which then [becomes the world space](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#switching-world-spaces>):
+Space transforms mapping the world space to [reference spaces](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#reference-spaces>) are read from `.vd.transforms` and managed with `set_transform` and `remove_transform`. `apply` re-expresses the world coordinates through an affine—either a `(4, 4)` array, or the name of a space whose transform is stored in `.vd.transforms`, which then [becomes the world space](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces>):
 
 ```python
 list(pwd.vd.transforms)
@@ -400,7 +400,7 @@ pwd_um.vd.spacing
 # {'k': 400.0000059604645, 'j': 48.31999912858009, 'i': 100.00000149011612}
 ```
 
-The labels of a [geometry dimension](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#geometry-dimensions>) such as `pose` are tied to the affines. Select or reorder them with `.isel()`/`.sel()`, and relabel them with `assign_geometry_coords` rather than `.assign_coords()`:
+The labels of a [geometry dimension](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions>) such as `pose` are tied to the affines. Select or reorder them with `.isel()`/`.sel()`, and relabel them with `assign_geometry_coords` rather than `.assign_coords()`:
 
 ```python
 multipose = multipose.vd.assign_geometry_coords(pose=["left", "center", "right"])
@@ -572,7 +572,7 @@ A single NIfTI file stores one spatial affine. Multi-pose data is therefore eith
 # Creates sub-01_task-awake_pose-0_pwd.nii.gz, sub-01_task-awake_pose-1_pwd.nii.gz, ...
 multipose.fusi.save("sub-01_task-awake_pose-{chunk}_pwd.nii.gz")
 
-# Loads every pose back into one (time, pose, k, j, i) array.
+# Loads every pose back into one (pose, time, k, j, i) array.
 multipose = cf.load("sub-01_task-awake_pose-{chunk}_pwd.nii.gz")
 ```
 

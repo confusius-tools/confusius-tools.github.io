@@ -1,6 +1,6 @@
 # Transforms 101
 
-A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/#world-space>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-to-world-affine>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
 
 In this example, we'll transform one `z` slice of the mouse fUSI template from Pepe, Mariani et al. (2026)[^/pr-preview/pr-569/examples/_built/io/transforms_101/#collection], keeping the full template as a fixed background.
 
@@ -206,7 +206,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7cac83a83110>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7cfa52fab110>
     ```
 - [ ] Attributes: (4)
 
@@ -608,7 +608,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 25.0 s
+**Total running time:** 18.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.ipynb>)
 

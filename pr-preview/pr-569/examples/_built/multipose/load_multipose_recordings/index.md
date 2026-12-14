@@ -68,19 +68,32 @@ xarray.DataArray
 
 'sub-cp230420a\_ses-1MEDISOses5\_task-rest\_acq-3dfusi\_probe-linear\_chunk-0\_pwd'
 
-- time: 1500
 - pose: 4
+- time: 1500
 - k: 1
 - j: 82
 - i: 128
 
 - [ ]
 
-  dask.array\<chunksize=(1500, 1, 1, 82, 128), meta=np.ndarray\>
+  dask.array\<chunksize=(1, 1500, 1, 82, 128), meta=np.ndarray\>
 
-  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1500, 4, 1, 82, 128) </td>                         <td> (1500, 1, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 18 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
+  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (4, 1500, 1, 82, 128) </td>                         <td> (1, 1500, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 17 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
 - [x] Coordinates: (8)
 
+  - pose
+
+    (pose)
+
+    int64
+
+    0 1 2 3
+
+    ☐ ☐
+
+    ```
+    array([0, 1, 2, 3])
+    ```
   - time
 
     (time, pose)
@@ -111,19 +124,6 @@ xarray.DataArray
            [3.5928e+03, 3.5934e+03, 3.5940e+03, 3.5946e+03],
            [3.5952e+03, 3.5958e+03, 3.5964e+03, 3.5970e+03],
            [3.5976e+03, 3.5982e+03, 3.5988e+03, 3.5994e+03]], shape=(1500, 4))
-    ```
-  - pose
-
-    (pose)
-
-    int64
-
-    0 1 2 3
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3])
     ```
   - k
 
@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af233118110>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x79b86bc9fe90>
     ```
 - [ ] Attributes: (24)
 
@@ -733,7 +733,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af22c5e7070>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x79b864db78c0>
     ```
 - [ ] Attributes: (24)
 
@@ -848,7 +848,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 13.3 s
+**Total running time:** 9.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.ipynb>)
 

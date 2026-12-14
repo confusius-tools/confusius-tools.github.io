@@ -4267,8 +4267,8 @@ explanation.</p>
 <li><strong>Coordinates</strong>: timestamps, integer voxel labels (<code>k</code>, <code>j</code>, <code>i</code>), and world
   positions, typically in seconds and millimeters. The world coordinates <code>z</code>, <code>y</code>, and
   <code>x</code> are derived from the voxel labels and the voxel-to-world geometry (via the
-  <code>VoxelToWorldIndex</code> shown under <code>Indexes</code>) and enable slicing to work in physical
-  units rather than array indices.</li>
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/geometry/#voxeldata.geometry.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a> shown under <code>Indexes</code>) and
+  enable slicing to work in physical units rather than array indices.</li>
 <li><strong>Attributes</strong>: acquisition metadata as a flat key-value dictionary. Attributes are
   preserved through most ConfUSIus operations, and some are required for certain
   functions (for example, <code>transmit_frequency</code> is needed for velocity calculations).</li>
@@ -4335,7 +4335,7 @@ coordinate value:</p>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">band</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>                   <span class="c1"># depths 3-5 mm, by coordinate.</span>
 </span></code></pre></div>
 <p>Selection by world coordinate follows a few rules of its own, such as when a value
-must match a voxel center exactly; see <a href="../voxeldata/#selecting-by-world-coordinate">Selecting by world
+must match a voxel center exactly; see <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate">Selecting by world
 coordinate</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Multi-pose caveat</p>
@@ -4371,8 +4371,7 @@ have a NumPy, Dask, or array-like object and want to create a VoxelData
 array. This is useful when you have raw data from a custom acquisition system or a
 non-standard file format. The function will attach VoxelData dimensions, coordinates,
 and metadata. The constructor preserves leading dimension order and places <code>(k, j, i)</code>
-last. ConfUSIus canonicalization groups extra dimensions first and retains the
-relative order of <code>time</code> and <code>pose</code>.</p>
+last.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
@@ -4410,7 +4409,7 @@ rejected. Timestamps may be shared by all poses or pose-dependent, given either 
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">voxel_to_world</span><span class="o">=</span><span class="n">pose_affines</span><span class="p">,</span>
 </span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>See <a href="../voxeldata/#geometry-dimensions">Geometry Dimensions</a> for the resulting geometry
+<p>See <a href="../voxeldata/#probe-poses">Probe Poses</a> for the resulting geometry
 and the <a href="../multipose/">Multi-Pose Data guide</a> for a full example.</p>
 <h3 id="beamformed-iq-data">Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data<a class="headerlink" href="#beamformed-iq-data" title="Permanent link">&para;</a></h3>
 <p>For beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data, use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> the
@@ -4527,8 +4526,9 @@ geometry described in <a href="../voxeldata/#spatial-conventions">The VoxelData 
 section shows the operations; the model page explains the concepts behind them.</p>
 <h3 id="reading-geometry">Reading Geometry<a class="headerlink" href="#reading-geometry" title="Permanent link">&para;</a></h3>
 <p><code>.vd.spacing</code>, <code>.vd.origin</code>, and <code>.vd.direction</code> describe the voxel-to-world affine in
-the form most imaging tools expect; see <a href="../voxeldata/#world-space">World Space</a> for
-how the three combine.</p>
+the form most imaging tools expect; see <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#origin-spacing-direction">Origin, Spacing,
+Direction</a>
+for how the three combine.</p>
 <ul>
 <li>
 <p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a> returns the step size
@@ -4584,7 +4584,7 @@ spaces</a> are read from <code>.vd.transforms</code> and managed with
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.remove_transform"><code>remove_transform</code></a>.
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>apply</code></a> re-expresses the world
 coordinates through an affine—either a <code>(4, 4)</code> array, or the name of a space whose transform is stored
-in <code>.vd.transforms</code>, which then <a href="../voxeldata/#switching-world-spaces">becomes the world
+in <code>.vd.transforms</code>, which then <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#switching-world-spaces">becomes the world
 space</a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">list</span><span class="p">(</span><span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">transforms</span><span class="p">)</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># [&#39;qform&#39;]</span>
@@ -4669,7 +4669,7 @@ converts one of them, rescaling its affine and space transforms:</p>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">pwd_um</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">spacing</span>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># {&#39;k&#39;: 400.0000059604645, &#39;j&#39;: 48.31999912858009, &#39;i&#39;: 100.00000149011612}</span>
 </span></code></pre></div>
-<p>The labels of a <a href="../voxeldata/#geometry-dimensions">geometry dimension</a> such as <code>pose</code>
+<p>The labels of a <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions">geometry dimension</a> such as <code>pose</code>
 are tied to the affines. Select or reorder them with <code>.isel()</code>/<code>.sel()</code>, and relabel
 them with
 <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>assign_geometry_coords</code></a>
@@ -4825,7 +4825,7 @@ array, whatever its geometry dimensions:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="c1"># Creates sub-01_task-awake_pose-0_pwd.nii.gz, sub-01_task-awake_pose-1_pwd.nii.gz, ...</span>
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="n">multipose</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pose-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii.gz&quot;</span><span class="p">)</span>
 </span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>
-</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="c1"># Loads every pose back into one (time, pose, k, j, i) array.</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="c1"># Loads every pose back into one (pose, time, k, j, i) array.</span>
 </span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="n">multipose</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pose-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii.gz&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="complete-workflow-example">Complete Workflow Example<a class="headerlink" href="#complete-workflow-example" title="Permanent link">&para;</a></h2>

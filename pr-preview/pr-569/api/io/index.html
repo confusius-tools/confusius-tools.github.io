@@ -6910,7 +6910,7 @@ affine is added to <code>da.vd.transforms</code>.</p>
 <li>v1 <code>3Dscan</code> → <code>(pose, k, j, i)</code>.</li>
 <li>v1 <code>4Dscan</code>/<code>4DscanCustom</code> → <code>(time, pose, k, j, i)</code>.</li>
 <li>v2 single-pose → <code>(time, k, j, i)</code>.</li>
-<li>v2 multi-pose → <code>(time, pose, k, j, i)</code>.</li>
+<li>v2 multi-pose → <code>(pose, time, k, j, i)</code>.</li>
 <li>v2 dim6 payloads prepend a <code>dim6</code> dimension.</li>
 </ul>
 <p>World coordinates <code>z</code>, <code>y</code>, <code>x</code> are in millimeters. The <code>time</code> coordinate is in

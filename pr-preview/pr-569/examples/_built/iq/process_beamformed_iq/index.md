@@ -241,7 +241,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7a41702f9550>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7fc1d0645a90>
     ```
 - [x] Attributes: (9)
 
@@ -364,6 +364,6 @@ plt.show()
 
 ---
 
-**Total running time:** 9.6 s
+**Total running time:** 8.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.ipynb>)

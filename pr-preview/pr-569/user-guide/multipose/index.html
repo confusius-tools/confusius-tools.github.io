@@ -3868,7 +3868,7 @@ one voxel-to-world affine per pose, and <code>data.vd.geometry_dims</code> is <c
 <li><strong>Geometry</strong>: World coordinates <code>(z, y, x)</code> have dimensions <code>(pose, k, j, i)</code>. Poses
   may have identical affines, but a <code>pose</code> dimension sharing a single <code>(4, 4)</code> affine
   is rejected; use another dimension name for axes that are not probe positions. See
-  <a href="../voxeldata/#geometry-dimensions">Geometry Dimensions</a>.</li>
+  <a href="../voxeldata/#probe-poses">Probe Poses</a>.</li>
 <li>
 <p><strong>Timing</strong>: When poses are acquired sequentially, their timestamps differ. The time
   coordinate then has dimensions <code>(time, pose)</code> rather than <code>(time,)</code>. Selecting one
@@ -3882,8 +3882,8 @@ one voxel-to-world affine per pose, and <code>data.vd.geometry_dims</code> is <c
   Conventions</a> for what the timestamps and their
   attributes describe in each case.
 - <strong>Dimension order</strong>: Only the trailing <code>(k, j, i)</code> order is fixed. <code>time</code>, <code>pose</code>,
-  and other leading dimensions keep the order you give them; stacking separate poses
-  gives <code>(time, pose, k, j, i)</code>.
+  and other leading dimensions keep the order you give them or the order of the file;
+  stacking separate poses gives <code>(pose, time, k, j, i)</code>.
 - <strong>Pose labels</strong>: Any unique values, such as integers or names. Relabel poses with
   <code>.vd.assign_geometry_coords(pose=[...])</code> rather than <code>.assign_coords()</code>, which
   cannot update the geometry.</p>
@@ -4014,7 +4014,7 @@ workflow.</p>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;one&quot;</span><span class="p">,</span> <span class="s2">&quot;two&quot;</span><span class="p">,</span> <span class="s2">&quot;three&quot;</span><span class="p">,</span> <span class="s2">&quot;four&quot;</span><span class="p">]</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">poses</span> <span class="o">=</span> <span class="p">[</span><span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;pose-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.nii.gz&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">multipose</span> <span class="o">=</span> <span class="n">stack_poses</span><span class="p">(</span><span class="n">poses</span><span class="p">,</span> <span class="n">pose</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Dimensions: (time, pose, k, j, i)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Dimensions: (pose, time, k, j, i)</span>
 </span></code></pre></div>
 </li>
 </ul>
@@ -4042,7 +4042,7 @@ pose appears as a separate layer, positioned using its own affine:</p>
 </li>
 </ul>
 <p>The same holds for <code>.vd.origin</code> and, with per-pose timestamps, <code>.vd.dt</code>. See
-  <a href="../voxeldata/#selecting-by-world-coordinate">Selecting by world coordinate</a>.
+  <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate">Selecting by World Coordinate</a>.
 - <strong>Masks and label maps</strong> need a <code>pose</code> dimension of their own, such as <code>(pose, k, j,
   i)</code>. A single <code>(k, j, i)</code> map is only accepted when every pose has the same grid.
 - <strong>Reducing over <code>pose</code></strong>, as in <code>pwd.mean("pose")</code>, returns a plain array without

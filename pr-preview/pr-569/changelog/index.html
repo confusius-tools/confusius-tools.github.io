@@ -5369,8 +5369,11 @@
   <code>canonicalize_voxeldata</code> move transforms left in <code>attrs["affines"]</code> onto the index,
   renamed the same way, with a <code>FutureWarning</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Leading dimensions keep their input order: <code>create_voxeldata</code> no longer moves them
-  to <code>(..., time, pose, k, j, i)</code>, and validation accepts any order.
+- Leading dimensions keep their input order: <code>create_voxeldata</code>,
+  <code>canonicalize_voxeldata</code>, and saving no longer move them to
+  <code>(..., time, pose, k, j, i)</code>, and validation accepts any order. Multi-pose SCAN v2
+  files and <code>stack_poses</code>, including chunked NIfTI loading, now return
+  <code>(pose, time, k, j, i)</code>, the order of the data in memory.
   <code>canonicalize_voxeldata</code> and Zarr saving place extra dimensions first
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
 - <code>.vd</code> extraction neither fills in missing acquisition metadata nor validates <abbr title="Functional Ultrasound Imaging">fUSI</abbr>

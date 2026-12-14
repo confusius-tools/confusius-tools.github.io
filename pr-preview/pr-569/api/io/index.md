@@ -1281,7 +1281,7 @@ Returns:
   - v1 `3Dscan` → `(pose, k, j, i)`.
   - v1 `4Dscan`/`4DscanCustom` → `(time, pose, k, j, i)`.
   - v2 single-pose → `(time, k, j, i)`.
-  - v2 multi-pose → `(time, pose, k, j, i)`.
+  - v2 multi-pose → `(pose, time, k, j, i)`.
   - v2 dim6 payloads prepend a `dim6` dimension.
 
   World coordinates `z`, `y`, `x` are in millimeters. The `time` coordinate is in seconds. For v1/v2 multi-pose time series, `time` is pose-dependent (`(time, pose)`-shaped), holding each pose's own acquisition timestamps directly.

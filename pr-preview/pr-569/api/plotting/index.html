@@ -7910,7 +7910,7 @@ number of panels.</p>
           –
           <div class="doc-md-description">
             <p>Input data array to visualize. Must carry a <code>VoxelToWorldIndex</code> (native
-voxel dimensions <code>(..., time, pose, k, j, i)</code> deriving world <code>z/y/x</code>
+voxel dimensions <code>(..., k, j, i)</code> deriving world <code>z/y/x</code>
 coordinates). Use <code>dim_order</code> to specify a different displayed spatial
 ordering. Can be image data or label/mask data (e.g., <abbr title="Regions of Interest">ROIs</abbr>, segmentations).
 Arrays with a <code>pose</code> dimension are split into one layer per pose, each

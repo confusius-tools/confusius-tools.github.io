@@ -55,7 +55,7 @@ This function is primarily intended for consolidating multi-pose fUSI volumes ac
 scan_3d = load_scan("recording.scan")       # dims: (pose, k, j, i)
 volume  = consolidate_poses(scan_3d)        # dims: (k, j, i)
 
-scan_4d = load_scan("recording_4d.scan")    # dims: (time, pose, k, j, i)
+scan_4d = load_scan("recording_4d.scan")    # SCAN v2 dims: (pose, time, k, j, i)
 volume  = consolidate_poses(scan_4d)        # dims: (time, k, j, i)
 ```
 
