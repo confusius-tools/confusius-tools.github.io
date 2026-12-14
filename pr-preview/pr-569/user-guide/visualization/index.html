@@ -371,10 +371,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1863,10 +1859,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -2277,35 +2269,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/signal/" class="md-nav__link">
         
   
@@ -2490,35 +2453,6 @@
     
   
   Xarray Integration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  VoxelData Geometry
 
     
   </span>
@@ -4634,7 +4568,7 @@ the spatial scale and origin are consistent regardless of voxel size or data ori
 <p>Once you have finished painting, use
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_labels_from_layer&lt;/span&gt;" href="../../api/plotting/#confusius.plotting.extract_labels_from_layer"><code>extract_labels_from_layer</code></a> to convert the Labels layer
 into a stacked integer DataArray compatible with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../../api/extract/#voxeldata.extract.labels.extract_with_labels"><code>extract_with_labels</code></a>,
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>,
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_contours&lt;/span&gt;" href="../../api/plotting/#confusius.plotting.plot_contours"><code>plot_contours</code></a>, and
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_contours&lt;/span&gt;" href="../../api/plotting/#confusius.plotting.VolumePlotter.add_contours"><code>VolumePlotter.add_contours</code></a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_labels_from_layer</span>
@@ -4660,7 +4594,7 @@ nearest-neighbor interpolation, with zero background outside the display grid.
 Label IDs are preserved, but boundaries can change and thin regions can disappear.</p>
 <p>Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A
 known transform can be applied afterward to both the image and extracted labels using
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> without resampling.</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> without resampling.</p>
 <h2 id="static-volume-plots">Static Volume Plots<a class="headerlink" href="#static-volume-plots" title="Permanent link">&para;</a></h2>
 <p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_volume&lt;/span&gt;" href="../../api/plotting/#confusius.plotting.plot_volume"><code>plot_volume</code></a> generates a static Matplotlib grid of 2D
 slices—one panel per coordinate along the chosen slicing dimension. It is the standard

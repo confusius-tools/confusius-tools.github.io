@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7c61a3634110>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af233118110>
     ```
 - [ ] Attributes: (24)
 
@@ -733,7 +733,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.geometry.VoxelToWorldIndex object at 0x7c619c903a80>
+    <voxeldata.geometry.VoxelToWorldIndex object at 0x7af22c5e7070>
     ```
 - [ ] Attributes: (24)
 

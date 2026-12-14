@@ -308,7 +308,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7c89ec624f60>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x734b09f50f60>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -342,7 +342,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7c8988721810\>, \<confusius.gl...x7c89e8776fd0\>, \<confusius.gl...x7c8988578290\>, \<confusius.gl...x7c89883e1ae0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x734a90f95950\>, \<confusius.gl...x734ae7393bb0\>, \<confusius.gl...x734a90ff0290\>, \<confusius.gl...x734a90c45bf0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -454,7 +454,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 112.0 s
+**Total running time:** 122.5 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.ipynb>)
 

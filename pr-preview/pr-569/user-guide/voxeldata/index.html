@@ -371,10 +371,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1702,10 +1698,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -2116,35 +2108,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/signal/" class="md-nav__link">
         
   
@@ -2329,35 +2292,6 @@
     
   
   Xarray Integration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  VoxelData Geometry
 
     
   </span>
@@ -4189,9 +4123,9 @@ dimensions.</p>
   a <code>(time, space)</code> matrix without copy, matching the
   <a href="https://scikit-learn.org/stable/">scikit-learn</a>/
   <a href="https://www.statsmodels.org/stable/index.html">statsmodels</a> convention for
-  statistical analysis. <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_mask&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.extract_with_mask"><code>.vd.extract_with_mask</code></a>
+  statistical analysis. <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_mask"><code>.vd.extract_with_mask</code></a>
   does this for the voxels of a mask, and
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;unmask&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>.vd.unmask</code></a> restores the volume.</li>
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>.vd.unmask</code></a> restores the volume.</li>
 <li><strong>Atlas-aligned:</strong> <code>(k, j, i)</code> follows the same orientation as
   <a href="https://brainglobe.info">BrainGlobe</a> atlases (e.g. Allen CCFv3).</li>
 <li><strong>Visualization-ready:</strong> plotting <code>(time, k, j, i)</code> directly yields a correctly
@@ -4348,7 +4282,7 @@ a larger one:</p>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cropped</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;i&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>   <span class="c1"># The voxel labeled 3.</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">3</span>
 </span></code></pre></div>
-<p>Use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> to rebase voxel labels back to
+<p>Use <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/affine/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> to rebase voxel labels back to
 dense array-space positions—see <a href="../xarray/#rebasing-voxel-coordinates-to-dense-positions">Rebasing voxel coordinates to dense
 positions</a> in Working with
 Xarray.</p>
@@ -4411,14 +4345,9 @@ world-space coordinates:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[z, y, x, 1] = voxel_to_world @ [k_label, j_label, i_label, 1]
 </span></code></pre></div>
 <p>The voxel-to-world affine can be read with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;voxel_to_world&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a>, or
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a>, or
 replaced outright with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;set_voxel_to_world&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>.vd.set_voxel_to_world</code></a>.</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>.vd.set_voxel_to_world</code></a>.</p>
 <p>Scalar spatial selection, such as <code>data.isel(k=0)</code>, removes a required voxel
 dimension. Every <code>.vd</code> method that changes geometry, such as <code>.vd.apply()</code> or
 <code>.vd.set_transform()</code>, restores it automatically; with <code>inplace=True</code> they raise
@@ -4429,28 +4358,13 @@ world-space geometry think in <a href="#array-space">array space</a>, not in wha
 <code>(k, j, i)</code> coordinates happen to carry after upstream cropping or striding. If you
 specifically need the affine mapping array space to world space (that packages like
 NiBabel or the NIfTI format expect) call
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> first: it rebases the voxel space to
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/affine/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> first: it rebases the voxel space to
 the array space and updates <code>voxel_to_world</code> to match, so the affine you then read off
 directly maps dense array positions instead of labels.</p>
 <h4 id="origin-spacing-direction">Origin, Spacing, Direction<a class="headerlink" href="#origin-spacing-direction" title="Permanent link">&para;</a></h4>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;origin&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.origin"><code>.vd.origin</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;spacing&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a>, and
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;direction&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.direction"><code>.vd.direction</code></a> (see <a href="../xarray/#reading-geometry">Reading
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin"><code>.vd.origin</code></a>,
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a>, and
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction"><code>.vd.direction</code></a> (see <a href="../xarray/#reading-geometry">Reading
 Geometry</a> in Working with Xarray) describe the same
 voxel-to-world affine, but anchored to array space rather than voxel labels. They are
 the typical parameters used to describe a world-space grid in neuroimaging tools like
@@ -4475,21 +4389,16 @@ world coordinates from array position rather than from labels:</p>
 <h3 id="world-units">World units<a class="headerlink" href="#world-units" title="Permanent link">&para;</a></h3>
 <p>World coordinates, voxel spacing, origins, and <a href="#reference-spaces">reference spaces</a> of
 one array share a single length unit. It is stored on the <code>VoxelToWorldIndex</code> and read
-with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;world_units&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.world_units"><code>.vd.world_units</code></a>;
+with <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.world_units"><code>.vd.world_units</code></a>;
 millimeters are the default for <abbr title="Functional Ultrasound Imaging">fUSI</abbr> recordings. Units of the signal values and of
 <code>time</code> are separate metadata and are not checked.</p>
 <p>Operations that combine arrays compare their world units and raise when they differ:
 arithmetic and alignment, mask and label extraction, registration, resampling, and
 <code>.vd.get_relative_transform</code>. Convert one array explicitly with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_world_units&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units</code></a>,
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units</code></a>,
 which rescales the affine and the space transforms so every voxel stays at the same
 physical place.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;set_world_units&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.set_world_units"><code>.vd.set_world_units</code></a> only
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_units"><code>.vd.set_world_units</code></a> only
 relabels the unit and leaves the numbers untouched: use it to correct a wrong label,
 not to convert.</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">volume</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
@@ -4563,7 +4472,7 @@ Space transforms are expressed in the array's <a href="#world-units">world units
 has no unit of its own, so supply its translation in those units.</p>
 <p>A space counts as a "reference space" rather than <em>the</em> world space only because
 reaching it currently takes an affine.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> can turn any one of
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> can turn any one of
 them into the world space itself (see <a href="#switching-world-spaces">Switching World
 Spaces</a>). Each reference space is stored in <code>.vd.transforms</code>
 as a homogeneous affine matrix in <code>(z, y, x)</code> convention that maps a world-space point
@@ -4592,7 +4501,7 @@ transform explicitly but does not store it in <code>.vd.transforms</code>.</p>
 <div class="admonition question">
 <p class="admonition-title">Why store affines as world → reference instead of voxel → reference?</p>
 <p>A voxel → reference affine breaks the moment the voxel space is reindexed—via
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> or when saving to NIfTI. A world
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/affine/#voxeldata.affine.reindex_voxels"><code>reindex_voxels</code></a> or when saving to NIfTI. A world
 → reference affine doesn't have this problem: it operates on world coordinate
 values, which stay physically correct through reindexing.
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a> reconstructs the voxel → reference NIfTI
@@ -4601,7 +4510,7 @@ DataArray's current voxel → world affine at save time.</p>
 </div>
 <h2 id="switching-world-spaces">Switching World Spaces<a class="headerlink" href="#switching-world-spaces" title="Permanent link">&para;</a></h2>
 <p>To switch a DataArray's world space to one of its reference spaces, apply the affine
-that relates them: <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a>
+that relates them: <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a>
 takes a <code>(4, 4)</code> affine (or a key into <code>.vd.transforms</code>) and re-expresses the
 DataArray's world coordinates in that space, which becomes the new world space. For
 multi-pose data, applying a single affine broadcasts it over every pose, while a

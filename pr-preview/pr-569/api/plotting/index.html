@@ -371,10 +371,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1447,10 +1443,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -2082,35 +2074,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../signal/" class="md-nav__link">
         
   
@@ -2295,35 +2258,6 @@
     
   
   Xarray Integration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  VoxelData Geometry
 
     
   </span>
@@ -3875,10 +3809,6 @@
       
         
           
-        
-      
-        
-      
         
       
         
@@ -6029,7 +5959,7 @@ extraction then uses nearest-neighbor interpolation to return painted labels
 to the original grid. Thin regions and boundaries can change in this round trip.
 Prefer drawing in an existing axis-aligned acquisition/scanner frame when
 available. A known world-space transform can be applied with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../voxeldata/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> without
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>.vd.apply</code></a> without
 resampling voxels; labels must be transformed consistently when changing frames.</p>
 </details>
 
@@ -6066,7 +5996,7 @@ resampling voxels; labels must be transformed consistently when changing frames.
         <p>Convert a napari Labels layer to an integer label map DataArray.</p>
 <p>Reads the integer array painted in <code>labels_layer</code> and wraps it in a VoxelData
 array on <code>data</code>'s voxel grid. The result is compatible with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../extract/#voxeldata.extract.labels.extract_with_labels"><code>extract_with_labels</code></a>,
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>,
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_contours&lt;/span&gt;" href="./#confusius.plotting.plot_contours"><code>plot_contours</code></a>, and
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_contours&lt;/span&gt;" href="./#confusius.plotting.VolumePlotter.add_contours"><code>VolumePlotter.add_contours</code></a>.</p>
 
@@ -6106,7 +6036,7 @@ label map is purely spatial.</p>
             <p>Stacked integer VoxelData array where the <code>mask</code> coordinate holds each unique
 non-zero label integer. Each layer has values <code>m</code> where the user painted label
 <code>m</code> and <code>0</code> elsewhere. This format is directly compatible with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../extract/#voxeldata.extract.labels.extract_with_labels"><code>extract_with_labels</code></a>,
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>,
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_contours&lt;/span&gt;" href="./#confusius.plotting.plot_contours"><code>plot_contours</code></a>, and
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_contours&lt;/span&gt;" href="./#confusius.plotting.VolumePlotter.add_contours"><code>VolumePlotter.add_contours</code></a>,
 and can be sliced by label (e.g. <code>label_map.sel(mask=2)</code>) for per-label display.
@@ -6211,7 +6141,7 @@ standardized to z-scores.</p>
           <div class="doc-md-description">
             <p>Input data array with a <code>time</code> dimension: a VoxelData array, or
 an already-extracted signals array (e.g.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../extract/#voxeldata.extract.labels.extract_with_labels"><code>extract_with_labels</code></a> output).</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a> output).</p>
           </div>
         </li>
         <li class="doc-section-item field-body">

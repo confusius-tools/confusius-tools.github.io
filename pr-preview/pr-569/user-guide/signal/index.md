@@ -23,4 +23,4 @@
 > - `detrend`: Remove linear or polynomial trends from time series.
 > - `clean`: Apply full preprocessing pipeline in one step.
 >
-> Please refer to the [signal](<https://confusius.tools/pr-preview/pr-569/api/signal/index.md>) and [extraction](<https://confusius.tools/pr-preview/pr-569/api/extract/index.md>) API references for more information.
+> Please refer to the [signal](<https://confusius.tools/pr-preview/pr-569/api/signal/index.md>) and [extraction](<https://confusius.tools/voxeldata/latest/api/extract/>) API references for more information.

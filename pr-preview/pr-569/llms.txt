@@ -41,7 +41,6 @@ This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library
 - [Datasets](<https://confusius.tools/pr-preview/pr-569/api/datasets/index.md>)
 - [Decoding](<https://confusius.tools/pr-preview/pr-569/api/decoding/index.md>)
 - [Decomposition](<https://confusius.tools/pr-preview/pr-569/api/decomposition/index.md>)
-- [Signal Extraction](<https://confusius.tools/pr-preview/pr-569/api/extract/index.md>)
 - [General Linear Model](<https://confusius.tools/pr-preview/pr-569/api/glm/index.md>)
 - [Overview](<https://confusius.tools/pr-preview/pr-569/api/index.md>)
 - [Input/Output](<https://confusius.tools/pr-preview/pr-569/api/io/index.md>)
@@ -55,7 +54,6 @@ This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library
 - [Statistical Inference](<https://confusius.tools/pr-preview/pr-569/api/stats/index.md>)
 - [Temporal Resampling](<https://confusius.tools/pr-preview/pr-569/api/timing/index.md>)
 - [Data Validation](<https://confusius.tools/pr-preview/pr-569/api/validation/index.md>)
-- [VoxelData Geometry](<https://confusius.tools/pr-preview/pr-569/api/voxeldata/index.md>)
 - [Xarray Integration](<https://confusius.tools/pr-preview/pr-569/api/xarray/index.md>)
 
 ## Examples

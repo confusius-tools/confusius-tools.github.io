@@ -39,9 +39,6 @@ Complete reference documentation for the ConfUSIus API. Please refer to the [use
   Spatial processing tools for fUSI volumetric data, including Gaussian smoothing.
 - ---
 
-  Extract and reconstruct signals from fUSI data using spatial masks.
-- ---
-
   Signal processing tools for fUSI time series including denoising and motion artifact correction.
 - ---
 
@@ -63,7 +60,7 @@ Complete reference documentation for the ConfUSIus API. Please refer to the [use
   Xarray integration providing DataArray accessors for fUSI data.
 - ---
 
-  The `.vd` accessor of the VoxelData package: voxel-to-world affines, space transforms, world transforms, and units.
+  Geometry (`.vd`), space transforms, world units, and signal extraction, documented with the VoxelData package.
 - ---
 
   Fetchers for publicly available fUSI datasets with automatic caching and offline support.

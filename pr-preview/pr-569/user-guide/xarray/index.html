@@ -371,10 +371,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1807,10 +1803,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -2221,35 +2213,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/signal/" class="md-nav__link">
         
   
@@ -2434,35 +2397,6 @@
     
   
   Xarray Integration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  VoxelData Geometry
 
     
   </span>
@@ -4588,7 +4522,7 @@ that allows quick operations directly on DataArray objects. They are designed fo
 exploration and quick analyses, while the module-level functions are available for
 more complex workflows where you might prefer explicit function calls for readability.</p>
 <h2 id="geometry-with-vd">Geometry with <code>.vd</code><a class="headerlink" href="#geometry-with-vd" title="Permanent link">&para;</a></h2>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;VoxelDataAccessor&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a> accessor inspects and changes the
+<p>The <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a> accessor inspects and changes the
 geometry described in <a href="../voxeldata/#spatial-conventions">The VoxelData Model</a>. This
 section shows the operations; the model page explains the concepts behind them.</p>
 <h3 id="reading-geometry">Reading Geometry<a class="headerlink" href="#reading-geometry" title="Permanent link">&para;</a></h3>
@@ -4597,12 +4531,7 @@ the form most imaging tools expect; see <a href="../voxeldata/#world-space">Worl
 how the three combine.</p>
 <ul>
 <li>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;spacing&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a> returns the step size
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a> returns the step size
   along each voxel dimension as a dictionary in world units:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">spacing</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="go">{&#39;k&#39;: 0.4000000059604645, &#39;j&#39;: 0.04831999912858009, &#39;i&#39;: 0.10000000149011612}</span>
@@ -4612,24 +4541,14 @@ header. Spacing is derived from the affine and the voxel labels, even for single
 voxel axes; an axis with irregular voxel labels returns <code>None</code>.</p>
 </li>
 <li>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;origin&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.origin"><code>.vd.origin</code></a> returns the world
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin"><code>.vd.origin</code></a> returns the world
   position of the first sampled voxel as a dictionary:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">origin</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="go">{&#39;z&#39;: 1.0, &#39;y&#39;: 2.7300798892974854, &#39;x&#39;: -3.950000047683716}</span>
 </span></code></pre></div>
 </li>
 <li>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;direction&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.direction"><code>.vd.direction</code></a> returns the
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction"><code>.vd.direction</code></a> returns the
   <code>(3, 3)</code> world-space direction matrix of the voxel axes:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">direction</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="go">array([[1., 0., 0.],</span>
@@ -4640,21 +4559,11 @@ voxel axes; an axis with irregular voxel labels returns <code>None</code>.</p>
 </li>
 </ul>
 <p>For multi-pose data, select a scalar pose before reading the origin or the direction.</p>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;voxel_to_world&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a> returns
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a> returns
 the same geometry as a <code>(4, 4)</code> matrix—use whichever form suits the task: the matrix
 for composing with other affines, the decomposed form for sanity-checking or
 constructing SimpleITK/ITK images.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;bounding_box&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.bounding_box"><code>.vd.bounding_box</code></a> gives the
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box"><code>.vd.bounding_box</code></a> gives the
 extent of the data in world space, enclosing the full extent of every voxel (half a
 voxel beyond the outermost voxel centers), and <code>.vd.geometry_center</code> its midpoint.
 Both return world-axis dictionaries in world units and enclose all grids for multi-pose
@@ -4671,9 +4580,9 @@ example recording is such a case: its time steps vary between 0.300 and 0.387 s,
 <h3 id="reference-spaces">Reference spaces<a class="headerlink" href="#reference-spaces" title="Permanent link">&para;</a></h3>
 <p>Space transforms mapping the world space to <a href="../voxeldata/#reference-spaces">reference
 spaces</a> are read from <code>.vd.transforms</code> and managed with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;set_transform&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.set_transform"><code>set_transform</code></a> and
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;remove_transform&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.remove_transform"><code>remove_transform</code></a>.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.apply"><code>apply</code></a> re-expresses the world
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_transform"><code>set_transform</code></a> and
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.remove_transform"><code>remove_transform</code></a>.
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply"><code>apply</code></a> re-expresses the world
 coordinates through an affine—either a <code>(4, 4)</code> array, or the name of a space whose transform is stored
 in <code>.vd.transforms</code>, which then <a href="../voxeldata/#switching-world-spaces">becomes the world
 space</a>:</p>
@@ -4691,7 +4600,7 @@ space</a>:</p>
 </span></code></pre></div>
 <p>To compute the affine relating two DataArrays' world spaces through a space they both
 carry (e.g. a shared <code>"lab"</code> from two poses of the same acquisition), use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;get_relative_transform&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform"><code>get_relative_transform</code></a>:</p>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform"><code>get_relative_transform</code></a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">moving_to_fixed</span> <span class="o">=</span> <span class="n">moving</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">get_relative_transform</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span> <span class="n">via</span><span class="o">=</span><span class="s2">&quot;lab&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <p>It raises <code>KeyError</code> when either array lacks the frame and <code>ValueError</code> when their
@@ -4716,7 +4625,7 @@ dimensions to be present. See the <a href="../../examples/_built/io/transforms_1
 example</a> for geometric intuition.</p>
 <p>To replace a DataArray's voxel-to-world geometry outright (e.g. after computing a new
 affine by hand), use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;set_voxel_to_world&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>set_voxel_to_world</code></a>. It
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>set_voxel_to_world</code></a>. It
 drops the space transforms, with a warning, unless they are passed again through
 <code>transforms</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_voxel_to_world</span><span class="p">(</span><span class="n">new_voxel_to_world</span><span class="p">)</span>
@@ -4733,7 +4642,7 @@ drops the space transforms, with a warning, unless they are passed again through
 <p>That's correct as long as you keep indexing by <em>label</em>. But tools that assume dense,
 zero-based voxel indices (ITK, nilearn, ...) read array <em>position</em> 0 as voxel 0—which
 would silently place this cropped array at the wrong spot in world space.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels"><code>reindex_voxels</code></a> relabels <code>k</code>/<code>j</code>/<code>i</code>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels"><code>reindex_voxels</code></a> relabels <code>k</code>/<code>j</code>/<code>i</code>
 back to <code>0, 1, ..., dim - 1</code> and adjusts the affine to compensate, so the world
 coordinates stay exactly the same:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">dense</span> <span class="o">=</span> <span class="n">cropped</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">reindex_voxels</span><span class="p">()</span>
@@ -4747,14 +4656,14 @@ carry different voxel labels—for example one was cropped from a larger array a
 other was freshly built with dense labels. Since <code>.sel()</code>, arithmetic, and
 <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.align.html#xarray.align"><code>xarray.align</code></a> all match by coordinate <em>label</em>, combining two such
 arrays raises despite them describing the same physical space.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels_like&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels_like"><code>reindex_voxels_like</code></a> first
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels_like"><code>reindex_voxels_like</code></a> first
 verifies the two DataArrays already occupy the same world grid, then relabels one
 DataArray's voxel coordinates and affine to match the other's:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">aligned</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">reindex_voxels_like</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="units-and-geometry-labels">Units and geometry labels<a class="headerlink" href="#units-and-geometry-labels" title="Permanent link">&para;</a></h3>
 <p>Arrays in different <a href="../voxeldata/#world-units">world units</a> cannot be combined.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_world_units&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>convert_world_units</code></a>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>convert_world_units</code></a>
 converts one of them, rescaling its affine and space transforms:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">pwd_um</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">convert_world_units</span><span class="p">(</span><span class="s2">&quot;um&quot;</span><span class="p">)</span>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">pwd_um</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">spacing</span>
@@ -4763,7 +4672,7 @@ converts one of them, rescaling its affine and space transforms:</p>
 <p>The labels of a <a href="../voxeldata/#geometry-dimensions">geometry dimension</a> such as <code>pose</code>
 are tied to the affines. Select or reorder them with <code>.isel()</code>/<code>.sel()</code>, and relabel
 them with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;assign_geometry_coords&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>assign_geometry_coords</code></a>
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>assign_geometry_coords</code></a>
 rather than <code>.assign_coords()</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">multipose</span> <span class="o">=</span> <span class="n">multipose</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">assign_geometry_coords</span><span class="p">(</span><span class="n">pose</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;center&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">])</span>
 </span></code></pre></div>
@@ -4772,7 +4681,7 @@ rather than <code>.assign_coords()</code>:</p>
 data to scikit-learn, pandas, or other tools that expect a 2D matrix of shape
 <code>(samples, features)</code>.</p>
 <h3 id="mask-based-extraction">Mask-based extraction<a class="headerlink" href="#mask-based-extraction" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_mask&lt;/span&gt;" href="../../api/extract/#voxeldata.extract.mask.extract_with_mask"><code>extract_with_mask</code></a> flattens all voxels selected
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_mask"><code>extract_with_mask</code></a> flattens all voxels selected
 by a boolean (or single-label integer) mask into a <code>space</code> dimension:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)</span>
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
@@ -4783,13 +4692,13 @@ by a boolean (or single-label integer) mask into a <code>space</code> dimension:
 <a href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.unstack.html"><code>.unstack("space")</code></a>
 reconstructs the spatial dimensions within the bounding box of the mask. To reconstruct
 the full spatial volume, use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;unmask&lt;/span&gt;" href="../../api/voxeldata/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>.vd.unmask()</code></a> with the
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>.vd.unmask()</code></a> with the
 original mask:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># reconstructed is a VoxelData array.</span>
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">reconstructed</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">unmask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="label-based-extraction">Label-based extraction<a class="headerlink" href="#label-based-extraction" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../../api/extract/#voxeldata.extract.labels.extract_with_labels"><code>extract_with_labels</code></a> aggregates signals by
+<p><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a> aggregates signals by
 brain region using an integer label map. It accepts two label formats:</p>
 <ul>
 <li><strong>Flat label map</strong> <code>(k, j, i)</code>: each unique non-zero integer identifies a distinct,

@@ -369,10 +369,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1447,10 +1443,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1861,35 +1853,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../api/signal/" class="md-nav__link">
         
   
@@ -2074,35 +2037,6 @@
     
   
   Xarray Integration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  VoxelData Geometry
 
     
   </span>
@@ -3790,14 +3724,15 @@ v2 file that helped guide the implementation of the experimental SCAN v2 loader.
 </ul>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <p>Documentation is built on GitHub Actions and deployed to a separate GitHub Pages
-repository (<a href="https://github.com/confusius-tools/confusius-docs">confusius-tools/confusius-docs</a>).
+repository, the organization site
+(<a href="https://github.com/confusius-tools/confusius-tools.github.io">confusius-tools/confusius-tools.github.io</a>).
 Documentation is built and checked for every pull request. To publish a preview,
 add the <strong><code>docs-preview</code> GitHub label</strong> to the PR. The latest successful Docs build
 for its current commit is deployed, and subsequent successful builds refresh the
 preview automatically. A bot posts the preview URL and commit on the PR. Remove
-the label to delete the preview and stop updates.
+the label to stop updates.
 Build artifacts expire after 14 days; rerun the PR's Docs workflow if needed.
-The preview is cleaned up automatically when the PR is closed.</p>
+A nightly job deletes previews of closed PRs and of PRs without the label.</p>
 <p>To build and serve the docs locally:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>sd
 </span></code></pre></div>
