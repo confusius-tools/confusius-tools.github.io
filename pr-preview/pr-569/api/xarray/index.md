@@ -1639,7 +1639,7 @@ Parameters:
 
   (`tuple[str, ...]`, default: `None` ) –
 
-  Dimension ordering for the spatial axes (last three dimensions), given as the array's voxel dimension names, e.g. `("j", "k", "i")`. If not provided, singleton spatial dimensions (e.g. the elevation axis of a single-slice acquisition) are placed first so the canvas always shows the two axes that actually vary; otherwise the dimensions' native ordering in `data` is used.
+  Dimension ordering for the spatial axes (last three dimensions), given as world axis names, e.g. `("y", "z", "x")` to slice along depth. If not provided, singleton spatial dimensions (e.g. the elevation axis of a single-slice acquisition) are placed first so the canvas always shows the two axes that actually vary; otherwise the `(z, y, x)` order is used.
 - ##### **`viewer`**
 
   (`Viewer`, default: `None` ) –
@@ -1696,7 +1696,7 @@ Examples:
 
 ```pycon
 >>> # Different dimension ordering (e.g., depth, elevation, lateral)
->>> viewer, layers = data.fusi.plot.napari(dim_order=("j", "k", "i"))
+>>> viewer, layers = data.fusi.plot.napari(dim_order=("y", "z", "x"))
 ```
 
 ```pycon

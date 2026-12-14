@@ -7945,11 +7945,10 @@ positioned using its own voxel-to-world affine.</p>
           –
           <div class="doc-md-description">
             <p>Dimension ordering for the spatial axes (last three dimensions), given as
-the array's voxel dimension names, e.g. <code>("j", "k", "i")</code>. If not
+world axis names, e.g. <code>("y", "z", "x")</code> to slice along depth. If not
 provided, singleton spatial dimensions (e.g. the elevation axis of a
 single-slice acquisition) are placed first so the canvas always shows the
-two axes that actually vary; otherwise the dimensions' native ordering in
-<code>data</code> is used.</p>
+two axes that actually vary; otherwise the <code>(z, y, x)</code> order is used.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -8070,7 +8069,7 @@ bar with world coordinates and sets the scale bar unit.</p>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">plot_napari</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">contrast_limits</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
 </span></code></pre></div>
     <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Different dimension ordering (e.g., depth, elevation, lateral)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">plot_napari</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim_order</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">))</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">plot_napari</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim_order</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">))</span>
 </span></code></pre></div>
     <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Add a second dataset as a new layer in an existing viewer</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">plot_napari</span><span class="p">(</span><span class="n">data1</span><span class="p">)</span>

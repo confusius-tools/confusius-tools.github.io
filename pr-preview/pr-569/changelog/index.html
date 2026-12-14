@@ -5382,59 +5382,67 @@
 </table>
 <p><code>FUSIAffineAccessor</code>, <code>FUSIExtractAccessor</code>, <code>check_mask_dtype</code>, and
 <code>check_spatial_alignment</code> are removed without deprecation; the last two are in
-<code>voxeldata</code>.
-- <code>ensure_mask</code> and <code>ensure_labels</code> are renamed
+<code>voxeldata</code>.</p>
+</li>
+<li>
+<p><code>ensure_mask</code> and <code>ensure_labels</code> are renamed
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_mask&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_mask"><code>canonicalize_mask</code></a> and
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_labels&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_labels"><code>canonicalize_labels</code></a>, matching
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a>
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Space transforms live on the VoxelData index
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</p>
+</li>
+<li>Space transforms live on the VoxelData index
   (<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms"><code>.vd.transforms</code></a>) instead of
   <code>attrs["affines"]</code>, and their keys name the target space without the <code>world_to_</code>
   prefix: NIfTI headers load as <code>qform</code> and <code>sform</code>, and SCAN recordings carry <code>lab</code>,
   <code>probe</code>, and <code>brain</code>. <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> and
   <code>canonicalize_voxeldata</code> move transforms left in <code>attrs["affines"]</code> onto the index,
   renamed the same way, with a <code>FutureWarning</code>
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Leading dimensions keep their input order: <code>create_voxeldata</code>,
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Leading dimensions keep their input order: <code>create_voxeldata</code>,
   <code>canonicalize_voxeldata</code>, and saving no longer move them to
   <code>(..., time, pose, k, j, i)</code>, and validation accepts any order. Multi-pose SCAN v2
   files and <code>stack_poses</code>, including chunked NIfTI loading, now return
   <code>(pose, time, k, j, i)</code>, the order of the data in memory.
   <code>canonicalize_voxeldata</code> and Zarr saving place extra dimensions first
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- <code>.vd</code> extraction neither fills in missing acquisition metadata nor validates <abbr title="Functional Ultrasound Imaging">fUSI</abbr>
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li><code>.vd</code> extraction neither fills in missing acquisition metadata nor validates <abbr title="Functional Ultrasound Imaging">fUSI</abbr>
   timing; call <code>canonicalize_voxeldata</code> first when that is needed
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Relabel poses with
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Relabel poses with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>.vd.assign_geometry_coords()</code></a>:
   <code>.assign_coords(pose=...)</code> and <code>.reindex()</code> along <code>pose</code> on multi-pose data raise
   at the next geometry access instead of returning mismatched geometry
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a> requires every pose to carry the
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a> requires every pose to carry the
   same space transform names. A transform that differs between poses is stacked per
   pose instead of taken from the first pose
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Arrays in different world units no longer combine silently: arithmetic,
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Arrays in different world units no longer combine silently: arithmetic,
   extraction, <code>.vd.get_relative_transform()</code>, and plot overlays or contours raise.
   Convert one with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units()</code></a>
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Zarr atlases, recordings with per-pose geometry, and recordings holding space
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Zarr atlases, recordings with per-pose geometry, and recordings holding space
   transforms written by an earlier version must be upgraded with the
   <a href="../downloads/migrate_voxeldata_zarr.py">metadata migration script</a>
   (<code>python migrate_voxeldata_zarr.py store.zarr</code>, store closed). Only metadata
   changes. Without it, atlases and per-pose recordings fail to load, and other
   recordings load without their space transforms, with a warning
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- Loading a Zarr store with several data variables without <code>variable=</code> returns the
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Loading a Zarr store with several data variables without <code>variable=</code> returns the
   first one with a warning; ConfUSIus 0.12.0 will require <code>variable=</code>
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).
-- <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;smooth_volume&lt;/span&gt;" href="../api/spatial/#confusius.spatial.smooth_volume"><code>smooth_volume</code></a> only smooths <code>k</code>, <code>j</code>, and <code>i</code>:
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;smooth_volume&lt;/span&gt;" href="../api/spatial/#confusius.spatial.smooth_volume"><code>smooth_volume</code></a> only smooths <code>k</code>, <code>j</code>, and <code>i</code>:
   a scalar <code>fwhm</code> no longer smooths <code>pose</code>, and a <code>fwhm</code> dict naming any other
   dimension raises
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</p>
-</li>
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_napari&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_napari"><code>plot_napari</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;napari&lt;/span&gt;" href="../api/xarray/#confusius.xarray.FUSIPlotAccessor.napari"><code>.fusi.plot.napari()</code></a> take world axis
+  names in <code>dim_order</code>, such as <code>("y", "z", "x")</code>, matching the axes the viewer shows.
+  Voxel names (<code>k</code>, <code>j</code>, <code>i</code>) now raise; for oblique data they used to select axes of
+  the resampled display grid rather than the array's own voxel axes
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 </ul>
 <h3 id="enhancements"><img alt="✨" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2728.svg" title=":sparkles:" /> Enhancements<a class="headerlink" href="#enhancements" title="Permanent link">&para;</a></h3>
 <ul>

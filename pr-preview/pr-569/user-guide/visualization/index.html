@@ -4420,9 +4420,9 @@ generate the same figures as you read through the guide.</p>
 <a href="../voxeldata/">VoxelData</a>). Plots are drawn in world space, which has a few
 consequences:</p>
 <ul>
-<li><code>slice_mode</code> and <code>slice_coords</code> take world names and world positions, as in
-  <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate">selection by world coordinate</a>. Only
-  napari's <code>dim_order</code> takes voxel dimension names.</li>
+<li><code>slice_mode</code>, <code>slice_coords</code> and napari's <code>dim_order</code> take world names and world
+  positions, as in <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate">selection by world
+  coordinate</a>.</li>
 <li>
 <p><code>data["z"].values</code> is a 3D array, not a 1D axis. For an axis-aligned volume, read
   the world position of each slice along one line of voxels:</p>
@@ -4535,10 +4535,9 @@ motion correction:</p>
 <p>By default, napari shows the last two spatial dimensions as a 2D plane and the remaining
 dimensions (e.g., <code>time</code>, <code>z</code>) as sliders. If you prefer a different default slicing
 axis—for example slicing along <code>y</code> (depth) instead of <code>z</code> (elevation)—use
-<code>dim_order</code> to reorder the spatial axes. It takes the array's voxel dimension names
-(<code>k</code>, <code>j</code>, <code>i</code>), even though the viewer labels the axes <code>z</code>, <code>y</code>, <code>x</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Swap k and j: depth becomes the slider axis.</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">pwd_3d</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">napari</span><span class="p">(</span><span class="n">dim_order</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">))</span>
+<code>dim_order</code> to reorder the spatial axes:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Depth becomes the slider axis.</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">pwd_3d</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">napari</span><span class="p">(</span><span class="n">dim_order</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">))</span>
 </span></code></pre></div>
 <h3 id="3d-rendering">3D Rendering<a class="headerlink" href="#3d-rendering" title="Permanent link">&para;</a></h3>
 <p>For volumetric datasets, napari can render the data in full 3D using volume rendering

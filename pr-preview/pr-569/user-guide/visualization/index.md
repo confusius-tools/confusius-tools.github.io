@@ -99,7 +99,7 @@ Volume plots take VoxelData arrays and draw them in world space automatically. T
 
 VoxelData arrays have voxel dimensions `k`, `j`, `i`. Their world coordinates `z`, `y`, `x` are derived from the voxel-to-world affine and each have shape `(k, j, i)` (see [VoxelData](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/index.md>)). Plots are drawn in world space, which has a few consequences:
 
-- `slice_mode` and `slice_coords` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). Only napari's `dim_order` takes voxel dimension names.
+- `slice_mode`, `slice_coords` and napari's `dim_order` take world names and world positions, as in [selection by world coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>).
 - `data["z"].values` is a 3D array, not a 1D axis. For an axis-aligned volume, read the world position of each slice along one line of voxels:
 
   ```python
@@ -187,11 +187,11 @@ viewer, labels_layers = cf.plotting.plot_napari(
 
 ### Slicing Across Different Spatial Dimensions
 
-By default, napari shows the last two spatial dimensions as a 2D plane and the remaining dimensions (e.g., `time`, `z`) as sliders. If you prefer a different default slicing axis—for example slicing along `y` (depth) instead of `z` (elevation)—use `dim_order` to reorder the spatial axes. It takes the array's voxel dimension names (`k`, `j`, `i`), even though the viewer labels the axes `z`, `y`, `x`:
+By default, napari shows the last two spatial dimensions as a 2D plane and the remaining dimensions (e.g., `time`, `z`) as sliders. If you prefer a different default slicing axis—for example slicing along `y` (depth) instead of `z` (elevation)—use `dim_order` to reorder the spatial axes:
 
 ```python
-# Swap k and j: depth becomes the slider axis.
-viewer, layers = pwd_3d.fusi.plot.napari(dim_order=("j", "k", "i"))
+# Depth becomes the slider axis.
+viewer, layers = pwd_3d.fusi.plot.napari(dim_order=("y", "z", "x"))
 ```
 
 ### 3D Rendering
