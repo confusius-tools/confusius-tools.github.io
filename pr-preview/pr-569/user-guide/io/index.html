@@ -4403,7 +4403,9 @@ entity in the filename:</p>
 </span></code></pre></div>
 <p>Each pose gets its own NIfTI file and JSON sidecar, with its geometry and timing.
 Chunk indices come from the <code>pose</code> labels, which must be unique non-negative integers;
-relabel other poses with <code>.vd.assign_geometry_coords(pose=[...])</code> first.</p>
+relabel other poses with
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>.vd.assign_geometry_coords(pose=[...])</code></a>
+first. <code>{chunk}</code> must appear exactly once, in the filename and not in a directory name.</p>
 <p>To write space transforms from <code>.vd.transforms</code> into the header, name them:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">,</span> <span class="n">qform</span><span class="o">=</span><span class="s2">&quot;scanner&quot;</span><span class="p">,</span> <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;template&quot;</span><span class="p">)</span>
 </span></code></pre></div>
