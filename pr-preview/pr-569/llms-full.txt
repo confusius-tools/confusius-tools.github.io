@@ -1358,7 +1358,7 @@ Attributes:
     beamforming_sound_velocity:   1540.0
 ```
 
-ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/pr-preview/pr-569/user-guide/io/index.md>) for supported formats, or [Other systems](<https://confusius.tools/pr-preview/pr-569/user-guide/io/#other-systems>) to convert your own complex-valued arrays.
+ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/pr-preview/pr-569/user-guide/io/index.md>) for supported formats, or [Loading Other Formats](<https://confusius.tools/pr-preview/pr-569/user-guide/io/#loading-other-formats>) to convert your own complex-valued arrays.
 
 > [!TIP]
 >
