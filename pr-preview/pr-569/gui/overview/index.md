@@ -25,7 +25,7 @@ confusius
 Or run it with `uvx`, without installing it:
 
 ```bash
-uvx -p 3.13 confusius
+uvx -p 3.14 confusius
 ```
 
 The sidebar has five panels, [Data I/O](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#data-io-panel>), [Signals](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#signals-panel>), [Events](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#events-panel>), [QC](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#qc-panel>), and [Registration](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#registration-panel>), each of which expands or collapses on its own. For a walkthrough inside napari, click **Take a Tour** in the upper-right corner of the sidebar header.
