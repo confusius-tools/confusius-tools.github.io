@@ -3954,21 +3954,21 @@ per <code>pose</code>, on top of VoxelData's
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_labels&lt;/span&gt; (&lt;code&gt;confusius.validation.canonicalize_labels&lt;/code&gt;)" href="./#confusius.validation.canonicalize_labels">canonicalize_labels</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Canonicalize and validate labels, including acquisition defaults.</p>
+              <p>Canonicalize a label map and validate it against <code>data</code> and ConfUSIus's rules.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_mask&lt;/span&gt; (&lt;code&gt;confusius.validation.canonicalize_mask&lt;/code&gt;)" href="./#confusius.validation.canonicalize_mask">canonicalize_mask</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Canonicalize and validate a mask, including acquisition defaults.</p>
+              <p>Canonicalize a mask and validate it against <code>data</code> and ConfUSIus's rules.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt; (&lt;code&gt;confusius.validation.canonicalize_voxeldata&lt;/code&gt;)" href="./#confusius.validation.canonicalize_voxeldata">canonicalize_voxeldata</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Return a canonical, acquisition-validated VoxelData array.</p>
+              <p>Canonicalize a VoxelData array and validate it against ConfUSIus's rules.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
@@ -4003,14 +4003,14 @@ per <code>pose</code>, on top of VoxelData's
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_labels&lt;/span&gt; (&lt;code&gt;confusius.validation.validate_labels&lt;/code&gt;)" href="./#confusius.validation.validate_labels">validate_labels</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Validate label geometry and ConfUSIus acquisition metadata.</p>
+              <p>Validate a label map against <code>data</code> and ConfUSIus's rules.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_mask&lt;/span&gt; (&lt;code&gt;confusius.validation.validate_mask&lt;/code&gt;)" href="./#confusius.validation.validate_mask">validate_mask</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Validate a mask's voxel grid and ConfUSIus acquisition metadata.</p>
+              <p>Validate a mask against <code>data</code> and ConfUSIus's rules.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
@@ -4038,7 +4038,7 @@ per <code>pose</code>, on top of VoxelData's
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt; (&lt;code&gt;confusius.validation.validate_voxeldata&lt;/code&gt;)" href="./#confusius.validation.validate_voxeldata">validate_voxeldata</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Validate a DataArray against the VoxelData model without modifying it.</p>
+              <p>Validate a VoxelData array against ConfUSIus's rules, without modifying it.</p>
             </div>
           </li>
     </ul>
@@ -4075,7 +4075,10 @@ per <code>pose</code>, on top of VoxelData's
 
     <div class="doc doc-contents ">
 
-        <p>Canonicalize and validate labels, including acquisition defaults.</p>
+        <p>Canonicalize a label map and validate it against <code>data</code> and ConfUSIus's rules.</p>
+<p>Runs <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="./#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> on
+<code>labels</code> and <code>data</code>, then
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.canonicalize_labels"><code>voxeldata.masks.canonicalize_labels</code></a>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4164,9 +4167,10 @@ span nonspatial dimensions of <code>data</code>, such as <code>pose</code>.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Canonicalize and validate a mask, including acquisition defaults.</p>
-<p>Geometry, binary-mask validation, alignment, and coercion belong to VoxelData.
-ConfUSIus adds its acquisition validation and defaults before delegation.</p>
+        <p>Canonicalize a mask and validate it against <code>data</code> and ConfUSIus's rules.</p>
+<p>Runs <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="./#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> on
+<code>mask</code> and <code>data</code>, then
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.canonicalize_mask"><code>voxeldata.masks.canonicalize_mask</code></a>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4270,17 +4274,14 @@ ConfUSIus adds its acquisition validation and defaults before delegation.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Return a canonical, acquisition-validated VoxelData array.</p>
-<p>Scalar indexing such as <code>data.isel(j=0)</code> removes <code>j</code> from the array dimensions
-but retains it as a scalar coordinate. This function restores every missing
-native voxel dimension (<code>k</code>, <code>j</code>, <code>i</code>) as a length-one dimension and places
-<code>(k, j, i)</code> last; other dimensions and coordinates keep their order. When scalar
-indexing fixed a dimension in a
-<code>VoxelToWorldIndex</code>, its geometry is rebuilt from the unchanged voxel-to-world
-affine, preserving the world-space units. Missing time acquisition metadata
-also defaults where possible. The result is checked with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="./#confusius.validation.validate_voxeldata">validate_voxeldata</a>, including any
-consumer-specific requirements passed through <code>validate_kwargs</code>.</p>
+        <p>Canonicalize a VoxelData array and validate it against ConfUSIus's rules.</p>
+<p>Runs
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/validation/#voxeldata.validation.canonicalize_voxeldata"><code>voxeldata.validation.canonicalize_voxeldata</code></a>,
+which restores voxel dimensions removed by scalar indexing such as
+<code>data.isel(j=0)</code> and places <code>(k, j, i)</code> last. ConfUSIus then fills in missing
+<code>time</code> and <code>slice_time</code> acquisition metadata where possible, and checks the result
+with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="./#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a>, passing
+<code>validate_kwargs</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4715,7 +4716,10 @@ missing, or <code>da</code> is not a VoxelData array.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Validate label geometry and ConfUSIus acquisition metadata.</p>
+        <p>Validate a label map against <code>data</code> and ConfUSIus's rules.</p>
+<p>Runs <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.validate_labels"><code>voxeldata.masks.validate_labels</code></a>, then
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="./#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> on <code>labels</code> and
+<code>data</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4791,7 +4795,10 @@ may also span nonspatial dimensions of <code>data</code>, such as <code>pose</co
 
     <div class="doc doc-contents ">
 
-        <p>Validate a mask's voxel grid and ConfUSIus acquisition metadata.</p>
+        <p>Validate a mask against <code>data</code> and ConfUSIus's rules.</p>
+<p>Runs <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.validate_mask"><code>voxeldata.masks.validate_mask</code></a>, then
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="./#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> on <code>mask</code> and
+<code>data</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -5225,16 +5232,19 @@ the <code>time</code> coordinate is not uniformly sampled.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Validate a DataArray against the VoxelData model without modifying it.</p>
-<p>This requires non-empty native voxel dimensions (<code>k</code>, <code>j</code>, <code>i</code>), their
-coordinates, and a matching <code>VoxelToWorldIndex</code> (which carries the world-space
-<code>units</code> shared by <code>z</code>/<code>y</code>/<code>x</code>, exposed via <code>.vd.world_units</code>), and dimensions
-ordered as <code>(*nonspatial_dims, k, j, i)</code>, with any leading order. It also validates every
-dimension coordinate. When <code>time</code> is present, its acquisition metadata and
-<code>units</code> are required. The optional flags add requirements
-needed by a particular consumer. Use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="./#confusius.validation.canonicalize_voxeldata">canonicalize_voxeldata</a> when scalar indexing
-may have removed a voxel dimension and the input should be canonicalized first.</p>
+        <p>Validate a VoxelData array against ConfUSIus's rules, without modifying it.</p>
+<p>Runs
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/validation/#voxeldata.validation.validate_voxeldata"><code>voxeldata.validation.validate_voxeldata</code></a>,
+then checks the rules ConfUSIus adds:</p>
+<ul>
+<li>A <code>pose</code> dimension has one affine per pose, and unique, finite labels.</li>
+<li>A <code>time</code> coordinate carries <code>units</code>, <code>volume_acquisition_reference</code>, and
+  <code>volume_acquisition_duration</code>.</li>
+<li>A <code>slice_time</code> coordinate stays within each volume's acquisition window.</li>
+</ul>
+<p>The optional flags add requirements needed by a particular consumer. Use
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="./#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> when
+scalar indexing may have removed a voxel dimension.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>

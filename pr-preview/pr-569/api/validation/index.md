@@ -34,13 +34,13 @@ Functions:
 
 - **`canonicalize_labels`** –
 
-  Canonicalize and validate labels, including acquisition defaults.
+  Canonicalize a label map and validate it against `data` and ConfUSIus's rules.
 - **`canonicalize_mask`** –
 
-  Canonicalize and validate a mask, including acquisition defaults.
+  Canonicalize a mask and validate it against `data` and ConfUSIus's rules.
 - **`canonicalize_voxeldata`** –
 
-  Return a canonical, acquisition-validated VoxelData array.
+  Canonicalize a VoxelData array and validate it against ConfUSIus's rules.
 - **`ensure_time_aligned`** –
 
   Return `value` as a `(time, ...)` DataArray aligned with `signals`.
@@ -55,10 +55,10 @@ Functions:
   Raise ValueError if `da` is not a valid displacement field DataArray.
 - **`validate_labels`** –
 
-  Validate label geometry and ConfUSIus acquisition metadata.
+  Validate a label map against `data` and ConfUSIus's rules.
 - **`validate_mask`** –
 
-  Validate a mask's voxel grid and ConfUSIus acquisition metadata.
+  Validate a mask against `data` and ConfUSIus's rules.
 - **`validate_matching_coordinates`** –
 
   Validate that selected coordinates match between two DataArrays.
@@ -70,7 +70,7 @@ Functions:
   Validate time series for time series processing operations.
 - **`validate_voxeldata`** –
 
-  Validate a DataArray against the VoxelData model without modifying it.
+  Validate a VoxelData array against ConfUSIus's rules, without modifying it.
 
 ### canonicalize\_labels
 
@@ -82,7 +82,9 @@ canonicalize_labels(
 ) -> DataArray
 ```
 
-Canonicalize and validate labels, including acquisition defaults.
+Canonicalize a label map and validate it against `data` and ConfUSIus's rules.
+
+Runs `canonicalize_voxeldata` on `labels` and `data`, then `voxeldata.masks.canonicalize_labels`.
 
 Parameters:
 
@@ -129,9 +131,9 @@ canonicalize_mask(
 ) -> DataArray
 ```
 
-Canonicalize and validate a mask, including acquisition defaults.
+Canonicalize a mask and validate it against `data` and ConfUSIus's rules.
 
-Geometry, binary-mask validation, alignment, and coercion belong to VoxelData. ConfUSIus adds its acquisition validation and defaults before delegation.
+Runs `canonicalize_voxeldata` on `mask` and `data`, then `voxeldata.masks.canonicalize_mask`.
 
 Parameters:
 
@@ -184,9 +186,9 @@ canonicalize_voxeldata(
 ) -> DataArray
 ```
 
-Return a canonical, acquisition-validated VoxelData array.
+Canonicalize a VoxelData array and validate it against ConfUSIus's rules.
 
-Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension and places `(k, j, i)` last; other dimensions and coordinates keep their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. The result is checked with validate\_voxeldata, including any consumer-specific requirements passed through `validate_kwargs`.
+Runs `voxeldata.validation.canonicalize_voxeldata`, which restores voxel dimensions removed by scalar indexing such as `data.isel(j=0)` and places `(k, j, i)` last. ConfUSIus then fills in missing `time` and `slice_time` acquisition metadata where possible, and checks the result with `validate_voxeldata`, passing `validate_kwargs`.
 
 Parameters:
 
@@ -402,7 +404,9 @@ validate_labels(
 ) -> None
 ```
 
-Validate label geometry and ConfUSIus acquisition metadata.
+Validate a label map against `data` and ConfUSIus's rules.
+
+Runs `voxeldata.masks.validate_labels`, then `validate_voxeldata` on `labels` and `data`.
 
 Parameters:
 
@@ -442,7 +446,9 @@ validate_mask(
 ) -> None
 ```
 
-Validate a mask's voxel grid and ConfUSIus acquisition metadata.
+Validate a mask against `data` and ConfUSIus's rules.
+
+Runs `voxeldata.masks.validate_mask`, then `validate_voxeldata` on `mask` and `data`.
 
 Parameters:
 
@@ -687,9 +693,15 @@ validate_voxeldata(
 ) -> None
 ```
 
-Validate a DataArray against the VoxelData model without modifying it.
+Validate a VoxelData array against ConfUSIus's rules, without modifying it.
 
-This requires non-empty native voxel dimensions (`k`, `j`, `i`), their coordinates, and a matching `VoxelToWorldIndex` (which carries the world-space `units` shared by `z`/`y`/`x`, exposed via `.vd.world_units`), and dimensions ordered as `(*nonspatial_dims, k, j, i)`, with any leading order. It also validates every dimension coordinate. When `time` is present, its acquisition metadata and `units` are required. The optional flags add requirements needed by a particular consumer. Use canonicalize\_voxeldata when scalar indexing may have removed a voxel dimension and the input should be canonicalized first.
+Runs `voxeldata.validation.validate_voxeldata`, then checks the rules ConfUSIus adds:
+
+- A `pose` dimension has one affine per pose, and unique, finite labels.
+- A `time` coordinate carries `units`, `volume_acquisition_reference`, and `volume_acquisition_duration`.
+- A `slice_time` coordinate stays within each volume's acquisition window.
+
+The optional flags add requirements needed by a particular consumer. Use `canonicalize_voxeldata` when scalar indexing may have removed a voxel dimension.
 
 Parameters:
 

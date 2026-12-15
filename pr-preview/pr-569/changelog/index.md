@@ -72,6 +72,10 @@ Current development version for the next ConfUSIus release.
 - The Multi-Pose Imaging guide is shorter, describes the pose rules of the VoxelData model, and lists which operations need a single pose first ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - The home page shows the DOI badge of the ConfUSIus preprint and the quick start before the features, and its quick start code reproduces the figure next to it. Documentation for AI assistants is now only in the Agents guide ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 
+### 🔧 Maintenance
+
+- Adding the `docs-preview` label deploys a PR preview again, and a nightly job deletes previews of closed PRs and of PRs without the label ([\#638](<https://github.com/confusius-tools/confusius/pull/638>)).
+
 ### 🖼 Napari plugin
 
 - The registration panel's modes are renamed **Align layers** (formerly "Between scans") and **Correct motion** (formerly "Within-scan") ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
@@ -82,10 +86,6 @@ Current development version for the next ConfUSIus release.
 - Closing the QC Plots dock, or the viewer, right after the dock opens no longer raises an error about a deleted object ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Closing the viewer while the Signal Plot is docked no longer raises errors about deleted Qt objects ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Signals exported from the signal plot name their first column after the plot's x-axis dimension, such as `component`, instead of always `time` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
-
-### 🔧 Maintenance
-
-- Adding the `docs-preview` label deploys a PR preview again, and a nightly job deletes previews of closed PRs and of PRs without the label ([\#638](<https://github.com/confusius-tools/confusius/pull/638>)).
 
 ## 0.10.0
 
