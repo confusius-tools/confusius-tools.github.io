@@ -2772,7 +2772,6 @@ create_voxeldata(
     origin: Sequence[float] | None = None,
     direction: ArrayLike | None = None,
     voxel_to_world: ArrayLike | None = None,
-    geometry_dims: tuple[str, ...] | None = None,
     transforms: Mapping[str, ArrayLike] | None = None,
     units: str = "mm",
     name: str | None = None,
@@ -2869,12 +2868,7 @@ Parameters:
 
   (`ArrayLike`, default: `None` ) –
 
-  4x4 homogeneous affine in world `z/y/x` row and voxel `k/j/i` column order, or a stack indexed by `geometry_dims`. `(npose, 4, 4)` stacks use the `pose` dimension. Mutually exclusive with `spacing`, `origin`, and `direction`.
-- #### **`geometry_dims`**
-
-  (`tuple[str, ...]`, default: `None` ) –
-
-  Ordered nonspatial dimensions indexing the affine stack. Its shape must be `(*[sizes[d] for d in geometry_dims], 4, 4)`. A shared affine uses `()`. A `pose` dimension must be one of them: every pose carries its own affine. If not provided, 3D stacks use `("pose",)` when a `pose` dimension is present. Timing dependencies are independent of geometry dependencies.
+  4x4 homogeneous affine in world `z/y/x` row and voxel `k/j/i` column order, or an `(npose, 4, 4)` stack with one affine per pose. Mutually exclusive with `spacing`, `origin`, and `direction`.
 - #### **`transforms`**
 
   (`mapping[str, ArrayLike]`, default: `None` ) –
