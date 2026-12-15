@@ -65,7 +65,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_24737/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_22022/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -282,7 +282,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x75993ff25f20>
+    <voxeldata.index.VoxelToWorldIndex object at 0x785ac0579f20>
     ```
 - [ ] Attributes: (26)
 
@@ -678,7 +678,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 12.6 s
+**Total running time:** 10.5 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 

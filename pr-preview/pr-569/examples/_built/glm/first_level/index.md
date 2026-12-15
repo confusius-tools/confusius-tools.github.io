@@ -115,18 +115,20 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >       documented. Because its `sform_code` is non-zero, this affine is used to define
 >       the world coordinates.
 >
->     In this function, we prepare the data as follows:
+>     In this function, we prepare the data as follows, working in world space only so
+>     the array itself is never rebuilt:
 >
->     1. Relabel "k" and "j" so native voxel dim `k` carries elevation and `j` carries
->        depth.
->     2. Apply the `qform` frame to have metric world coordinates.
->     3. Cyclically permute "z", "y", "x" in world space so elevation lands on `z`,
->        depth on `y`, and lateral on `x` (`qform` leaves them on `x`,
->        `z`, and `y` respectively).
->     4. Flip "x" to restore a proper (non-reflective) direction matrix.
->     5. Flip "y" to have a depth direction "away" from the transducer, and flip "z"
->        to match the atlas orientation.
->     6. Convert the world units to millimeters.
+>     1. Apply the `qform` frame to have metric world coordinates.
+>     2. Cyclically permute "z", "y", "x" in world space so elevation lands on `z`,
+>        depth on `y`, and lateral on `x` (`qform` leaves them on `x`, `z`, and `y`
+>        respectively).
+>     3. Flip "x", "y", and "z": "y" so depth points away from the transducer, and "x"
+>        and "z" to match the atlas orientation.
+>     4. Convert the world units to millimeters.
+>
+>     The voxel axes keep the dataset's order, so `k` still runs along depth: the
+>     recordings are not axis-aligned in world space. That is fine here, since they are
+>     only averaged, registered, and resampled onto the atlas grid.
 >
 >     """
 >     with warnings.catch_warnings():
@@ -137,39 +139,14 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >         )
 >         da = cf.load(pwd_path)
 >
->     # 1. Relabel the k/j axes. Native voxel dimension names are fixed, so they cannot
->     #    be renamed on a VoxelData array; we rebuild the array instead.
->     #    `create_voxeldata` accepts `dims` in any order and transposes to canonical
->     #    order itself, so swapping the k/j *labels* is enough: the values never move.
->     relabeled_dims = tuple({"k": "j", "j": "k"}.get(dim, dim) for dim in da.dims)
->
->     # The voxel-to-world columns need the matching k/j swap, so that each relabeled
->     # axis keeps its original coefficients.
->     permute_kj = np.eye(4)
->     permute_kj[[0, 1]] = permute_kj[[1, 0]]
->     swapped_voxel_to_world = da.vd.voxel_to_world @ permute_kj
->
->     da = cf.create_voxeldata(
->         da.values,
->         dims=relabeled_dims,
->         time=da.time,
->         voxel_to_world=swapped_voxel_to_world,
->         # Relabeling voxel axes preserves the world space and its named transforms.
->         transforms=da.vd.transforms,
->         units=da.vd.world_units,
->         attrs=da.attrs,
->         name=str(da.name) if da.name is not None else None,
->     )
->
->     # 2. Apply the `qform` frame to have metric world coordinates. It is
->     #    applied in full (rotation included), since it settles which world axis
->     #    (z/y/x) each voxel axis ends up mapping to.
+>     # 1. Apply the `qform` frame to have metric world coordinates. It is applied in
+>     #    full (rotation included), since it settles which world axis (z/y/x) each
+>     #    voxel axis ends up mapping to.
 >     da = da.vd.set_world_space("qform")
 >
->     # 3. `qform` (checked empirically) lands elevation on world "x",
->     #    depth on world "z", and lateral on world "y" -- a 3-cycle, not a pairwise
->     #    swap. Permute rows so elevation->z, depth->y, lateral->x, matching
->     #    ConfUSIus's convention.
+>     # 2. `qform` (checked empirically) lands elevation on world "x", depth on world
+>     #    "z", and lateral on world "y" -- a 3-cycle, not a pairwise swap. Permute rows
+>     #    so elevation->z, depth->y, lateral->x, matching ConfUSIus's convention.
 >     permute_zyx_cycle = np.zeros((4, 4))
 >     permute_zyx_cycle[0, 2] = 1  # z <- old x (elevation)
 >     permute_zyx_cycle[1, 0] = 1  # y <- old z (depth)
@@ -177,18 +154,11 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >     permute_zyx_cycle[3, 3] = 1
 >     da = da.vd.apply_affine(permute_zyx_cycle)
 >
->     # 4. Flip "x" (lateral). Swapping the k/j labels in step 1 left the direction
->     #    matrix improper (det -1, a reflection); the cyclic permutation of step 3
->     #    does not change that. Mirroring one axis about the geometry center restores
->     #    a proper rotation (det +1).
->     da = da.vd.flip("x")
+>     # 3. Flip "y" so depth points away from the transducer, and "x" and "z" to match
+>     #    the atlas orientation. Each flip mirrors the data about its geometry center.
+>     da = da.vd.flip("x").vd.flip("y").vd.flip("z")
 >
->     # 5. Flip "y" to have a depth direction "away" from the transducer, and flip "z"
->     #    to match the atlas orientation. These two mirrors together keep the
->     #    direction matrix proper.
->     da = da.vd.flip("y").vd.flip("z")
->
->     # 6. Convert the world units from meters to millimeters. Unlike
+>     # 4. Convert the world units from meters to millimeters. Unlike
 >     #    `.vd.set_world_units`, which only relabels the unit, this rescales the
 >     #    affine and the space transforms.
 >     return da.vd.convert_world_units("mm")
@@ -308,7 +278,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x78164e7c5590>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7b77bc77d590>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -342,7 +312,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x78162ba79a90\>, \<confusius.gl...x78162bab0640\>, \<confusius.gl...x78162baa8830\>, \<confusius.gl...x78162b7456a0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7b77b8629f90\>, \<confusius.gl...x7b77b876bbb0\>, \<confusius.gl...x7b77806c1a30\>, \<confusius.gl...x7b77b8555ae0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -454,7 +424,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 119.2 s
+**Total running time:** 90.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.ipynb>)
 
