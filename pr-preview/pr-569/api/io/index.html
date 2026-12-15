@@ -6030,23 +6030,14 @@ code.</p>
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_iconeus_raw&lt;/span&gt;" href="./#confusius.io.load_iconeus_raw"><code>load_iconeus_raw</code></a>. If no metadata path is
   provided, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_iconeus_raw&lt;/span&gt;" href="./#confusius.io.load_iconeus_raw"><code>load_iconeus_raw</code></a> looks for the
   matching <code>.hraw</code> sidecar next to the RAW file.</li>
-<li><strong>Zarr</strong> (<code>.zarr</code>): opened via VoxelData's <code>load_array</code>, which restores spatial
-  geometry and space transforms. Must be a store previously written by
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a> or VoxelData (identified by
-  <code>attrs["voxel_to_world"]</code>); for an
-  arbitrary/foreign Zarr store, use <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> directly
-  and build a VoxelData array yourself (e.g. via
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>).</li>
+<li><strong>Zarr</strong> (<code>.zarr</code>): loaded via
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_array"><code>voxeldata.io.load_array</code></a>. The store must have been
+  written by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a> or VoxelData; for other Zarr stores, use
+  <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> and build a VoxelData array with
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>.</li>
 </ul>
-<p>If <code>attrs["rgb_lookup"]</code> is present but <code>attrs["cmap"]</code>/<code>attrs["norm"]</code> are missing
-(as happens after a save/load round-trip, since matplotlib colormap/norm objects are
-not JSON-serializable and are dropped on save), the colormap and normalization
-are rebuilt from the RGB lookup table so atlas-derived masks and annotations
-keep their canonical colors after reload.</p>
-<p>A Zarr-saved VoxelData array stores <code>attrs["voxel_to_world"]</code>
-instead of dense <code>z</code>/<code>y</code>/<code>x</code> coordinate arrays (see
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a>); this rebuilds the world coordinates and
-<code>VoxelToWorldIndex</code> from that affine.</p>
+<p>Atlas-derived masks and annotations get their colormap and normalization back,
+since saving drops them.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6057,9 +6048,9 @@ instead of dense <code>z</code>/<code>y</code>/<code>x</code> coordinate arrays 
           –
           <div class="doc-md-description">
             <p>Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply
-to every metadata and chunk request. For local NIfTI files, a <code>{chunk}</code> placeholder in the
-filename loads matching integer chunks in numeric order along <code>pose</code>;
-see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="./#confusius.io.load_nifti">load_nifti</a>.</p>
+to every metadata and chunk request. For local NIfTI files, a <code>{chunk}</code>
+placeholder in the filename loads matching integer chunks in numeric order
+along <code>pose</code>; see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="./#confusius.io.load_nifti"><code>load_nifti</code></a>.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6108,9 +6099,9 @@ for backend lazy indexing without Dask arrays.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If the file extension is not supported, the Zarr store lacks
-<code>attrs["voxel_to_world"]</code> or holds invalid geometry metadata (as do
-per-pose stores written by earlier versions that were not migrated).</p>
+            <p>If the file extension is not supported, or the Zarr store wasn't written by
+ConfUSIus or VoxelData or holds invalid geometry (as do unmigrated per-pose
+stores written by earlier versions).</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6191,7 +6182,8 @@ the loaded atlas without the BrainGlobe cache. See the warning on
           –
           <div class="doc-md-description">
             <p>Additional keyword arguments forwarded to
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> by VoxelData's <code>load_dataset</code>.</p>
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> by
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset"><code>voxeldata.io.load_dataset</code></a>.</p>
           </div>
         </li>
     </ul>
@@ -6980,10 +6972,7 @@ which must be copied before in-place modification.</p>
 <ul>
 <li><strong>NIfTI</strong> (<code>.nii</code>, <code>.nii.gz</code>): saved via
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a>.</li>
-<li><strong>Zarr</strong> (<code>.zarr</code>): saved via VoxelData's <code>save</code>. Voxel-to-world geometry is
-  stored as <code>attrs["voxel_to_world"]</code> rather than dense <code>z</code>/<code>y</code>/<code>x</code> coordinate
-  arrays, since those are cheaply derived from the affine on load and, for
-  oblique geometry, would otherwise duplicate a full dense array per axis.</li>
+<li><strong>Zarr</strong> (<code>.zarr</code>): saved via <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save"><code>voxeldata.io.save</code></a>.</li>
 </ul>
 
 
@@ -7103,7 +7092,8 @@ supported.</p>
           –
           <div class="doc-md-description">
             <p>Additional keyword arguments forwarded to
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_zarr.html#xarray.Dataset.to_zarr"><code>xarray.Dataset.to_zarr</code></a> by VoxelData's <code>save</code>.</p>
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_zarr.html#xarray.Dataset.to_zarr"><code>xarray.Dataset.to_zarr</code></a> by
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save"><code>voxeldata.io.save</code></a>.</p>
           </div>
         </li>
     </ul>

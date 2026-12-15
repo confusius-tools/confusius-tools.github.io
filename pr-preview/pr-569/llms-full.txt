@@ -10827,11 +10827,9 @@ Supported formats:
 - **SCAN** (`.scan`): loaded via `load_scan`.
 - **EchoFrame DAT** (`.dat`): loaded via `load_echoframe_dat`. If no metadata path is provided, `load_echoframe_dat` looks for `ScanParameters.mat` next to the DAT file.
 - **Iconeus RAW** (`.raw`): loaded via `load_iconeus_raw`. If no metadata path is provided, `load_iconeus_raw` looks for the matching `.hraw` sidecar next to the RAW file.
-- **Zarr** (`.zarr`): opened via VoxelData's `load_array`, which restores spatial geometry and space transforms. Must be a store previously written by `save` or VoxelData (identified by `attrs["voxel_to_world"]`); for an arbitrary/foreign Zarr store, use `xarray.open_zarr` directly and build a VoxelData array yourself (e.g. via `create_voxeldata`).
+- **Zarr** (`.zarr`): loaded via `voxeldata.io.load_array`. The store must have been written by `save` or VoxelData; for other Zarr stores, use `xarray.open_zarr` and build a VoxelData array with `create_voxeldata`.
 
-If `attrs["rgb_lookup"]` is present but `attrs["cmap"]`/`attrs["norm"]` are missing (as happens after a save/load round-trip, since matplotlib colormap/norm objects are not JSON-serializable and are dropped on save), the colormap and normalization are rebuilt from the RGB lookup table so atlas-derived masks and annotations keep their canonical colors after reload.
-
-A Zarr-saved VoxelData array stores `attrs["voxel_to_world"]` instead of dense `z`/`y`/`x` coordinate arrays (see `save`); this rebuilds the world coordinates and `VoxelToWorldIndex` from that affine.
+Atlas-derived masks and annotations get their colormap and normalization back, since saving drops them.
 
 Parameters:
 
@@ -10839,7 +10837,7 @@ Parameters:
 
   (`str or Path`) –
 
-  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see load\_nifti.
+  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see `load_nifti`.
 - #### **`variable`**
 
   (`str`, default: `None` ) –
@@ -10861,7 +10859,7 @@ Raises:
 
 - `ValueError` –
 
-  If the file extension is not supported, the Zarr store lacks `attrs["voxel_to_world"]` or holds invalid geometry metadata (as do per-pose stores written by earlier versions that were not migrated).
+  If the file extension is not supported, or the Zarr store wasn't written by ConfUSIus or VoxelData or holds invalid geometry (as do unmigrated per-pose stores written by earlier versions).
 - `KeyError` –
 
   If `variable` is not in the Zarr store.
@@ -10899,7 +10897,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.open_zarr` by VoxelData's `load_dataset`.
+  Additional keyword arguments forwarded to `xarray.open_zarr` by `voxeldata.io.load_dataset`.
 
 Returns:
 
@@ -11307,7 +11305,7 @@ Save a VoxelData array to file, dispatching by extension.
 Supported formats:
 
 - **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via VoxelData's `save`. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` rather than dense `z`/`y`/`x` coordinate arrays, since those are cheaply derived from the affine on load and, for oblique geometry, would otherwise duplicate a full dense array per axis.
+- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
 
 Parameters:
 
@@ -11369,7 +11367,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.Dataset.to_zarr` by VoxelData's `save`.
+  Additional keyword arguments forwarded to `xarray.Dataset.to_zarr` by `voxeldata.io.save`.
 
 Returns:
 
@@ -20503,7 +20501,7 @@ Save the DataArray to file, dispatching by extension.
 Supported formats:
 
 - **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via `save`, which stores the voxel-to-world geometry and space transforms in the array attributes.
+- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
 
 This is a convenience wrapper around `save`.
 

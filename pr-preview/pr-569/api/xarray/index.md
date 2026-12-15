@@ -433,7 +433,7 @@ Save the DataArray to file, dispatching by extension.
 Supported formats:
 
 - **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via `save`, which stores the voxel-to-world geometry and space transforms in the array attributes.
+- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
 
 This is a convenience wrapper around `save`.
 
