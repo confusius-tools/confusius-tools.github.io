@@ -5397,7 +5397,8 @@ deprecation and now live in <code>voxeldata</code>.</p>
   prefix: NIfTI headers load as <code>qform</code> and <code>sform</code>, and SCAN recordings carry <code>lab</code>,
   <code>probe</code>, and <code>brain</code>. <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> and
   <code>canonicalize_voxeldata</code> move transforms left in <code>attrs["affines"]</code> onto the index,
-  renamed the same way, with a <code>FutureWarning</code>
+  renamed the same way, with a <code>FutureWarning</code>. NIfTI sidecars saved with 0.10 and
+  the deprecated geometry functions get the same renaming
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Leading dimensions keep their input order: <code>create_voxeldata</code>,
   <code>canonicalize_voxeldata</code>, and saving no longer move them to
