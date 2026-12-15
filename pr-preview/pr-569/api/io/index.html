@@ -6117,12 +6117,12 @@ stores written by earlier versions).</p>
 <p><span class="doc-section-title">Warns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning">UserWarning</a></code>
+              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#FutureWarning">FutureWarning</a></code>
             –
           <div class="doc-md-description">
-            <p>If a Zarr store keeps space transforms in the legacy <code>attrs["affines"]</code> format,
-which is not read: the array is loaded without space transforms. Upgrade the
-store with the migration script linked from the changelog.</p>
+            <p>If a Zarr store keeps space transforms in the legacy <code>attrs["affines"]</code> format.
+They are loaded onto the index, without their former <code>world_to_</code> prefix.
+Upgrade the store with the migration script linked from the changelog.</p>
           </div>
         </li>
     </ul>

@@ -876,9 +876,9 @@ Raises:
 
 Warns:
 
-- `UserWarning` –
+- `FutureWarning` –
 
-  If a Zarr store keeps space transforms in the legacy `attrs["affines"]` format, which is not read: the array is loaded without space transforms. Upgrade the store with the migration script linked from the changelog.
+  If a Zarr store keeps space transforms in the legacy `attrs["affines"]` format. They are loaded onto the index, without their former `world_to_` prefix. Upgrade the store with the migration script linked from the changelog.
 
 > [!NOTE]
 >
