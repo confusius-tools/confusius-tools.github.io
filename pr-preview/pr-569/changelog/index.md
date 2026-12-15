@@ -74,6 +74,7 @@ Current development version for the next ConfUSIus release.
 
 ### 🖼 Napari plugin
 
+- The registration panel's modes are renamed **Align layers** (formerly "Between scans") and **Correct motion** (formerly "Within-scan") ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Zarr stores holding several variables, such as atlases, open as one layer per variable from the Data I/O panel, drag and drop, and the `confusius` command, with label maps on top. Only the first variable was opened ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Saving a layer of oblique data from the Data I/O panel keeps the data on its own grid, as **File \> Save Selected Layer** does. The panel saved the resampled copy shown in the viewer ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Edits painted on a Labels layer opened from a boolean mask, or from a label map with an oblique affine, are saved. They were silently dropped ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).

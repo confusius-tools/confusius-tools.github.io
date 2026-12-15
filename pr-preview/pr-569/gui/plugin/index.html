@@ -1621,10 +1621,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#between-scans" class="md-nav__link">
+  <a href="#align-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Between scans
+        Align Layers
       </span>
     </span>
   </a>
@@ -1632,10 +1632,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#within-scan" class="md-nav__link">
+  <a href="#correct-motion" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Within-scan
+        Correct Motion
       </span>
     </span>
   </a>
@@ -3850,10 +3850,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#between-scans" class="md-nav__link">
+  <a href="#align-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Between scans
+        Align Layers
       </span>
     </span>
   </a>
@@ -3861,10 +3861,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#within-scan" class="md-nav__link">
+  <a href="#correct-motion" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Within-scan
+        Correct Motion
       </span>
     </span>
   </a>
@@ -3982,12 +3982,12 @@ header. For an in-app introduction, click <strong>Take a Tour</strong> in the si
 <li><a href="#events-panel"><strong>Events</strong></a>: annotate periods of time (<abbr title="Brain Imaging Data Structure">BIDS</abbr> events) and shade them on
   the signal plot.</li>
 <li><a href="#qc-panel"><strong><abbr title="Quality Control">QC</abbr></strong></a>: compute DVARS, carpet plots, <abbr title="Coefficient of Variation">CV</abbr>, and <abbr title="Temporal Signal-to-Noise Ratio">tSNR</abbr> for a selected layer.</li>
-<li><a href="#registration-panel"><strong>Registration</strong></a>: run between-scan or within-scan
-  registration, inspect progress, and save or apply transforms.</li>
+<li><a href="#registration-panel"><strong>Registration</strong></a>: align layers or correct motion, inspect
+  progress, and save or apply transforms.</li>
 </ul>
 <h2 id="data-io-panel">Data I/O Panel<a class="headerlink" href="#data-io-panel" title="Permanent link">&para;</a></h2>
 <p>The Data I/O Panel loads and saves <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files, and loads behavioral videos.</p>
-<p><a class="glightbox" data-title="ConfUSIus Data I/O panel" data-type="image" href="../../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png"><img alt="ConfUSIus Data I/O panel" src="../../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Data I/O panel" data-type="image" href="../../images/gui/plugin-data-io.png"><img alt="ConfUSIus Data I/O panel" src="../../images/gui/plugin-data-io.png" /></a></p>
 <h3 id="loading-data">Loading data<a class="headerlink" href="#loading-data" title="Permanent link">&para;</a></h3>
 <p><strong>Load Data</strong> opens both <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files and behavioral videos. Enable <strong>Load lazily</strong> before
 loading large <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files to keep them Dask-backed; the option is disabled for videos,
@@ -3996,10 +3996,10 @@ holding several variables, such as atlases, open as one layer per variable, and
 <a href="../overview/#multi-pose-recordings">multi-pose recordings</a> open as one layer per pose.</p>
 <div class="admonition info">
 <p class="admonition-title">Time overlay</p>
-<p>When a scan has a time dimension, the bottom-left corner of the canvas shows the
-current time, with its units, and updates as you scrub the time slider. With several
-scans open, it follows the selected layer, or the last selected one when none or
-several are selected.</p>
+<p>When a recording has a time dimension, the bottom-left corner of the canvas shows
+the current time, with its units, and updates as you scrub the time slider. With
+several recordings open, it follows the selected layer, or the last selected one
+when none or several are selected.</p>
 </div>
 <h3 id="loading-a-video">Loading a video<a class="headerlink" href="#loading-a-video" title="Permanent link">&para;</a></h3>
 <p>Videos (<code>.mp4</code>, <code>.mov</code>, <code>.avi</code>) open in a second napari viewer shown between the
@@ -4011,7 +4011,7 @@ while one viewer plays, pressing the play button in the other stops it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Launch with a video from the CLI</p>
 <p>Pass <code>--video</code> to open a video at launch, with or without data files:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>confusius<span class="w"> </span>path/to/scan.nii.gz<span class="w"> </span>--video<span class="w"> </span>path/to/camera.mp4
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>confusius<span class="w"> </span>path/to/recording.nii.gz<span class="w"> </span>--video<span class="w"> </span>path/to/camera.mp4
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>confusius<span class="w"> </span>--video<span class="w"> </span>path/to/camera.mp4
 </span></code></pre></div></p>
 </div>
@@ -4241,7 +4241,7 @@ the <code>fit</code> method of a <a class="autorefs autorefs-internal" title="&l
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.glm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirstLevelModel</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">events</span> <span class="o">=</span> <span class="n">load_events</span><span class="p">(</span><span class="s2">&quot;sub-01_task-rest_events.tsv&quot;</span><span class="p">)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">FirstLevelModel</span><span class="p">(</span><span class="n">hrf_model</span><span class="o">=</span><span class="s2">&quot;glover&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">fusi_scan</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">FirstLevelModel</span><span class="p">(</span><span class="n">hrf_model</span><span class="o">=</span><span class="s2">&quot;glover&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <h3 id="display-options_1">Display options<a class="headerlink" href="#display-options_1" title="Permanent link">&para;</a></h3>
@@ -4308,8 +4308,8 @@ guide</a> for a full explanation.</p>
 </div>
 </div>
 <h2 id="registration-panel">Registration Panel<a class="headerlink" href="#registration-panel" title="Permanent link">&para;</a></h2>
-<p>The Registration Panel runs ConfUSIus registration from napari: <strong>Between scans</strong>
-registers one recording onto another, and <strong>Within-scan</strong> corrects motion volume by
+<p>The Registration Panel runs ConfUSIus registration from napari: <strong>Align layers</strong>
+registers one layer onto another, and <strong>Correct motion</strong> corrects motion volume by
 volume within one recording. You can adjust the registration parameters, watch a live
 preview, and save, load, and reapply the computed transforms.</p>
 <div class="admonition info">
@@ -4317,8 +4317,8 @@ preview, and save, load, and reapply the computed transforms.</p>
 <p><a href="../overview/#multi-pose-recordings">Multi-pose recordings</a> open as one layer per
 pose; register the pose layers individually.</p>
 </div>
-<h3 id="between-scans">Between scans<a class="headerlink" href="#between-scans" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Between scans</strong> to register one layer onto another, for example two
+<h3 id="align-layers">Align Layers<a class="headerlink" href="#align-layers" title="Permanent link">&para;</a></h3>
+<p>Use <strong>Align layers</strong> to register one layer onto another, for example two
 recordings from different animals or a functional recording onto an angiography.</p>
 <ol>
 <li>Select the <strong>Moving layer</strong> and <strong>Fixed layer</strong>. Both must use the same world
@@ -4444,7 +4444,7 @@ large-scale and local deformation at once.</p>
 </tr>
 <tr>
 <td><strong>ITK Threads</strong></td>
-<td>Number of SimpleITK threads used for between-scan registration.</td>
+<td>Number of SimpleITK threads used when aligning layers.</td>
 <td>Reduce it when you are running several heavy jobs at once; <code>-1</code> uses all CPUs.</td>
 </tr>
 <tr>
@@ -4458,10 +4458,10 @@ large-scale and local deformation at once.</p>
 different days. The original layers stay untouched: preview layers show the run's
 progress, and the registered result is added as a new layer when the run completes.</p>
 <p><a class="glightbox" data-title="ConfUSIus Registration panel — rigid between-session angiography run" data-type="image" href="../../images/gui/plugin-registration.gif"><img alt="ConfUSIus Registration panel — rigid between-session angiography run" src="../../images/gui/plugin-registration.gif" /></a></p>
-<h3 id="within-scan">Within-scan<a class="headerlink" href="#within-scan" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Within-scan</strong> for motion correction inside a single time series.</p>
+<h3 id="correct-motion">Correct Motion<a class="headerlink" href="#correct-motion" title="Permanent link">&para;</a></h3>
+<p>Use <strong>Correct motion</strong> for motion correction inside a single time series.</p>
 <ol>
-<li>Switch <strong>Mode</strong> to <strong>Within-scan</strong>.</li>
+<li>Switch <strong>Mode</strong> to <strong>Correct motion</strong>.</li>
 <li>Select the time-series <strong>Moving layer</strong>.</li>
 <li>Pick the registration target: either <strong>Reference time</strong>, a time index of the moving
    layer, or <strong>Fixed layer</strong>, another layer on the same grid without a time dimension
@@ -4512,7 +4512,7 @@ progress, and the registered result is added as a new layer when the run complet
 <tr>
 <td><strong>Learning rate</strong></td>
 <td>Sets the optimizer step size for each frame.</td>
-<td>Within-scan uses a fixed value here; the default is <code>0.01</code>. Reduce it if updates look unstable; increase it if frames are already close and convergence is too slow.</td>
+<td>Motion correction uses a fixed value here; the default is <code>0.01</code>. Reduce it if updates look unstable; increase it if frames are already close and convergence is too slow.</td>
 </tr>
 <tr>
 <td><strong>Iterations</strong></td>
@@ -4586,7 +4586,7 @@ progress, and the registered result is added as a new layer when the run complet
 <p>This workflow returns a <code>Motion corrected</code> layer and updates the progress bar as frames
 finish. The animation below uses a short open-field recording chunk and shows the result
 filling in progressively.</p>
-<p><a class="glightbox" data-title="ConfUSIus Registration panel — within-scan motion correction" data-type="image" href="../../images/gui/plugin-registration-volumewise.gif"><img alt="ConfUSIus Registration panel — within-scan motion correction" src="../../images/gui/plugin-registration-volumewise.gif" /></a></p>
+<p><a class="glightbox" data-title="ConfUSIus Registration panel — motion correction" data-type="image" href="../../images/gui/plugin-registration-volumewise.gif"><img alt="ConfUSIus Registration panel — motion correction" src="../../images/gui/plugin-registration-volumewise.gif" /></a></p>
 <h3 id="transforms">Transforms<a class="headerlink" href="#transforms" title="Permanent link">&para;</a></h3>
 <p>Switch the panel from <strong>Register</strong> to <strong>Transforms</strong> to save, load, and reapply
 transforms. The <strong>Transform</strong> dropdown lists registration results, loaded transforms,
