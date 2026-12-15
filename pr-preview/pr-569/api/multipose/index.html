@@ -4120,11 +4120,8 @@ simultaneously), <code>time</code> instead becomes a genuine <code>(time, pose)<
 coordinate holding each pose's own real timestamp directly -- there is no
 single answer for "the" time of a <code>(pose, k, j, i)</code> voxel any more than
 there is a single answer for its <code>z</code>/<code>y</code>/<code>x</code> position, so <code>time</code> requires a
-scalar <code>pose</code> selection first, exactly like world coordinates already do.
-A 2D <code>time</code> is not itself an index (xarray dimension coordinates must be
-1D), so <code>.sel(time=...)</code> is unavailable until a pose is selected; after
-that, <code>.set_xindex("time")</code> promotes the resulting 1D <code>time</code> back into a
-real, selectable index.</p>
+scalar <code>pose</code> selection first, exactly like world coordinates already do:
+<code>.sel(pose=...).sel(time=...)</code>.</p>
           </div>
         </li>
     </ul>

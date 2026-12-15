@@ -3834,7 +3834,7 @@
           <b><code><span title="confusius.xarray.affine">affine</span></code></b>
           –
           <div class="doc-md-description">
-            <p>Deprecated <code>.fusi.affine</code> accessor, forwarding to VoxelData's <code>.vd</code> accessor.</p>
+            <p>Deprecated geometry API, forwarding to VoxelData.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -9449,8 +9449,7 @@ geometry. Select all timestamp dependencies before using a shared-time
 analysis. For sequential probe acquisitions, a 2D <code>(n_time, npose)</code> array
 supplies timestamps per pose, including when every pose has the same affine.
 Its pose axis must match the length of <code>pose</code> in <code>dims</code>. Select a pose
-and use <code>.set_xindex("time")</code> on the resulting 1D coordinate before
-selecting by time label.</p>
+before selecting by time label.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">

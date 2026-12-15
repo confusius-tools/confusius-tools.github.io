@@ -13,7 +13,7 @@ Modules:
   Xarray accessor for fUSI-specific operations.
 - **`affine`** –
 
-  Deprecated `.fusi.affine` accessor, forwarding to VoxelData's `.vd` accessor.
+  Deprecated geometry API, forwarding to VoxelData.
 - **`connectivity`** –
 
   Xarray accessor for connectivity analysis.
@@ -2809,7 +2809,7 @@ Parameters:
 
   (`ArrayLike or DataArray`, default: `None` ) –
 
-  Floating coordinates for the `time` dimension. A named DataArray may depend on `time` and any additional nonspatial dimensions, independently of geometry. Select all timestamp dependencies before using a shared-time analysis. For sequential probe acquisitions, a 2D `(n_time, npose)` array supplies timestamps per pose, including when every pose has the same affine. Its pose axis must match the length of `pose` in `dims`. Select a pose and use `.set_xindex("time")` on the resulting 1D coordinate before selecting by time label.
+  Floating coordinates for the `time` dimension. A named DataArray may depend on `time` and any additional nonspatial dimensions, independently of geometry. Select all timestamp dependencies before using a shared-time analysis. For sequential probe acquisitions, a 2D `(n_time, npose)` array supplies timestamps per pose, including when every pose has the same affine. Its pose axis must match the length of `pose` in `dims`. Select a pose before selecting by time label.
 - #### **`pose`**
 
   (`ArrayLike or DataArray`, default: `None` ) –
