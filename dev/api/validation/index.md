@@ -2,7 +2,9 @@
 
 ## validation
 
-Data validation utilities for confusius.
+Data validation utilities for ConfUSIus.
+
+These validators add fUSI acquisition checks, such as time metadata and one affine per `pose`, on top of VoxelData's `validate_voxeldata`.
 
 Modules:
 
@@ -14,7 +16,7 @@ Modules:
   Coordinate validation utilities.
 - **`mask`** –
 
-  Mask validation utilities.
+  Acquisition-aware validation layered on VoxelData's mask and label helpers.
 - **`registration`** –
 
   Validation helpers for registration transform DataArrays.
@@ -26,25 +28,22 @@ Modules:
   Unit validation utilities.
 - **`voxeldata`** –
 
-  Validation helpers for the ConfUSIus VoxelData model and fUSI recordings.
+  ConfUSIus acquisition validation layered on the standalone VoxelData model.
 
 Functions:
 
+- **`canonicalize_labels`** –
+
+  Canonicalize a label map and validate it against `data` and ConfUSIus's rules.
+- **`canonicalize_mask`** –
+
+  Canonicalize a mask and validate it against `data` and ConfUSIus's rules.
 - **`canonicalize_voxeldata`** –
 
-  Restore a scalar-indexed VoxelData dimension and its geometry.
-- **`ensure_labels`** –
-
-  Canonicalize `labels` and `data`, then validate labels share data's grid.
-- **`ensure_mask`** –
-
-  Canonicalize `mask` and `data`, then validate that `mask` shares data's grid.
+  Canonicalize a VoxelData array and validate it against ConfUSIus's rules.
 - **`ensure_time_aligned`** –
 
   Return `value` as a `(time, ...)` DataArray aligned with `signals`.
-- **`ensure_voxeldata`** –
-
-  Return a canonical, validated VoxelData array.
 - **`validate_atlas`** –
 
   Validate that a Dataset is a well-formed atlas.
@@ -56,10 +55,10 @@ Functions:
   Raise ValueError if `da` is not a valid displacement field DataArray.
 - **`validate_labels`** –
 
-  Validate that a label map shares data's VoxelData grid.
+  Validate a label map against `data` and ConfUSIus's rules.
 - **`validate_mask`** –
 
-  Validate that a mask shares data's VoxelData grid.
+  Validate a mask against `data` and ConfUSIus's rules.
 - **`validate_matching_coordinates`** –
 
   Validate that selected coordinates match between two DataArrays.
@@ -71,60 +70,21 @@ Functions:
   Validate time series for time series processing operations.
 - **`validate_voxeldata`** –
 
-  Validate a DataArray against the VoxelData model without modifying it.
+  Validate a VoxelData array against ConfUSIus's rules, without modifying it.
 
-### canonicalize\_voxeldata
-
-```python
-canonicalize_voxeldata(data: DataArray) -> DataArray
-```
-
-Restore a scalar-indexed VoxelData dimension and its geometry.
-
-Scalar indexing such as `data.isel(j=0)` removes `j` from the array dimensions but retains it as a scalar coordinate. This function restores every missing native voxel dimension (`k`, `j`, `i`) as a length-one dimension, then orders all dimensions as `(...extra_dims, time, pose, k, j, i)`. It preserves coordinate values and their order. When scalar indexing fixed a dimension in a `VoxelToWorldIndex`, its geometry is rebuilt from the unchanged voxel-to-world affine, preserving the world-space units. Missing time acquisition metadata also defaults where possible. This function does not otherwise validate the VoxelData model; use ensure\_voxeldata to canonicalize and validate.
-
-Parameters:
-
-- #### **`data`**
-
-  (`DataArray`) –
-
-  DataArray to canonicalize.
-
-Returns:
-
-- `DataArray` –
-
-  Canonicalized DataArray with all native voxel dimensions present.
-
-Raises:
-
-- `TypeError` –
-
-  If `data` is not an `xarray.DataArray`.
-- `ValueError` –
-
-  If a native voxel dimension is absent and has no scalar coordinate from which to restore it, or its same-named coordinate is not scalar.
-
-Warns:
-
-- `UserWarning` –
-
-  If missing `time` or `slice_time` acquisition metadata is defaulted.
-
-### ensure\_labels
+### canonicalize\_labels
 
 ```python
-ensure_labels(
+canonicalize_labels(
     labels: DataArray,
     data: DataArray,
     labels_name: str = "labels",
 ) -> DataArray
 ```
 
-Canonicalize `labels` and `data`, then validate labels share data's grid.
+Canonicalize a label map and validate it against `data` and ConfUSIus's rules.
 
-Both `labels` and `data` are canonicalized via `ensure_voxeldata` (restoring any scalar-reduced voxel dims) before `validate_labels` checks them.
+Runs `canonicalize_voxeldata` on `labels` and `data`, then `voxeldata.masks.canonicalize_labels`.
 
 Parameters:
 
@@ -132,40 +92,37 @@ Parameters:
 
   (`DataArray`) –
 
-  Label map to validate. Must have integer dtype. Accepts two formats:
-
-  - **Flat label map**: Spatial dims only, e.g. `(k, j, i)`. Background voxels labeled `0`; each unique non-zero integer identifies a distinct, non-overlapping region. The `regions` coordinate of the output holds the integer label values.
-  - **Stacked mask format**: Has a leading `mask` dimension followed by spatial dims, e.g. `(mask, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap. The `region` coordinate of the output holds the `mask` coordinate values (e.g., region label).
+  Integer VoxelData labels, optionally stacked along `mask`. They may also span nonspatial dimensions of `data`, such as `pose`.
 - #### **`data`**
 
   (`DataArray`) –
 
-  VoxelData array to validate labels against.
+  Reference VoxelData array.
 - #### **`labels_name`**
 
   (`str`, default: `"labels"` ) –
 
-  Name of the labels parameter (used in error messages).
+  Name of the labels parameter in errors.
 
 Returns:
 
 - `DataArray` –
 
-  The canonicalized `labels`.
+  Canonical integer label array on the reference voxel grid.
 
 Raises:
 
 - `TypeError` –
 
-  If `labels` is not an integer dtype DataArray.
+  If labels are not an integer DataArray.
 - `ValueError` –
 
-  If `labels` or `data` isn't a VoxelData array, or if `labels`'s voxel grid doesn't match `data`'s.
+  If model, voxel grid, or acquisition metadata are invalid.
 
-### ensure\_mask
+### canonicalize\_mask
 
 ```python
-ensure_mask(
+canonicalize_mask(
     mask: DataArray,
     data: DataArray,
     mask_name: str = "mask",
@@ -174,9 +131,9 @@ ensure_mask(
 ) -> DataArray
 ```
 
-Canonicalize `mask` and `data`, then validate that `mask` shares data's grid.
+Canonicalize a mask and validate it against `data` and ConfUSIus's rules.
 
-Both `mask` and `data` are canonicalized via `ensure_voxeldata` (restoring any scalar-reduced voxel dims) before `validate_mask` checks them.
+Runs `canonicalize_voxeldata` on `mask` and `data`, then `voxeldata.masks.canonicalize_mask`.
 
 Parameters:
 
@@ -184,33 +141,33 @@ Parameters:
 
   (`DataArray`) –
 
-  Mask to validate. Must have boolean dtype, or binary numeric dtype (0 = background, at most one non-zero value = foreground). The latter format is produced by `get_masks`, and also covers masks written by tools without a boolean dtype (e.g. FSL/NiBabel NIfTI masks with values in `{0, 1}` or `{0.0, 1.0}`).
+  VoxelData mask with boolean or finite binary numeric values.
 - #### **`data`**
 
   (`DataArray`) –
 
-  VoxelData array to validate mask against.
+  Reference VoxelData array.
 - #### **`mask_name`**
 
   (`str`, default: `"mask"` ) –
 
-  Name of the mask parameter (used in error messages).
+  Name of the mask parameter in errors.
 - #### **`require_exact_dims`**
 
   (`bool`, default: `False` ) –
 
-  Whether `mask.dims` must match all non-`time` dimensions of `data` in the same order.
+  Whether to require all non-time dimensions in the same order as `data`.
 - #### **`coerce_bool`**
 
   (`bool`, default: `True` ) –
 
-  Whether to coerce the returned `mask` to boolean dtype. Binary numeric masks (`{0, x}`) become `{False, True}` so callers can index with the result without the non-zero value being misread as a positional index. When False, `mask` is returned with its original dtype unchanged.
+  Whether to coerce validated numeric foreground values to booleans.
 
 Returns:
 
 - `DataArray` –
 
-  The canonicalized `mask`, coerced to boolean dtype when `coerce_bool` is `True` (the default), otherwise returned with its original dtype.
+  Canonical mask, optionally coerced to boolean dtype.
 
 Raises:
 
@@ -219,7 +176,53 @@ Raises:
   If `mask` is not a boolean or binary numeric DataArray.
 - `ValueError` –
 
-  If `mask` or `data` isn't a VoxelData array, if `mask`'s voxel grid doesn't match `data`'s, or if `require_exact_dims` is set and `mask`'s dimensions don't match `data`'s.
+  If model, grid, dimensions, or acquisition metadata are invalid.
+
+### canonicalize\_voxeldata
+
+```python
+canonicalize_voxeldata(
+    data: DataArray, **validate_kwargs: Any
+) -> DataArray
+```
+
+Canonicalize a VoxelData array and validate it against ConfUSIus's rules.
+
+Runs `voxeldata.validation.canonicalize_voxeldata`, which restores voxel dimensions removed by scalar indexing such as `data.isel(j=0)` and places `(k, j, i)` last. ConfUSIus then fills in missing `time` and `slice_time` acquisition metadata where possible, and checks the result with `validate_voxeldata`, passing `validate_kwargs`.
+
+Parameters:
+
+- #### **`data`**
+
+  (`DataArray`) –
+
+  DataArray to canonicalize and validate.
+- #### **`**validate_kwargs`**
+
+  (`Any`, default: `{}` ) –
+
+  Keyword arguments forwarded to validate\_voxeldata.
+
+Returns:
+
+- `DataArray` –
+
+  Canonicalized VoxelData array satisfying the requested checks.
+
+Raises:
+
+- `TypeError` –
+
+  If `data` is not an `xarray.DataArray`.
+- `ValueError` –
+
+  If a native voxel dimension is absent and has no scalar coordinate from which to restore it, its same-named coordinate is not scalar, or validation fails.
+
+Warns:
+
+- `UserWarning` –
+
+  If missing `time` or `slice_time` acquisition metadata is defaulted.
 
 ### ensure\_time\_aligned
 
@@ -298,46 +301,6 @@ Warns:
 
   If the per-pose timing metadata of pose-dependent `signals` are insufficient to infer their whole-volume time, in which case the first pose's timestamps are used.
 
-### ensure\_voxeldata
-
-```python
-ensure_voxeldata(
-    data: DataArray, **validate_kwargs: Any
-) -> DataArray
-```
-
-Return a canonical, validated VoxelData array.
-
-This is the normal entry point for spatial inputs: it restores scalar-indexed native voxel dimensions and geometry, and orders dimensions as `(...extra_dims, time, pose, k, j, i)` with canonicalize\_voxeldata, then checks the resulting DataArray against the VoxelData model. Use validate\_voxeldata when the input must already follow that model.
-
-Parameters:
-
-- #### **`data`**
-
-  (`DataArray`) –
-
-  DataArray to canonicalize and validate.
-- #### **`**validate_kwargs`**
-
-  (`Any`, default: `{}` ) –
-
-  Keyword arguments forwarded to validate\_voxeldata.
-
-Returns:
-
-- `DataArray` –
-
-  Canonicalized VoxelData array that satisfies the requested validation checks.
-
-Raises:
-
-- `TypeError` –
-
-  If `data` is not an `xarray.DataArray`.
-- `ValueError` –
-
-  If canonicalization or validation fails.
-
 ### validate\_atlas
 
 ```python
@@ -355,8 +318,7 @@ Companion to `validate_voxeldata`. Checks that `ds` matches the atlas schema pro
 3. **Grid**: the three variables share identical dimensions, those dimensions are a subset of `(k, j, i)` (a resampled single slice has a singleton `k`), and each variable carries a `VoxelToWorldIndex` deriving its world `z`/`y`/`x` coordinates.
 4. **Data types**: `template` is floating-point; `annotation` and `hemispheres` are integer-valued.
 5. **Attributes**: `attrs["structures"]` is present and is a brainglobe `StructuresDict`. The descriptive metadata the builder adds (`name`, `citation`, `species`, `orientation`) is not required.
-6. **Affines**: where two data variables both define an affine of the same name (in `attrs["affines"]`), the matrices must be equal — a mismatch means the variables are not on a common world frame.
-7. **Mesh use** (only when `require_mesh_use` is set): `attrs["world_to_base"]` — the pull mesh transform get\_meshes needs — is present, and at least one structure references a mesh file that exists on disk.
+6. **Mesh use** (only when `require_mesh_use` is set): `attrs["world_to_base"]` — the pull mesh transform get\_meshes needs — is present, and at least one structure references a mesh file. The file need not exist on disk yet: BrainGlobe fetches meshes lazily on first access.
 
 Parameters:
 
@@ -369,7 +331,7 @@ Parameters:
 
   (`bool`, default: `False` ) –
 
-  Whether to also require the machinery `get_meshes` needs: the `world_to_base` transform attribute and at least one existing region mesh file.
+  Whether to also require the machinery `get_meshes` needs: the `world_to_base` transform attribute and at least one structure referencing a region mesh file, which need not exist on disk yet.
 
 Raises:
 
@@ -378,7 +340,7 @@ Raises:
   If `ds` is not an `xarray.Dataset`, or if `template` is not floating-point or `annotation`/`hemispheres` are not integer-valued.
 - `ValueError` –
 
-  If any required data variable or attribute is missing, if the variables do not share dimensions that are a subset of `(k, j, i)`, if a variable lacks a `VoxelToWorldIndex`, if `attrs["structures"]` is not a brainglobe `StructuresDict`, or if `require_mesh_use` is set and `world_to_base` or usable region meshes are absent.
+  If any required data variable or attribute is missing, if the variables do not share dimensions that are a subset of `(k, j, i)`, if a variable lacks a `VoxelToWorldIndex`, if `attrs["structures"]` is not a brainglobe `StructuresDict`, or if `require_mesh_use` is set and `world_to_base` is absent or no structure references a mesh file.
 
 Examples:
 
@@ -442,9 +404,9 @@ validate_labels(
 ) -> None
 ```
 
-Validate that a label map shares data's VoxelData grid.
+Validate a label map against `data` and ConfUSIus's rules.
 
-`labels` and `data` must already be canonical VoxelData arrays (see `validate_voxeldata`) -- this does not canonicalize either. For a `labels`/`data` pair that may not already be canonical (e.g. a scalar-reduced voxel dim), use `ensure_labels` instead.
+Runs `voxeldata.masks.validate_labels`, then `validate_voxeldata` on `labels` and `data`.
 
 Parameters:
 
@@ -452,29 +414,26 @@ Parameters:
 
   (`DataArray`) –
 
-  Label map to validate. Must have integer dtype. Accepts two formats:
-
-  - **Flat label map**: Spatial dims only, e.g. `(k, j, i)`. Background voxels labeled `0`; each unique non-zero integer identifies a distinct, non-overlapping region. The `regions` coordinate of the output holds the integer label values.
-  - **Stacked mask format**: Has a leading `mask` dimension followed by spatial dims, e.g. `(mask, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap. The `region` coordinate of the output holds the `mask` coordinate values (e.g., region label).
+  Canonical integer VoxelData labels, optionally stacked along `mask`. They may also span nonspatial dimensions of `data`, such as `pose`.
 - #### **`data`**
 
   (`DataArray`) –
 
-  VoxelData array to validate labels against.
+  Canonical reference VoxelData array.
 - #### **`labels_name`**
 
   (`str`, default: `"labels"` ) –
 
-  Name of the labels parameter (used in error messages).
+  Name of the labels parameter in errors.
 
 Raises:
 
 - `TypeError` –
 
-  If `labels` is not an integer dtype DataArray.
+  If labels are not an integer DataArray.
 - `ValueError` –
 
-  If `labels` or `data` isn't a valid VoxelData array, or if `labels`'s voxel grid doesn't match `data`'s.
+  If model, voxel grid, or acquisition metadata are invalid.
 
 ### validate\_mask
 
@@ -487,9 +446,9 @@ validate_mask(
 ) -> None
 ```
 
-Validate that a mask shares data's VoxelData grid.
+Validate a mask against `data` and ConfUSIus's rules.
 
-`mask` and `data` must already be canonical VoxelData arrays (see `validate_voxeldata`) -- this does not canonicalize either. For a `mask`/`data` pair that may not already be canonical (e.g. a scalar-reduced voxel dim), use `ensure_mask` instead.
+Runs `voxeldata.masks.validate_mask`, then `validate_voxeldata` on `mask` and `data`.
 
 Parameters:
 
@@ -497,22 +456,22 @@ Parameters:
 
   (`DataArray`) –
 
-  Mask to validate. Must have boolean dtype, or binary numeric dtype (0 = background, at most one non-zero value = foreground). The latter format is produced by `get_masks`, and also covers masks written by tools without a boolean dtype (e.g. FSL/NiBabel NIfTI masks with values in `{0, 1}` or `{0.0, 1.0}`).
+  Canonical VoxelData mask with boolean or finite binary numeric values.
 - #### **`data`**
 
   (`DataArray`) –
 
-  VoxelData array to validate mask against.
+  Canonical reference VoxelData array.
 - #### **`mask_name`**
 
   (`str`, default: `"mask"` ) –
 
-  Name of the mask parameter (used in error messages).
+  Name of the mask parameter in errors.
 - #### **`require_exact_dims`**
 
   (`bool`, default: `False` ) –
 
-  Whether `mask.dims` must match all non-`time` dimensions of `data` in the same order.
+  Whether to require all non-time dimensions in the same order as `data`.
 
 Raises:
 
@@ -521,7 +480,7 @@ Raises:
   If `mask` is not a boolean or binary numeric DataArray.
 - `ValueError` –
 
-  If `mask` or `data` isn't a valid VoxelData array, if `mask`'s voxel grid doesn't match `data`'s, or if `require_exact_dims` is set and `mask`'s dimensions don't match `data`'s.
+  If model, grid, dimensions, or acquisition metadata are invalid.
 
 ### validate\_matching\_coordinates
 
@@ -560,7 +519,7 @@ Parameters:
 
   (`Hashable or Iterable[Hashable]`, default: `None` ) –
 
-  Coordinate names to compare. If not provided, all shared dimension coordinates are checked.
+  Coordinate names to compare. If not provided, all shared dimension coordinates are checked. For VoxelData arrays these are the native `k`/`j`/`i` labels and nonspatial labels, not world positions: name `z`, `y`, and `x` to compare world coordinates.
 - #### **`left_name`**
 
   (`str`, default: `"left array"` ) –
@@ -610,7 +569,7 @@ Raises:
 
 - `ValueError` –
 
-  If any input lacks voxel-to-world geometry, or if any two inputs disagree on their `.fusi.affine.units`.
+  If any input lacks voxel-to-world geometry, or if any two inputs disagree on their `.vd.world_units`.
 
 ### validate\_time\_series
 
@@ -734,9 +693,15 @@ validate_voxeldata(
 ) -> None
 ```
 
-Validate a DataArray against the VoxelData model without modifying it.
+Validate a VoxelData array against ConfUSIus's rules, without modifying it.
 
-This requires non-empty native voxel dimensions (`k`, `j`, `i`), their coordinates, and a matching `VoxelToWorldIndex` (which carries the world-space `units` shared by `z`/`y`/`x`, exposed via `.fusi.affine.units`), and dimensions ordered as `(...extra_dims, time, pose, k, j, i)`. It also validates every dimension coordinate. When `time` is present, its acquisition metadata and `units` are required. The optional flags add requirements needed by a particular consumer. Use ensure\_voxeldata when scalar indexing may have removed a voxel dimension and the input should be canonicalized first.
+Runs `voxeldata.validation.validate_voxeldata`, then checks the rules ConfUSIus adds:
+
+- A `pose` dimension has one affine per pose, and unique, finite labels.
+- A `time` coordinate carries `units`, `volume_acquisition_reference`, and `volume_acquisition_duration`.
+- A `slice_time` coordinate stays within each volume's acquisition window.
+
+The optional flags add requirements needed by a particular consumer. Use `canonicalize_voxeldata` when scalar indexing may have removed a voxel dimension.
 
 Parameters:
 
@@ -769,7 +734,7 @@ Parameters:
 
   (`bool`, default: `True` ) –
 
-  Whether to allow a `pose` dimension.
+  Whether to allow a `pose` dimension. When present, `pose` must be a geometry dimension (one voxel-to-world affine per pose) with unique labels.
 - #### **`allow_extra_dims`**
 
   (`bool`, default: `True` ) –

@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -744,35 +742,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../user-guide/io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../user-guide/voxeldata/" class="md-nav__link">
         
   
@@ -812,6 +781,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1445,8 +1443,6 @@
       
         
       
-        
-      
     
     
     
@@ -1839,35 +1835,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3706,8 +3673,6 @@
       
         
       
-        
-      
     
     
     
@@ -4604,7 +4569,7 @@ and every voxel in a VoxelData array.</p>
 <ul>
 <li><strong>Mask-based</strong> (<code>seed_masks</code>): integer label maps are passed and the seed signals
   are extracted from the (optionally cleaned) data via
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../extract/#confusius.extract.extract_with_labels"><code>extract_with_labels</code></a>. Signal cleaning
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>. Signal cleaning
   via <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;clean&lt;/span&gt;" href="../signal/#confusius.signal.clean"><code>clean</code></a> is applied to the full data array <em>before</em>
   seed extraction so that both the seed signal and the per-voxel signals are
   preprocessed consistently.</li>
@@ -4627,7 +4592,7 @@ and every voxel in a VoxelData array.</p>
           –
           <div class="doc-md-description">
             <p>Integer label maps defining the seed region(s). Two formats are accepted (same
-as <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../extract/#confusius.extract.extract_with_labels"><code>extract_with_labels</code></a>):</p>
+as <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>):</p>
 <ul>
 <li><strong>Flat label map</strong>: spatial dims only, e.g. <code>(k, j, i)</code>.
   Background voxels are <code>0</code>; each unique non-zero integer is a
@@ -4694,7 +4659,7 @@ calling <code>fit</code>: <code>data.chunk({'time': -1})</code>.</p>
           <div class="doc-md-description">
             <p>Boolean spatial mask selecting which voxels are included in the correlation
 computation. When provided, voxel signals are first extracted with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_mask&lt;/span&gt;" href="../extract/#confusius.extract.extract_with_mask"><code>extract_with_mask</code></a>, so cleaning and
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_mask"><code>extract_with_mask</code></a>, so cleaning and
 correlation are computed only on masked voxels. Output maps retain the full
 spatial geometry, with voxels outside the mask set to <code>0</code>.</p>
           </div>

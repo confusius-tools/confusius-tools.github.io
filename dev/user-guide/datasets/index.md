@@ -1,6 +1,6 @@
 # Datasets
 
-The `confusius.datasets` module provides fetchers for publicly available atlases, templates, and fUSI datasets distributed in [fUSI-BIDS](<https://bids.neuroimaging.io/>) format. Each fetcher downloads the dataset on first call, caches it locally for offline reuse, and returns either the path to the root directory, or a more specific object (e.g., a DataArray for templates or an atlas Dataset for atlases\]). The sample beamformed IQ fetcher is an exception: it reads chunks lazily over the network instead of caching the recording.
+The `confusius.datasets` module provides fetchers for publicly available atlases, templates, and fUSI datasets distributed in [fUSI-BIDS](<https://bids.neuroimaging.io/>) format. Each fetcher downloads the dataset on first call, caches it locally for offline reuse, and returns either the path to the root directory, or a more specific object (e.g., a DataArray for templates or an atlas Dataset for atlases). The sample beamformed IQ fetcher is an exception: it reads chunks lazily over the network instead of caching the recording.
 
 > [!TIP]
 >
@@ -56,12 +56,12 @@ Indexes:
   │ y
   └ x
 Attributes: (12/24)
-    qform_code:                          1
+    sform_code:                          2
+    qform_code:                          2
     manufacturer:                        Verasonics
     manufacturers_model_name:            Vantage 128
     software_version:                    Alan Urban Technology & Consulting (...
     probe_manufacturer:                  Vermon
-    probe_type:                          linear
     ...                                  ...
     task_description:                    Spontaneous activity without explici...
     depth:                               [0.0, 5.991680000000001]
@@ -364,7 +364,7 @@ atlas = fetch_brainglobe_atlas("allen_mouse_50um")
 
 A mouse fUSI template derived from Pepe, Mariani et al. (2026)[^/dev/user-guide/datasets/#pepe_mariani2026] and distributed as a NIfTI with its JSON sidecar in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#templates/pepe-mariani-2026-template/>). Total size: **\~5.5 MB**.
 
-Use `fetch_template_pepe_mariani_2026` to download and load the template directly. Its native voxel grid and scanner-space `qform` are retained for registration. The `sform` encodes the full Allen atlas alignment, including shear. Use `world_to_sform` to resample the atlas onto the template's native grid:
+Use `fetch_template_pepe_mariani_2026` to download and load the template directly. Its native voxel grid and scanner-space `qform` are retained for registration. The `sform` encodes the full Allen atlas alignment, including shear. Use `sform` to resample the atlas onto the template's native grid:
 
 ```python
 from confusius.datasets import fetch_brainglobe_atlas, fetch_template_pepe_mariani_2026
@@ -373,7 +373,7 @@ template = fetch_template_pepe_mariani_2026()
 atlas = fetch_brainglobe_atlas("allen_mouse_100um")
 resampled_atlas = atlas.atlas.resample_like(
     template,
-    template.attrs["affines"]["world_to_sform"],
+    template.vd.transforms["sform"],
 )
 ```
 

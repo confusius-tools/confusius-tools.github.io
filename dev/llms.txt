@@ -2,7 +2,7 @@
 
 > Python package for analysis and visualization of functional ultrasound imaging data.
 
-This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library built on xarray for loading, registering, extracting signals from, and visualizing functional ultrasound imaging (fUSI) data. Every spatial array is a VoxelData `xarray.DataArray` with dims `(..., time, pose, k, j, i)` and a voxel-to-world affine index. Install with `pip install confusius`. The package is in beta and the API may change between releases.
+This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library built on xarray for loading, registering, extracting signals from, and visualizing functional ultrasound imaging (fUSI) data. Every spatial array follows the external VoxelData package's `xarray.DataArray` model: trailing `(k, j, i)` dimensions, optional leading `time`/`pose` dimensions in any order, and a voxel-to-world affine index. Use `.vd` for geometry and `.fusi` for fUSI analysis. Install with `pip install confusius`. The package is in beta and the API may change between releases.
 
 ## User guide
 
@@ -41,7 +41,6 @@ This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library
 - [Datasets](<https://confusius.tools/dev/api/datasets/index.md>)
 - [Decoding](<https://confusius.tools/dev/api/decoding/index.md>)
 - [Decomposition](<https://confusius.tools/dev/api/decomposition/index.md>)
-- [Signal Extraction](<https://confusius.tools/dev/api/extract/index.md>)
 - [General Linear Model](<https://confusius.tools/dev/api/glm/index.md>)
 - [Overview](<https://confusius.tools/dev/api/index.md>)
 - [Input/Output](<https://confusius.tools/dev/api/io/index.md>)

@@ -61,7 +61,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_26020/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_26605/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -90,7 +90,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 >
 > # Crop the template to a thin band around the recording's expected location to improve
 > # registration speed and visualization.
-> target_z = napari_affine[0, 3] + moving.fusi.origin["z"]
+> target_z = napari_affine[0, 3] + moving.vd.origin["z"]
 > fixed = template.sel(z=slice(target_z - 1.0, target_z + 1.0))
 >
 > registered, affine, diagnostics = cf.registration.register_volume(
@@ -105,7 +105,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 >     show_progress=False,
 > )
 >
-> world_to_sform = template.attrs["affines"]["world_to_sform"]
+> world_to_sform = template.vd.transforms["sform"]
 > subject_to_atlas = world_to_sform @ np.linalg.inv(affine)
 >
 > atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um", check_latest=False)
@@ -329,7 +329,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x74baf1b865d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x76c3e84d1860>
     ```
   - region
 
@@ -340,7 +340,7 @@ xarray.DataArray
     ```
     PandasIndex(Index(['SSp-bfd_R', 'RSP_R', 'HIP_R', 'VPM_R'], dtype='str', name='region'))
     ```
-- [ ] Attributes: (28)
+- [ ] Attributes: (27)
 
   **sform\_code :**
 
@@ -438,10 +438,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
   **long\_name :**
 
   Pearson r
@@ -452,7 +448,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x74baf1b45550\>
+  \<matplotlib.colors.Normalize object at 0x76c3e85c6cf0\>
 
 ## Plot the seed maps
 
@@ -488,7 +484,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 12.0 s
+**Total running time:** 14.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [Download .py](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.ipynb>)
 

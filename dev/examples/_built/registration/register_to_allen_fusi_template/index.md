@@ -75,19 +75,19 @@ xarray.DataArray
   \-18.69 -18.57 -18.5 -18.46 -18.38 ... -13.37 -13.36 -13.33 -13.28
 
   ```
-  array([[[-18.687603 , -18.568825 , -18.500853 , ..., -17.956799 ,
+  array([[[-18.687603 , -18.568825 , -18.500853 , ..., -17.956797 ,
            -17.938179 , -17.963793 ],
           [-18.534925 , -18.445103 , -18.356045 , ..., -17.885395 ,
-           -17.88491  , -17.8918   ],
+           -17.884909 , -17.891798 ],
           [-18.489155 , -18.406622 , -18.328014 , ..., -17.79321  ,
            -17.804344 , -17.82952  ],
           ...,
-          [-12.314958 , -13.39374  , -13.824751 , ..., -13.536394 ,
-           -13.521338 , -13.627226 ],
-          [-12.319063 , -13.352967 , -13.748854 , ..., -13.456759 ,
-           -13.3859215, -13.444571 ],
-          [-12.375979 , -13.218855 , -13.602358 , ..., -13.363948 ,
-           -13.333373 , -13.279113 ]]], shape=(1, 125, 80), dtype=float32)
+          [-12.314958 , -13.393738 , -13.82475  , ..., -13.536392 ,
+           -13.5213375, -13.627226 ],
+          [-12.319061 , -13.352966 , -13.748854 , ..., -13.4567585,
+           -13.385921 , -13.444569 ],
+          [-12.375978 , -13.218855 , -13.602357 , ..., -13.363947 ,
+           -13.333372 , -13.279113 ]]], shape=(1, 125, 80), dtype=float32)
   ```
 - [x] Coordinates: (6)
 
@@ -275,9 +275,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7a7e67f63950>
+    <voxeldata.index.VoxelToWorldIndex object at 0x784c01f60e90>
     ```
-- [ ] Attributes: (27)
+- [ ] Attributes: (26)
 
   **sform\_code :**
 
@@ -375,10 +375,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
   **units :**
 
   dB
@@ -407,7 +403,7 @@ initialization = np.linalg.inv(napari_affine)
 
 # Crop the template to a thin band around the recording's expected location to improve
 # registration speed and visualization.
-target_z = napari_affine[0, 3] + moving.fusi.origin["z"]
+target_z = napari_affine[0, 3] + moving.vd.origin["z"]
 fixed = template.sel(z=slice(target_z - 1.0, target_z + 1.0)).fusi.scale.db()
 
 initialized = cf.registration.resample_like(moving, fixed, initialization)
@@ -459,12 +455,12 @@ _ = fig.suptitle("Template (red) / recording (cyan)")
 
 ## Resample the Allen atlas onto the recording's native grid
 
-The template is not itself expressed in Allen space, but it carries the affine transform to get there in `template.attrs["affines"]["world_to_sform"]`. Composing it with the inverse of the estimated registration affine gives a single transform from the recording's native coordinates directly to Allen atlas coordinates.
+The template is not itself expressed in Allen space, but it carries the affine transform to get there in `template.vd.transforms["sform"]`. Composing it with the inverse of the estimated registration affine gives a single transform from the recording's native coordinates directly to Allen atlas coordinates.
 
 `resample_like` then brings the atlas's template volume, annotations, and hemisphere map onto the recording's grid in one call.
 
 ```python
-world_to_sform = template.attrs["affines"]["world_to_sform"]
+world_to_sform = template.vd.transforms["sform"]
 subject_to_atlas = world_to_sform @ np.linalg.inv(affine)
 
 atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um", check_latest=False)
@@ -490,7 +486,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 88.4 s
+**Total running time:** 120.5 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/03_register_to_allen_fusi_template.py>) [Download .py](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.ipynb>)
 

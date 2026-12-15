@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -747,35 +745,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../voxeldata/" class="md-nav__link">
         
   
@@ -815,6 +784,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1456,8 +1454,6 @@
       
         
       
-        
-      
     
     
     
@@ -1849,35 +1845,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3528,11 +3495,12 @@
 <div class="admonition info">
 <p class="admonition-title">Coming soon</p>
 <p>This page is currently under construction. The signal processing modules provide:</p>
-<p><strong>Extraction:</strong></p>
+<p><strong>Extraction</strong> (from VoxelData, also available as <code>.vd</code> methods; see VoxelData's
+<a href="https://confusius.tools/voxeldata/latest/user-guide/extraction/">Signal Extraction guide</a>):</p>
 <ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_mask&lt;/span&gt;" href="../../api/extract/#confusius.extract.extract_with_mask"><code>extract_with_mask</code></a>: Flatten spatial dimensions into a voxel array using a boolean mask.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../../api/extract/#confusius.extract.extract_with_labels"><code>extract_with_labels</code></a>: Extract region-averaged signals using an integer label map.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;unmask&lt;/span&gt;" href="../../api/extract/#confusius.extract.unmask"><code>unmask</code></a>: Reconstruct a full spatial volume from a flat voxel array.</li>
+<li><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_mask"><code>extract_with_mask</code></a>: Flatten the mask dimensions into a voxel array using a boolean mask.</li>
+<li><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>: Reduce signals within each region of an integer label map, averaging by default.</li>
+<li><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.unmask"><code>unmask</code></a>: Reconstruct a full spatial volume from a flat voxel array.</li>
 </ul>
 <p><strong>Preprocessing:</strong></p>
 <ul>
@@ -3540,11 +3508,13 @@
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;regress_confounds&lt;/span&gt;" href="../../api/signal/#confusius.signal.regress_confounds"><code>regress_confounds</code></a>: Remove nuisance signals via least-squares regression.</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_compcor_confounds&lt;/span&gt;" href="../../api/signal/#confusius.signal.compute_compcor_confounds"><code>compute_compcor_confounds</code></a>: Compute CompCor confounds from high-variance voxels.</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;filter_butterworth&lt;/span&gt;" href="../../api/signal/#confusius.signal.filter_butterworth"><code>filter_butterworth</code></a>: Apply low-pass, high-pass, or band-pass Butterworth filters.</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;filter_cosine&lt;/span&gt;" href="../../api/signal/#confusius.signal.filter_cosine"><code>filter_cosine</code></a>: Apply a cosine high-pass filter.</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;standardize&lt;/span&gt;" href="../../api/signal/#confusius.signal.standardize"><code>standardize</code></a>: Scale signals to unit variance or percent signal change.</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detrend&lt;/span&gt;" href="../../api/signal/#confusius.signal.detrend"><code>detrend</code></a>: Remove linear or polynomial trends from time series.</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;clean&lt;/span&gt;" href="../../api/signal/#confusius.signal.clean"><code>clean</code></a>: Apply full preprocessing pipeline in one step.</li>
 </ul>
-<p>Please refer to the <a href="../../api/signal/">API Reference</a> for more information.</p>
+<p>Please refer to the <a href="../../api/signal/">signal</a> and <a href="https://confusius.tools/voxeldata/latest/api/extract/">extraction</a>
+API references for more information.</p>
 </div>
 
 

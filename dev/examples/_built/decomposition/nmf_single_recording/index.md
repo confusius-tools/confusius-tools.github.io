@@ -332,9 +332,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7924b7c97390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x75aef20b0690>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -432,11 +432,7 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
-# Correct for brain motion
+## Correct for brain motion
 
 As in the [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/#correct-for-brain-motion>) and [FastICA](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/#correct-for-brain-motion>) examples, we first perform a rigid transformation correction with `register_volumewise` to mitigate brain motion.
 
@@ -481,22 +477,22 @@ xarray.DataArray
 
 - [ ]
 
-  0.1626 0.013 0.0 0.1839 0.0006832 ... 0.04623 0.0 0.3545 0.0 0.06981
+  0.1625 0.013 0.0 0.1839 0.0006829 ... 0.04623 0.0 0.3544 0.0 0.06981
 
   ```
-  array([[0.16255698, 0.01299934, 0.        , ..., 0.17457205, 0.55600464,
+  array([[0.16254492, 0.01299528, 0.        , ..., 0.17457072, 0.5560084 ,
           0.        ],
-         [0.08055934, 0.        , 0.        , ..., 0.05789696, 0.51770186,
+         [0.08055529, 0.        , 0.        , ..., 0.05789686, 0.51770246,
           0.        ],
-         [0.02368935, 0.        , 0.023984  , ..., 0.0156738 , 0.35746408,
+         [0.0236888 , 0.        , 0.02398688, ..., 0.01567485, 0.35746264,
           0.        ],
          ...,
-         [0.09453033, 0.01987509, 0.        , ..., 0.0882846 , 0.26667225,
+         [0.09452122, 0.01986888, 0.        , ..., 0.0882831 , 0.2666772 ,
           0.        ],
-         [0.20231232, 0.01959528, 0.        , ..., 0.10854763, 0.13271652,
+         [0.20229632, 0.01958919, 0.        , ..., 0.10854644, 0.13272034,
           0.        ],
-         [0.18283577, 0.01475037, 0.        , ..., 0.35445145, 0.        ,
-          0.06981277]], shape=(751, 10), dtype=float32)
+         [0.18282148, 0.01474581, 0.        , ..., 0.3544487 , 0.        ,
+          0.06980908]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -554,8 +550,8 @@ print(f"n_iter_: {nmf_t.n_iter_}")
 ```
 
 ```text
-reconstruction_err_: 1911.557
-n_iter_: 663
+reconstruction_err_: 1911.470
+n_iter_: 664
 ```
 
 ## Spatial maps and time courses
@@ -621,22 +617,22 @@ xarray.DataArray
 
 - [ ]
 
-  \-48.81 -107.2 23.77 475.0 274.9 ... 34.6 -75.95 839.4 361.2 -68.61
+  \-48.81 -107.2 23.77 475.0 275.0 ... 34.6 -75.95 839.3 361.2 -68.61
 
   ```
-  array([[ -48.810776 , -107.21934  ,   23.766613 , ..., 1357.0479   ,
-           305.8229   ,  -81.77524  ],
-         [ -46.59765  , -101.35976  ,   89.079865 , ..., 1052.711    ,
-           200.53772  , -314.652    ],
-         [ -48.18569  ,  -88.049095 ,   50.88957  , ...,  991.1305   ,
-            59.319008 , -347.92282  ],
+  array([[ -48.810886, -107.219315,   23.76653 , ..., 1357.0415  ,
+           305.827   ,  -81.77564 ],
+         [ -46.597748, -101.35974 ,   89.079384, ..., 1052.7065  ,
+           200.54016 , -314.65317 ],
+         [ -48.1858  ,  -88.04905 ,   50.88931 , ...,  991.12646 ,
+            59.3195  , -347.92407 ],
          ...,
-         [ -52.89242  , -145.73181  ,    5.8395586, ..., 1228.5333   ,
-           263.19995  , -264.38028  ],
-         [ -48.556282 , -139.85196  ,   34.902374 , ..., 1233.1041   ,
-           494.40372  , -215.82959  ],
-         [ -40.809776 , -106.204285 ,  -33.665638 , ...,  839.35266  ,
-           361.19443  ,  -68.61046  ]], shape=(751, 10), dtype=float32)
+         [ -52.892544, -145.73178 ,    5.839569, ..., 1228.5282  ,
+           263.20367 , -264.38132 ],
+         [ -48.556408, -139.85194 ,   34.902218, ..., 1233.0979  ,
+           494.41037 , -215.83047 ],
+         [ -40.80987 , -106.20432 ,  -33.665436, ...,  839.34906 ,
+           361.19934 ,  -68.610725]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -730,7 +726,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 245.4 s
+**Total running time:** 302.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [Download .py](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.ipynb>)
 

@@ -359,9 +359,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x72409ca17390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7dbda532c690>
     ```
-- [ ] Attributes: (21)
+- [ ] Attributes: (20)
 
   **sform\_code :**
 
@@ -442,10 +442,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for motion
 
@@ -565,7 +561,7 @@ def run_lagged_glm(
 lags = range(9)
 z_scores = run_lagged_glm(data, glm, design_matrix, lags=lags)
 z_score = xr.concat(z_scores, dim="lag").assign_coords(
-    lag=data.fusi.spacing["time"] * np.asarray(lags)
+    lag=data.vd.dt * np.asarray(lags)
 )
 z_score.lag.attrs["units"] = data.time.units
 ```
@@ -594,7 +590,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 23.1 s
+**Total running time:** 27.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [Download .py](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.ipynb>)
 

@@ -68,19 +68,32 @@ xarray.DataArray
 
 'sub-cp230420a\_ses-1MEDISOses5\_task-rest\_acq-3dfusi\_probe-linear\_chunk-0\_pwd'
 
-- time: 1500
 - pose: 4
+- time: 1500
 - k: 1
 - j: 82
 - i: 128
 
 - [ ]
 
-  dask.array\<chunksize=(1500, 1, 1, 82, 128), meta=np.ndarray\>
+  dask.array\<chunksize=(1, 1500, 1, 82, 128), meta=np.ndarray\>
 
-  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1500, 4, 1, 82, 128) </td>                         <td> (1500, 1, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 18 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
+  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (4, 1500, 1, 82, 128) </td>                         <td> (1, 1500, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 17 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
 - [x] Coordinates: (8)
 
+  - pose
+
+    (pose)
+
+    int64
+
+    0 1 2 3
+
+    ☐ ☐
+
+    ```
+    array([0, 1, 2, 3])
+    ```
   - time
 
     (time, pose)
@@ -111,19 +124,6 @@ xarray.DataArray
            [3.5928e+03, 3.5934e+03, 3.5940e+03, 3.5946e+03],
            [3.5952e+03, 3.5958e+03, 3.5964e+03, 3.5970e+03],
            [3.5976e+03, 3.5982e+03, 3.5988e+03, 3.5994e+03]], shape=(1500, 4))
-    ```
-  - pose
-
-    (pose)
-
-    int64
-
-    0 1 2 3
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3])
     ```
   - k
 
@@ -283,9 +283,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x74cd87273ba0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7398e89a01d0>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -383,10 +383,6 @@ xarray.DataArray
 
   Sedated mouse in stereotaxic frame.
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
 > [!NOTE]
 >
 > **What if my NIfTI files don't have a pose index in their filename?**
@@ -399,28 +395,52 @@ xarray.DataArray
 > multipose = cf.multipose.stack_poses(poses)
 > ```
 >
-> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose=[...]` to provide your own labels.
+> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
 
-Looking at each pose's origin confirms they sit at different physical positions along the elevation axis (`z`), stepped by about 1 mm. Their time origins gives us their offset start times.
+## Geometry of a multi-pose array
+
+A multi-pose array carries one voxel-to-world affine per pose: `.vd.voxel_to_world` returns them stacked along `pose`.
 
 ```python
-origins = [multipose.isel(pose=p).fusi.origin for p in range(multipose.sizes["pose"])]
-for dim in ("z", "y", "x", "time"):
+print("voxel-to-world shape:", multipose.vd.voxel_to_world.shape)
+```
+
+```text
+voxel-to-world shape: (4, 4, 4)
+```
+
+Some geometry queries are well-defined without picking a pose. When voxel spacing is identical across poses, `.vd.spacing` works directly on the multi-pose array. `.vd.bounding_box` and `.vd.geometry_center` describe the region enclosing all poses.
+
+```python
+z_min, z_max = multipose.vd.bounding_box["z"]
+print("spacing (pose-transparent):", multipose.vd.spacing)
+print(f"z extent of all poses: {z_min:.2f} to {z_max:.2f} {multipose.vd.world_units}")
+```
+
+```text
+spacing (pose-transparent): {'k': 0.4000000059604645, 'j': 0.10000000149011612, 'i': 0.10999999940395355}
+z extent of all poses: -3.20 to 0.21 mm
+```
+
+Origin and direction, however, are inherently single-grid concepts, so `.vd.origin` and `.vd.direction` require selecting a scalar pose first. So does the time step `.vd.dt`, because each pose has its own timestamps in this recording.
+
+Looking at each pose's origin confirms they sit at different physical positions along the elevation axis (`z`), stepped by about 1 mm. Their time origins give us their offset start times.
+
+```python
+origins = [multipose.isel(pose=p).vd.origin for p in range(multipose.sizes["pose"])]
+for dim in ("z", "y", "x"):
     print(f"{dim} origins:", tuple(round(origin[dim], 2) for origin in origins))
+print("time origins:", tuple(multipose.time.isel(time=0).values.round(2)))
+print("time step (pose 0):", round(multipose.isel(pose=0).vd.dt, 2))
 ```
 
 ```text
 z origins: (0.01, -0.99, -1.99, -3.0)
 y origins: (-0.04, -0.04, -0.04, -0.04)
 x origins: (0.01, 0.01, 0.01, 0.01)
-time origins: (0.0, 0.6, 1.2, 1.8)
+time origins: (np.float64(0.0), np.float64(0.6), np.float64(1.2), np.float64(1.8))
+time step (pose 0): 2.4
 ```
-
-## Pose-transparent vs. pose-specific geometry
-
-Some geometry queries are well-defined without picking a pose. For example, voxel spacing must be identical across poses so `.fusi.spacing` works directly on the multi-pose array.
-
-Origin and direction, however, are inherently single-grid concepts, so they require selecting a scalar pose first.
 
 > [!WARNING]
 >
@@ -428,23 +448,9 @@ Origin and direction, however, are inherently single-grid concepts, so they requ
 >
 > `.sel(z=..., y=..., x=...)` raises `ValueError` on pose-dependent data unless `pose` was already reduced to a scalar, e.g. `.isel(pose=0).sel(z=..., y=..., x=...)`. Resolving a world coordinate to a voxel means picking one pose first; ConfUSIus never resamples poses onto a shared grid implicitly.
 
-```python
-pose0_origin = multipose.isel(pose=0).fusi.origin
-pose3_origin = multipose.isel(pose=3).fusi.origin
-print("spacing (pose-transparent):", multipose.fusi.spacing)
-print("z origins (pose 0, 3):", (pose0_origin["z"], pose3_origin["z"]))
-print("time origins (pose 0, 3):", (pose0_origin["time"], pose3_origin["time"]))
-```
-
-```text
-spacing (pose-transparent): {'time': 2.400000000000091, 'pose': 1.0, 'k': 0.4000000059604645, 'j': 0.10000000149011612, 'i': 0.10999999940395355}
-z origins (pose 0, 3): (0.00559999980032444, -2.9953997135162354)
-time origins (pose 0, 3): (0.0, 1.8)
-```
-
 ## Visualize each pose
 
-We plot the temporal mean of each pose side by side with `plot_volume`'s `slice_mode="pose"`, which labels each panel by its `pose` value.
+We plot the temporal mean of each pose side by side with `plot_volume` and `slice_mode="pose"`, which labels each panel by its `pose` value.
 
 > [!WARNING]
 >
@@ -466,19 +472,19 @@ plotter = cf.plotting.plot_volume(
 
 ## Save back to per-pose NIfTI files
 
-Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers.
+Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel `pose` with Xarray's `assign_coords`, which does not update the geometry.
 
 This demonstration saves only the first ten frames to a temporary directory to keep the example quick and avoid leaving files behind.
 
 ```python
 with TemporaryDirectory() as output_dir:
     output_pattern = Path(output_dir) / chunk_pattern
-    multipose.isel(time=slice(0, 10)).fusi.save(output_pattern)
+    cf.save(multipose.isel(time=slice(0, 10)), output_pattern)
 ```
 
 ## Consolidate poses into a single volume
 
-Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (`k`, the default) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
+Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (detected from the geometry, `k` here) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
 
 ```python
 consolidated = cf.multipose.consolidate_poses(multipose)
@@ -487,7 +493,7 @@ consolidated
 
 xarray.DataArray
 
-'scan\_data'
+'sub-cp230420a\_ses-1MEDISOses5\_task-rest\_acq-3dfusi\_probe-linear\_chunk-0\_pwd'
 
 - time: 1500
 - k: 4
@@ -725,9 +731,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x74cd7d9cd910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7398e4b3ecf0>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -825,10 +831,6 @@ xarray.DataArray
 
   Sedated mouse in stereotaxic frame.
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
 The consolidated volume can now be plotted with `slice_mode="z"` to show the elevation slices in their physical order.
 
 ```python
@@ -844,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 13.3 s
+**Total running time:** 15.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.ipynb>)
 

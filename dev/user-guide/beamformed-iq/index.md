@@ -155,7 +155,7 @@ The meaning of `low_cutoff` and `high_cutoff` depends on the chosen method:
 
 ### Masks for SVD filtering
 
-You can supply a `clutter_mask` to use only selected voxels when identifying tissue-related components, which may improve filtering[^/dev/user-guide/beamformed-iq/#lemeurdiebolt2025].
+You can supply a `clutter_mask` to use only selected voxels when identifying tissue-related components, which may improve filtering[^/dev/user-guide/beamformed-iq/#lemeurdiebolt2025]. The mask must be a boolean VoxelData array on the same voxel grid as the recording.
 
 ```python
 brain_mask = cf.load("brain_mask.zarr")
@@ -172,8 +172,8 @@ Because the energy distribution varies across time windows, choosing `high_cutof
 ```python
 import confusius as cf
 
-iq = cf.load("recording.zarr")["iq"]
-brain_mask = cf.load("brain_mask.zarr")["mask"]
+iq = cf.load("recording.zarr")
+brain_mask = cf.load("brain_mask.zarr")
 
 threshold = cf.iq.compute_svd_cumulative_energy_threshold(
     iq,
@@ -376,13 +376,6 @@ pwd, velocity, bmode = dask.compute(pwd, velocity, bmode)
 This avoids reading the same IQ data separately for each computation where tasks can be shared.
 
 For a complete example, see [Processing beamformed IQ recordings](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/index.md>).
-
-## Next Steps
-
-- **[Visualization](<https://confusius.tools/dev/user-guide/visualization/index.md>):** Explore recordings with napari or create figures with Matplotlib.
-- **[Quality control](<https://confusius.tools/dev/user-guide/quality-control/index.md>):** Assess quality and identify artifacts.
-- **[Registration](<https://confusius.tools/dev/user-guide/registration/index.md>):** Correct motion and align data to anatomical templates.
-- **[Signal processing](<https://confusius.tools/dev/user-guide/signal/index.md>):** Extract regional signals and denoise recordings.
 
 [^/dev/user-guide/beamformed-iq/#montaldo2009]: Montaldo, G., et al. "Coherent Plane-Wave Compounding for Very High Frame Rate Ultrasonography and Transient Elastography." IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control, vol. 56, no. 3, Mar. 2009, pp. 489–506. DOI.org (Crossref), [https://doi.org/10.1109/TUFFC.2009.1067](<https://doi.org/10.1109/TUFFC.2009.1067>).
 

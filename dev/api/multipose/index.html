@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -744,35 +742,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../user-guide/io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../user-guide/voxeldata/" class="md-nav__link">
         
   
@@ -812,6 +781,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1445,8 +1443,6 @@
       
         
       
-        
-      
     
     
     
@@ -1938,35 +1934,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3640,8 +3607,6 @@
       
         
       
-        
-      
     
     
     
@@ -3805,15 +3770,16 @@ operations.</p>
 coordinates, which requires <code>da</code>'s primary voxel-to-world geometry to itself be
 pose-dependent (a <code>(npose, 4, 4)</code> affine stack, one affine per pose).
 This is the case for SCAN data, where lab space (a fixed scanner frame shared by
-every pose) is the canonical world frame — see
+every pose) is the canonical world space — see
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_scan&lt;/span&gt;" href="../io/#confusius.io.load_scan"><code>load_scan</code></a> — and for
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="./#confusius.multipose.stack_poses"><code>stack_poses</code></a> output. If <code>da</code>'s primary
-geometry is instead driven by a <em>secondary</em>, named affine in
-<code>da.attrs["affines"]</code> (e.g. a stack of NIfTI DataArrays with their
-<code>world_to_qform</code> affines stacked, no pose-dependent primary geometry of their
-own), rebase onto it first with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../xarray/#confusius.xarray.FUSIAffineAccessor.apply"><code>.fusi.affine.apply</code></a>, e.g.
-<code>da.fusi.affine.apply("world_to_qform")</code>, before calling this function.</p>
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="./#confusius.multipose.stack_poses"><code>stack_poses</code></a> output. If the per-pose
+affines are identical and the probe positions are instead held by a space transform
+in <code>da.vd.transforms</code> (e.g. a stack of NIfTI DataArrays whose <code>qform</code>
+frames differ across poses), rebase onto that frame first with
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>.vd.set_world_space</code></a>.
+Transforms to the other spaces then differ across poses, so remove them with
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms"><code>.vd.drop_transforms</code></a>,
+e.g. <code>da.vd.set_world_space("qform").vd.drop_transforms("sform")</code>.</p>
 <p>The swept voxel dimension is detected from <code>da</code>'s own geometry: the per-pose
 translation's dominant direction (via SVD) is matched against each voxel
 dimension's world-space direction, and the best-aligned dimension is used. The
@@ -3829,7 +3795,7 @@ workflow, each pose corresponds to one probe position along the elevation axis
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">scan_3d</span> <span class="o">=</span> <span class="n">load_scan</span><span class="p">(</span><span class="s2">&quot;recording.scan&quot;</span><span class="p">)</span>       <span class="c1"># dims: (pose, k, j, i)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">volume</span>  <span class="o">=</span> <span class="n">consolidate_poses</span><span class="p">(</span><span class="n">scan_3d</span><span class="p">)</span>        <span class="c1"># dims: (k, j, i)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">scan_4d</span> <span class="o">=</span> <span class="n">load_scan</span><span class="p">(</span><span class="s2">&quot;recording_4d.scan&quot;</span><span class="p">)</span>    <span class="c1"># dims: (time, pose, k, j, i)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">scan_4d</span> <span class="o">=</span> <span class="n">load_scan</span><span class="p">(</span><span class="s2">&quot;recording_4d.scan&quot;</span><span class="p">)</span>    <span class="c1"># SCAN v2 dims: (pose, time, k, j, i)</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">volume</span>  <span class="o">=</span> <span class="n">consolidate_poses</span><span class="p">(</span><span class="n">scan_4d</span><span class="p">)</span>        <span class="c1"># dims: (time, k, j, i)</span>
 </span></code></pre></div>
 
@@ -3882,11 +3848,11 @@ with <code>rtol</code> as described above. If not provided, defaults to 5 um con
           –
           <div class="doc-md-description">
             <p>VoxelData array with <code>pose</code> merged into the swept voxel dimension, sorted by
-world position. Every voxel keeps its world position: the output
-voxel-to-world affine carries over the input's non-swept columns (including
-any rotation), uses one regular step along the detected sweep axis for the
-swept column, and is anchored at the first sorted voxel. For inputs whose
-<code>time</code> coordinate is itself
+world position. The output voxel-to-world affine carries over the input's
+non-swept columns (including any rotation), uses one regular step along the
+detected sweep axis for the swept column, and is anchored at the first
+sorted voxel, so voxels keep their world position. The non-swept voxel
+dimensions keep their labels. For inputs whose <code>time</code> coordinate is itself
 pose-dependent (<code>(time, pose)</code>-shaped -- see
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="./#confusius.multipose.stack_poses">stack_poses</a>), a consolidated <code>slice_time</code>
 with dims <code>("time", &lt;sweep_dim&gt;)</code> is included: each slice inherits the
@@ -3902,10 +3868,10 @@ timestamp of the pose it came from.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If <code>da</code> has no <code>pose</code> dimension, if <code>da</code>'s primary geometry is not
-pose-dependent, if the rotation block of the affine is not constant across
+            <p>If <code>da</code> has no <code>pose</code> dimension, if its geometry depends on dimensions
+other than <code>pose</code>, if the rotation block of the affine is not constant across
 poses (non-translation sweep), if the swept voxel dimension cannot be
-detected (fewer than two poses, identical pose positions, or a degenerate
+detected (fewer than two poses, identical grid positions, or a degenerate
 voxel axis), if the consolidated positions are not regularly spaced within
 <code>atol</code>/<code>rtol</code> -- which also rejects a sweep that steps along more than one
 voxel axis at once, since no single voxel dimension can span it -- or if
@@ -4116,11 +4082,12 @@ affines kept in input order.</p>
           –
           <div class="doc-md-description">
             <p>VoxelData arrays to stack, one per pose, in pose order. Each
-must have no existing <code>pose</code> dimension (see
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;ensure_voxeldata&lt;/span&gt;" href="../validation/#confusius.validation.ensure_voxeldata">ensure_voxeldata</a>'s <code>allow_pose</code> parameter).
+must have no existing <code>pose</code> dimension (see the <code>allow_pose</code> parameter of
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../validation/#confusius.validation.validate_voxeldata">validate_voxeldata</a>).
 Voxel dimensions, shape, voxel-space (<code>k</code>/<code>j</code>/<code>i</code>) coordinate values, and any
 non-core dimensions must otherwise agree across poses, exactly as required to
-merge non-concatenated variables in any <code>xr.concat</code> call.</p>
+merge non-concatenated variables in any <code>xr.concat</code> call. All poses must
+use the same world units and carry the same space transforms.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -4130,8 +4097,9 @@ merge non-concatenated variables in any <code>xr.concat</code> call.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Pose coordinate labels, one per entry of <code>poses</code>. If not provided, defaults to
-<code>0, 1, ..., len(poses) - 1</code>.</p>
+            <p>Unique labels, one per entry of <code>poses</code>, in any order and of any hashable
+type. If not provided, defaults to <code>0, 1, ..., len(poses) - 1</code>. Saving
+poses as NIfTI chunks requires non-negative integers.</p>
           </div>
         </li>
     </ul>
@@ -4145,18 +4113,17 @@ merge non-concatenated variables in any <code>xr.concat</code> call.</p>
           <div class="doc-md-description">
             <p>Stacked DataArray with a new <code>pose</code> dimension and pose-dependent
 voxel-to-world geometry (an <code>(npose, 4, 4)</code> affine stack, one affine per
-input). If a <code>time</code> dimension is present and every pose shares identical
+input). A space transform that is identical across poses stays a shared
+<code>(4, 4)</code> matrix; otherwise it becomes an <code>(npose, 4, 4)</code> stack. If a <code>time</code>
+dimension is present and every pose shares identical
 <code>time</code> values, <code>time</code> stays an ordinary 1D dimension coordinate. If per-pose
 <code>time</code> values differ (poses acquired sequentially rather than
 simultaneously), <code>time</code> instead becomes a genuine <code>(time, pose)</code>-shaped
 coordinate holding each pose's own real timestamp directly -- there is no
 single answer for "the" time of a <code>(pose, k, j, i)</code> voxel any more than
 there is a single answer for its <code>z</code>/<code>y</code>/<code>x</code> position, so <code>time</code> requires a
-scalar <code>pose</code> selection first, exactly like world coordinates already do.
-A 2D <code>time</code> is not itself an index (xarray dimension coordinates must be
-1D), so <code>.sel(time=...)</code> is unavailable until a pose is selected; after
-that, <code>.set_xindex("time")</code> promotes the resulting 1D <code>time</code> back into a
-real, selectable index.</p>
+scalar <code>pose</code> selection first, exactly like world coordinates already do:
+<code>.sel(pose=...).sel(time=...)</code>.</p>
           </div>
         </li>
     </ul>
@@ -4168,9 +4135,17 @@ real, selectable index.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If <code>poses</code> is empty, if <code>pose</code> does not have one label per entry of <code>poses</code>,
-if any pose already has a <code>pose</code> dimension, or if poses have mismatched
-<code>time</code> lengths.</p>
+            <p>If <code>poses</code> is empty, if <code>pose</code> does not have one unique, finite label per
+entry of <code>poses</code>, if any pose already has a <code>pose</code> dimension, if poses
+have mismatched <code>time</code> lengths, if they use different world units, or if
+they do not carry the same space transforms.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><a class="autorefs autorefs-external" title="&lt;code&gt;xarray.AlignmentError&lt;/code&gt;" href="https://docs.xarray.dev/en/stable/generated/xarray.AlignmentError.html#xarray.AlignmentError">AlignmentError</a></code>
+            –
+          <div class="doc-md-description">
+            <p>If voxel coordinates or non-core dimensions differ across poses.</p>
           </div>
         </li>
     </ul>

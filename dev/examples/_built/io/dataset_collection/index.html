@@ -369,8 +369,6 @@
       
         
       
-        
-      
     
     
     
@@ -744,35 +742,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../user-guide/io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../../user-guide/voxeldata/" class="md-nav__link">
         
   
@@ -812,6 +781,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../user-guide/io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1443,8 +1441,6 @@
       
         
       
-        
-      
     
     
     
@@ -1836,35 +1832,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3811,14 +3778,14 @@ see <a href="../confusius_xarray_101/">ConfUSIus and Xarray 101</a>.</p>
 <p>This is a static anatomical reference, with vessels that can serve as alignment
 landmarks. Display it in the source's metric <code>qform</code> space, as in
 <a href="../../registration/register_volume_same_subject/">two-session registration</a>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">image_qform</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;affines&quot;</span><span class="p">][</span><span class="s2">&quot;world_to_qform&quot;</span><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">image_qform</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">set_world_space</span><span class="p">(</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">plotter</span> <span class="o">=</span> <span class="n">image_qform</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">db</span><span class="p">()</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">volume</span><span class="p">(</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">cbar_label</span><span class="o">=</span><span class="s2">&quot;Power Doppler (dB)&quot;</span><span class="p">,</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">bg_color</span><span class="o">=</span><span class="n">bg_color</span><span class="p">,</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">)</span>
 </span></code></pre></div>
-<p><a class="glightbox" href="../../../../../shared-assets/e4dbc321c265613f652c547b2bc7c55e47ab9ef742fe99a53d1e4a657a579a4d.png#only-light" data-type="image" data-title="Example output from cell 8, image 0" data-gallery="light"><img src="../../../../../shared-assets/e4dbc321c265613f652c547b2bc7c55e47ab9ef742fe99a53d1e4a657a579a4d.png#only-light" alt="Example output from cell 8, image 0"></a><a class="glightbox" href="../../../../../shared-assets/23127afc7d7c321317c7bbbd27b8807b8b7ec0d6518219c39914f11811778f9d.png#only-dark" data-type="image" data-title="Example output from cell 8, image 0" data-gallery="dark"><img src="../../../../../shared-assets/23127afc7d7c321317c7bbbd27b8807b8b7ec0d6518219c39914f11811778f9d.png#only-dark" alt="Example output from cell 8, image 0"></a></p>
+<p><a class="glightbox" href="../dataset_collection_output_light/cell_08_0_light.png#only-light" data-type="image" data-title="Example output from cell 8, image 0" data-gallery="light"><img src="../dataset_collection_output_light/cell_08_0_light.png#only-light" alt="Example output from cell 8, image 0"></a><a class="glightbox" href="../dataset_collection_output_dark/cell_08_0_dark.png#only-dark" data-type="image" data-title="Example output from cell 8, image 0" data-gallery="dark"><img src="../dataset_collection_output_dark/cell_08_0_dark.png#only-dark" alt="Example output from cell 8, image 0"></a></p>
 <h2 id="explore-the-data-further">Explore the data further<a class="headerlink" href="#explore-the-data-further" title="Permanent link">&para;</a></h2>
 <p>The worked analysis examples show how to answer scientific questions with these
 recordings, including the preprocessing, models, and visualizations:</p>
@@ -3838,7 +3805,7 @@ analyses and cross-study meta-analyses, taking each study's acquisition and
 processing differences into account. See the <a href="../../../../citing/">citing page</a>
 for source references and licenses.</p>
 <hr />
-<p><strong>Total running time:</strong> 4.8 s</p>
+<p><strong>Total running time:</strong> 5.5 s</p>
 <p><a class="md-button md-button--primary" href="https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py">Launch in Binder</a> <a class="md-button" href="../dataset_collection.py">Download .py</a> <a class="md-button" href="../dataset_collection.ipynb">Download .ipynb</a></p>
 
 

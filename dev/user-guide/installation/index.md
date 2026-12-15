@@ -1,6 +1,6 @@
 # Installation
 
-ConfUSIus is compatible with Python 3.13 and above. We recommend using [uv](<https://docs.astral.sh/uv/>) for fast and efficient package management, but you can also install ConfUSIus using the Python package manager of your choice.
+ConfUSIus supports Python 3.12 to 3.14. We recommend using [uv](<https://docs.astral.sh/uv/>) for fast and efficient package management, but you can also install ConfUSIus using the Python package manager of your choice.
 
 ## Install with uv (recommended)
 
@@ -24,7 +24,7 @@ To verify that ConfUSIus has been installed correctly, you may run the following
 ```pycon
 >>> import confusius as cf
 >>> print(cf.__version__)
-'0.11.0.dev0'
+0.11.0.dev0
 ```
 
 If the installation was successful, this code will print the installed version of ConfUSIus without any errors. If you encounter an error, please open an issue on the [GitHub repository](<https://github.com/confusius-tools/confusius/issues/>).

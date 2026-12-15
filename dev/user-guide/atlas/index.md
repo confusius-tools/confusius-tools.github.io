@@ -44,7 +44,9 @@ Attributes:
     world_to_base:  [[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0...
 ```
 
-Coordinates are in millimeters, so an atlas plots and registers against fUSI recordings directly.
+Coordinates are in millimeters, so an atlas plots and registers against fUSI recordings directly; convert a recording in other units with `.vd.convert_world_units("mm")` first.
+
+`attrs["world_to_base"]` maps the atlas's current world space back to the original BrainGlobe space, which region meshes need. It starts as an identity affine and becomes the composed transform, possibly a displacement field, after resampling.
 
 > [!TIP]
 >
@@ -206,7 +208,7 @@ An atlas is only useful once it shares a grid with your data. After registering 
 resampled = atlas.atlas.resample_like(recording, transform)
 ```
 
-Resampling can be costly, so it is worth doing once and caching the result. `save_atlas` / `load_atlas` write the whole atlas (arrays, structure hierarchy, and region meshes) to a Zarr store and read it back ready to use. The [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>) example walks through the full register → resample → save → reload workflow.
+Resampling can be costly, so it is worth doing once and caching the result. `save_atlas` / `load_atlas` write the whole atlas (arrays, structure hierarchy, and region meshes) to a Zarr store and read it back ready to use. The store is an ordinary VoxelData Dataset store, so `voxeldata.load_dataset` also reads its arrays with their geometry. The [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>) example walks through the full register → resample → save → reload workflow.
 
 ## API Reference
 

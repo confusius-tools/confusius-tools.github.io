@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -747,35 +745,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../voxeldata/" class="md-nav__link">
         
   
@@ -815,6 +784,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1172,17 +1170,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Next Steps
-      </span>
-    </span>
-  </a>
   
 </li>
       
@@ -1756,8 +1743,6 @@
       
         
       
-        
-      
     
     
     
@@ -2149,35 +2134,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3965,17 +3921,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Next Steps
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4319,7 +4264,8 @@ applications such as tissue-motion tracking.</p>
 </table>
 <h3 id="masks-for-svd-filtering">Masks for SVD filtering<a class="headerlink" href="#masks-for-svd-filtering" title="Permanent link">&para;</a></h3>
 <p>You can supply a <code>clutter_mask</code> to use only selected voxels when identifying
-tissue-related components, which may improve filtering<sup id="fnref:lemeurdiebolt2025"><a class="footnote-ref" href="#fn:lemeurdiebolt2025">4</a></sup>.</p>
+tissue-related components, which may improve filtering<sup id="fnref:lemeurdiebolt2025"><a class="footnote-ref" href="#fn:lemeurdiebolt2025">4</a></sup>. The mask
+must be a boolean VoxelData array on the same voxel grid as the recording.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">brain_mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">iq</span><span class="o">.</span><span class="n">process_to_power_doppler</span><span class="p">(</span>
@@ -4335,8 +4281,8 @@ chosen singular-value index (accumulated from low-energy to high-energy componen
 Using this minimum helps prevent excessive filtering in any window<sup id="fnref2:lemeurdiebolt2025"><a class="footnote-ref" href="#fn:lemeurdiebolt2025">4</a></sup>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;recording.zarr&quot;</span><span class="p">)[</span><span class="s2">&quot;iq&quot;</span><span class="p">]</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">brain_mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)[</span><span class="s2">&quot;mask&quot;</span><span class="p">]</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;recording.zarr&quot;</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">brain_mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">threshold</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">iq</span><span class="o">.</span><span class="n">compute_svd_cumulative_energy_threshold</span><span class="p">(</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">iq</span><span class="p">,</span>
@@ -4550,15 +4496,6 @@ that time window after loading, pass its width explicitly.</p>
 shared.</p>
 <p>For a complete example, see <a href="../../examples/_built/iq/process_beamformed_iq/">Processing beamformed IQ
 recordings</a>.</p>
-<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong><a href="../visualization/">Visualization</a>:</strong> Explore recordings with napari or create
-  figures with Matplotlib.</li>
-<li><strong><a href="../quality-control/">Quality control</a>:</strong> Assess quality and identify artifacts.</li>
-<li><strong><a href="../registration/">Registration</a>:</strong> Correct motion and align data to anatomical
-  templates.</li>
-<li><strong><a href="../signal/">Signal processing</a>:</strong> Extract regional signals and denoise recordings.</li>
-</ul>
 <div class="footnote">
 <hr />
 <ol>

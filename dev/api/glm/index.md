@@ -302,22 +302,12 @@ Parameters:
 
   (`float or dict[str, float]`, default: `None` ) –
 
-  Full width at half maximum of the Gaussian smoothing kernel, in the world units of the spatial coordinates, applied to each run before model fitting. A scalar smooths all non-`time` dimensions (caution if the data has a `pose` dimension); a dict maps dimension names to per-dimension FWHM. Smoothing is delegated to `smooth_volume`, which requires each smoothed dimension to have uniform coordinate spacing.
-
-  > **Warning**
-  >
-  > If the data has any other dimension besides `time`, a scalar `smoothing_fwhm` will smooth these dimensions as well.
-
-  > **Attention**
-  >
-  > The dict may also include the `"time"` key to smooth along the time axis as well (this is intended behavior).
-
-  If not provided, no smoothing is applied.
+  Full width at half maximum of the Gaussian smoothing kernel, in the data's world units, applied to each run before model fitting. A scalar smooths the voxel dimensions `k`, `j`, and `i`; a dict maps voxel dimension names to per-dimension FWHM. Other dimensions, such as `time` or `pose`, are never smoothed. Smoothing is delegated to `smooth_volume`, which requires each smoothed dimension to have regularly spaced voxels. If not provided, no smoothing is applied.
 - #### **`mask`**
 
   (`DataArray`, default: `None` ) –
 
-  Boolean spatial mask selecting voxels to include in model fitting. Must match the spatial dimensions and coordinates of each run.
+  Boolean VoxelData mask selecting voxels to include in model fitting. Must be on the same voxel grid as each run.
 - #### **`show_progress`**
 
   (`bool`, default: `False` ) –
@@ -336,11 +326,13 @@ Attributes:
 Examples:
 
 ```pycon
->>> import numpy as np, pandas as pd, xarray as xr
->>> data = xr.DataArray(
+>>> import numpy as np, pandas as pd
+>>> from confusius.xarray import create_voxeldata
+>>> data = create_voxeldata(
 ...     np.random.randn(200, 2, 3, 4),
-...     dims=["time", "z", "y", "x"],
-...     coords={"time": np.arange(200) * 0.5},
+...     dims=("time", "k", "j", "i"),
+...     dt=0.5,
+...     spacing=(0.4, 0.1, 0.1),
 ... )
 >>> events = pd.DataFrame(
 ...     {"trial_type": ["A", "B"] * 5,
@@ -478,7 +470,7 @@ Raises:
 
 - `ValueError` –
 
-  If neither `events` nor `design_matrices` is provided, if list lengths are inconsistent across arguments, or if runs have different spatial shapes or mismatched spatial coordinates.
+  If neither `events` nor `design_matrices` is provided, if list lengths are inconsistent across arguments, or if runs are not on the same voxel grid.
 
 #### get\_metadata\_routing
 
@@ -772,9 +764,14 @@ Attributes:
 Examples:
 
 ```pycon
->>> import numpy as np, xarray as xr
+>>> import numpy as np
+>>> from confusius.xarray import create_voxeldata
 >>> maps = [
-...     xr.DataArray(np.random.randn(2, 3, 4), dims=["z", "y", "x"])
+...     create_voxeldata(
+...         np.random.randn(2, 3, 4),
+...         dims=("k", "j", "i"),
+...         spacing=(0.4, 0.1, 0.1),
+...     )
 ...     for _ in range(10)
 ... ]
 >>> model = SecondLevelModel()
@@ -906,7 +903,7 @@ Raises:
 
 - `ValueError` –
 
-  If `second_level_input` is empty, if `FirstLevelModel` objects are passed without `first_level_contrast`, if a map is not valid VoxelData, if maps have inconsistent spatial shapes or mismatched spatial coordinates, or if `design_matrix` row count does not match the number of inputs.
+  If `second_level_input` is empty, if `FirstLevelModel` objects are passed without `first_level_contrast`, if a map is not valid VoxelData, if maps are not on the same voxel grid, or if `design_matrix` row count does not match the number of inputs.
 - `TypeError` –
 
   If `second_level_input` is not a list of `FirstLevelModel` or `xarray.DataArray`.

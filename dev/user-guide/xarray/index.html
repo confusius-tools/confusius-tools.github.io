@@ -18,7 +18,7 @@
         <link rel="prev" href="../voxeldata/">
       
       
-        <link rel="next" href="../multipose/">
+        <link rel="next" href="../io/">
       
       
         
@@ -331,8 +331,6 @@
       
         
           
-        
-      
         
       
         
@@ -747,35 +745,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../voxeldata/" class="md-nav__link">
         
   
@@ -879,10 +848,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dataarrays-and-datasets" class="md-nav__link">
+  <a href="#dataarrays-datasets-and-datatrees" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        DataArrays and Datasets
+        DataArrays, Datasets, and DataTrees
       </span>
     </span>
   </a>
@@ -901,165 +870,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#creating-voxeldata-arrays-from-raw-arrays" class="md-nav__link">
+  <a href="#accessors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Creating VoxelData arrays from Raw Arrays
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Creating VoxelData arrays from Raw Arrays">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#multi-pose-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Multi-Pose Data
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#beamformed-iq-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Beamformed IQ Data
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-fusi-accessor" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The <code>.fusi</code> Accessor
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The .fusi Accessor">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#global-helpers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Global Helpers
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#iq-processing" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        IQ Processing
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scaling" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Scaling
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#registration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Registration
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#affine-transforms" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Affine Transforms
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#signal-extraction" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Signal Extraction
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#functional-connectivity" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Functional Connectivity
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#visualization" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Visualization
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#saving" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Saving
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#complete-workflow-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Complete Workflow Example
+        Accessors
       </span>
     </span>
   </a>
@@ -1081,6 +895,35 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1705,8 +1548,6 @@
       
         
       
-        
-      
     
     
     
@@ -2098,35 +1939,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3676,10 +3488,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dataarrays-and-datasets" class="md-nav__link">
+  <a href="#dataarrays-datasets-and-datatrees" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        DataArrays and Datasets
+        DataArrays, Datasets, and DataTrees
       </span>
     </span>
   </a>
@@ -3698,165 +3510,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#creating-voxeldata-arrays-from-raw-arrays" class="md-nav__link">
+  <a href="#accessors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Creating VoxelData arrays from Raw Arrays
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Creating VoxelData arrays from Raw Arrays">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#multi-pose-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Multi-Pose Data
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#beamformed-iq-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Beamformed IQ Data
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-fusi-accessor" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The <code>.fusi</code> Accessor
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The .fusi Accessor">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#global-helpers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Global Helpers
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#iq-processing" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        IQ Processing
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scaling" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Scaling
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#registration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Registration
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#affine-transforms" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Affine Transforms
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#signal-extraction" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Signal Extraction
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#functional-connectivity" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Functional Connectivity
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#visualization" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Visualization
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#saving" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Saving
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#complete-workflow-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Complete Workflow Example
+        Accessors
       </span>
     </span>
   </a>
@@ -3997,704 +3654,218 @@
 
 
 <h1 id="working-with-xarray">Working with Xarray<a class="headerlink" href="#working-with-xarray" title="Permanent link">&para;</a></h1>
+<p>VoxelData arrays, described in <a href="../voxeldata/">The VoxelData Model</a>, are
+<a href="https://xarray.dev/">Xarray</a> objects. If you haven't used Xarray before, this page is a
+quick guide to the parts you need for ConfUSIus: its data structures, basic operations,
+and the accessors through which ConfUSIus and VoxelData add their functions. The <a href="https://docs.xarray.dev/en/stable/getting-started-guide/quick-overview.html">Xarray
+quick overview</a>
+covers the rest.</p>
 <h2 id="why-xarray">Why Xarray?<a class="headerlink" href="#why-xarray" title="Permanent link">&para;</a></h2>
-<p>A typical fUSI recording is a 4D array indexed by time and native voxel dimensions (<code>i</code>,
-<code>j</code>, <code>k</code>). Some experimental paradigms acquire data at multiple probe poses, adding a
-<code>pose</code> dimension and making the recording 5D. World coordinates corresponding to the
-voxel dimensions are (<code>x</code>, <code>y</code>, <code>z</code>). Storing this as a plain NumPy array means losing
-all of that structure: axes become anonymous integers, world coordinates must be tracked
-separately, and keeping them in sync with the data after slicing or averaging is
-error-prone. A custom wrapper class would address the labeling and coordinate tracking,
-but at the cost of needing a complex reimplementation of many array operations and
-losing access to the broader scientific Python ecosystem.</p>
-<p><a href="https://xarray.dev/">Xarray</a> solves this by wrapping arrays with named dimensions and
-world coordinates, while <a href="https://xarray.dev/#ecosystem">maintaining compatibility</a>
-with the Python scientific ecosystem. With Xarray, operations become self-documenting:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># NumPy: what does axis 0 mean here?</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mean_volume</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Xarray: unambiguous.</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">mean_volume</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>
+<p>A fUSI recording is typically a 4D array indexed by time and the voxel dimensions <code>k</code>,
+<code>j</code>, and <code>i</code>, or 5D with a <code>pose</code> dimension when the probe moves between positions. As
+a plain NumPy array, its axes are anonymous integers, and the world coordinates <code>z</code>,
+<code>y</code>, and <code>x</code> must be tracked separately and kept in sync after every crop or average.</p>
+<p>Xarray names the dimensions and attaches the coordinates to the array, while staying
+<a href="https://xarray.dev/#ecosystem">compatible</a> with the scientific Python ecosystem. You
+reduce and select by name, and the coordinates stay with the data:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">mean_volume</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>  <span class="c1"># Rather than pwd.mean(axis=0).</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">band</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># Depths between 3 and 5 mm.</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">band</span><span class="o">.</span><span class="n">y</span>  <span class="c1"># Coordinates of the selected depths only.</span>
 </span></code></pre></div>
-<p>Coordinates also carry metadata through transformations, so voxel sizes, timestamps, and
-acquisition parameters travel with the data rather than being stored separately.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Select a depth range by world coordinate.</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">))</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Coordinates are updated automatically, no manual bookkeeping needed.</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">shallow</span><span class="o">.</span><span class="n">y</span>
+<p>ConfUSIus has no array class of its own: its data stays in plain Xarray objects, which
+other libraries accept as they are.</p>
+<h2 id="dataarrays-datasets-and-datatrees">DataArrays, Datasets, and DataTrees<a class="headerlink" href="#dataarrays-datasets-and-datatrees" title="Permanent link">&para;</a></h2>
+<p>Xarray has three data structures. ConfUSIus uses each following the
+<a href="../voxeldata/">VoxelData</a> model.</p>
+<p>A <strong><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray">DataArray</a></strong> is a single array with dimensions, coordinates, and
+attributes. Loading a recording with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>cf.load</code></a>, for example a power
+Doppler file from the <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;fetch_nunez_elizalde_2022&lt;/span&gt;" href="../../api/datasets/#confusius.datasets.fetch_nunez_elizalde_2022">Nunez-Elizalde 2022
+dataset</a>, gives a <strong>VoxelData array</strong>:</p>
+<div class="language-pycon highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-CR022_ses-20201011_task-spontaneous_acq-slice03_pwd.nii.gz&quot;</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">&lt;xarray.DataArray &#39;sub-CR022_ses-20201011_task-spontaneous_acq-slice03_pwd&#39;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">    (time: 751, k: 1, j: 114, i: 80)&gt; Size: 27MB</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">dask.array&lt;transpose, shape=(751, 1, 114, 80), dtype=float32, chunksize=(751, 1, 114, 80), chunktype=numpy.ndarray&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">Coordinates:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">  * time     (time) float64 6kB 10.61 10.91 11.21 11.51 ... 235.1 235.4 235.7</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go">  * k        (k) int64 8B 0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">  * j        (j) int64 912B 0 1 2 3 4 5 6 7 ... 106 107 108 109 110 111 112 113</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="go">  * i        (i) int64 640B 0 1 2 3 4 5 6 7 8 9 ... 71 72 73 74 75 76 77 78 79</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go">  * z        (k, j, i) float64 73kB 1.0 1.0 1.0 1.0 1.0 ... 1.0 1.0 1.0 1.0 1.0</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">  * y        (k, j, i) float64 73kB 2.73 2.73 2.73 2.73 ... 8.19 8.19 8.19 8.19</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="go">  * x        (k, j, i) float64 73kB -3.95 -3.85 -3.75 -3.65 ... 3.75 3.85 3.95</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="go">Indexes:</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="go">  │ y</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="go">  └ x</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="go">Attributes: (12/24)</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="go">    qform_code:                          1</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="go">    manufacturer:                        Verasonics</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="go">    manufacturers_model_name:            Vantage 128</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="go">    ...                                  ...</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="go">    compound_sampling_frequency:         500.0</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="go">    plane_wave_angles:                   [-10.0, -7.9, -5.8, -3.6999999999999...</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="go">    ProbeVoltage:                        25.0</span>
 </span></code></pre></div>
-<p>ConfUSIus leverages Xarray to provide a robust data model for fUSI recordings while
-staying interoperable with other scientific Python libraries. Thus, ConfUSIus can add
-fUSI-specific conventions and functionality without trapping the data in a
-ConfUSIus-specific object.</p>
-<h2 id="dataarrays-and-datasets">DataArrays and Datasets<a class="headerlink" href="#dataarrays-and-datasets" title="Permanent link">&para;</a></h2>
-<p>Xarray has two core data structures: <strong>DataArrays</strong> and <strong>Datasets</strong>.</p>
-<p>A <strong><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray">DataArray</a></strong> is a single array with its own dimensions,
-coordinates, and attributes. You get a DataArray whenever you load a single fUSI
-recording, for example a power Doppler NIfTI file from the <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;fetch_nunez_elizalde_2022&lt;/span&gt;" href="../../api/datasets/#confusius.datasets.fetch_nunez_elizalde_2022">Nunez-Elizalde 2022
-dataset</a> via
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a>. Such a DataArray follows <strong>VoxelData</strong>,
-ConfUSIus's canonical model for any spatially referenced voxel array—see <a href="../voxeldata/#the-voxeldata-model">The
-VoxelData Model</a> for the full
-definition:</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-CR022_ses-20201011_task-spontaneous_acq-slice03_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">&lt;xarray.DataArray &#39;sub-CR022_ses-20201011_task-spontaneous_acq-slice03_pwd&#39;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="go">    (time: 751, k: 1, j: 114, i: 80)&gt; Size: 27MB</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">dask.array&lt;transpose, shape=(751, 1, 114, 80), dtype=float32, chunksize=(751, 1, 114, 80)&gt;</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">Coordinates:</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="go">  * time     (time) float64 6kB 10.61 10.91 11.21 ... 235.1 235.4 235.7</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">  * k        (k) float64 8B 0.0</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="go">  * j        (j) float64 912B 0.0 1.0 2.0 ... 112.0 113.0</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="go">  * i        (i) float64 640B 0.0 1.0 2.0 ... 78.0 79.0</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="go">  * z        (k, j, i) float64 73kB 1.0 1.0 1.0 ... 1.0 1.0</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="go">  * y        (k, j, i) float64 73kB 2.73 2.73 2.73 ... 8.19 8.19</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="go">  * x        (k, j, i) float64 73kB -3.95 -3.85 -3.75 ... 3.85 3.95</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="go">Indexes:</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="go">  │ y</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="go">  └ x</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="go">Attributes: (12/24)</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="go">    qform_code:                1</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="go">    manufacturer:              Verasonics</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="go">    manufacturers_model_name:  Vantage 128</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="go">    software_version:          Alan Urban Technology &amp; Consulting (AUTC)</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="go">    probe_manufacturer:        Vermon</span>
-</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="go">    probe_type:                linear</span>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="go">    ...                        ...</span>
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="go">    task_description:          Spontaneous activity without explicit visual stimulation.</span>
-</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="go">    depth:                     [0.0, 5.46016]</span>
-</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="go">    transmit_frequency:        15625000.0</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="go">    compound_sampling_frequency: 500.0</span>
-</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="go">    plane_wave_angles:         [-10.0, -7.9, -5.8, -3.7, -1.6, 0.5, 2.6, 4.7, 6.8, 8.9]</span>
-</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="go">    transmit_voltage:          25.0</span>
-</span></code></pre></div>
-<p>Reading the output from top to bottom, a DataArray has four components:</p>
+<p>From top to bottom:</p>
 <ul>
-<li>
-<p><strong>Dimensions</strong> <code>(time, k, j, i)</code>: native voxel axes in the order they appear in the
-  underlying array. <code>time</code> is the temporal axis; <code>i</code>, <code>j</code>, and <code>k</code> index the voxel grid.</p>
-<div class="admonition question">
-<p class="admonition-title">Why <code>(time, k, j, i)</code> instead of <code>(i, j, k, time)</code>?</p>
-<p>Neuroimaging formats such as NIfTI conventionally order axes <code>(x, y, z, time,
-...)</code>, with the first axis varying fastest in storage. NumPy uses the opposite
-convention: its default memory layout has the last axis varying fastest.
-ConfUSIus therefore uses <code>(..., time, k, j, i)</code>, which maps NIfTI data naturally
-onto the memory layout used throughout the Python scientific ecosystem, often
-without copying or rearranging the data. In practice, this ordering is usually
-transparent because Xarray operations refer to dimensions by name rather than by
-position. See <a href="../voxeldata/#dimension-ordering-time-pose-k-j-i">The VoxelData
-Model</a> for the full
-explanation.</p>
-</div>
-</li>
-<li>
-<p><strong>Data</strong>: the underlying array. ConfUSIus loaders return
-  <a href="https://www.dask.org/">Dask</a>-backed data, meaning values are not loaded into memory
-  until you explicitly request them (e.g., by calling <code>.compute()</code> or accessing
-  <code>.values</code>).</p>
-</li>
-<li><strong>Coordinates</strong>: timestamps and world positions, typically in seconds and millimeters.
-  The world coordinates <code>x</code>, <code>y</code>, and <code>z</code> are derived from the voxel-to-world geometry
-  (via the <code>VoxelToWorldIndex</code> shown under <code>Indexes</code>) and enable slicing to work in
-  physical units rather than array indices.</li>
-<li><strong>Attributes</strong>: acquisition metadata as a flat key-value dictionary. Attributes are
-  preserved through most ConfUSIus operations, and some are required for certain
-  functions (for example, <code>transmit_frequency</code> is needed for velocity calculations).</li>
+<li><strong>Dimensions</strong> <code>(time, k, j, i)</code>, with the voxel dimensions last; see
+  <a href="../voxeldata/#dimensions">Dimensions</a>.</li>
+<li><strong>Data</strong>: a <a href="https://www.dask.org/">Dask</a> array, as ConfUSIus loaders read values
+  only when you ask for them. <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.data.html#xarray.DataArray.data"><code>.data</code></a> returns this underlying
+  array, and <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.values.html#xarray.DataArray.values"><code>.values</code></a> a NumPy array, reading the values
+  from disk if needed. <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute"><code>.compute()</code></a> loads them but keeps a
+  DataArray.</li>
+<li><strong>Coordinates</strong>: timestamps in seconds, integer voxel labels <code>k</code>, <code>j</code>, and <code>i</code>, and
+  world coordinates <code>z</code>, <code>y</code>, and <code>x</code> in millimeters. The
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/voxel-to-world-index/#voxeldata.index.VoxelToWorldIndex"><code>VoxelToWorldIndex</code></a> under <code>Indexes</code> computes the
+  world coordinates from the voxel labels.</li>
+<li><strong>Attributes</strong>: acquisition metadata. Most ConfUSIus functions keep them, and some
+  need them, such as <code>transmit_frequency</code> for velocity estimation.</li>
 </ul>
-<p>A <strong><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset">Dataset</a></strong> is a dictionary-like container of multiple DataArrrays
-that share some dimensions and coordinates. It shows up when a source naturally groups
-several co-registered variables together, rather than one array per file. An atlas is a
-good example: loading one with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;fetch_brainglobe_atlas&lt;/span&gt;" href="../../api/datasets/#confusius.datasets.fetch_brainglobe_atlas"><code>fetch_brainglobe_atlas</code></a> gives you a
-Dataset with <code>template</code>, <code>annotation</code>, and <code>hemispheres</code> variables sharing the same
-voxel grid and world coordinates:</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">atlas</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">fetch_brainglobe_atlas</span><span class="p">(</span><span class="s2">&quot;allen_mouse_100um&quot;</span><span class="p">)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">atlas</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">&lt;xarray.Dataset&gt; Size: 40MB</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">Dimensions:      (k: 132, j: 80, i: 114)</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">Coordinates:</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">  * k            (k) float64 1kB 0.0 1.0 2.0 ... 130.0 131.0</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">  * j            (j) float64 640B 0.0 1.0 2.0 ... 78.0 79.0</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="go">  * i            (i) float64 912B 0.0 1.0 2.0 ... 112.0 113.0</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="go">  * z            (k, j, i) float64 10MB 0.0 0.0 0.0 ... 13.1 13.1</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="go">  * y            (k, j, i) float64 10MB 0.0 0.0 0.0 ... 7.9 7.9</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="go">  * x            (k, j, i) float64 10MB 0.0 0.1 0.2 ... 11.2 11.3</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="go">Data variables:</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="go">    template     (k, j, i) float32 5MB 0.0 0.0 0.0 ... 1.0 1.0</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="go">    annotation   (k, j, i) int32 5MB 0 0 0 0 0 ... 0 0 0 0 0</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="go">    hemispheres  (k, j, i) int8 1MB 2 2 2 2 2 ... 1 1 1 1 1</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="go">Indexes:</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="go">  │ y</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="go">  └ x</span>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="go">Attributes:</span>
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="go">    name:        allen_mouse</span>
-</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="go">    citation:    Wang et al 2020, https://doi.org/10.1016/j.cell.2020.04.007</span>
-</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="go">    species:     Mus musculus</span>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="go">    orientation: asr</span>
-</span></code></pre></div>
-<p>ConfUSIus mostly operates on DataArray objects. Datasets are a convenient way to group
-several DataArrays together when they naturally belong together, as with the atlas
-above—pull out a single variable (e.g. <code>atlas["template"]</code>) to get a DataArray back.</p>
+<p>A <strong><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset">Dataset</a></strong> groups DataArrays that share dimensions and coordinates.
+An atlas from
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;fetch_brainglobe_atlas&lt;/span&gt;" href="../../api/datasets/#confusius.datasets.fetch_brainglobe_atlas"><code>fetch_brainglobe_atlas</code></a> is a <strong>VoxelData
+dataset</strong>: its <code>template</code>, <code>annotation</code>, and <code>hemispheres</code> variables share one voxel
+grid. Select a variable, as in <code>atlas["template"]</code>, to get a VoxelData array.</p>
+<p>A <strong><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataTree.html#xarray.DataTree">DataTree</a></strong> nests Datasets in groups, which may use different
+grids. A <strong>VoxelData tree</strong> keeps results on several grids together, such as registered
+images and the transforms that produced them.</p>
+<p>The VoxelData user guide explains <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxeldata-datasets-and-trees">datasets and
+trees</a>
+in more detail. Most ConfUSIus functions take DataArrays.</p>
 <h2 id="basic-operations">Basic Operations<a class="headerlink" href="#basic-operations" title="Permanent link">&para;</a></h2>
-<div class="admonition question">
-<p class="admonition-title">New to Xarray?</p>
-<p>If you are not yet familiar with Xarray, the <a href="https://docs.xarray.dev/en/stable/getting-started-guide/quick-overview.html">Xarray quick
-overview</a>
-is the best place to start. Understanding indexing, selection, and broadcasting will
-make working with ConfUSIus much easier.</p>
-</div>
-<p>A DataArray behaves like a NumPy array in most respects. Arithmetic and broadcasting
-work as usual, and thanks to NumPy's <a href="https://numpy.org/doc/stable/reference/arrays.classes.html">array
-protocol</a>, NumPy functions
-can be called directly on a DataArray and return a DataArray back:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">pwd_sqrt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">pwd</span><span class="p">)</span>  <span class="c1"># np.sqrt dispatches to Xarray, returns a DataArray.</span>
+<p>A DataArray mostly behaves like a NumPy array, and NumPy functions such as
+<code>np.sqrt(pwd)</code> return a DataArray. The difference is that Xarray works with dimension
+names instead of axis positions:</p>
+<ul>
+<li>Broadcasting matches dimensions by name, whatever their order. Adding a <code>(time,)</code>
+  array to <code>pwd</code> adds one value per time point.</li>
+<li>Arithmetic between two arrays first aligns their coordinates. Two VoxelData arrays
+  must cover the same voxels of the same grid: otherwise Xarray raises, and you need to
+  crop or resample one of them first.</li>
+<li><code>@</code> sums over every dimension the two arrays share, not over the last and first
+  axes.</li>
+<li>Reductions and indexing take dimension names.</li>
+</ul>
+<p><a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a> indexes by integer position, and
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel"><code>.sel</code></a> by coordinate value:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mean_volume</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">first_50_volumes</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">band</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># Depths 3-5 mm.</span>
 </span></code></pre></div>
-<p>The main difference is that reductions and indexing use dimension names instead of
-axis positions:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">mean_volume</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>  <span class="c1"># reduction by name, not axis=0.</span>
+<p>Selecting by world coordinate has a few rules of its own; see <a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate">Selecting by World
+Coordinate</a>.
+With a <code>pose</code> dimension, world coordinates and possibly <code>time</code> depend on the pose:
+select a pose first, as in <code>multipose.sel(pose=0).sel(y=slice(3, 5))</code>. See
+<a href="../voxeldata/#unconsolidated-multi-pose-data">Unconsolidated Multi-Pose Data</a>.</p>
+<p>Scalar indexing such as <code>pwd.isel(k=0)</code> drops the <code>k</code> dimension but keeps its label as
+a scalar coordinate.
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> restores it,
+and ConfUSIus functions do so automatically. To keep the dimension, index with a list:
+<code>pwd.isel(k=[0])</code>.</p>
+<h2 id="accessors">Accessors<a class="headerlink" href="#accessors" title="Permanent link">&para;</a></h2>
+<p>An <strong>accessor</strong> is Xarray's way of adding a namespace to every DataArray or Dataset,
+such as <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor"><code>.fusi</code></a>, so that related functions are
+reachable from the data itself. See <a href="https://docs.xarray.dev/en/stable/internals/extending-xarray.html">Extending
+Xarray</a>. Importing
+ConfUSIus registers three:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>  <span class="c1"># Makes .vd, .fusi, and .atlas available.</span>
 </span></code></pre></div>
-<p>Indexing comes in two flavors: <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel"><code>.isel</code></a> indexes by integer
-position, like plain NumPy indexing, while <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel"><code>.sel</code></a> indexes by
-coordinate value:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">first_50_volumes</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>  <span class="c1"># first 50 volumes, by position.</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">))</span>              <span class="c1"># depth 0-2.5 mm, by coordinate.</span>
-</span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Multi-pose caveat</p>
-<p>For recordings with a <code>pose</code> dimension, world coordinates become pose-dependent.
-Select a single pose before slicing in world space:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">pose0</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">pose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">))</span>  <span class="c1"># OK</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">pose0</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">))</span>
-</span></code></pre></div>
-<p>Likewise, pose-dependent <code>time</code> coordinates must be reduced to a single pose before
-label-based time selection. <code>.sel(time=slice(...))</code> is not supported for
-pose-dependent time, use <code>.isel(time=slice(...))</code> instead or select a single pose
-first.</p>
-</div>
-<p>Scalar indexing (e.g. <code>.isel(k=0)</code>) drops the indexed dimension but keeps its
-coordinate as a scalar:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">slice_movie</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">slice_movie</span><span class="o">.</span><span class="n">dims</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># (&#39;time&#39;, &#39;j&#39;, &#39;i&#39;)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">slice_movie</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="c1"># scalar world coordinate: z = 0.0 mm, with the original coordinate metadata</span>
-</span></code></pre></div>
-<p>Most geometry-sensitive ConfUSIus functions automatically restore such scalar-indexed
-spatial coordinates as singleton dimensions before validating the data. For example,
-<code>slice_movie</code> is treated as <code>(time, k, j, i)</code> with <code>k=1</code> when passed to registration or
-resampling APIs. Dimension-generic operations such as smoothing preserve the indexed
-shape.</p>
-<h2 id="creating-voxeldata-arrays-from-raw-arrays">Creating VoxelData arrays from Raw Arrays<a class="headerlink" href="#creating-voxeldata-arrays-from-raw-arrays" title="Permanent link">&para;</a></h2>
-<p>Use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> when you already
-have a NumPy, Dask, or array-like object and want to create a VoxelData
-array. This is useful when you have raw data from a custom acquisition system or a
-non-standard file format. The function will attach VoxelData dimensions, coordinates,
-and metadata. Dimensions can be supplied in any order; the result is canonicalized to
-native <code>(..., time, pose, k, j, i)</code> order:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">raw_power</span><span class="p">,</span>  <span class="c1"># shape: (i, j, k, time)</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">),</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>  <span class="c1"># seconds</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Power Doppler from my system&quot;</span><span class="p">},</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>Single-slice recordings can be provided by omitting the relevant voxel dimension in the
-<code>dims</code> argument. ConfUSIus will automatically add the missing singleton dimension and
-its corresponding world coordinate. Note that you must still provide the world spacing
-for the missing dimension in <code>spacing</code>, since a fUSI slice still has a physical
-thickness in the missing dimension.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">single_slice</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">raw_power</span><span class="p">,</span>  <span class="c1"># shape: (i, j, time)</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">),</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">dt</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>Acquisition metadata that describes the whole recording belongs in the DataArray
-<code>attrs</code>. Coordinate metadata such as <code>units</code> is added automatically.</p>
-<h3 id="multi-pose-data">Multi-Pose Data<a class="headerlink" href="#multi-pose-data" title="Permanent link">&para;</a></h3>
-<p>For multi-pose data, <code>create_voxeldata</code> also accepts a <code>pose</code> dimension, a 2D <code>(time,
-pose)</code> time coordinate, a tuple <code>t0</code> time origin, and a stacked <code>(npose, 4, 4)</code>
-<code>voxel_to_world</code> affine:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">multipose</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">raw_power</span><span class="p">,</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;pose&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">),</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">dt</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">t0</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">],</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">voxel_to_world</span><span class="o">=</span><span class="n">pose_affines</span><span class="p">,</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>See the <a href="../multipose/">Multi-Pose Data guide</a> for a full example.</p>
-<h3 id="beamformed-iq-data">Beamformed IQ Data<a class="headerlink" href="#beamformed-iq-data" title="Permanent link">&para;</a></h3>
-<p>For beamformed IQ data, use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> the
-same way and put IQ-specific metadata in <code>attrs</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">raw_iq</span><span class="p">,</span>  <span class="c1"># shape: (time, j, i)</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">),</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">dt</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="s2">&quot;transmit_frequency&quot;</span><span class="p">:</span> <span class="mf">15.625e6</span><span class="p">,</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="s2">&quot;beamforming_sound_velocity&quot;</span><span class="p">:</span> <span class="mf">1540.0</span><span class="p">,</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="p">},</span>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">)</span>
-</span></code></pre></div>
-<h2 id="the-fusi-accessor">The <code>.fusi</code> Accessor<a class="headerlink" href="#the-fusi-accessor" title="Permanent link">&para;</a></h2>
-<p>Most of the functions you have seen so far (<code>cf.load</code>, <code>create_voxeldata</code>, etc.)
-are module-level, imported explicitly from <code>confusius</code>. An <strong>accessor</strong> is Xarray's
-mechanism for attaching a custom namespace directly to a DataArray or Dataset instead,
-so related functionality is reachable straight off the data—for example,
-<code>pwd.fusi.scale.db()</code>. This also keeps the boundary between Xarray's own API and
-library-specific functionality explicit; see <a href="https://docs.xarray.dev/en/stable/internals/extending-xarray.html">Xarray's guide to extending
-Xarray</a> for the
-general mechanism.</p>
-<p>ConfUSIus registers two such accessors: <code>.fusi</code> on DataArrays, and <code>.atlas</code> on Datasets.
-<code>.atlas</code> is useful on atlas Datasets such as the one returned by
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;fetch_brainglobe_atlas&lt;/span&gt;" href="../../api/datasets/#confusius.datasets.fetch_brainglobe_atlas"><code>fetch_brainglobe_atlas</code></a>, and is covered
-separately in the <a href="../atlas/">Atlases guide</a>. The rest of this section covers <code>.fusi</code>.</p>
-<p>Importing ConfUSIus registers the accessors automatically:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>  <span class="c1"># Registers the .fusi and .atlas accessors.</span>
-</span></code></pre></div>
-<p>The <code>.fusi</code> accessor is organized into focused sub-accessors, plus a set of global
-helper properties:</p>
+<p><strong><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a></strong> comes from VoxelData and works on any
+VoxelData array:</p>
 <table>
 <thead>
 <tr>
-<th>Accessor</th>
-<th>Description</th>
+<th>Topic</th>
+<th>Methods</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a></td>
-<td>Save data to file (NIfTI or Zarr), dispatching by extension.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/geometry/#measuring-a-grid">Measuring a Grid</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>spacing</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin"><code>origin</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction"><code>direction</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>voxel_to_world</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box"><code>bounding_box</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_center"><code>geometry_center</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to_nifti&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.to_nifti"><code>.fusi.to_nifti</code></a></td>
-<td>Return an in-memory NiBabel NIfTI image and fUSI-BIDS metadata, with no file I/O.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/geometry/#moving-a-grid">Moving a Grid</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.translate"><code>translate</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.rotate"><code>rotate</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.zoom"><code>zoom</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.flip"><code>flip</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine"><code>apply_affine</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>set_voxel_to_world</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIIQAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIIQAccessor"><code>.fusi.iq</code></a></td>
-<td>Process beamformed IQ into power Doppler or axial velocity volumes.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces">Reference Spaces</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms"><code>transforms</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_transforms"><code>assign_transforms</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms"><code>drop_transforms</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform"><code>get_relative_transform</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIScaleAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIScaleAccessor"><code>.fusi.scale</code></a></td>
-<td>Scaling transformations: decibel, log, and power scaling.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-space">Voxel Space</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels"><code>reindex_voxels</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels_like"><code>reindex_voxels_like</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIAffineAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor"><code>.fusi.affine</code></a></td>
-<td>Inspect and apply voxel-to-world and world-to-reference affine transforms.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-units">World Units</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.world_units"><code>world_units</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>convert_world_units</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIRegistrationAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIRegistrationAccessor"><code>.fusi.register</code></a></td>
-<td>Motion correction via volumewise image registration.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions">Geometry Dimensions</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_dims"><code>geometry_dims</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>assign_geometry_coords</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIExtractAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIExtractAccessor"><code>.fusi.extract</code></a></td>
-<td>Extract and reconstruct signals using spatial masks.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#time">Time</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt"><code>dt</code></a></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIPlotAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIPlotAccessor"><code>.fusi.plot</code></a></td>
-<td>Visualization with napari and carpet plots.</td>
-</tr>
-<tr>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIConnectivityAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIConnectivityAccessor"><code>.fusi.connectivity</code></a></td>
-<td>Seed-based functional connectivity maps.</td>
+<td><a href="https://confusius.tools/voxeldata/latest/user-guide/extraction/">Signal Extraction</a></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_mask"><code>extract_with_mask</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_labels"><code>extract_with_labels</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>unmask</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>The sub-accessors offer the same functions as the module-level API, but with an
-intuitive syntax that allows quick operations directly on DataArray objects. They are
-designed to be used for easy exploration and quick analyses, while the module-level
-functions are available for more complex workflows where you might prefer explicit
-function calls for readability.</p>
-<h3 id="global-helpers">Global Helpers<a class="headerlink" href="#global-helpers" title="Permanent link">&para;</a></h3>
-<p>Currently, three global helpers are available. Together they decompose the
-DataArray's voxel-to-world affine into origin, spacing, and direction—see <a href="../voxeldata/#world-space">The
-voxel-to-world affine</a> in The VoxelData Model for how the
-three combine:</p>
-<ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;spacing&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.spacing"><code>.fusi.spacing</code></a>, which returns the step size
-  along each dimension as a dictionary:</li>
-</ul>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">spacing</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="go">{&#39;time&#39;: 0.6, &#39;k&#39;: 0.4, &#39;j&#39;: 0.049, &#39;i&#39;: 0.091}</span>
-</span></code></pre></div>
-<p>This is particularly useful for sanity-checking voxel sizes or sampling periods before
-  passing data to functions that require regular spacing (e.g., temporal filters, affine
-  registration). Spatial dimensions (<code>k</code>/<code>j</code>/<code>i</code>) always have their spacing derived
-  from the voxel-to-world affine, even for a singleton dimension. A singleton <code>time</code>
-  dimension
-  falls back to the <code>volume_acquisition_duration</code> attribute when present. Otherwise,
-  <code>None</code> is returned with a warning when spacing cannot be determined: non-uniform
-  coordinates, a single coordinate point, or no coordinate at all.</p>
-<ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;origin&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.origin"><code>.fusi.origin</code></a>, which returns the coordinate
-  values at the origin along each dimension as a dictionary:</li>
-</ul>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">origin</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="go">{&#39;time&#39;: 0.299, &#39;z&#39;: 0.0, &#39;y&#39;: 5.664, &#39;x&#39;: -3.583}</span>
-</span></code></pre></div>
-<p>This is typically used for computing the affine transformation corresponding to the
-  world coordinates of the DataArray, for example when saving to NIfTI. For multi-pose
-  data, select a scalar pose first.</p>
-<ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;direction&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.direction"><code>.fusi.direction</code></a>, which returns the
-  world-space direction matrix for the spatial dimensions:</li>
-</ul>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">direction</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="go">array([[1., 0., 0.],</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="go">       [0., 1., 0.],</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="go">       [0., 0., 1.]])</span>
-</span></code></pre></div>
-<p>This is the identity for axis-aligned data (the common case). For oblique data, the
-  matrix has shape <code>(3, 3)</code>: columns are unit world-space directions for each voxel axis
-  (<code>k</code>/<code>j</code>/<code>i</code>), rows correspond to world axes (<code>z</code>/<code>y</code>/<code>x</code>). A voxel coordinate that runs
-  descending (e.g. after slicing with a negative step) flips the sign of its column,
-  since the matrix tracks array position rather than the coordinate's own direction. For
-  multi-pose data, select a scalar pose first.</p>
-<h3 id="iq-processing">IQ Processing<a class="headerlink" href="#iq-processing" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIIQAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIIQAccessor"><code>.fusi.iq</code></a> accessor lets you access the
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;process_iq_to_power_doppler&lt;/span&gt;" href="../../api/iq/#confusius.iq.process_iq_to_power_doppler"><code>process_iq_to_power_doppler</code></a> and
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;process_iq_to_axial_velocity&lt;/span&gt;" href="../../api/iq/#confusius.iq.process_iq_to_axial_velocity"><code>process_iq_to_axial_velocity</code></a> functions
-directly on a DataArray containing beamformed IQ data. Refer to the <a href="../beamformed-iq/">Beamformed IQ
-guide</a> for background IQ processing.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dask</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span>  <span class="c1"># Registers the .fusi accessor.</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;iq.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="c1"># Power Doppler with SVD clutter filtering (default).</span>
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">iq</span><span class="o">.</span><span class="n">process_to_power_doppler</span><span class="p">(</span>
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="n">clutter_window_width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
-</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    <span class="n">doppler_window_width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>    <span class="n">low_cutoff</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
-</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="p">)</span>
-</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>
-</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="c1"># Axial velocity (in m/s).</span>
-</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="n">velocity</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">iq</span><span class="o">.</span><span class="n">process_to_axial_velocity</span><span class="p">(</span>
-</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>    <span class="n">clutter_window_width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
-</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>    <span class="n">velocity_window_width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="p">)</span>
-</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
-</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span> <span class="o">=</span> <span class="n">dask</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span>  <span class="c1"># Compute both in a single pass.</span>
-</span></code></pre></div>
-<h3 id="scaling">Scaling<a class="headerlink" href="#scaling" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIScaleAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIScaleAccessor"><code>.fusi.scale</code></a> accessor provides common
-scaling transformations: decibel, natural log, and power scaling.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">pwd_db</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">db</span><span class="p">()</span>  <span class="c1"># Default factor=10 for power quantities.</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="n">iq_db</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">iq</span><span class="p">)</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">db</span><span class="p">(</span><span class="n">factor</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>  <span class="c1"># Use factor=20 for amplitude quantities.</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">pwd_log</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">log</span><span class="p">()</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">pwd_sqrt</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">exponent</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Because the accessor returns a DataArray, it chains naturally with standard Xarray
-operations:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">pwd_db</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pwd</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">db</span><span class="p">()</span>
-</span></code></pre></div>
-<h3 id="registration">Registration<a class="headerlink" href="#registration" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIRegistrationAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIRegistrationAccessor"><code>.fusi.register</code></a> accessor provides easy
-access to the <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a>
-function for motion correction.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">registered</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">register</span><span class="o">.</span><span class="n">volumewise</span><span class="p">(</span><span class="n">reference_time</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Pass <code>fixed</code> to register every frame to any spatial-only volume on the same grid
-instead of a frame index, for example the mean of a few low-motion frames:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">fixed</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">registered</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">register</span><span class="o">.</span><span class="n">volumewise</span><span class="p">(</span><span class="n">fixed</span><span class="o">=</span><span class="n">fixed</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Registration operates on a single spatial grid. For multi-pose data, select one pose
-first or consolidate poses before registering.</p>
-<p>By default, rigid registration allows translation and rotation. Pass
-<code>transform="translation"</code> for translation-only correction. For rigid registration,
-set the first three <code>optimizer_weights</code> values to <code>0</code> to freeze rotation.</p>
-<h3 id="affine-transforms">Affine Transforms<a class="headerlink" href="#affine-transforms" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIAffineAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor"><code>.fusi.affine</code></a> accessor inspects and applies
-the voxel-to-world and world-to-reference affines described in <a href="../voxeldata/#spatial-conventions">The VoxelData
-Model</a>. The voxel-to-world affine returned by
-<code>voxel_to_world</code> below is the same one <a href="#global-helpers">Global Helpers</a> decomposes
-into <code>origin</code>/<code>spacing</code>/<code>direction</code>—use whichever form suits the task: the <code>(4, 4)</code>
-matrix for composing with other affines, the decomposed form for sanity-checking or
-constructing SimpleITK/ITK images.</p>
-<h4 id="reading-and-applying-affines">Reading and applying affines<a class="headerlink" href="#reading-and-applying-affines" title="Permanent link">&para;</a></h4>
-<p>Read the voxel-to-world affine with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;voxel_to_world&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.voxel_to_world"><code>voxel_to_world</code></a>. To apply a
-world-space transform, use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.apply"><code>apply</code></a> with
-either a <code>(4, 4)</code> matrix or a reference frame name stored in <code>attrs["affines"]</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">voxel_to_world</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">voxel_to_world</span>  <span class="c1"># (4, 4) array</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Re-express coordinates in a stored reference frame.</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">registered_to_qform</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">&quot;world_to_qform&quot;</span><span class="p">)</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="c1"># Apply an arbitrary world-space affine.</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="n">shifted</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">my_affine</span><span class="p">)</span>
-</span></code></pre></div>
-<p>In both cases, <code>apply</code> incorporates the full transform, including any rotation, into the
-DataArray's <code>VoxelToWorldIndex</code>.</p>
-<p>For common transforms, four helpers are available directly on <code>.fusi</code>:</p>
-<ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;translate&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.translate"><code>translate</code></a>: Shift by a <code>(z, y, x)</code> vector
-  in world units.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rotate&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.rotate"><code>rotate</code></a>: Rotate about a world axis (name or
-  vector), using degrees by default and the right-hand rule in <code>(z, y, x)</code> world
-  coordinates.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;zoom&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.zoom"><code>zoom</code></a>: Scale uniformly or by separate <code>(z, y,
-  x)</code> factors.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;flip&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.flip"><code>flip</code></a>: Reflect across planes perpendicular to
-  one or more world axes, without reversing data values.</li>
-</ul>
-<p>Rotations, zooms and flips default to the <strong>geometry center</strong> (<code>center="geometry"</code>), the
-midpoint of the data's bounding box. Use <code>center="origin"</code> for the first sampled voxel's
-world position (<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;origin&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.origin"><code>.fusi.origin</code></a>), or pass any
-<code>(z, y, x)</code> world point as a sequence or mapping. For pose-dependent data, select a
-scalar pose before using <code>center="origin"</code>; each pose has its own grid origin. To
-transform all poses together, use <code>center="geometry"</code> or provide an explicit shared
-world point.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Translate 1 mm along z, then rotate 5° about x around the geometry center.</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">moved</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">translate</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">)</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># Rotate about the fixed world z, y and x axes, in order.</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="n">tilted</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">rotate</span><span class="p">((</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="s2">&quot;zyx&quot;</span><span class="p">)</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="c1"># Reflect along the world x and y axes.</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="n">flipped</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">flip</span><span class="p">(</span><span class="s2">&quot;xy&quot;</span><span class="p">)</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="c1"># Rotate about the world origin (0, 0, 0).</span>
-</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="n">rotated_at_world_origin</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>
-</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="c1"># Or rotate about the first voxel&#39;s world position.</span>
-</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="n">rotated_at_first_voxel</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="s2">&quot;origin&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Transforms can be chained and are applied in order. They update only the voxel-to-world
-affine, leaving the voxel grid and data values unchanged. No resampling takes place.</p>
-<p>Equivalent standalone functions are
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply_translation&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.apply_translation"><code>apply_translation</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply_rotation&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.apply_rotation"><code>apply_rotation</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply_zoom&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.apply_zoom"><code>apply_zoom</code></a> and
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply_flip&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.apply_flip"><code>apply_flip</code></a>.</p>
-<p>To inspect the geometry, use:</p>
-<ul>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;bounding_box&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.bounding_box"><code>bounding_box</code></a>: The world-space
-  bounding box enclosing all voxels, including their full extent. Computed from the
-  affine alone, it also handles oblique and pose-dependent geometries, returning a
-  single box enclosing all poses.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-attribute-name&quot;&gt;geometry_center&lt;/span&gt;
-
-
-  &lt;span class=&quot;doc doc-labels&quot;&gt;
-      &lt;small class=&quot;doc doc-label doc-label-property&quot;&gt;&lt;code&gt;property&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.geometry_center"><code>geometry_center</code></a>: The midpoint
-  of this bounding box in <code>(z, y, x)</code> world coordinates, shared across all poses.</li>
-</ul>
-<p>Both use the world units available as <code>.fusi.affine.units</code>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">bbox</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">bounding_box</span>  <span class="c1"># {&quot;z&quot;: (min, max), &quot;y&quot;: ..., &quot;x&quot;: ...}</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">bbox</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># Maximum x.</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">center</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">geometry_center</span>  <span class="c1"># {&quot;z&quot;: ..., &quot;y&quot;: ..., &quot;x&quot;: ...}</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="n">center</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span>
-</span></code></pre></div>
-<p>To replace the voxel-to-world affine entirely, for example after computing one manually,
-use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;set_voxel_to_world&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.set_voxel_to_world"><code>set_voxel_to_world</code></a>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">set_voxel_to_world</span><span class="p">(</span><span class="n">new_voxel_to_world</span><span class="p">)</span>
-</span></code></pre></div>
-<h4 id="relating-two-dataarrays">Relating two DataArrays<a class="headerlink" href="#relating-two-dataarrays" title="Permanent link">&para;</a></h4>
-<p>To compute the affine relating two DataArrays' world spaces through a named affine
-they both carry in <code>attrs["affines"]</code> (e.g. a shared <code>"world_to_lab"</code> key from two
-poses of the same acquisition), use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.to"><code>to</code></a>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">moving_to_fixed</span> <span class="o">=</span> <span class="n">moving</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span> <span class="n">via</span><span class="o">=</span><span class="s2">&quot;world_to_lab&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<h4 id="rebasing-voxel-coordinates-to-dense-positions">Rebasing voxel coordinates to dense positions<a class="headerlink" href="#rebasing-voxel-coordinates-to-dense-positions" title="Permanent link">&para;</a></h4>
-<p>Cropping or striding a DataArray doesn't renumber its <code>k</code>/<code>j</code>/<code>i</code> coordinates—slicing
-<code>i=slice(3, 6)</code> keeps the labels <code>[3, 4, 5]</code>, not <code>[0, 1, 2]</code>:</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cropped</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cropped</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;i&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="go">array([3, 4, 5])</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cropped</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="go">array([3., 4., 5.])</span>
-</span></code></pre></div>
-<p>That's correct as long as you keep indexing by <em>label</em>. But tools that assume dense,
-zero-based voxel indices (ITK, nilearn, ...) read array <em>position</em> 0 as voxel 0—which
-would silently place this cropped array at the wrong spot in world space.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.reindex_voxels"><code>reindex_voxels</code></a> relabels <code>k</code>/<code>j</code>/<code>i</code>
-back to <code>0, 1, ..., dim - 1</code> and adjusts the affine to compensate, so the world
-coordinates stay exactly the same:</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">dense</span> <span class="o">=</span> <span class="n">cropped</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">reindex_voxels</span><span class="p">()</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">dense</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;i&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="go">array([0, 1, 2])</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">dense</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>  <span class="c1"># unchanged</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="go">array([3., 4., 5.])</span>
-</span></code></pre></div>
-<p>The reverse problem shows up when two DataArrays occupy the exact same world grid but
-carry different voxel labels—for example one was cropped from a larger array and the
-other was freshly built with dense labels. Since <code>.sel()</code>, arithmetic, and
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.align.html#xarray.align"><code>xarray.align</code></a> all match by coordinate <em>label</em>, two such arrays won't
-align automatically despite describing the same physical space.
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;reindex_voxels_like&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAffineAccessor.reindex_voxels_like"><code>reindex_voxels_like</code></a> first
-verifies the two DataArrays already occupy the same world grid, then relabels one
-DataArray's voxel coordinates and affine to match the other's:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">aligned</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">reindex_voxels_like</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
-</span></code></pre></div>
-<h3 id="signal-extraction">Signal Extraction<a class="headerlink" href="#signal-extraction" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIExtractAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIExtractAccessor"><code>.fusi.extract</code></a> accessor provides access to
-signal extraction and reconstruction functions, making it easy to pass fUSI data to
-scikit-learn, pandas, or other tools that expect a 2D matrix of shape
-<code>(samples, features)</code>.</p>
-<h4 id="mask-based-extraction">Mask-based extraction<a class="headerlink" href="#mask-based-extraction" title="Permanent link">&para;</a></h4>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_mask&lt;/span&gt;" href="../../api/extract/#confusius.extract.extract_with_mask"><code>extract_with_mask</code></a> flattens all voxels selected
-by a boolean (or single-label integer) mask into a <code>space</code> dimension:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="c1"># signals has dims (time, space).</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="n">signals</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">with_mask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
-</span></code></pre></div>
-<p>For a quick round-trip,
-<a href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.unstack.html"><code>.unstack("space")</code></a>
-reconstructs the spatial dimensions within the bounding box of the mask. To reconstruct
-the full spatial volume, use
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;unmask&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIExtractAccessor.unmask"><code>.fusi.extract.unmask()</code></a> with the
-original mask:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># reconstructed is a VoxelData array.</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">reconstructed</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">unmask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
-</span></code></pre></div>
-<h4 id="label-based-extraction">Label-based extraction<a class="headerlink" href="#label-based-extraction" title="Permanent link">&para;</a></h4>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_with_labels&lt;/span&gt;" href="../../api/extract/#confusius.extract.extract_with_labels"><code>extract_with_labels</code></a> aggregates signals by
-brain region using an integer label map. It accepts two label formats:</p>
-<ul>
-<li><strong>Flat label map</strong> <code>(k, j, i)</code>: each unique non-zero integer identifies a distinct,
-  non-overlapping region (e.g., from an atlas annotation volume).</li>
-<li><strong>Stacked mask format</strong> <code>(mask, k, j, i)</code>: one layer per region, with values in
-  <code>{0, region_id}</code>. Regions may overlap. This is the format returned by
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;get_masks&lt;/span&gt;" href="../../api/atlas/#confusius.atlas.AtlasAccessor.get_masks"><code>get_masks</code></a>.</li>
-</ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># Using a flat label map (e.g., atlas annotations).</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">label_map</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;atlas_labels.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="c1"># region_signals has dims (time, region).</span>
-</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="n">region_signals</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">with_labels</span><span class="p">(</span><span class="n">label_map</span><span class="p">)</span>
-</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>
-</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="c1"># Use a different aggregation (default is &quot;mean&quot;).</span>
-</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="n">region_signals</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">with_labels</span><span class="p">(</span><span class="n">label_map</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="s2">&quot;sum&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<h3 id="functional-connectivity">Functional Connectivity<a class="headerlink" href="#functional-connectivity" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIConnectivityAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIConnectivityAccessor"><code>.fusi.connectivity</code></a> accessor fits
-seed-based correlation maps, wrapping
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;SeedBasedMaps&lt;/span&gt;" href="../../api/connectivity/#confusius.connectivity.SeedBasedMaps"><code>SeedBasedMaps</code></a>. Provide either a seed mask
-(voxels averaged into a seed signal) or a pre-computed seed signal directly:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">seed_masks</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;seed_masks.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="n">mapper</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">connectivity</span><span class="o">.</span><span class="n">seed_map</span><span class="p">(</span><span class="n">seed_masks</span><span class="o">=</span><span class="n">seed_masks</span><span class="p">)</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="c1"># spatial correlation maps, one per seed, and the seed signals used.</span>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="n">correlation_maps</span> <span class="o">=</span> <span class="n">mapper</span><span class="o">.</span><span class="n">maps_</span>
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="n">seed_signals</span> <span class="o">=</span> <span class="n">mapper</span><span class="o">.</span><span class="n">seed_signals_</span>
-</span></code></pre></div>
-<h3 id="visualization">Visualization<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIPlotAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIPlotAccessor"><code>.fusi.plot</code></a> accessor provides easy access to
-visualization functions for quick data inspection and quality control.</p>
-<p>For example, to display data in <a href="https://napari.org/">napari</a>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">napari</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Or to show standardized time series in a carpet plot, useful for quality control:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">carpet</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
-</span></code></pre></div>
-<h3 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">&para;</a></h3>
-<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a> accessor allows saving a
-DataArray to NIfTI or Zarr. For NIfTI, an accompanying fUSI-BIDS JSON sidecar is always
-written alongside, storing converted metadata fields, custom attributes, and timing
-fields derived from the <code>time</code> coordinate when available. Multi-pose data must be
-consolidated or split by pose first, since a single NIfTI file can only store one
-spatial affine:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="c1"># Creates sub-01_task-awake_pwd.nii.gz and sub-01_task-awake_pwd.json</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<h2 id="complete-workflow-example">Complete Workflow Example<a class="headerlink" href="#complete-workflow-example" title="Permanent link">&para;</a></h2>
-<p>The following example shows a typical fUSI analysis from raw IQ to saved results:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PCA</span>
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>
-</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="c1"># 1. Load beamformed IQ data and corresponding brain mask.</span>
-</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;iq.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="n">brain_mask</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;brain_mask.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>
-</span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a><span class="c1"># 2. Process IQ into power Doppler.</span>
-</span><span id="__span-37-9"><a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">iq</span><span class="o">.</span><span class="n">process_to_power_doppler</span><span class="p">(</span>
-</span><span id="__span-37-10"><a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a>    <span class="n">clutter_window_width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
-</span><span id="__span-37-11"><a id="__codelineno-37-11" name="__codelineno-37-11" href="#__codelineno-37-11"></a>    <span class="n">doppler_window_width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-</span><span id="__span-37-12"><a id="__codelineno-37-12" name="__codelineno-37-12" href="#__codelineno-37-12"></a>    <span class="n">clutter_mask</span><span class="o">=</span><span class="n">brain_mask</span><span class="p">,</span>
-</span><span id="__span-37-13"><a id="__codelineno-37-13" name="__codelineno-37-13" href="#__codelineno-37-13"></a>    <span class="n">low_cutoff</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
-</span><span id="__span-37-14"><a id="__codelineno-37-14" name="__codelineno-37-14" href="#__codelineno-37-14"></a><span class="p">)</span>
-</span><span id="__span-37-15"><a id="__codelineno-37-15" name="__codelineno-37-15" href="#__codelineno-37-15"></a>
-</span><span id="__span-37-16"><a id="__codelineno-37-16" name="__codelineno-37-16" href="#__codelineno-37-16"></a><span class="c1"># 3. Inspect in napari.</span>
-</span><span id="__span-37-17"><a id="__codelineno-37-17" name="__codelineno-37-17" href="#__codelineno-37-17"></a><span class="n">viewer</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">napari</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-</span><span id="__span-37-18"><a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a>
-</span><span id="__span-37-19"><a id="__codelineno-37-19" name="__codelineno-37-19" href="#__codelineno-37-19"></a><span class="c1"># 4. Motion correction.</span>
-</span><span id="__span-37-20"><a id="__codelineno-37-20" name="__codelineno-37-20" href="#__codelineno-37-20"></a><span class="n">registered</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">register</span><span class="o">.</span><span class="n">volumewise</span><span class="p">()</span>
-</span><span id="__span-37-21"><a id="__codelineno-37-21" name="__codelineno-37-21" href="#__codelineno-37-21"></a>
-</span><span id="__span-37-22"><a id="__codelineno-37-22" name="__codelineno-37-22" href="#__codelineno-37-22"></a><span class="c1"># 5. Quick quality check with a carpet plot.</span>
-</span><span id="__span-37-23"><a id="__codelineno-37-23" name="__codelineno-37-23" href="#__codelineno-37-23"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">carpet</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">brain_mask</span><span class="p">)</span>
-</span><span id="__span-37-24"><a id="__codelineno-37-24" name="__codelineno-37-24" href="#__codelineno-37-24"></a>
-</span><span id="__span-37-25"><a id="__codelineno-37-25" name="__codelineno-37-25" href="#__codelineno-37-25"></a><span class="c1"># 6. Save registered power Doppler to NIfTI with a fUSI-BIDS JSON sidecar.</span>
-</span><span id="__span-37-26"><a id="__codelineno-37-26" name="__codelineno-37-26" href="#__codelineno-37-26"></a><span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-37-27"><a id="__codelineno-37-27" name="__codelineno-37-27" href="#__codelineno-37-27"></a>
-</span><span id="__span-37-28"><a id="__codelineno-37-28" name="__codelineno-37-28" href="#__codelineno-37-28"></a><span class="c1"># 7. Extract global signal using the (boolean) brain mask.</span>
-</span><span id="__span-37-29"><a id="__codelineno-37-29" name="__codelineno-37-29" href="#__codelineno-37-29"></a><span class="n">global_signal</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">with_mask</span><span class="p">(</span><span class="n">brain_mask</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">&quot;space&quot;</span><span class="p">)</span>
-</span><span id="__span-37-30"><a id="__codelineno-37-30" name="__codelineno-37-30" href="#__codelineno-37-30"></a>
-</span><span id="__span-37-31"><a id="__codelineno-37-31" name="__codelineno-37-31" href="#__codelineno-37-31"></a><span class="c1"># 8. Denoise and standardize power Doppler signals.</span>
-</span><span id="__span-37-32"><a id="__codelineno-37-32" name="__codelineno-37-32" href="#__codelineno-37-32"></a><span class="n">pwd_denoised</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">signal</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span>
-</span><span id="__span-37-33"><a id="__codelineno-37-33" name="__codelineno-37-33" href="#__codelineno-37-33"></a>    <span class="n">registered</span><span class="p">,</span> <span class="n">low_cutoff</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">confounds</span><span class="o">=</span><span class="n">global_signal</span><span class="p">,</span> <span class="n">standardize_method</span><span class="o">=</span><span class="s2">&quot;zscore&quot;</span>
-</span><span id="__span-37-34"><a id="__codelineno-37-34" name="__codelineno-37-34" href="#__codelineno-37-34"></a><span class="p">)</span>
-</span><span id="__span-37-35"><a id="__codelineno-37-35" name="__codelineno-37-35" href="#__codelineno-37-35"></a>
-</span><span id="__span-37-36"><a id="__codelineno-37-36" name="__codelineno-37-36" href="#__codelineno-37-36"></a><span class="c1"># 9. Decompose brain signals with PCA.</span>
-</span><span id="__span-37-37"><a id="__codelineno-37-37" name="__codelineno-37-37" href="#__codelineno-37-37"></a><span class="n">pca</span> <span class="o">=</span> <span class="n">PCA</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-37-38"><a id="__codelineno-37-38" name="__codelineno-37-38" href="#__codelineno-37-38"></a><span class="n">component_signals</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pwd_denoised</span><span class="p">)</span>
-</span><span id="__span-37-39"><a id="__codelineno-37-39" name="__codelineno-37-39" href="#__codelineno-37-39"></a><span class="n">spatial_maps</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">maps_</span>
-</span></code></pre></div>
+<p><strong><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor"><code>.fusi</code></a></strong> holds the fUSI-specific operations:</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Accessor</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../beamformed-iq/">Beamformed IQ</a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIIQAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIIQAccessor"><code>.fusi.iq</code></a></td>
+<td>Process beamformed IQ into power Doppler, axial velocity, or B-mode.</td>
+</tr>
+<tr>
+<td><a href="../visualization/">Visualization</a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIPlotAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIPlotAccessor"><code>.fusi.plot</code></a>, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIScaleAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIScaleAccessor"><code>.fusi.scale</code></a></td>
+<td>napari, volume, contour, and carpet plots; decibel, log, and power scaling.</td>
+</tr>
+<tr>
+<td><a href="../registration/">Registration</a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIRegistrationAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIRegistrationAccessor"><code>.fusi.register</code></a></td>
+<td>Motion correction and registration to a reference volume.</td>
+</tr>
+<tr>
+<td><a href="../connectivity/">Functional Connectivity</a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIConnectivityAccessor&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIConnectivityAccessor"><code>.fusi.connectivity</code></a></td>
+<td>Seed-based functional connectivity maps.</td>
+</tr>
+<tr>
+<td><a href="../io/#saving-data">Input/Output</a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a>, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to_nifti&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.to_nifti"><code>.fusi.to_nifti</code></a></td>
+<td>Save to NIfTI or Zarr, or build an in-memory NIfTI image.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AtlasAccessor&lt;/span&gt;" href="../../api/atlas/#confusius.atlas.AtlasAccessor"><code>.atlas</code></a></strong> works on atlas datasets; see the <a href="../atlas/">Atlases
+guide</a>.</p>
+<p>Most accessor methods have a function counterpart in ConfUSIus or VoxelData, for
+example
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;volumewise&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIRegistrationAccessor.volumewise"><code>.fusi.register.volumewise()</code></a>
+and <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a>. The exceptions
+are properties such as <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a>,
+which exist only on the accessor, and
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;seed_map&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIConnectivityAccessor.seed_map"><code>.fusi.connectivity.seed_map()</code></a>,
+which wraps the <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;SeedBasedMaps&lt;/span&gt;" href="../../api/connectivity/#confusius.connectivity.SeedBasedMaps"><code>SeedBasedMaps</code></a> estimator.
+Accessors are handy for quick exploration; functions can read more clearly in longer
+pipelines.</p>
 <h2 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h2>
 <p>For full parameter documentation, see the <a href="../../api/xarray/">Xarray Integration API
 reference</a>.</p>

@@ -53,7 +53,7 @@ Functions:
   Resolve full path and check its type.
 - **`convert_autc_dats_to_zarr`** –
 
-  Convert AUTC DAT files to Zarr format compatible with Xarray.
+  Convert AUTC DAT files to a Zarr store readable by `confusius.io.load`.
 - **`convert_from_nifti`** –
 
   Convert an in-memory NiBabel NIfTI image to a VoxelData array.
@@ -476,9 +476,9 @@ convert_autc_dats_to_zarr(
 ) -> Group
 ```
 
-Convert AUTC DAT files to Zarr format compatible with Xarray.
+Convert AUTC DAT files to a Zarr store readable by `confusius.io.load`.
 
-Beamformed IQ data is converted to a Zarr group with an `iq` array of shape `(time, k, j, i)` chunked along the first dimension. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` on the `iq` array rather than dense `z`/`y`/`x` coordinate arrays, matching `confusius.io.save`'s Zarr convention. Coordinates are stored as separate Zarr arrays following Xarray conventions, allowing the data to be opened directly with `xarray.open_zarr()`.
+Beamformed IQ data is converted to a Zarr group with an `iq` array of shape `(time, k, j, i)` chunked along the first dimension. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` on the `iq` array rather than dense `z`/`y`/`x` coordinate arrays, matching `confusius.io.save`'s Zarr convention. Load the result with `confusius.io.load` to get a VoxelData array.
 
 Parameters:
 
@@ -501,7 +501,7 @@ Parameters:
 
   (`sequence[float]`, default: `None` ) –
 
-  World position of voxel index 0 in `(k, j, i)` order, in millimeters in the probe-relative coordinate system (origin at the center of the probe face). If not provided, defaults to the same probe-centered/surface-referenced convention as `create_voxeldata`: elevation and lateral centered on the probe, depth referenced to the probe surface.
+  World position of voxel index 0 in `(z, y, x)` order (elevation, depth, lateral), in millimeters in the probe-relative coordinate system (origin at the center of the probe face). If not provided, defaults to the same probe-centered/surface-referenced convention as `create_voxeldata`: elevation and lateral centered on the probe, depth referenced to the probe surface.
 - #### **`dats_pattern`**
 
   (`str`, default: `"bf*part*.dat"` ) –
@@ -607,7 +607,7 @@ Returns:
 
 - `Group` –
 
-  The created Zarr group containing the `iq` data array and coordinate arrays. Can be opened directly with `xarray.open_zarr()`.
+  The created Zarr group containing the `iq` data array and coordinate arrays.
 
 Raises:
 
@@ -619,20 +619,14 @@ Raises:
 >
 > **Notes**
 >
-> The output Zarr group follows Xarray conventions and can be opened with::
->
-> ```text
-> import xarray as xr
-> ds = xr.open_zarr("output.zarr")
-> iq = ds["iq"]
-> ```
->
-> `iq` above carries plain `k`/`j`/`i` voxel dims, not VoxelData -- `xarray.open_zarr` doesn't know how to rebuild a `VoxelToWorldIndex` from `attrs["voxel_to_world"]`. Load with `confusius.io.load` instead to get the world coordinates back:
+> Load the output with `confusius.io.load`, which rebuilds the `VoxelToWorldIndex` and world coordinates from `attrs["voxel_to_world"]`::
 >
 > ```text
 > import confusius as cf
 > iq = cf.io.load("output.zarr")
 > ```
+>
+> The group also follows Xarray conventions, but `xarray.open_zarr` returns plain `k`/`j`/`i` arrays that are not VoxelData.
 >
 > Metadata attributes (e.g., `transmit_frequency`, `beamforming_sound_velocity`) are stored on the `iq` DataArray (accessible via `iq.attrs`), consistent with how reduction functions return DataArrays with attributes.
 >
@@ -697,7 +691,7 @@ Parameters:
   - `"sform"` forces the sform to define the in-memory coordinate geometry.
   - `"qform"` forces the qform to define the in-memory coordinate geometry.
 
-  The non-selected valid header affine is still preserved in `data_array.attrs["affines"]` as a world-to-world transform.
+  The non-selected valid header affine is still preserved in `data_array.vd.transforms` as a world-to-world transform.
 - #### **`sidecar`**
 
   (`dict[str, Any]`, default: `None` ) –
@@ -734,7 +728,7 @@ Examples:
 >>> img = nib.Nifti1Image(np.random.rand(64, 64, 32).astype(np.float32), np.eye(4))
 >>> da = cf.io.convert_from_nifti(img)
 >>> print(da.dims)
-("k", "j", "i")
+('k', 'j', 'i')
 ```
 
 ### convert\_to\_nifti
@@ -772,14 +766,14 @@ Parameters:
 
   (`str`, default: `None` ) –
 
-  Key in `data_array.attrs["affines"]` to write into the NIfTI qform. When not provided, `"world_to_qform"` is used if present; otherwise qform falls back to the coordinate-defining voxel geometry (`voxel_to_world`) directly.
+  Key in `data_array.vd.transforms` to write into the NIfTI qform. When not provided, `"qform"` is used if present; otherwise qform falls back to the coordinate-defining voxel geometry (`voxel_to_world`) directly.
 
   If the coordinate-defining affine contains shear, qform writing is disabled because the NIfTI qform cannot represent shear. In that case, the geometry is written to sform instead.
 - #### **`sform`**
 
   (`str`, default: `None` ) –
 
-  Key in `data_array.attrs["affines"]` to write into the NIfTI sform. When not provided, `"world_to_sform"` is used if present; otherwise sform also falls back to `voxel_to_world` directly (like qform), unless disabled via `sform_code=0` or `attrs["sform_code"] = 0`.
+  Key in `data_array.vd.transforms` to write into the NIfTI sform. When not provided, `"sform"` is used if present; otherwise sform also falls back to `voxel_to_world` directly (like qform), unless disabled via `sform_code=0` or `attrs["sform_code"] = 0`.
 - #### **`qform_code`**
 
   (`int`, default: `None` ) –
@@ -809,7 +803,7 @@ Raises:
 
 - `ValueError` –
 
-  If the input is not valid VoxelData, has a `pose` dimension, exceeds NIfTI's dimension limit, or requests an invalid affine or transform code.
+  If the input is not valid VoxelData, has a `pose` dimension or any other geometry dimension (one affine per label), uses world units that a NIfTI header cannot declare (anything but `"m"`, `"mm"`, or `"um"`), exceeds NIfTI's dimension limit, or requests an invalid affine or transform code.
 
 Examples:
 
@@ -843,11 +837,9 @@ Supported formats:
 - **SCAN** (`.scan`): loaded via `load_scan`.
 - **EchoFrame DAT** (`.dat`): loaded via `load_echoframe_dat`. If no metadata path is provided, `load_echoframe_dat` looks for `ScanParameters.mat` next to the DAT file.
 - **Iconeus RAW** (`.raw`): loaded via `load_iconeus_raw`. If no metadata path is provided, `load_iconeus_raw` looks for the matching `.hraw` sidecar next to the RAW file.
-- **Zarr** (`.zarr`): opened via `xarray.open_zarr` and a single variable is extracted. Must be a store previously written by `save` (identified by `attrs["voxel_to_world"]`); for an arbitrary/foreign Zarr store, use `xarray.open_zarr` directly and build a VoxelData array yourself (e.g. via `create_voxeldata`).
+- **Zarr** (`.zarr`): loaded via `voxeldata.io.load_array`. The store must have been written by `save` or VoxelData; for other Zarr stores, use `xarray.open_zarr` and build a VoxelData array with `create_voxeldata`.
 
-If `attrs["rgb_lookup"]` is present but `attrs["cmap"]`/`attrs["norm"]` are missing (as happens after a save/load round-trip, since matplotlib colormap/norm objects are not JSON-serializable and are dropped on save), the colormap and normalization are rebuilt from the RGB lookup table so atlas-derived masks and annotations keep their canonical colors after reload.
-
-A Zarr-saved VoxelData array stores `attrs["voxel_to_world"]` instead of dense `z`/`y`/`x` coordinate arrays (see `save`); this rebuilds the world coordinates and `VoxelToWorldIndex` from that affine.
+Atlas-derived masks and annotations get their colormap and normalization back, since saving drops them.
 
 Parameters:
 
@@ -855,17 +847,17 @@ Parameters:
 
   (`str or Path`) –
 
-  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see load\_nifti.
+  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see `load_nifti`.
 - #### **`variable`**
 
   (`str`, default: `None` ) –
 
-  Zarr only. Name of the variable to extract as a DataArray. If not provided, the first variable in the dataset is returned.
+  Zarr only. Name of the variable to extract as a DataArray. Required for datasets with multiple data variables; a single variable is selected automatically. Omitting it for several variables loads the first one with a `FutureWarning`; ConfUSIus 0.12.0 will raise instead.
 - #### **`**kwargs`**
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to the underlying loader.
+  Additional keyword arguments forwarded to the underlying loader. Zarr defaults to storage-aligned Dask chunks (`chunks={}`); pass `chunks=None` for backend lazy indexing without Dask arrays.
 
 Returns:
 
@@ -877,7 +869,16 @@ Raises:
 
 - `ValueError` –
 
-  If the file extension is not supported, or the Zarr store at `path` wasn't written by `save` (no `attrs["voxel_to_world"]`).
+  If the file extension is not supported, or the Zarr store wasn't written by ConfUSIus or VoxelData or holds invalid geometry (as do unmigrated per-pose stores written by earlier versions).
+- `KeyError` –
+
+  If `variable` is not in the Zarr store.
+
+Warns:
+
+- `FutureWarning` –
+
+  If a Zarr store keeps space transforms in the legacy `attrs["affines"]` format. They are loaded onto the index, without their former `world_to_` prefix. Upgrade the store with the migration script linked from the changelog.
 
 > [!NOTE]
 >
@@ -906,7 +907,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.open_zarr`.
+  Additional keyword arguments forwarded to `xarray.open_zarr` by `voxeldata.io.load_dataset`.
 
 Returns:
 
@@ -918,7 +919,7 @@ Raises:
 
 - `ValueError` –
 
-  If `path` does not end with the `.zarr` suffix.
+  If `path` does not end with the `.zarr` suffix, or if the store was written by a ConfUSIus version older than 0.11 and has not been upgraded with the migration script linked from the changelog.
 
 ### load\_bps
 
@@ -1034,7 +1035,7 @@ Parameters:
 
 Returns:
 
-- `EchoFrameMATMetadata` –
+- `EchoFrameMetadata` –
 
   Dictionary containing the extracted metadata fields.
 
@@ -1170,7 +1171,7 @@ Parameters:
   - `"sform"` forces the sform to define the in-memory coordinate geometry.
   - `"qform"` forces the qform to define the in-memory coordinate geometry.
 
-  The non-selected valid header affine is still preserved in `data_array.attrs["affines"]` as a world-to-world transform.
+  The non-selected valid header affine is still preserved in `data_array.vd.transforms` as a world-to-world transform.
 
 Returns:
 
@@ -1195,16 +1196,18 @@ Raises:
 >
 > Gzip-compressed `.nii.gz` files do not support true random access. Repeated lazy partial reads, such as per-frame loops, may decompress the file again for each independent Dask computation. If the file fits in memory, use `.compute()` for ordinary eager processing, or `.persist()` before many downstream Dask operations that should stay chunked and parallel. For larger repeated random-access workloads, prefer Zarr or uncompressed `.nii`.
 >
-> World-to-world affines are stored in `da.attrs["affines"]`, a dict keyed by affine name. Each value is a 4×4 affine in ConfUSIus `(z, y, x)` convention that maps **world coordinates** (as stored in `da.coords`) to world-space coordinates. Apply as `da.attrs["affines"]["world_to_sform"] @ np.array([pz, py, px, 1.0])` to get `[wz, wy, wx, 1]`, where `pz`, `py`, `px` come from `da.coords["z"]`, `da.coords["y"]`, `da.coords["x"]` respectively.
+> World-to-world affines are stored in `da.vd.transforms`, a dict keyed by affine name. Each value is a 4×4 affine in ConfUSIus `(z, y, x)` convention that maps **world coordinates** (as stored in `da.coords`) to world-space coordinates. Apply as `da.vd.transforms["sform"] @ np.array([pz, py, px, 1.0])` to get `[wz, wy, wx, 1]`, where `pz`, `py`, `px` come from `da.coords["z"]`, `da.coords["y"]`, `da.coords["x"]` respectively.
 >
 > Unlike the NIfTI affine (which maps voxel *indices* to world space), the `world_to_*` affines are invariant to any slicing or downsampling because they operate on world positions, not grid indices.
 >
 > With `coordinate_affine="auto"`, affine selection follows NIfTI conventions:
 >
-> - If `sform_code > 0`: sform is used as the primary affine; an identity `"world_to_sform"` entry is written. When `qform_code > 0` as well, a `"world_to_qform"` entry is also stored as secondary.
-> - Else, if only `qform_code > 0`: qform is used as the primary affine; only an identity `"world_to_qform"` entry is written.
+> - If `sform_code > 0`: sform is used as the primary affine; an identity `"sform"` entry is written. When `qform_code > 0` as well, a `"qform"` entry is also stored as secondary.
+> - Else, if only `qform_code > 0`: qform is used as the primary affine; only an identity `"qform"` entry is written.
 >
-> The primary form's identity entry is what keeps that form recoverable after `apply` re-anchors the world frame elsewhere: it is re-expressed along with the other entries, so `save_nifti` can still write the original header form. - If both codes are zero: a warning is emitted, coordinates are built from `pixdim` only (origin 0, step = voxel size), and no `"affines"` entry is stored in `da.attrs`.
+> The primary form's identity entry is what keeps that form recoverable after `set_world_space` re-anchors the world frame elsewhere: it is re-expressed along with the other entries, so `save_nifti` can still write the original header form.
+>
+> If both codes are zero, a warning is emitted, coordinates are built from `pixdim` only (origin 0, step = voxel size), and `da.vd.transforms` stays empty.
 >
 > Choosing `coordinate_affine="sform"` or `"qform"` *forces* that header affine: unlike `"auto"`, there is no fallback to the other form or to `pixdim` when the requested affine is not valid -- `load_nifti` raises `ValueError` instead.
 >
@@ -1218,7 +1221,7 @@ Examples:
 >>> import confusius as cf
 >>> da = cf.io.load_nifti("brain.nii.gz")
 >>> print(da.dims)
-("time", "k", "j", "i")
+('time', 'k', 'j', 'i')
 >>> da = cf.io.load_nifti("brain.nii.gz", coordinate_affine="qform")
 ```
 
@@ -1239,7 +1242,7 @@ SCAN files (`.scan`) come in two on-disk formats. `load_scan` sniffs the format 
 - **v1**: an HDF5 container produced by IcoScan/NeuroScan, holding power Doppler data and spatial/temporal metadata for 2D, 3D, or 3D+t fUSI volumes. The returned DataArray wraps an open `h5py` handle via a Dask array; keep it in scope (or call `.compute()`) before the handle is garbage-collected.
 - **v2**: a flat binary file (variable-length header + little-endian `float64` payload). Each Dask chunk opens its own read-only memory map.
 
-When a `bps_path` is provided, the returned VoxelData array includes a `world_to_brain` affine (see `load_bps`).
+When a `bps_path` is provided, the returned VoxelData array includes a `brain` affine (see `load_bps`).
 
 Parameters:
 
@@ -1252,7 +1255,7 @@ Parameters:
 
   (`str or Path`, default: `None` ) –
 
-  Path to the corresponding BPS file (`.bps`). If provided, a `world_to_brain` affine is added to `da.attrs["affines"]`.
+  Path to the corresponding BPS file (`.bps`). If provided, a `brain` affine is added to `da.vd.transforms`.
 - #### **`chunks`**
 
   (`int or tuple[int, ...] or str or None`, default: `"auto"` ) –
@@ -1276,7 +1279,7 @@ Returns:
   - v1 `3Dscan` → `(pose, k, j, i)`.
   - v1 `4Dscan`/`4DscanCustom` → `(time, pose, k, j, i)`.
   - v2 single-pose → `(time, k, j, i)`.
-  - v2 multi-pose → `(time, pose, k, j, i)`.
+  - v2 multi-pose → `(pose, time, k, j, i)`.
   - v2 dim6 payloads prepend a `dim6` dimension.
 
   World coordinates `z`, `y`, `x` are in millimeters. The `time` coordinate is in seconds. For v1/v2 multi-pose time series, `time` is pose-dependent (`(time, pose)`-shaped), holding each pose's own acquisition timestamps directly.
@@ -1291,9 +1294,9 @@ Raises:
 >
 > **Notes**
 >
-> Both formats use the same world coordinate system: the Iconeus laboratory space, reordered to ConfUSIus `(z, y, x)` conventions (millimeters) and rotated by 90° about the y-axis to align typical coronal recordings have `z` elevation, `y` depth, and `x` lateral. This space is shared across poses and scans, while each pose retains its own voxel-to-world geometry.
+> Both formats use the same world coordinate system: the Iconeus laboratory space, reordered to ConfUSIus `(z, y, x)` conventions (millimeters) and rotated by 90° about the y-axis so that typical coronal recordings have `z` elevation, `y` depth, and `x` lateral. This space is shared across poses and scans, while each pose retains its own voxel-to-world geometry.
 >
-> `da.attrs["affines"]` contains `world_to_lab` (identity) and `world_to_probe` (relative to the first probe pose). These can be applied with `da.fusi.affine.apply(...)`. If `bps_path` is provided, `world_to_brain` is also stored, mapping world coordinates to native Iconeus brain coordinates.
+> `da.vd.transforms` contains `lab` (identity) and `probe` (relative to the first probe pose). These can be applied with `da.vd.apply_affine(...)`. If `bps_path` is provided, `brain` is also stored, mapping world coordinates to native Iconeus brain coordinates.
 >
 > Provenance metadata (`iconeus_*`, `software_version`, `device_serial_number`) are preserved in `da.attrs`. Acquisition datetimes use ISO 8601, with SCAN v1 timestamps assumed to be UTC. SCAN v2 additionally exposes acquisition parameters such as probe specifications, transmit frequency, plane-wave angles, and processing settings.
 >
@@ -1312,7 +1315,7 @@ Save a VoxelData array to file, dispatching by extension.
 Supported formats:
 
 - **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via `xarray.DataArray.to_zarr`. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` rather than dense `z`/`y`/`x` coordinate arrays, since those are cheaply derived from the affine on load and, for oblique geometry, would otherwise duplicate a full dense array per axis.
+- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
 
 Parameters:
 
@@ -1336,7 +1339,7 @@ Raises:
 
 - `ValueError` –
 
-  If the file extension is not supported.
+  If the file extension is not supported, if `data_array` is not valid VoxelData, or, for Zarr, if an attribute is named like persisted geometry metadata (for example `voxel_to_world`). See `save_nifti` for NIfTI-specific errors.
 
 ### save\_atlas
 
@@ -1347,6 +1350,8 @@ save_atlas(
 ```
 
 Save an atlas Dataset to a Zarr store, bundling its region meshes.
+
+The store is a VoxelData Dataset store: `voxeldata.load_dataset` reads its variables with their geometry, and `load_atlas` additionally restores the atlas metadata described below.
 
 The in-memory `attrs["structures"]` `StructuresDict` is serialized to a flat JSON list for storage. Meshes already downloaded into the BrainGlobe cache are copied into a `meshes/` subdirectory of the store (as plain sibling files) and their `mesh_filename` is stored as a basename, so a loaded atlas can render them without the BrainGlobe cache. The non-serializable `cmap`/`norm` matplotlib objects in `annotation.attrs` are stripped before writing (the caller's in-memory Dataset is left untouched); `load_atlas` rebuilds the `StructuresDict`, the `cmap`/`norm` from `rgb_lookup`, and re-points the bundled mesh paths on load.
 
@@ -1372,7 +1377,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.Dataset.to_zarr`.
+  Additional keyword arguments forwarded to `xarray.Dataset.to_zarr` by `voxeldata.io.save`.
 
 Returns:
 
@@ -1429,14 +1434,14 @@ Parameters:
 
   (`str`, default: `None` ) –
 
-  Key in `data_array.attrs["affines"]` to write into the NIfTI qform. When not provided, `"world_to_qform"` is used if present; otherwise qform falls back to the coordinate-defining voxel geometry (`voxel_to_world`) directly.
+  Key in `data_array.vd.transforms` to write into the NIfTI qform. When not provided, `"qform"` is used if present; otherwise qform falls back to the coordinate-defining voxel geometry (`voxel_to_world`) directly.
 
   If the coordinate-defining affine contains shear, qform writing is disabled because the NIfTI qform cannot represent shear. In that case, the geometry is written to sform instead.
 - #### **`sform`**
 
   (`str`, default: `None` ) –
 
-  Key in `data_array.attrs["affines"]` to write into the NIfTI sform. When not provided, `"world_to_sform"` is used if present; otherwise sform also falls back to `voxel_to_world` directly (like qform), unless disabled via `sform_code=0` or `attrs["sform_code"] = 0`.
+  Key in `data_array.vd.transforms` to write into the NIfTI sform. When not provided, `"sform"` is used if present; otherwise sform also falls back to `voxel_to_world` directly (like qform), unless disabled via `sform_code=0` or `attrs["sform_code"] = 0`.
 - #### **`qform_code`**
 
   (`int`, default: `None` ) –
@@ -1452,7 +1457,7 @@ Raises:
 
 - `ValueError` –
 
-  If the array is not valid VoxelData, the output extension is unsupported, or a `pose` dimension is present without a `{chunk}` template. Also raised if the template does not contain exactly one filename placeholder, has no `pose` dimension, or pose labels are not unique non-negative integers.
+  If the array is not valid VoxelData, the output extension is unsupported, or a `pose` dimension is present without a `{chunk}` template. Also raised if the template does not contain exactly one filename placeholder, has no `pose` dimension, or pose labels are not unique non-negative integers, and for any other geometry dimension (one affine per label), since a NIfTI file stores a single affine.
 
 > [!NOTE]
 >
@@ -1460,7 +1465,7 @@ Raises:
 >
 > Time coordinates are automatically converted to seconds for BIDS compliance. If the time coordinate has a "units" attribute, values are converted from "ms" or "us" to "s". If no units are specified, seconds are assumed. Known time-valued processing metadata stored in `data_array.attrs` uses the time coordinate's units internally and is converted to milliseconds in JSON, including ConfUSIus-prefixed B-mode and axial-velocity integration durations. Missing time units default to seconds.
 >
-> A warning is issued if spatial dimensions `(x, y, z)` have inconsistent units, as NIfTI only supports a single spatial unit in the `xyzt_units` header field.
+> The array's world units (`.vd.world_units`) are written to the `xyzt_units` header field.
 
 Examples:
 
@@ -1474,6 +1479,6 @@ Examples:
 ...     spacing=(0.4, 0.1, 0.1),
 ... )
 >>> cf.io.save_nifti(da, "output.nii.gz")
->>> da.attrs["affines"] = {"world_to_template": np.eye(4)}
->>> cf.io.save_nifti(da, "output.nii.gz", sform="world_to_template")
+>>> da = da.vd.assign_transforms(template=np.eye(4))
+>>> cf.io.save_nifti(da, "output.nii.gz", sform="template")
 ```

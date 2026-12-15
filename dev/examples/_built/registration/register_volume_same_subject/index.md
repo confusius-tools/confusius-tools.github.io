@@ -53,7 +53,7 @@ def _load_angio_for_registration(session: str) -> xr.DataArray:
         / f"sub-rat75_ses-{session}_acq-{acq}_rec-minframe2d_pwd.nii.gz"
     )
     angio = cf.load(path).fusi.scale.db().compute()
-    return angio.fusi.affine.apply(angio.affines["world_to_qform"])
+    return angio.vd.set_world_space("qform")
 
 
 fixed = _load_angio_for_registration(sessions[0])
@@ -240,9 +240,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7cf1a8480fc0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7307c5c0b950>
     ```
-- [ ] Attributes: (23)
+- [ ] Attributes: (22)
 
   **sform\_code :**
 
@@ -323,10 +323,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[ 1.28309483e-17, -5.62707691e-03, 1.15276755e-01, -2.23374989e-01\], \[-4.77415914e-19, 1.24250907e-01, 4.02555295e-03, -1.50084791e+00\], \[-3.22580659e-02, -5.19576136e-20, 6.51250392e-18, -4.62365597e-01\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\]), 'world\_to\_qform': array(\[\[ 1.00000000e+00, 7.45635985e-34, -1.62669570e-32, 1.77635684e-15\], \[ 1.07125958e-33, 1.00000000e+00, -6.72286444e-19, 0.00000000e+00\], \[ 4.39209002e-34, 3.16910450e-18, 1.00000000e+00, 0.00000000e+00\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\])}
 
   **units :**
 
@@ -521,9 +517,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7cf1a9531f50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7307c33a6cf0>
     ```
-- [ ] Attributes: (23)
+- [ ] Attributes: (22)
 
   **sform\_code :**
 
@@ -605,10 +601,6 @@ xarray.DataArray
 
   15
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[ 1.28246348e-17, -1.08396994e-02, 1.13934288e-01, -3.21704996e-01\], \[-3.74197435e-19, 1.23898326e-01, 9.96795933e-03, -1.49673076e+00\], \[-3.22580659e-02, 5.17612180e-20, 6.45905865e-18, -4.62365597e-01\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\]), 'world\_to\_qform': array(\[\[ 1.00000000e+00, 6.58614509e-34, -2.77831769e-32, 1.77635684e-15\], \[ 6.91900880e-34, 1.00000000e+00, 5.31740400e-18, -1.77635684e-15\], \[-9.17339236e-33, 3.35821769e-18, 1.00000000e+00, 0.00000000e+00\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\])}
-
   **units :**
 
   dB
@@ -629,7 +621,7 @@ _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 
 A rigid transform captures the rotation and translation difference between the two sessions. `register_volume` returns three values:
 
-1. the moving image (only aligned to the fixed grid if `resample=True` is used);
+1. the moving image, resampled onto the fixed grid (the default, `resample=True`);
 2. the rigid transform matrix that maps fixed-world coordinates to moving-world coordinates;
 3. a `RegistrationDiagnostics` dataclass holding the per-iteration metric values and the optimizer stop condition, which we use below to plot the convergence curve.
 
@@ -654,9 +646,9 @@ print(f"Rigid transform:\n{rigid_transform}")
 
 ```text
 Rigid transform:
-[[ 1.00000000e+00 -1.19034059e-20 -6.54108347e-21  1.24629613e-19]
- [ 1.15250165e-20  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
- [ 7.18685176e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
+[[ 1.00000000e+00 -8.56493346e-21  8.59601164e-21  8.96755349e-20]
+ [ 9.02544086e-21  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
+ [-8.11116013e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
  [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
 ```
 
@@ -724,49 +716,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-5.411e-13 6.747e-14 1.388e-13 -1.375e-13 ... -343.5 -680.5 -73.89
+  \-1.921e-12 1.841e-13 1.923e-14 -1.931e-13 ... -1.43e+03 -182.6 -28.93
 
   ```
-  array([[[[-5.41126538e-13,  6.74697398e-14,  1.38768639e-13, ...,
-            -5.17188915e-13, -2.20613478e-12, -1.12068234e-12],
-           [-9.92431242e-14, -1.08559401e-15, -2.97040057e-15, ...,
-            -1.71336736e-13, -9.74920674e-14,  1.89841833e-13],
-           [-3.03316092e-13, -9.12502143e-14, -1.21378825e-13, ...,
-            -9.78896479e-14,  3.10124066e-14,  5.52656981e-14],
+  array([[[[-1.92140151e-12,  1.84072695e-13,  1.92322799e-14, ...,
+            -1.77950251e-12, -2.61604297e-13, -2.33471229e-14],
+           [-9.47938946e-14, -5.93009039e-16, -1.05695715e-14, ...,
+            -3.09703948e-13, -5.25687167e-14,  6.47610281e-15],
+           [-3.43808179e-13, -1.34731656e-13, -1.72775007e-13, ...,
+            -1.43133195e-13,  3.27427908e-14,  2.43489772e-14],
            ...,
-           [-1.59221414e-13, -1.79235203e-15,  3.07318630e-13, ...,
-             1.44593184e-13,  1.04043983e-13,  1.21359048e-14],
-           [ 1.04108816e-13,  7.77512460e-14,  2.32609113e-13, ...,
-             1.09900483e-13,  1.41505326e-13,  1.71305323e-14],
-           [ 4.01056120e-13,  1.78589238e-13,  5.33790994e-13, ...,
-             4.69919801e-13,  9.51307312e-12,  9.45295233e-12]],
+           [-2.96245885e-13, -5.32321327e-15,  5.09412218e-13, ...,
+             2.35848151e-13,  1.30052966e-13,  2.07783837e-14],
+           [ 5.84690549e-13,  1.17566385e-13,  2.90880293e-13, ...,
+             1.44868984e-13,  8.50566780e-14,  2.95455507e-14],
+           [ 2.77994026e-12,  4.72647271e-13,  3.26066209e-13, ...,
+             3.46767273e-13,  4.94763661e-13,  1.77174219e-13]],
 
-          [[-6.34101160e-16,  7.90621736e-17,  1.62611421e-16, ...,
-            -6.06050652e-16, -2.58518577e-15, -1.31323435e-15],
-           [-1.16294759e-16, -1.27211728e-18, -3.48076525e-18, ...,
-            -2.00775263e-16, -1.14242841e-16,  2.22459846e-16],
-           [-3.55430888e-16, -1.06928533e-16, -1.42233744e-16, ...,
-            -1.14708733e-16,  3.63408586e-17,  6.47612726e-17],
+          [[-2.25153054e-15,  2.15699474e-16,  2.25367084e-17, ...,
+            -2.08525091e-15, -3.06552307e-16, -2.73585505e-17],
+           [-1.11081077e-16, -6.94897945e-19, -1.23856013e-17, ...,
+            -3.62916285e-16, -6.16009046e-17,  7.58880597e-18],
+           [-4.02880195e-16, -1.57880817e-16, -2.02460653e-16, ...,
+            -1.67725881e-16,  3.83685518e-17,  2.85325402e-17],
   ...
-            -1.00253784e-01, -5.45068289e-02, -2.14413532e-03],
-           [ 2.32744335e-02,  6.14641566e-02,  1.21027095e-01, ...,
-            -9.19284538e-02, -6.35578196e-02, -4.80244385e-03],
-           [ 4.07207359e-01,  7.17379820e-01,  1.77628026e-01, ...,
-            -4.02560071e-01, -7.97426887e-01, -8.65800254e-02]],
+            -8.43107440e-02, -6.52617566e-02, -8.42221990e-03],
+           [ 4.49886039e-02,  3.59900722e-02,  1.58587460e-01, ...,
+            -1.47236865e-01, -7.26673457e-02, -1.53446441e-02],
+           [ 1.62627890e-02,  5.78252167e-02,  9.29241664e-02, ...,
+            -1.67518200e+00, -2.13960055e-01, -3.39036705e-02]],
 
-          [[ 6.51937135e+03,  2.42210551e+02, -6.36521073e+02, ...,
-            -2.48492144e+02, -5.38362171e+00,  1.02800817e+02],
-           [ 1.82045087e+02,  3.00610581e+01, -9.41567305e+01, ...,
-            -7.33775912e+01,  4.78867255e+00,  3.64115645e+01],
-           [-6.66322637e+02,  6.53351130e+01,  4.95260384e+01, ...,
-            -1.18557254e+02,  8.91181720e+00,  5.94913540e+00],
+          [[ 3.41771258e+04, -3.69304407e+02, -1.00249723e+03, ...,
+            -4.78938722e+02,  1.00086736e+01,  3.42954106e+02],
+           [-2.33838356e+03, -2.40453103e+01, -1.04710237e+02, ...,
+            -8.65794561e+01,  2.24324505e+01,  1.07724935e+02],
+           [-3.86003224e+02,  1.14287964e+02,  8.89348257e+01, ...,
+            -9.51719390e+01,  2.30405646e+01,  4.74480345e+00],
            ...,
-           [-3.29933702e+01,  6.62076807e+01,  2.21142098e+02, ...,
-            -8.55541460e+01, -4.65148048e+01, -1.82975304e+00],
-           [ 1.98618367e+01,  5.24520193e+01,  1.03281585e+02, ...,
-            -7.84495110e+01, -5.42387006e+01, -4.09828899e+00],
-           [ 3.47500860e+02,  6.12194529e+02,  1.51583446e+02, ...,
-            -3.43534991e+02, -6.80504750e+02, -7.38852910e+01]]]],
+           [-1.16815797e+02,  1.13269510e+02,  2.27635649e+02, ...,
+            -7.19487424e+01, -5.56927989e+01, -7.18731806e+00],
+           [ 3.83921828e+01,  3.07130540e+01,  1.35334689e+02, ...,
+            -1.25648366e+02, -6.20125490e+01, -1.30947468e+01],
+           [ 1.38782697e+01,  4.93466364e+01,  7.92992291e+01, ...,
+            -1.42955964e+03, -1.82588318e+02, -2.89325687e+01]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -921,9 +913,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7cf18e5e9910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7307c12c03d0>
     ```
-- [x] Attributes: (4)
+- [x] Attributes: (3)
 
   **type :**
 
@@ -937,10 +929,6 @@ xarray.DataArray
 
   3
 
-  **affines :**
-
-  {'bspline\_initialization': \[\[1.0, -1.1903405882410274e-20, -6.541083465249015e-21, 1.2462961252218086e-19\], \[1.1525016541509118e-20, 0.9984816653136261, -0.05508506179108768, -0.17708957996671354\], \[7.186851759894228e-21, 0.05508506179108768, 0.9984816653136261, 0.8544666816293937\], \[0.0, 0.0, 0.0, 1.0\]\]}
-
 ## Check the alignment after B-spline refinement
 
 Comparing the rigid-only result against the B-spline-refined result shows the extra local correction the B-spline step adds on top of rigid, especially in deeper vessels where the brain might have contracted slightly between sessions.
@@ -952,7 +940,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8934
+Rigid + B-spline final metric: -0.8947
 ```
 
 ```python
@@ -980,7 +968,7 @@ _ = ax.set_title(diagnostics_bspline.stop_condition)
 
 ## Visualize the deformation
 
-To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with `sample_displacement_field_like`, which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, giving the *combined* rigid + B-spline warp; dropping that pre-affine leaves only the *local* B-spline deformation.
+To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with `sample_displacement_field_like`, which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, stored in `bspline_transform.vd.transforms["bspline_initialization"]`, giving the *combined* rigid + B-spline warp; removing that frame leaves only the *local* B-spline deformation.
 
 The sampled field follows the pull convention (fixed-to-moving): at each fixed-grid point it indicates where to look in `moving`. That is correct for warping, but less intuitive to read as motion, so for the figure below we invert the field and plot the approximate moving-to-fixed displacement instead. The inverse is only approximate, because a B-spline transform has no closed-form inverse and must be inverted through its sampled displacement field.
 
@@ -990,9 +978,9 @@ composite_field = cf.registration.sample_displacement_field_like(
     bspline_transform, fixed
 )
 
-# Local-only field: copy the transform and drop the rigid pre-affine before sampling.
-local_bspline = bspline_transform.copy()
-local_bspline.attrs = {**local_bspline.attrs, "affines": {}}
+# Local-only field: drop the rigid pre-affine, stored as a space transform, before
+# sampling.
+local_bspline = bspline_transform.vd.drop_transforms("bspline_initialization")
 local_field = cf.registration.sample_displacement_field_like(local_bspline, fixed)
 
 # For display, invert the pull fields so the arrows show apparent motion toward
@@ -1038,7 +1026,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 47.2 s
+**Total running time:** 107.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [Download .py](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 

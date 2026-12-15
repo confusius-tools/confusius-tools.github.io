@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -744,35 +742,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../user-guide/io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../user-guide/voxeldata/" class="md-nav__link">
         
   
@@ -812,6 +781,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1405,8 +1403,6 @@
       
         
           
-        
-      
         
       
         
@@ -2125,35 +2121,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -4014,8 +3981,6 @@
       
         
       
-        
-      
     
     
     
@@ -4187,7 +4152,7 @@
             <b><code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt; (&lt;code&gt;confusius.io.convert_autc_dats_to_zarr&lt;/code&gt;)" href="./#confusius.io.convert_autc_dats_to_zarr">convert_autc_dats_to_zarr</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Convert AUTC DAT files to Zarr format compatible with Xarray.</p>
+              <p>Convert AUTC DAT files to a Zarr store readable by <code>confusius.io.load</code>.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
@@ -5357,13 +5322,13 @@ is performed, meaning the path may not exist.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Convert AUTC DAT files to Zarr format compatible with Xarray.</p>
+        <p>Convert AUTC DAT files to a Zarr store readable by <code>confusius.io.load</code>.</p>
 <p>Beamformed IQ data is converted to a Zarr group with an <code>iq</code> array of shape
 <code>(time, k, j, i)</code> chunked along the first dimension. Voxel-to-world geometry is
 stored as <code>attrs["voxel_to_world"]</code> on the <code>iq</code> array rather than dense <code>z</code>/<code>y</code>/<code>x</code>
 coordinate arrays, matching <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>confusius.io.save</code></a>'s Zarr
-convention. Coordinates are stored as separate Zarr arrays following Xarray
-conventions, allowing the data to be opened directly with <code>xarray.open_zarr()</code>.</p>
+convention. Load the result with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="./#confusius.io.load"><code>confusius.io.load</code></a> to get
+a VoxelData array.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -5402,8 +5367,9 @@ always be supplied explicitly.</p>
 )
           –
           <div class="doc-md-description">
-            <p>World position of voxel index 0 in <code>(k, j, i)</code> order, in millimeters in the
-probe-relative coordinate system (origin at the center of the probe face). If
+            <p>World position of voxel index 0 in <code>(z, y, x)</code> order (elevation, depth,
+lateral), in millimeters in the probe-relative coordinate system (origin at
+the center of the probe face). If
 not provided, defaults to the same probe-centered/surface-referenced
 convention as <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>:
 elevation and lateral centered on the probe, depth referenced to the probe
@@ -5634,8 +5600,7 @@ progress tracking (only used if <code>show_progress</code> is <code>True</code> 
               <code><a class="autorefs autorefs-external" title="&lt;code&gt;zarr.Group&lt;/code&gt;" href="https://zarr.readthedocs.io/en/stable/api/zarr/group/#zarr.Group">Group</a></code>
           –
           <div class="doc-md-description">
-            <p>The created Zarr group containing the <code>iq</code> data array and coordinate arrays.
-Can be opened directly with <code>xarray.open_zarr()</code>.</p>
+            <p>The created Zarr group containing the <code>iq</code> data array and coordinate arrays.</p>
           </div>
         </li>
     </ul>
@@ -5656,18 +5621,14 @@ provided without <code>compound_sampling_frequency</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>The output Zarr group follows Xarray conventions and can be opened with::</p>
-<div class="language-text highlight"><pre><span></span><code>import xarray as xr
-ds = xr.open_zarr(&quot;output.zarr&quot;)
-iq = ds[&quot;iq&quot;]
-</code></pre></div>
-<p><code>iq</code> above carries plain <code>k</code>/<code>j</code>/<code>i</code> voxel dims, not VoxelData --
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> doesn't know how to rebuild a
-<code>VoxelToWorldIndex</code> from <code>attrs["voxel_to_world"]</code>. Load with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="./#confusius.io.load"><code>confusius.io.load</code></a> instead to get the world coordinates back:</p>
+  <p>Load the output with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="./#confusius.io.load"><code>confusius.io.load</code></a>, which rebuilds
+the <code>VoxelToWorldIndex</code> and world coordinates from <code>attrs["voxel_to_world"]</code>::</p>
 <div class="language-text highlight"><pre><span></span><code>import confusius as cf
 iq = cf.io.load(&quot;output.zarr&quot;)
 </code></pre></div>
+<p>The group also follows Xarray conventions, but
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> returns plain <code>k</code>/<code>j</code>/<code>i</code> arrays that are
+not VoxelData.</p>
 <p>Metadata attributes (e.g., <code>transmit_frequency</code>, <code>beamforming_sound_velocity</code>) are stored
 on the <code>iq</code> DataArray (accessible via <code>iq.attrs</code>), consistent with how
 reduction functions return DataArrays with attributes.</p>
@@ -5779,7 +5740,7 @@ available until then.</p>
 <li><code>"qform"</code> forces the qform to define the in-memory coordinate geometry.</li>
 </ul>
 <p>The non-selected valid header affine is still preserved in
-<code>data_array.attrs["affines"]</code> as a world-to-world transform.</p>
+<code>data_array.vd.transforms</code> as a world-to-world transform.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -5856,7 +5817,7 @@ images.</p>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">nib</span><span class="o">.</span><span class="n">Nifti1Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">convert_from_nifti</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">(&quot;k&quot;, &quot;j&quot;, &quot;i&quot;)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">(&#39;k&#39;, &#39;j&#39;, &#39;i&#39;)</span>
 </span></code></pre></div>
 
 
@@ -5924,8 +5885,8 @@ larger files and arrays with dimension sizes greater than 32,767.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Key in <code>data_array.attrs["affines"]</code> to write into the NIfTI qform. When not
-provided, <code>"world_to_qform"</code> is used if present; otherwise qform falls back
+            <p>Key in <code>data_array.vd.transforms</code> to write into the NIfTI qform. When not
+provided, <code>"qform"</code> is used if present; otherwise qform falls back
 to the coordinate-defining voxel geometry (<code>voxel_to_world</code>) directly.</p>
 <p>If the coordinate-defining affine contains shear, qform writing is disabled
 because the NIfTI qform cannot represent shear. In that case, the geometry is
@@ -5939,8 +5900,8 @@ written to sform instead.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Key in <code>data_array.attrs["affines"]</code> to write into the NIfTI sform. When not
-provided, <code>"world_to_sform"</code> is used if present; otherwise sform also falls
+            <p>Key in <code>data_array.vd.transforms</code> to write into the NIfTI sform. When not
+provided, <code>"sform"</code> is used if present; otherwise sform also falls
 back to <code>voxel_to_world</code> directly (like qform), unless disabled via
 <code>sform_code=0</code> or <code>attrs["sform_code"] = 0</code>.</p>
           </div>
@@ -6012,8 +5973,11 @@ header.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If the input is not valid VoxelData, has a <code>pose</code> dimension, exceeds NIfTI's
-dimension limit, or requests an invalid affine or transform code.</p>
+            <p>If the input is not valid VoxelData, has a <code>pose</code> dimension or any other
+geometry dimension (one affine per label), uses world units
+that a NIfTI header cannot declare (anything but <code>"m"</code>, <code>"mm"</code>, or <code>"um"</code>),
+exceeds NIfTI's dimension limit, or requests an invalid affine or transform
+code.</p>
           </div>
         </li>
     </ul>
@@ -6066,22 +6030,14 @@ dimension limit, or requests an invalid affine or transform code.</p>
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_iconeus_raw&lt;/span&gt;" href="./#confusius.io.load_iconeus_raw"><code>load_iconeus_raw</code></a>. If no metadata path is
   provided, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_iconeus_raw&lt;/span&gt;" href="./#confusius.io.load_iconeus_raw"><code>load_iconeus_raw</code></a> looks for the
   matching <code>.hraw</code> sidecar next to the RAW file.</li>
-<li><strong>Zarr</strong> (<code>.zarr</code>): opened via <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> and a single
-  variable is extracted. Must be a store previously written by
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a> (identified by <code>attrs["voxel_to_world"]</code>); for an
-  arbitrary/foreign Zarr store, use <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> directly
-  and build a VoxelData array yourself (e.g. via
-  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>).</li>
+<li><strong>Zarr</strong> (<code>.zarr</code>): loaded via
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_array"><code>voxeldata.io.load_array</code></a>. The store must have been
+  written by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a> or VoxelData; for other Zarr stores, use
+  <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> and build a VoxelData array with
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>.</li>
 </ul>
-<p>If <code>attrs["rgb_lookup"]</code> is present but <code>attrs["cmap"]</code>/<code>attrs["norm"]</code> are missing
-(as happens after a save/load round-trip, since matplotlib colormap/norm objects are
-not JSON-serializable and are dropped on save), the colormap and normalization
-are rebuilt from the RGB lookup table so atlas-derived masks and annotations
-keep their canonical colors after reload.</p>
-<p>A Zarr-saved VoxelData array stores <code>attrs["voxel_to_world"]</code>
-instead of dense <code>z</code>/<code>y</code>/<code>x</code> coordinate arrays (see
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a>); this rebuilds the world coordinates and
-<code>VoxelToWorldIndex</code> from that affine.</p>
+<p>Atlas-derived masks and annotations get their colormap and normalization back,
+since saving drops them.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6092,9 +6048,9 @@ instead of dense <code>z</code>/<code>y</code>/<code>x</code> coordinate arrays 
           –
           <div class="doc-md-description">
             <p>Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply
-to every metadata and chunk request. For local NIfTI files, a <code>{chunk}</code> placeholder in the
-filename loads matching integer chunks in numeric order along <code>pose</code>;
-see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="./#confusius.io.load_nifti">load_nifti</a>.</p>
+to every metadata and chunk request. For local NIfTI files, a <code>{chunk}</code>
+placeholder in the filename loads matching integer chunks in numeric order
+along <code>pose</code>; see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="./#confusius.io.load_nifti"><code>load_nifti</code></a>.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6104,8 +6060,10 @@ see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-ob
 )
           –
           <div class="doc-md-description">
-            <p>Zarr only. Name of the variable to extract as a DataArray. If not provided, the
-first variable in the dataset is returned.</p>
+            <p>Zarr only. Name of the variable to extract as a DataArray. Required for
+datasets with multiple data variables; a single variable is selected
+automatically. Omitting it for several variables loads the first one with a
+<code>FutureWarning</code>; ConfUSIus 0.12.0 will raise instead.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6115,7 +6073,9 @@ first variable in the dataset is returned.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Additional keyword arguments forwarded to the underlying loader.</p>
+            <p>Additional keyword arguments forwarded to the underlying loader. Zarr
+defaults to storage-aligned Dask chunks (<code>chunks={}</code>); pass <code>chunks=None</code>
+for backend lazy indexing without Dask arrays.</p>
           </div>
         </li>
     </ul>
@@ -6139,8 +6099,30 @@ first variable in the dataset is returned.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If the file extension is not supported, or the Zarr store at <code>path</code> wasn't
-written by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="./#confusius.io.save"><code>save</code></a> (no <code>attrs["voxel_to_world"]</code>).</p>
+            <p>If the file extension is not supported, or the Zarr store wasn't written by
+ConfUSIus or VoxelData or holds invalid geometry (as do unmigrated per-pose
+stores written by earlier versions).</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError">KeyError</a></code>
+            –
+          <div class="doc-md-description">
+            <p>If <code>variable</code> is not in the Zarr store.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Warns:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#FutureWarning">FutureWarning</a></code>
+            –
+          <div class="doc-md-description">
+            <p>If a Zarr store keeps space transforms in the legacy <code>attrs["affines"]</code> format.
+They are loaded onto the index, without their former <code>world_to_</code> prefix.
+Upgrade the store with the migration script linked from the changelog.</p>
           </div>
         </li>
     </ul>
@@ -6200,7 +6182,8 @@ the loaded atlas without the BrainGlobe cache. See the warning on
           –
           <div class="doc-md-description">
             <p>Additional keyword arguments forwarded to
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a>.</p>
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> by
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset"><code>voxeldata.io.load_dataset</code></a>.</p>
           </div>
         </li>
     </ul>
@@ -6227,7 +6210,9 @@ displacement-field DataArray, <code>cmap</code>/<code>norm</code> restored on <c
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If <code>path</code> does not end with the <code>.zarr</code> suffix.</p>
+            <p>If <code>path</code> does not end with the <code>.zarr</code> suffix, or if the store was written
+by a ConfUSIus version older than 0.11 and has not been upgraded with the
+migration script linked from the changelog.</p>
           </div>
         </li>
     </ul>
@@ -6464,7 +6449,7 @@ is available in <code>data.chunks[0]</code>.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><span title="EchoFrameMATMetadata">EchoFrameMATMetadata</span></code>
+              <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;EchoFrameMetadata&lt;/span&gt; (&lt;code&gt;confusius.io.echoframe.EchoFrameMetadata&lt;/code&gt;)" href="./#confusius.io.EchoFrameMetadata">EchoFrameMetadata</a></code>
           –
           <div class="doc-md-description">
             <p>Dictionary containing the extracted metadata fields.</p>
@@ -6731,7 +6716,7 @@ Each chunk must satisfy <code>stack_poses</code>' single-pose input requirements
 <li><code>"qform"</code> forces the qform to define the in-memory coordinate geometry.</li>
 </ul>
 <p>The non-selected valid header affine is still preserved in
-<code>data_array.attrs["affines"]</code> as a world-to-world transform.</p>
+<code>data_array.vd.transforms</code> as a world-to-world transform.</p>
           </div>
         </li>
     </ul>
@@ -6783,10 +6768,10 @@ independent Dask computation. If the file fits in memory, use <code>.compute()</
 ordinary eager processing, or <code>.persist()</code> before many downstream Dask operations
 that should stay chunked and parallel. For larger repeated random-access workloads,
 prefer Zarr or uncompressed <code>.nii</code>.</p>
-<p>World-to-world affines are stored in <code>da.attrs["affines"]</code>, a dict keyed by
+<p>World-to-world affines are stored in <code>da.vd.transforms</code>, a dict keyed by
 affine name. Each value is a 4×4 affine in ConfUSIus <code>(z, y, x)</code> convention that
 maps <strong>world coordinates</strong> (as stored in <code>da.coords</code>) to world-space
-coordinates. Apply as <code>da.attrs["affines"]["world_to_sform"] @ np.array([pz, py,
+coordinates. Apply as <code>da.vd.transforms["sform"] @ np.array([pz, py,
 px, 1.0])</code> to get <code>[wz, wy, wx, 1]</code>, where <code>pz</code>, <code>py</code>, <code>px</code> come from
 <code>da.coords["z"]</code>, <code>da.coords["y"]</code>, <code>da.coords["x"]</code> respectively.</p>
 <p>Unlike the NIfTI affine (which maps voxel <em>indices</em> to world space), the
@@ -6795,18 +6780,17 @@ operate on world positions, not grid indices.</p>
 <p>With <code>coordinate_affine="auto"</code>, affine selection follows NIfTI conventions:</p>
 <ul>
 <li>If <code>sform_code &gt; 0</code>: sform is used as the primary affine; an identity
-  <code>"world_to_sform"</code> entry is written. When <code>qform_code &gt; 0</code> as well, a
-  <code>"world_to_qform"</code> entry is also stored as secondary.</li>
+  <code>"sform"</code> entry is written. When <code>qform_code &gt; 0</code> as well, a
+  <code>"qform"</code> entry is also stored as secondary.</li>
 <li>Else, if only <code>qform_code &gt; 0</code>: qform is used as the primary affine; only an
-  identity <code>"world_to_qform"</code> entry is written.</li>
+  identity <code>"qform"</code> entry is written.</li>
 </ul>
 <p>The primary form's identity entry is what keeps that form recoverable after
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply&lt;/span&gt;" href="../xarray/#confusius.xarray.FUSIAffineAccessor.apply"><code>apply</code></a> re-anchors the world
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a> re-anchors the world
 frame elsewhere: it is re-expressed along with the other entries, so
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> can still write the original header form.
-- If both codes are zero: a warning is emitted, coordinates are built from
-  <code>pixdim</code> only (origin 0, step = voxel size), and no <code>"affines"</code> entry is
-  stored in <code>da.attrs</code>.</p>
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> can still write the original header form.</p>
+<p>If both codes are zero, a warning is emitted, coordinates are built from <code>pixdim</code>
+only (origin 0, step = voxel size), and <code>da.vd.transforms</code> stays empty.</p>
 <p>Choosing <code>coordinate_affine="sform"</code> or <code>"qform"</code> <em>forces</em> that header affine:
 unlike <code>"auto"</code>, there is no fallback to the other form or to <code>pixdim</code> when the
 requested affine is not valid -- <code>load_nifti</code> raises <code>ValueError</code> instead.</p>
@@ -6823,7 +6807,7 @@ reproduce the original NIfTI header codes.</p>
     <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">load_nifti</span><span class="p">(</span><span class="s2">&quot;brain.nii.gz&quot;</span><span class="p">)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">(&quot;time&quot;, &quot;k&quot;, &quot;j&quot;, &quot;i&quot;)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">(&#39;time&#39;, &#39;k&#39;, &#39;j&#39;, &#39;i&#39;)</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">load_nifti</span><span class="p">(</span><span class="s2">&quot;brain.nii.gz&quot;</span><span class="p">,</span> <span class="n">coordinate_affine</span><span class="o">=</span><span class="s2">&quot;qform&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 
@@ -6861,7 +6845,7 @@ automatically and dispatches accordingly:</p>
   payload). Each Dask chunk opens its own read-only memory map.</li>
 </ul>
 <p>When a <code>bps_path</code> is provided, the returned VoxelData array includes a
-<code>world_to_brain</code> affine (see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_bps&lt;/span&gt;" href="./#confusius.io.load_bps"><code>load_bps</code></a>).</p>
+<code>brain</code> affine (see <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_bps&lt;/span&gt;" href="./#confusius.io.load_bps"><code>load_bps</code></a>).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6881,8 +6865,8 @@ automatically and dispatches accordingly:</p>
 )
           –
           <div class="doc-md-description">
-            <p>Path to the corresponding BPS file (<code>.bps</code>). If provided, a <code>world_to_brain</code>
-affine is added to <code>da.attrs["affines"]</code>.</p>
+            <p>Path to the corresponding BPS file (<code>.bps</code>). If provided, a <code>brain</code>
+affine is added to <code>da.vd.transforms</code>.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6918,7 +6902,7 @@ affine is added to <code>da.attrs["affines"]</code>.</p>
 <li>v1 <code>3Dscan</code> → <code>(pose, k, j, i)</code>.</li>
 <li>v1 <code>4Dscan</code>/<code>4DscanCustom</code> → <code>(time, pose, k, j, i)</code>.</li>
 <li>v2 single-pose → <code>(time, k, j, i)</code>.</li>
-<li>v2 multi-pose → <code>(time, pose, k, j, i)</code>.</li>
+<li>v2 multi-pose → <code>(pose, time, k, j, i)</code>.</li>
 <li>v2 dim6 payloads prepend a <code>dim6</code> dimension.</li>
 </ul>
 <p>World coordinates <code>z</code>, <code>y</code>, <code>x</code> are in millimeters. The <code>time</code> coordinate is in
@@ -6948,12 +6932,12 @@ of <code>"2Dscan"</code>, <code>"3Dscan"</code>, <code>"4Dscan"</code>, or <code
   <summary>Notes</summary>
   <p>Both formats use the same world coordinate system: the Iconeus laboratory space,
 reordered to ConfUSIus <code>(z, y, x)</code> conventions (millimeters) and rotated by 90°
-about the y-axis to align typical coronal recordings have <code>z</code> elevation, <code>y</code> depth,
+about the y-axis so that typical coronal recordings have <code>z</code> elevation, <code>y</code> depth,
 and <code>x</code> lateral. This space is shared across poses and scans, while each pose
 retains its own voxel-to-world geometry.</p>
-<p><code>da.attrs["affines"]</code> contains <code>world_to_lab</code> (identity) and <code>world_to_probe</code>
+<p><code>da.vd.transforms</code> contains <code>lab</code> (identity) and <code>probe</code>
 (relative to the first probe pose). These can be applied with
-<code>da.fusi.affine.apply(...)</code>. If <code>bps_path</code> is provided, <code>world_to_brain</code> is also
+<code>da.vd.apply_affine(...)</code>. If <code>bps_path</code> is provided, <code>brain</code> is also
 stored, mapping world coordinates to native Iconeus brain coordinates.</p>
 <p>Provenance metadata (<code>iconeus_*</code>, <code>software_version</code>, <code>device_serial_number</code>) are
 preserved in <code>da.attrs</code>. Acquisition datetimes use ISO 8601, with SCAN v1 timestamps
@@ -6988,11 +6972,7 @@ which must be copied before in-place modification.</p>
 <ul>
 <li><strong>NIfTI</strong> (<code>.nii</code>, <code>.nii.gz</code>): saved via
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a>.</li>
-<li><strong>Zarr</strong> (<code>.zarr</code>): saved via
-  <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_zarr.html#xarray.DataArray.to_zarr"><code>xarray.DataArray.to_zarr</code></a>. Voxel-to-world geometry is
-  stored as <code>attrs["voxel_to_world"]</code> rather than dense <code>z</code>/<code>y</code>/<code>x</code> coordinate
-  arrays, since those are cheaply derived from the affine on load and, for
-  oblique geometry, would otherwise duplicate a full dense array per axis.</li>
+<li><strong>Zarr</strong> (<code>.zarr</code>): saved via <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save"><code>voxeldata.io.save</code></a>.</li>
 </ul>
 
 
@@ -7035,7 +7015,10 @@ using non-negative integer <code>pose</code> labels as chunk indices.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>If the file extension is not supported.</p>
+            <p>If the file extension is not supported, if <code>data_array</code> is not valid
+VoxelData, or, for Zarr, if an attribute is named like persisted geometry
+metadata (for example <code>voxel_to_world</code>). See
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> for NIfTI-specific errors.</p>
           </div>
         </li>
     </ul>
@@ -7061,6 +7044,9 @@ using non-negative integer <code>pose</code> labels as chunk indices.</p>
     <div class="doc doc-contents ">
 
         <p>Save an atlas Dataset to a Zarr store, bundling its region meshes.</p>
+<p>The store is a VoxelData Dataset store: <code>voxeldata.load_dataset</code> reads its
+variables with their geometry, and <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_atlas&lt;/span&gt;" href="./#confusius.io.load_atlas"><code>load_atlas</code></a>
+additionally restores the atlas metadata described below.</p>
 <p>The in-memory <code>attrs["structures"]</code>
 <a class="autorefs autorefs-external" href="https://brainglobe.info/documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.structure_class.StructuresDict.html#brainglobe_atlasapi.structure_class.StructuresDict"><code>StructuresDict</code></a> is serialized
 to a flat JSON list for storage. Meshes already downloaded into the BrainGlobe cache
@@ -7106,7 +7092,8 @@ supported.</p>
           –
           <div class="doc-md-description">
             <p>Additional keyword arguments forwarded to
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_zarr.html#xarray.Dataset.to_zarr"><code>xarray.Dataset.to_zarr</code></a>.</p>
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_zarr.html#xarray.Dataset.to_zarr"><code>xarray.Dataset.to_zarr</code></a> by
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save"><code>voxeldata.io.save</code></a>.</p>
           </div>
         </li>
     </ul>
@@ -7218,8 +7205,8 @@ larger files and arrays with dimension sizes greater than 32,767.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Key in <code>data_array.attrs["affines"]</code> to write into the NIfTI qform. When not
-provided, <code>"world_to_qform"</code> is used if present; otherwise qform falls back
+            <p>Key in <code>data_array.vd.transforms</code> to write into the NIfTI qform. When not
+provided, <code>"qform"</code> is used if present; otherwise qform falls back
 to the coordinate-defining voxel geometry (<code>voxel_to_world</code>) directly.</p>
 <p>If the coordinate-defining affine contains shear, qform writing is disabled
 because the NIfTI qform cannot represent shear. In that case, the geometry is
@@ -7233,8 +7220,8 @@ written to sform instead.</p>
 )
           –
           <div class="doc-md-description">
-            <p>Key in <code>data_array.attrs["affines"]</code> to write into the NIfTI sform. When not
-provided, <code>"world_to_sform"</code> is used if present; otherwise sform also falls
+            <p>Key in <code>data_array.vd.transforms</code> to write into the NIfTI sform. When not
+provided, <code>"sform"</code> is used if present; otherwise sform also falls
 back to <code>voxel_to_world</code> directly (like qform), unless disabled via
 <code>sform_code=0</code> or <code>attrs["sform_code"] = 0</code>.</p>
           </div>
@@ -7277,7 +7264,9 @@ back to <code>voxel_to_world</code> directly (like qform), unless disabled via
             <p>If the array is not valid VoxelData, the output extension is unsupported,
 or a <code>pose</code> dimension is present without a <code>{chunk}</code> template. Also raised
 if the template does not contain exactly one filename placeholder, has no
-<code>pose</code> dimension, or pose labels are not unique non-negative integers.</p>
+<code>pose</code> dimension, or pose labels are not unique non-negative integers, and
+for any other geometry dimension (one affine per label), since a NIfTI file
+stores a single affine.</p>
           </div>
         </li>
     </ul>
@@ -7291,8 +7280,8 @@ time coordinate has a "units" attribute, values are converted from "ms" or "us" 
 metadata stored in <code>data_array.attrs</code> uses the time coordinate's units internally
 and is converted to milliseconds in JSON, including ConfUSIus-prefixed B-mode and
 axial-velocity integration durations. Missing time units default to seconds.</p>
-<p>A warning is issued if spatial dimensions <code>(x, y, z)</code> have inconsistent units, as
-NIfTI only supports a single spatial unit in the <code>xyzt_units</code> header field.</p>
+<p>The array's world units (<code>.vd.world_units</code>) are written to the <code>xyzt_units</code> header
+field.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -7305,8 +7294,8 @@ NIfTI only supports a single spatial unit in the <code>xyzt_units</code> header 
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">... </span>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span><span class="p">)</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_nifti</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;affines&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;world_to_template&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)}</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_nifti</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">,</span> <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;world_to_template&quot;</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">assign_transforms</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_nifti</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">,</span> <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;template&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 
 

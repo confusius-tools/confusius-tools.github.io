@@ -708,7 +708,7 @@ Returns:
 
 - `DataArray` –
 
-  Native-resolution template in scanner space, with `world_to_sform` mapping its world coordinates into Allen Mouse Brain atlas space.
+  Native-resolution template in scanner space, with `sform` mapping its world coordinates into Allen Mouse Brain atlas space.
 
 **References**
 

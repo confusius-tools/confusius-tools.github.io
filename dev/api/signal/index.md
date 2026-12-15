@@ -329,7 +329,7 @@ Parameters:
 
   (`DataArray`, default: `None` ) –
 
-  Binary mask indicating voxels to consider. Must have the same spatial dimensions and coordinates as `signals` (excluding time). Can be combined with `variance_threshold` for hybrid selection.
+  Binary mask indicating voxels to consider. Must be on the same voxel grid as `signals` (excluding time). Can be combined with `variance_threshold` for hybrid selection.
 - #### **`variance_threshold`**
 
   (`float`, default: `None` ) –
@@ -544,7 +544,7 @@ Works on 3D+t data:
 ```pycon
 >>> imaging_3dt = xr.DataArray(
 ...     np.random.randn(100, 10, 20, 30),
-...     dims=["time", "z", "y", "x"]
+...     dims=["time", "k", "j", "i"]
 ... )
 >>> detrended_3dt = detrend(imaging_3dt, order=1)
 ```
@@ -945,7 +945,7 @@ Works on 3D+t imaging data:
 ```pycon
 >>> imaging_data = xr.DataArray(
 ...     np.random.randn(100, 10, 20, 30),
-...     dims=["time", "z", "y", "x"]
+...     dims=["time", "k", "j", "i"]
 ... )
 >>> cleaned_imaging = regress_confounds(
 ...     imaging_data, motion_params
@@ -1023,7 +1023,7 @@ Standardize 3D+t imaging data directly:
 ```pycon
 >>> imaging_data = xr.DataArray(
 ...     np.random.randn(100, 10, 20, 30),
-...     dims=["time", "z", "y", "x"]
+...     dims=["time", "k", "j", "i"]
 ... )
 >>> standardized_3dt = standardize(imaging_data, method="psc")
 >>> # Each voxel is independently standardized across time.

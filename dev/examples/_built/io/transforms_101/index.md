@@ -1,6 +1,6 @@
 # Transforms 101
 
-A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/dev/user-guide/voxeldata/#world-space>). The `.fusi` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-to-world-affine>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
 
 In this example, we'll transform one `z` slice of the mouse fUSI template from Pepe, Mariani et al. (2026)[^/dev/examples/_built/io/transforms_101/#collection], keeping the full template as a fixed background.
 
@@ -29,7 +29,7 @@ template = cf.datasets.fetch_template_pepe_mariani_2026().fusi.scale.power()
 slice_coords = template.sel(z=slice(5.8, 6.4)).z.values[:, 0, 0]
 
 # Pass a list so the plane keeps its k dimension and stays a VoxelData array.
-plane = template.sel(z=[slice_coords[3]], method="nearest")
+plane = template.sel(z=[slice_coords[3]])
 plane
 ```
 
@@ -206,9 +206,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x76722b9ce350>
+    <voxeldata.index.VoxelToWorldIndex object at 0x71ea5c62b610>
     ```
-- [ ] Attributes: (5)
+- [ ] Attributes: (4)
 
   **sform\_code :**
 
@@ -217,10 +217,6 @@ xarray.DataArray
   **qform\_code :**
 
   1
-
-  **affines :**
-
-  {'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_sform': array(\[\[ 9.78086874e-01, 2.08504737e-01, 3.89841677e-04, -1.00940156e-01\], \[-2.08133288e-01, 9.76538346e-01, -9.60079872e-06, 4.80922337e-01\], \[-4.52545639e-04, -3.04725813e-04, 9.99925833e-01, 1.18406038e-03\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\])}
 
   **citation :**
 
@@ -248,12 +244,12 @@ _ = template.fusi.plot.composite(plane, **panel_kwargs)
 
 ## Rotate
 
-`.fusi.rotate()` takes an angle in degrees and a world-axis name. By default, it rotates about the **geometry center**: the midpoint of the array's bounding box, available as `.fusi.affine.geometry_center`. Here, a 30° rotation about `z` turns the plane in place. The yellow dot marks the fixed point.
+`.vd.rotate()` takes an angle in degrees and a world-axis name. By default, it rotates about the **geometry center**: the midpoint of the array's bounding box, available as `.vd.geometry_center`. Here, a 30° rotation about `z` turns the plane in place. The yellow dot marks the fixed point.
 
 ```python
-rotated_about_center = plane.fusi.rotate(30, "z")
+rotated_about_center = plane.vd.rotate(30, "z")
 
-center = plane.fusi.affine.geometry_center
+center = plane.vd.geometry_center
 plotter = template.fusi.plot.composite(rotated_about_center, **panel_kwargs)
 _ = plotter.axes.ravel()[3].plot(
     center["x"],
@@ -264,7 +260,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original place in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
+The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original plane in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
 
 As in the composite plots, `+x` points right, `+y` down, and `+z` toward the viewer. Positive rotations follow the right-hand rule in `(z, y, x)` world coordinates: with your right thumb along `+z`, your fingers curl from `+y` toward `+x`.
 
@@ -275,7 +271,7 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 > ```python
 > def plot_plane_in_3d(before, after, center=None, axis=None, thickness=5):
 >     """Show a plane before (red) and after (cyan) a transform."""
->     box = template.fusi.affine.bounding_box
+>     box = template.vd.bounding_box
 >     template_min = np.array([box[dim][0] for dim in "zyx"])
 >     template_max = np.array([box[dim][1] for dim in "zyx"])
 >
@@ -308,7 +304,7 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 >     world_corners = []
 >     for array, color in ((before, "red"), (after, "cyan")):
 >         # Apply the affine, then reorder world (z, y, x) for display as (z, x, y).
->         world = (array.fusi.affine.voxel_to_world @ corners.T)[:3].T[:, [0, 2, 1]]
+>         world = (array.vd.voxel_to_world @ corners.T)[:3].T[:, [0, 2, 1]]
 >         world_corners.append(world)
 >         ax.add_collection3d(
 >             Poly3DCollection(
@@ -363,8 +359,6 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 >     ):
 >         setter(low, high)
 >     ax.invert_zaxis()
->     aspect = limits_max - limits_min
->     aspect[2] *= 0.8  # Compress the displayed y dimension.
 >     ax.set_box_aspect(limits_max - limits_min, zoom=0.85)
 >     ax.set_proj_type("ortho")
 >     ax.view_init(elev=25, azim=20)
@@ -400,12 +394,12 @@ _ = plot_plane_in_3d(plane, rotated_about_center, center=center, axis="z")
 
 To rotate about a given point rather than the geometry center, pass its world position as `center`. Here, we select a point slightly offset from the top-left corner (yellow dot), so the plane swings around that point instead of turning in place.
 
-The first sampled voxel's world position is available as `.fusi.origin`; passing `center="origin"` uses it directly.
+The first sampled voxel's world position is available as `.vd.origin`; passing `center="origin"` uses it directly.
 
 ```python
-first_voxel = plane.fusi.origin
+first_voxel = plane.vd.origin
 pivot = {dim: first_voxel[dim] + offset for dim, offset in zip("zyx", (0.0, 2.5, 2.5))}
-rotated_about_pivot = plane.fusi.rotate(30, "z", center=pivot)
+rotated_about_pivot = plane.vd.rotate(30, "z", center=pivot)
 
 plotter = template.fusi.plot.composite(rotated_about_pivot, **panel_kwargs)
 _ = plotter.axes.ravel()[3].plot(
@@ -427,7 +421,7 @@ _ = plot_plane_in_3d(plane, rotated_about_pivot, center=pivot, axis="z")
 Rotating about `y` tilts the plane away from its original `z` position. It now intersects several `z` panels, each showing a narrow band that shifts along `x`.
 
 ```python
-tilted = plane.fusi.rotate(15, "y")
+tilted = plane.vd.rotate(15, "y")
 
 _ = template.fusi.plot.composite(tilted, **panel_kwargs)
 ```
@@ -436,14 +430,14 @@ _ = template.fusi.plot.composite(tilted, **panel_kwargs)
 _ = plot_plane_in_3d(plane, tilted, center=center, axis="y")
 ```
 
-A view sliced along `y` shows the full tilt. The yellow rectangle marks the `.fusi.affine.bounding_box` of the six `z` panels above: they cover only a small part of the tilted plane.
+A view sliced along `y` shows the full tilt. The yellow rectangle marks the `.vd.bounding_box` of the six `z` panels above: they cover only a small part of the tilted plane.
 
 ```python
 plotter = template.fusi.plot.composite(
     tilted, slice_mode="y", slice_coords=[3], bg_color=bg_color
 )
 
-bounding_box = template.sel(z=slice_coords).fusi.affine.bounding_box
+bounding_box = template.sel(z=slice_coords).vd.bounding_box
 z_min, z_max = bounding_box["z"]
 x_min, x_max = bounding_box["x"]
 _ = plotter.axes.ravel()[0].add_patch(
@@ -458,7 +452,7 @@ _ = plotter.axes.ravel()[0].add_patch(
 `rotate` also accepts multiple angles and axes, applied in order about the fixed world axes. Here we rotate -10° about `z`, then 20° about `y`, then 30° about `x`. Changing the order changes the result, as rotations are not generally commutative. As before, the `z` panels show only narrow intersections of the transformed plane.
 
 ```python
-rotated_about_point = plane.fusi.rotate((-10, 20, 30), "zyx", center=pivot)
+rotated_about_point = plane.vd.rotate((-10, 20, 30), "zyx", center=pivot)
 
 plotter = template.fusi.plot.composite(rotated_about_point, **panel_kwargs)
 _ = plotter.axes.ravel()[3].plot(
@@ -481,7 +475,7 @@ _ = plot_plane_in_3d(plane, rotated_about_point, center=pivot, axis="zyx")
 `translate` shifts the grid by a `(z, y, x)` vector in world units (millimetres here). The vector `(-0.2, 1, 3)` moves the plane -0.2 mm along `z` (two panels), 1 mm along `y`, and 3 mm along `x`.
 
 ```python
-translated = plane.fusi.translate((-0.2, 1, 3))
+translated = plane.vd.translate((-0.2, 1, 3))
 
 _ = template.fusi.plot.composite(translated, **panel_kwargs)
 ```
@@ -497,7 +491,7 @@ _ = plot_plane_in_3d(plane, translated)
 `zoom` scales the grid about its geometry center by default. A factor of 2 doubles its size along every axis, **including its thickness along `z`**, so the plane appears in several `z` panels. Its center stays fixed, while the brain appears twice as large.
 
 ```python
-zoomed_about_center = plane.fusi.zoom(2)
+zoomed_about_center = plane.vd.zoom(2)
 
 plotter = template.fusi.plot.composite(zoomed_about_center, **panel_kwargs)
 _ = plotter.axes.ravel()[3].plot(
@@ -520,7 +514,7 @@ _ = plot_plane_in_3d(plane, zoomed_about_center, center=center)
 Zooming about a given point rather than the geometry center is similar to rotating about a given point. The zoom factor is applied to the distance of each voxel from the fixed point. Here, we zoom about the same pivot as the rotation above. The plane expands away from it, leaving only the pivot fixed.
 
 ```python
-zoomed_about_pivot = plane.fusi.zoom(2, center=pivot)
+zoomed_about_pivot = plane.vd.zoom(2, center=pivot)
 
 plotter = template.fusi.plot.composite(zoomed_about_pivot, **panel_kwargs)
 _ = plotter.axes.ravel()[3].plot(
@@ -555,7 +549,7 @@ _ = template.fusi.plot.composite(hemisphere, **panel_kwargs)
 ```
 
 ```python
-flipped = hemisphere.fusi.flip("x", center=center)
+flipped = hemisphere.vd.flip("x", center=center)
 _ = template.fusi.plot.composite(flipped, **panel_kwargs)
 ```
 
@@ -567,7 +561,7 @@ _ = plot_plane_in_3d(hemisphere, flipped, center=center)
 
 ## Summary
 
-Every transform returns a new DataArray with unchanged data values and voxel labels (`k`, `j`, `i`). Only the voxel-to-world affine changes, along with the world coordinates derived from it. The cells below confirm this and compare the affines before and after zooming.
+Every transform returns a new DataArray with unchanged data values and voxel labels (`k`, `j`, `i`). Only the voxel-to-world affine changes, along with the world coordinates derived from it. Space transforms such as `sform` are re-expressed at the same time, so each voxel keeps its position in those reference spaces. The cells below confirm that the values are unchanged and compare the affines before and after zooming.
 
 > [!WARNING]
 >
@@ -591,7 +585,7 @@ True
 ```
 
 ```python
-plane.fusi.affine.voxel_to_world
+plane.vd.voxel_to_world
 ```
 
 ```text
@@ -602,7 +596,7 @@ array([[ 0.1       ,  0.        ,  0.        ,  2.229563  ],
 ```
 
 ```python
-zoomed_about_center.fusi.affine.voxel_to_world
+zoomed_about_center.vd.voxel_to_world
 ```
 
 ```text
@@ -614,7 +608,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 25.0 s
+**Total running time:** 31.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [Download .py](<https://confusius.tools/dev/examples/_built/io/transforms_101.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/io/transforms_101.ipynb>)
 

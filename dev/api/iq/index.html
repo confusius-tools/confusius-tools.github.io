@@ -371,8 +371,6 @@
       
         
       
-        
-      
     
     
     
@@ -744,35 +742,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../user-guide/io/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Input/Output
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../user-guide/voxeldata/" class="md-nav__link">
         
   
@@ -812,6 +781,35 @@
     
   
   Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/io/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-input" viewBox="0 0 24 24"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5M2 15h10M9 18l3-3-3-3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Input/Output
 
     
   </span>
@@ -1405,8 +1403,6 @@
       
         
           
-        
-      
         
       
         
@@ -2070,35 +2066,6 @@
     
   
   Spatial Processing
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
 
     
   </span>
@@ -3904,8 +3871,6 @@
       
         
       
-        
-      
     
     
     
@@ -4966,8 +4931,9 @@ If not provided, uses all available volumes.</p>
           <div class="doc-md-description">
             <p>Size of the median filter kernel applied spatially to denoise. A scalar uses
 the same kernel size on all spatial axes; a length-3 sequence specifies
-<code>(k, j, i)</code> sizes directly. Values must be positive. Any even sizes are
-rounded up to the next odd size. If all sizes are <code>1</code>, no spatial filtering is
+<code>(k, j, i)</code> sizes directly. Values must be positive. Sizes are clipped to the
+volume, and even sizes are rounded up to the next odd size, or down when that
+would exceed the volume. If all sizes are <code>1</code>, no spatial filtering is
 applied.</p>
           </div>
         </li>
@@ -4997,7 +4963,7 @@ applied.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code>(windows, z, y, x) numpy.ndarray</code>
+              <code>(windows, k, j, i) numpy.ndarray</code>
           –
           <div class="doc-md-description">
             <p>Axial velocity volumes, where <code>windows</code> is the number of temporal sliding
@@ -5064,7 +5030,7 @@ and the magnitude (not squared magnitude) is averaged.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code>(1, z, y, x) numpy.ndarray</code>
+              <code>(1, k, j, i) numpy.ndarray</code>
           –
           <div class="doc-md-description">
             <p>B-mode volume, computed as the mean magnitude of the IQ data across time.</p>
@@ -5245,7 +5211,7 @@ If not provided, uses all available volumes.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code>(windows, z, y, x) numpy.ndarray</code>
+              <code>(windows, k, j, i) numpy.ndarray</code>
           –
           <div class="doc-md-description">
             <p>Power Doppler volumes, where <code>windows</code> is the number of temporal sliding
@@ -5796,7 +5762,7 @@ Ignored when padding is disabled.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code>(windows, z, y, x) numpy.ndarray</code>
+              <code>(windows, k, j, i) numpy.ndarray</code>
           –
           <div class="doc-md-description">
             <p>The computed volumes, with <code>windows</code> the number of sliding windows used.</p>
@@ -6085,7 +6051,7 @@ provided, equals <code>clutter_window_width</code>.</p>
           <div class="doc-md-description">
             <p>Boolean mask to define clutter regions. Only used by SVD-based clutter filters
 to compute clutter vectors from masked voxels. If not provided, all voxels are
-used. The mask spatial dimensions and coordinates must match the IQ data.</p>
+used. The mask must be on the same voxel grid as the IQ data.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
@@ -6183,8 +6149,9 @@ If not provided, equals <code>velocity_window_width</code>.</p>
           <div class="doc-md-description">
             <p>Size of the median filter kernel applied spatially to denoise. A scalar uses
 the same kernel size on all spatial axes; a length-3 sequence specifies
-<code>(k, j, i)</code> sizes directly. Values must be positive. Any even sizes are
-rounded up to the next odd size. If all sizes are <code>1</code>, no spatial filtering is
+<code>(k, j, i)</code> sizes directly. Values must be positive. Sizes are clipped to the
+volume, and even sizes are rounded up to the next odd size, or down when that
+would exceed the volume. If all sizes are <code>1</code>, no spatial filtering is
 applied.</p>
           </div>
         </li>
@@ -6433,7 +6400,7 @@ provided, equals <code>clutter_window_width</code>.</p>
           <div class="doc-md-description">
             <p>Boolean mask to define clutter regions. Only used by SVD-based clutter filters
 to compute clutter vectors from masked voxels. If not provided, all voxels are
-used. The mask spatial dimensions and coordinates must match the IQ data.</p>
+used. The mask must be on the same voxel grid as the IQ data.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">

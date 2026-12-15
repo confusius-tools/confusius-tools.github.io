@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_7531/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_7739/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -68,10 +68,10 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 
 nilearn reads the world coordinates of an image from `img.affine`. NiBabel [sets this affine](<https://nipy.org/nibabel/nifti_images.html#choosing-the-image-affine>) to the `sform` when `sform_code` is not 0. If `sform_code` is 0, NiBabel uses the `qform`.
 
-In this file, the `qform` points to the probe space. In that space, the imaging plane is aligned with the `x` and `y` axes, which makes the cluster coordinates easy to read. Thus we move the world coordinates to that space with `affine.apply`. Then we set `sform_code` to 0, and `convert_to_nifti` writes only the `qform`.
+In this file, the `qform` points to the probe space. In that space, the imaging plane is aligned with the `x` and `y` axes, which makes the cluster coordinates easy to read. Thus we move the world coordinates to that space with `.vd.set_world_space`. Then we set `sform_code` to 0, and `convert_to_nifti` writes only the `qform`.
 
 ```python
-stat = stat.fusi.affine.apply("world_to_qform")
+stat = stat.vd.set_world_space("qform")
 stat.attrs["sform_code"] = 0
 
 img, metadata = stat.fusi.to_nifti()
@@ -274,17 +274,13 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x75a65a1b44d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x77dad79f8180>
     ```
-- [ ] Attributes: (2)
+- [ ] Attributes: (1)
 
   **qform\_code :**
 
   1
-
-  **affines :**
-
-  {'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Plot the clusters
 
@@ -319,7 +315,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 5.0 s
+**Total running time:** 5.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [Download .py](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.ipynb>)
 
