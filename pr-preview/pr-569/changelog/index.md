@@ -70,7 +70,7 @@ Current development version for the next ConfUSIus release.
 - The Input/Output guide is shorter and follows The VoxelData Model and Working with Xarray in the user guide. Saving multi-pose data to NIfTI is explained under Saving to NIfTI ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - The Visualization guide is easier to read and ends with a table of the plotting functions ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - The Multi-Pose Imaging guide is shorter, describes the pose rules of the VoxelData model, and lists which operations need a single pose first ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
-- The home page shows the DOI badge of the ConfUSIus preprint ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The home page shows the DOI badge of the ConfUSIus preprint and the quick start before the features, and its quick start code reproduces the figure next to it. Documentation for AI assistants is now only in the Agents guide ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 
 ### 🖼 Napari plugin
 

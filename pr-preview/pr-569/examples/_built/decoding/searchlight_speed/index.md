@@ -336,7 +336,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7e630411e490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7502c012e710>
     ```
 - [ ] Attributes: (20)
 
@@ -729,7 +729,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7e62faa1b4d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7502b6a99610>
     ```
 - [ ] Attributes: (22)
 
@@ -889,7 +889,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 57.1 s
+**Total running time:** 86.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.ipynb>)
 
