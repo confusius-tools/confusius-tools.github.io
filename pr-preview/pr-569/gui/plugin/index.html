@@ -3972,47 +3972,42 @@
 
 
 <h1 id="using-the-plugin">Using the Plugin<a class="headerlink" href="#using-the-plugin" title="Permanent link">&para;</a></h1>
-<p>The ConfUSIus sidebar contains five collapsible panels. Each panel operates
-independently and can be expanded or collapsed by clicking its header. For an in-app
-introduction, click <strong>Take a Tour</strong> in the sidebar header.</p>
+<p>The ConfUSIus sidebar has five panels, each expanded or collapsed by clicking its
+header. For an in-app introduction, click <strong>Take a Tour</strong> in the sidebar header.</p>
 <ul>
-<li><a href="#data-io-panel"><strong>Data I/O</strong></a> — load and save <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files (NIfTI, Zarr, Iconeus SCAN,
+<li><a href="#data-io-panel"><strong>Data I/O</strong></a>: load and save <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files (NIfTI, Zarr, Iconeus SCAN,
   Iconeus RAW) and load behavioral videos.</li>
-<li><a href="#signals-panel"><strong>Signals</strong></a> — plot voxel, point, or label-region signals in a bottom dock.</li>
-<li><a href="#events-panel"><strong>Events</strong></a> — annotate periods of time (<abbr title="Brain Imaging Data Structure">BIDS</abbr> events) and shade them on
+<li><a href="#signals-panel"><strong>Signals</strong></a>: plot voxel, point, or label-region signals in a bottom
+  dock.</li>
+<li><a href="#events-panel"><strong>Events</strong></a>: annotate periods of time (<abbr title="Brain Imaging Data Structure">BIDS</abbr> events) and shade them on
   the signal plot.</li>
-<li><a href="#qc-panel"><strong><abbr title="Quality Control">QC</abbr></strong></a> — compute DVARS, carpet, <abbr title="Coefficient of Variation">CV</abbr>, <abbr title="Temporal Signal-to-Noise Ratio">tSNR</abbr> for a selected layer.</li>
-<li><a href="#registration-panel"><strong>Registration</strong></a> — run between-scan or within-scan
-  registration, inspect progress, and save/apply transforms.</li>
+<li><a href="#qc-panel"><strong><abbr title="Quality Control">QC</abbr></strong></a>: compute DVARS, carpet plots, <abbr title="Coefficient of Variation">CV</abbr>, and <abbr title="Temporal Signal-to-Noise Ratio">tSNR</abbr> for a selected layer.</li>
+<li><a href="#registration-panel"><strong>Registration</strong></a>: run between-scan or within-scan
+  registration, inspect progress, and save or apply transforms.</li>
 </ul>
 <h2 id="data-io-panel">Data I/O Panel<a class="headerlink" href="#data-io-panel" title="Permanent link">&para;</a></h2>
-<p>The Data I/O Panel handles loading and saving <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files and loading behavioral videos
-without leaving the viewer.</p>
+<p>The Data I/O Panel loads and saves <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files, and loads behavioral videos.</p>
 <p><a class="glightbox" data-title="ConfUSIus Data I/O panel" data-type="image" href="../../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png"><img alt="ConfUSIus Data I/O panel" src="../../../../shared-assets/c093e8048b70e30fc8ed6d90deb05246b089a4c4787ffe9cfb3d1ce78322dcf7.png" /></a></p>
 <h3 id="loading-data">Loading data<a class="headerlink" href="#loading-data" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Load Data</strong> for both <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files and behavioral videos. When loading <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files,
-enable <strong>Load lazily</strong> beforehand to keep large <abbr title="Functional Ultrasound Imaging">fUSI</abbr> arrays Dask-backed. This option is
-disabled for video paths, since videos already decode frames on demand. Zarr stores
+<p><strong>Load Data</strong> opens both <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files and behavioral videos. Enable <strong>Load lazily</strong> before
+loading large <abbr title="Functional Ultrasound Imaging">fUSI</abbr> files to keep them Dask-backed; the option is disabled for videos,
+which already decode frames on demand. Zarr stores
 holding several variables, such as atlases, open as one layer per variable, and
 <a href="../overview/#multi-pose-recordings">multi-pose recordings</a> open as one layer per pose.</p>
 <div class="admonition info">
 <p class="admonition-title">Time overlay</p>
-<p>When a loaded scan contains a time dimension, the current time coordinate is
-displayed as a text overlay in the bottom-left corner of the canvas. The value and
-units are read from the scan's coordinate metadata and update automatically as you
-scrub the time slider.</p>
-<p>When multiple scans are open, the overlay reflects the currently selected layer. If
-zero or more than one layer is selected, it keeps following the previously selected
-one.</p>
+<p>When a scan has a time dimension, the bottom-left corner of the canvas shows the
+current time, with its units, and updates as you scrub the time slider. With several
+scans open, it follows the selected layer, or the last selected one when none or
+several are selected.</p>
 </div>
 <h3 id="loading-a-video">Loading a video<a class="headerlink" href="#loading-a-video" title="Permanent link">&para;</a></h3>
-<p>Videos are opened (<code>.mp4</code>, <code>.mov</code>, <code>.avi</code>) in a second napari viewer shown between the
+<p>Videos (<code>.mp4</code>, <code>.mov</code>, <code>.avi</code>) open in a second napari viewer shown between the
 main canvas and the ConfUSIus sidebar. Drag the handle between the two canvases to
 resize the video viewer; the sidebar keeps its width. The video viewer has its own
 layers, axes and camera, so a video never changes how your <abbr title="Functional Ultrasound Imaging">fUSI</abbr> layers are displayed.
-The two viewers share only time: moving the time slider of one moves the other to the
-same time. They also share time playback: while one viewer plays, pressing the time
-slider's play button in the other stops it.</p>
+The two viewers share only time: moving one viewer's time slider moves the other's, and
+while one viewer plays, pressing the play button in the other stops it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Launch with a video from the CLI</p>
 <p>Pass <code>--video</code> to open a video at launch, with or without data files:
@@ -4028,12 +4023,12 @@ whose time coordinate starts at the first video frame.</p>
 <p>Synchronization assumes regularly sampled <abbr title="Functional Ultrasound Imaging">fUSI</abbr> data and videos. Napari approximates
 irregular <abbr title="Functional Ultrasound Imaging">fUSI</abbr> timestamps using the median sample interval; videos are timed from
 frame indices and the reported frame rate, not individual frame timestamps.
-Irregular <abbr title="Functional Ultrasound Imaging">fUSI</abbr> or video sampling can therefore misalign the displayed frames. Do not
-rely on frame-accurate synchronization in these cases.</p>
+Irregular sampling can therefore misalign the displayed frames, so don't rely on
+frame-accurate synchronization.</p>
 </div>
 <p><a class="glightbox" data-title="ConfUSIus playing a video in sync with a fUSI recording" data-type="image" href="../../images/gui/plugin-video.gif"><img alt="ConfUSIus playing a video in sync with a fUSI recording" src="../../images/gui/plugin-video.gif" /></a></p>
-<p>The video layers are listed in a <strong>video layer list</strong> dock under napari's own layer
-list, so they behave like any other napari layers. Available controls are:</p>
+<p>Video layers are listed in a <strong>video layer list</strong> dock under napari's own layer list,
+and behave like any other napari layer. The dock's controls are:</p>
 <table>
 <thead>
 <tr>
@@ -4064,19 +4059,18 @@ list, so they behave like any other napari layers. Available controls are:</p>
 last video hides the video viewer.</p>
 <div class="admonition tip">
 <p class="admonition-title">Napari playback performance</p>
-<p>Napari handles animations quite smoothly up to around 30 to 50 FPS (even higher
-depending on user hardware and operating system). Use <strong>Frame step</strong> to reduce the
-effective frame rate if playback is choppy or buffering.</p>
+<p>Napari plays animations smoothly up to about 30 to 50 FPS, more on some hardware and
+operating systems. If playback is choppy or buffering, use <strong>Frame step</strong> to lower
+the effective frame rate.</p>
 </div>
 <h3 id="exporting-data">Exporting data<a class="headerlink" href="#exporting-data" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Select the layer to save from the <strong>Save layer</strong> dropdown.</li>
 <li>Optionally select a layer in the <strong>Coordinates from</strong> dropdown to borrow its physical
-   coordinates and attributes. This is useful when saving a labels layer drawn on top of
-   a <abbr title="Functional Ultrasound Imaging">fUSI</abbr> image: selecting the image layer as the template preserves the full physical
-   coordinate system. If the labels layer has fewer dimensions than the template (e.g. a
-   3D labels layer against a 4D image), the trailing spatial dimensions are used
-   automatically.</li>
+   coordinates and attributes. This helps when saving a labels layer drawn over a <abbr title="Functional Ultrasound Imaging">fUSI</abbr>
+   image: picking the image as the template keeps its full coordinate system. If the
+   labels layer has fewer dimensions than the template (e.g. a 3D labels layer against
+   a 4D image), the template's trailing spatial dimensions are used.</li>
 <li>Type an output path or click <strong>Browse</strong>. The format is inferred from the extension:
    <code>.nii</code> / <code>.nii.gz</code> for NIfTI and <code>.zarr</code> for Zarr.</li>
 <li>Click <strong>Save</strong>. A notification confirms success.</li>
@@ -4086,7 +4080,7 @@ effective frame rate if playback is choppy or buffering.</p>
 <p>Each <a href="../overview/#multi-pose-recordings">pose layer</a> is saved on its own, as a
 single-pose file. To write every pose to one file, use the Python API.</p>
 </div>
-<p>Three save modes are applied automatically depending on what is available:</p>
+<p>The panel picks one of three save modes:</p>
 <table>
 <thead>
 <tr>
@@ -4097,7 +4091,7 @@ single-pose file. To write every pose to one file, use the Python API.</p>
 <tbody>
 <tr>
 <td><strong>Direct</strong></td>
-<td>The layer was loaded via ConfUSIus (DataArray in metadata). The DataArray the layer was created from is saved, with its coordinates and attributes: oblique data keeps its own grid, although it is displayed resampled. Edits painted on a Labels layer are saved.</td>
+<td>The layer was loaded via ConfUSIus (DataArray in metadata). That DataArray is saved with its coordinates and attributes, including edits painted on a Labels layer. Oblique data keeps its own grid, even though it is displayed resampled.</td>
 </tr>
 <tr>
 <td><strong>Template</strong></td>
@@ -4111,8 +4105,8 @@ single-pose file. To write every pose to one file, use the Python API.</p>
 </table>
 <h2 id="signals-panel">Signals Panel<a class="headerlink" href="#signals-panel" title="Permanent link">&para;</a></h2>
 <p>The Signals Panel plots signals extracted from image layers along any non-spatial
-dimension (time, lag, feature, etc.). The plot appears in a bottom dock that is created
-the first time you click <strong>Show Signal Plot</strong>.</p>
+dimension, such as time, lag, or feature. Click <strong>Show Signal Plot</strong> to open the plot in
+a bottom dock.</p>
 <h3 id="choosing-a-data-source">Choosing a data source<a class="headerlink" href="#choosing-a-data-source" title="Permanent link">&para;</a></h3>
 <p>Pick one of three source modes in the <strong>Source</strong> group:</p>
 <dl>
@@ -4132,8 +4126,8 @@ the first time you click <strong>Show Signal Plot</strong>.</p>
 <dt><strong>Labels</strong></dt>
 <dd>Select a Labels layer from the dropdown (or click <strong>+</strong> to create one). The mean
   signal is extracted for each distinct non-zero label and plotted as a separate line,
-  colored by the label's color in the napari colormap. This is useful for quickly
-  comparing region-averaged signals after painting <abbr title="Regions of Interest">ROIs</abbr> with napari's brush tool.</dd>
+  colored by the label's color in the napari colormap. Paint <abbr title="Regions of Interest">ROIs</abbr> with napari's brush
+  tool to compare their average signals.</dd>
 </dl>
 <p><a class="glightbox" data-title="ConfUSIus Signals panel — labels mode" data-type="image" href="../../images/gui/plugin-signals-labels.png"><img alt="ConfUSIus Signals panel — labels mode" src="../../images/gui/plugin-signals-labels.png" /></a></p>
 <p>In Points and Labels modes, the <strong>Reference</strong> dropdown selects which image layer to
@@ -4212,10 +4206,10 @@ signals (from the current source mode) and imported signals:</p>
   separate signal overlaid on the plot.</dd>
 <dt><strong>Export</strong></dt>
 <dd>Click the <strong>Export</strong> button in the plot toolbar to export all currently plotted
-  signals—both live and imported—to a CSV or TSV file.</dd>
+  signals, live and imported, to a CSV or TSV file.</dd>
 </dl>
 <h2 id="events-panel">Events Panel<a class="headerlink" href="#events-panel" title="Permanent link">&para;</a></h2>
-<p>The Events Panel allows annotating <em>periods of time</em>—not individual frames—following the
+<p>The Events Panel annotates <em>periods of time</em>, not individual frames, following the
 <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr>
 events</a>
 convention (<code>onset</code>, <code>duration</code>, and an optional <code>trial_type</code>). Annotated events shade
@@ -4240,9 +4234,9 @@ out as a <abbr title="Brain Imaging Data Structure">BIDS</abbr> events <code>.ts
 <div class="admonition tip">
 <p class="admonition-title">Straight into analysis</p>
 <p>An events <code>.tsv</code> saved here is a standard <abbr title="Brain Imaging Data Structure">BIDS</abbr> events table, so it can be read back
-with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_events&lt;/span&gt;" href="../../api/bids/#confusius.bids.load_events">load_events</a> and fed directly to either
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;make_first_level_design_matrix&lt;/span&gt;" href="../../api/glm/#confusius.glm.make_first_level_design_matrix">make_first_level_design_matrix</a> or
-the <code>fit</code> method of a <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FirstLevelModel&lt;/span&gt;" href="../../api/glm/#confusius.glm.FirstLevelModel">FirstLevelModel</a>:</p>
+with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_events&lt;/span&gt;" href="../../api/bids/#confusius.bids.load_events"><code>load_events</code></a> and passed to either
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;make_first_level_design_matrix&lt;/span&gt;" href="../../api/glm/#confusius.glm.make_first_level_design_matrix"><code>make_first_level_design_matrix</code></a> or
+the <code>fit</code> method of a <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FirstLevelModel&lt;/span&gt;" href="../../api/glm/#confusius.glm.FirstLevelModel"><code>FirstLevelModel</code></a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.bids</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_events</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.glm</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirstLevelModel</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -4314,24 +4308,24 @@ guide</a> for a full explanation.</p>
 </div>
 </div>
 <h2 id="registration-panel">Registration Panel<a class="headerlink" href="#registration-panel" title="Permanent link">&para;</a></h2>
-<p>The Registration Panel runs the ConfUSIus registration workflows directly from napari.
-Use <strong>Between scans</strong> for registering different recordings, or <strong>Within-scan</strong> for
-volume-wise motion correction within a single recording. The panel supports modifying
-registration parameters, live preview, and saving/loading/applying computed transforms.</p>
+<p>The Registration Panel runs ConfUSIus registration from napari: <strong>Between scans</strong>
+registers one recording onto another, and <strong>Within-scan</strong> corrects motion volume by
+volume within one recording. You can adjust the registration parameters, watch a live
+preview, and save, load, and reapply the computed transforms.</p>
 <div class="admonition info">
 <p class="admonition-title">Multi-pose recordings</p>
 <p><a href="../overview/#multi-pose-recordings">Multi-pose recordings</a> open as one layer per
 pose; register the pose layers individually.</p>
 </div>
 <h3 id="between-scans">Between scans<a class="headerlink" href="#between-scans" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Between scans</strong> when you want to register one layer onto another, for example two
+<p>Use <strong>Between scans</strong> to register one layer onto another, for example two
 recordings from different animals or a functional recording onto an angiography.</p>
 <ol>
 <li>Select the <strong>Moving layer</strong> and <strong>Fixed layer</strong>. Both must use the same world
    units.</li>
 <li>Choose a transform model.</li>
-<li>Optionally choose a <strong>Fixed</strong> and <strong>Moving intensity scaling</strong> to compress the
-   intensity dynamics.</li>
+<li>Optionally set <strong>Fixed</strong> and <strong>Moving intensity scaling</strong> to compress the intensity
+   range.</li>
 <li>Optionally choose an <strong>Initialization</strong> transform if layers are very misaligned.</li>
 <li>Click <strong>Run registration</strong>.</li>
 </ol>
@@ -4461,9 +4455,8 @@ large-scale and local deformation at once.</p>
 </tbody>
 </table>
 <p>The animation below uses between-session angiography volumes from the same animal across
-different days. ConfUSIus keeps the original layers untouched, adds dedicated preview
-layers for inspection, and stores the final registered result as a new layer when the
-run completes.</p>
+different days. The original layers stay untouched: preview layers show the run's
+progress, and the registered result is added as a new layer when the run completes.</p>
 <p><a class="glightbox" data-title="ConfUSIus Registration panel — rigid between-session angiography run" data-type="image" href="../../images/gui/plugin-registration.gif"><img alt="ConfUSIus Registration panel — rigid between-session angiography run" src="../../images/gui/plugin-registration.gif" /></a></p>
 <h3 id="within-scan">Within-scan<a class="headerlink" href="#within-scan" title="Permanent link">&para;</a></h3>
 <p>Use <strong>Within-scan</strong> for motion correction inside a single time series.</p>

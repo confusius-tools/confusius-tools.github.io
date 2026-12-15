@@ -1,40 +1,40 @@
 # ConfUSIus Graphical Interface
 
-ConfUSIus ships a [napari](<https://napari.org>) plugin that provides an interactive graphical interface for fUSI data exploration, signals inspection, and quality control—no scripting required.
+ConfUSIus ships a [napari](<https://napari.org>) plugin for exploring fUSI data, inspecting signals and checking data quality without writing code.
 
 > [!NOTE]
 >
 > **New to napari?**
 >
-> This guide only covers ConfUSIus-specific features. If you are new to napari, the official [napari tutorials](<https://napari.org/stable/tutorials/index.html>) are a great starting point for learning the viewer, layer system, and annotation tools. napari also has a rich [plugin hub](<https://napari-hub.org>) with plugins for loading videos, multimodal recordings, and much more—all of which can be used alongside ConfUSIus.
+> This guide only covers ConfUSIus features. If napari is new to you, start with the official [napari tutorials](<https://napari.org/stable/tutorials/index.html>), which cover the viewer, layers, and annotation tools. The napari [plugin hub](<https://napari-hub.org>) also lists plugins for loading videos, multimodal recordings and more, all usable alongside ConfUSIus.
 
 ## Launching the Plugin
 
-The `confusius` command is available in any Python environment where ConfUSIus is installed—see the [Installation guide](<https://confusius.tools/pr-preview/pr-569/user-guide/installation/index.md>) for details. Alternatively, [`uvx`](<https://docs.astral.sh/uv/guides/tools/>) can fetch and run ConfUSIus without a prior install step.
+The `confusius` command is available in any Python environment where ConfUSIus is installed (see the [Installation guide](<https://confusius.tools/pr-preview/pr-569/user-guide/installation/index.md>)). [`uvx`](<https://docs.astral.sh/uv/guides/tools/>) can also fetch and run ConfUSIus without installing it first.
 
 There are two ways to start the plugin:
 
-Open napari, then go to **Plugins \> ConfUSIus**. The ConfUSIus sidebar docks on the right side of the viewer automatically.
+Open napari, then go to **Plugins \> ConfUSIus**. The ConfUSIus sidebar docks on the right side of the viewer.
 
-Run the `confusius` command. This opens napari with the ConfUSIus sidebar ready to use:
+Run `confusius` to open napari with the ConfUSIus sidebar:
 
 ```bash
 confusius
 ```
 
-With `uvx`, no prior installation is needed:
+Or run it with `uvx`, without installing it:
 
 ```bash
 uvx -p 3.13 confusius
 ```
 
-The ConfUSIus sidebar contains five collapsible panels—[Data I/O](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#data-io-panel>), [Signals](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#signals-panel>), [Events](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#events-panel>), [QC](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#qc-panel>), and [Registration](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#registration-panel>)—that can each be expanded or collapsed independently. If you want a quick walkthrough inside napari itself, click **Take a Tour** in the upper-right corner of the sidebar header.
+The sidebar has five panels, [Data I/O](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#data-io-panel>), [Signals](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#signals-panel>), [Events](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#events-panel>), [QC](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#qc-panel>), and [Registration](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#registration-panel>), each of which expands or collapses on its own. For a walkthrough inside napari, click **Take a Tour** in the upper-right corner of the sidebar header.
 
 > [!TIP]
 >
 > **Running napari programmatically**
 >
-> If you prefer to open napari from a Python script or Jupyter notebook, see the [Visualization](<https://confusius.tools/pr-preview/pr-569/user-guide/visualization/#interactive-exploration-with-napari>) guide, which covers `plot_napari` and related functions.
+> To open napari from a Python script or Jupyter notebook, see the [Visualization](<https://confusius.tools/pr-preview/pr-569/user-guide/visualization/#interactive-exploration-with-napari>) guide, which covers `plot_napari` and related functions.
 
 ## Opening Data
 
@@ -42,17 +42,19 @@ The ConfUSIus sidebar contains five collapsible panels—[Data I/O](<https://con
 >
 > **Try the built-in samples**
 >
-> To follow along without preparing your own data first, open **File \> Open Sample**. Sample recordings from ConfUSIus' dataset fetchers are available in this menu.
+> To follow along without your own data, open **File \> Open Sample**, which lists recordings from ConfUSIus' dataset fetchers.
 
 ### Recommended: Data Panel and CLI
 
-The recommended way to open files is through the [Data Panel](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#data-io-panel>) or by passing one or multiple paths to the `confusius` command on launch:
+Open files from the [Data Panel](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#data-io-panel>), or pass one or more paths to the `confusius` command on launch:
 
 ```bash
 confusius path/to/data.zarr path/to/other/data.zarr
 ```
 
-Both routes use `confusius.load()` under the hood, which produces a fully-labeled DataArray with named dimensions, physical coordinates, and all file metadata preserved. The DataArray is attached to the layer and used automatically by the Signals and QC panels. Integer and boolean files (e.g. atlas annotations, ROI masks) are added as a `Labels` layer with per-label colors instead of a continuous colormap; all other dtypes are added as an `Image` layer. By default the full array is loaded into memory for responsive time scrubbing. For files that don't fit in RAM, lazy loading keeps the array Dask-backed—the layer appears instantly and slices are read from disk on demand. Enable it via the **Load lazily** checkbox in the Data Panel, or with the `--lazy` flag on the CLI:
+Both use `confusius.load()`, so each layer keeps the full [VoxelData array](<https://confusius.tools/pr-preview/pr-569/user-guide/voxeldata/index.md>), with its dimensions, coordinates and file metadata, for the Signals and QC panels to use. Integer and boolean files, such as atlas annotations or ROI masks, open as `Labels` layers with one color per label; other files open as `Image` layers.
+
+The whole array is loaded into memory by default, so scrubbing through time stays responsive. For files that don't fit in RAM, lazy loading keeps the array Dask-backed: the layer appears at once and slices are read from disk as needed. Enable it with **Load lazily** in the Data Panel, or with `--lazy` on the command line:
 
 ```bash
 confusius --lazy path/to/data.zarr
@@ -66,13 +68,13 @@ A recording with a `pose` dimension opens as one layer per pose, named after the
 
 ### Alternative: napari file readers
 
-ConfUSIus also registers native napari file readers for NIfTI, Iconeus SCAN and RAW, and Zarr files. These let you open files by dragging them onto the canvas or using **File \> Open** (<kbd class="key-control">Ctrl</kbd>\+<kbd class="key-o">O</kbd>) without switching to the Data Panel. Like the Data Panel and CLI, integer-dtype files are added as a `Labels` layer. An Iconeus RAW file opens only when its `.hraw` metadata file is in the same folder, and its complex IQ data is shown as its magnitude.
+ConfUSIus also registers native napari file readers for NIfTI, Iconeus SCAN and RAW, and Zarr files: drag files onto the canvas, or use **File \> Open** (<kbd class="key-control">Ctrl</kbd>\+<kbd class="key-o">O</kbd>), without switching to the Data Panel. As with the Data Panel, integer files open as `Labels` layers. An Iconeus RAW file opens only when its `.hraw` metadata file is in the same folder, and its complex IQ data is shown as its magnitude.
 
 ## Saving Data
 
 ### Recommended: Data I/O Panel
 
-The [Data I/O Panel](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#exporting-data>) save section lets you export any layer to NIfTI or Zarr. Select the layer, optionally pick a template layer to borrow physical coordinates from, enter an output path, and click **Save**.
+The save section of the [Data I/O Panel](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#exporting-data>) exports any layer to NIfTI or Zarr. Select the layer, optionally pick a template layer to borrow physical coordinates from, enter an output path, and click **Save**.
 
 > [!NOTE]
 >
@@ -82,7 +84,7 @@ The [Data I/O Panel](<https://confusius.tools/pr-preview/pr-569/gui/plugin/#expo
 
 ### Alternative: napari file writers
 
-ConfUSIus also registers native napari writers for NIfTI and Zarr files. These let you save any image or labels layer via **File → Save Selected Layer** (<kbd class="key-control">Ctrl</kbd>\+<kbd class="key-s">S</kbd>) without switching to the Data I/O Panel. They save a layer as the Data I/O Panel does without a template: the layer's own DataArray when it has one, otherwise coordinates rebuilt from the layer's scale, translation, axis labels, and units. They cannot borrow coordinates from another layer.
+ConfUSIus also registers native napari writers for NIfTI and Zarr files: save any image or labels layer with **File \> Save Selected Layer** (<kbd class="key-control">Ctrl</kbd>\+<kbd class="key-s">S</kbd>) without switching to the Data I/O Panel. They save a layer as the Data I/O Panel does without a template: the layer's own DataArray when it has one, otherwise coordinates rebuilt from the layer's scale, translation, axis labels, and units. They cannot borrow coordinates from another layer.
 
 ## Next Steps
 
