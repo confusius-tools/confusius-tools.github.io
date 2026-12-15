@@ -377,13 +377,6 @@ This avoids reading the same IQ data separately for each computation where tasks
 
 For a complete example, see [Processing beamformed IQ recordings](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq/index.md>).
 
-## Next Steps
-
-- **[Visualization](<https://confusius.tools/pr-preview/pr-569/user-guide/visualization/index.md>):** Explore recordings with napari or create figures with Matplotlib.
-- **[Quality control](<https://confusius.tools/pr-preview/pr-569/user-guide/quality-control/index.md>):** Assess quality and identify artifacts.
-- **[Registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>):** Correct motion and align data to anatomical templates.
-- **[Signal processing](<https://confusius.tools/pr-preview/pr-569/user-guide/signal/index.md>):** Extract regional signals and denoise recordings.
-
 [^/pr-preview/pr-569/user-guide/beamformed-iq/#montaldo2009]: Montaldo, G., et al. "Coherent Plane-Wave Compounding for Very High Frame Rate Ultrasonography and Transient Elastography." IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control, vol. 56, no. 3, Mar. 2009, pp. 489–506. DOI.org (Crossref), [https://doi.org/10.1109/TUFFC.2009.1067](<https://doi.org/10.1109/TUFFC.2009.1067>).
 
 [^/pr-preview/pr-569/user-guide/beamformed-iq/#demene2015]: Demené, Charlie, et al. "Spatiotemporal Clutter Filtering of Ultrafast Ultrasound Data Highly Increases Doppler and fUltrasound Sensitivity." IEEE Transactions on Medical Imaging, vol. 34, no. 11, Nov. 2015, pp. 2271–85. DOI.org (Crossref), [https://doi.org/10.1109/TMI.2015.2428634](<https://doi.org/10.1109/TMI.2015.2428634>).

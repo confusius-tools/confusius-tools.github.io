@@ -6,7 +6,7 @@ ConfUSIus ships a [napari](<https://napari.org>) plugin that provides an interac
 >
 > **New to napari?**
 >
-> This guide only covers ConfUSIus-specific features. If you are new to napari, the official [napari tutorials](<https://napari.org/dev/tutorials/index.html>) are a great starting point for learning the viewer, layer system, and annotation tools. napari also has a rich [plugin hub](<https://napari-hub.org>) with plugins for loading videos, multimodal recordings, and much more—all of which can be used alongside ConfUSIus.
+> This guide only covers ConfUSIus-specific features. If you are new to napari, the official [napari tutorials](<https://napari.org/stable/tutorials/index.html>) are a great starting point for learning the viewer, layer system, and annotation tools. napari also has a rich [plugin hub](<https://napari-hub.org>) with plugins for loading videos, multimodal recordings, and much more—all of which can be used alongside ConfUSIus.
 
 ## Launching the Plugin
 
@@ -89,5 +89,5 @@ ConfUSIus also registers native napari writers for NIfTI and Zarr files. These l
 - [Using the Plugin](<https://confusius.tools/pr-preview/pr-569/gui/plugin/index.md>): a walkthrough of each panel, including loading and saving.
 - [Visualization](<https://confusius.tools/pr-preview/pr-569/user-guide/visualization/index.md>): programmatic napari and Matplotlib plotting from Python.
 - [Quality Control](<https://confusius.tools/pr-preview/pr-569/user-guide/quality-control/index.md>): background and interpretation of the QC metrics computed by the plugin.
-- [napari tutorials](<https://napari.org/dev/tutorials/index.html>): official guides covering the viewer, layer system, and annotation tools.
+- [napari tutorials](<https://napari.org/stable/tutorials/index.html>): official guides covering the viewer, layer system, and annotation tools.
 - [napari hub](<https://napari-hub.org>): community plugins for loading additional data types and extending the viewer.

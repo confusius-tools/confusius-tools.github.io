@@ -228,13 +228,6 @@ tsnr = compute_tsnr(pwd)
 
 Comparing tSNR to the mean power Doppler image makes the paradox concrete: low-signal regions—gel layers, shadow zones—appear bright in tSNR because their mean signal, though small in absolute terms, remains large relative to their near-zero temporal variability.
 
-## Next Steps
-
-After quality control, you're ready to move on to:
-
-1. **[Registration](<https://confusius.tools/pr-preview/pr-569/user-guide/registration/index.md>)**: Correct for motion and align acquisitions to an anatomical template.
-2. **[Signal Processing](<https://confusius.tools/pr-preview/pr-569/user-guide/signal/index.md>)**: Extract regional signals and apply denoising.
-
 ## API Reference
 
 For full parameter documentation, see the [QC API reference](<https://confusius.tools/pr-preview/pr-569/api/qc/index.md>).
