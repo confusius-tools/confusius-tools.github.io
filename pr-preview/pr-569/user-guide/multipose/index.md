@@ -239,8 +239,8 @@ The four poses, each with four slices, become **16 elevation positions spanning 
 A consolidated volume saves like any other VoxelData array. Without consolidation, Zarr keeps the `pose` dimension and its per-pose geometry, while NIfTI needs one file per pose, written with the `{chunk}` filename pattern:
 
 ```python
-pwd.fusi.save("sub-01_task-awake_pwd.zarr")
-pwd.fusi.save("sub-01_task-awake_chunk-{chunk}_pwd.nii.gz")
+cf.save(pwd, "sub-01_task-awake_pwd.zarr")
+cf.save(pwd, "sub-01_task-awake_chunk-{chunk}_pwd.nii.gz")
 ```
 
 Files are numbered by pose label, so the labels must be unique non-negative integers; relabel other poses with `.vd.assign_geometry_coords(pose=[...])` first. `{chunk}` must appear exactly once, in the filename and not in a directory name.

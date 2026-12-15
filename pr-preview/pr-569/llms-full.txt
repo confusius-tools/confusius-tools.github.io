@@ -736,12 +736,14 @@ See [Processing Beamformed IQ Data](<https://confusius.tools/pr-preview/pr-569/u
 
 ## Saving Data
 
-Save VoxelData arrays with `confusius.save` or the `.fusi.save` accessor method. The file extension picks the format:
+Save VoxelData arrays with `confusius.save`. The file extension picks the format:
 
 ```python
 cf.save(pwd, "sub-01_task-awake_pwd.nii.gz")
-pwd.fusi.save("sub-01_task-awake_pwd.zarr")
+cf.save(pwd, "sub-01_task-awake_pwd.zarr")
 ```
+
+The `.fusi.save` accessor method does the same, as in `pwd.fusi.save(path)`.
 
 Both formats keep the voxel-to-world geometry, the world units, and the space transforms of `.vd.transforms`. Arrays without VoxelData geometry are rejected: build them with `create_voxeldata` first.
 
@@ -1291,8 +1293,8 @@ The four poses, each with four slices, become **16 elevation positions spanning 
 A consolidated volume saves like any other VoxelData array. Without consolidation, Zarr keeps the `pose` dimension and its per-pose geometry, while NIfTI needs one file per pose, written with the `{chunk}` filename pattern:
 
 ```python
-pwd.fusi.save("sub-01_task-awake_pwd.zarr")
-pwd.fusi.save("sub-01_task-awake_chunk-{chunk}_pwd.nii.gz")
+cf.save(pwd, "sub-01_task-awake_pwd.zarr")
+cf.save(pwd, "sub-01_task-awake_chunk-{chunk}_pwd.nii.gz")
 ```
 
 Files are numbered by pose label, so the labels must be unique non-negative integers; relabel other poses with `.vd.assign_geometry_coords(pose=[...])` first. `{chunk}` must appear exactly once, in the filename and not in a directory name.
@@ -1358,7 +1360,7 @@ Attributes:
     beamforming_sound_velocity:   1540.0
 ```
 
-ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/pr-preview/pr-569/user-guide/io/index.md>) for supported formats, or [Loading Other Formats](<https://confusius.tools/pr-preview/pr-569/user-guide/io/#loading-other-formats>) to convert your own complex-valued arrays.
+ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/pr-preview/pr-569/user-guide/io/index.md>) for supported formats, or [Other systems](<https://confusius.tools/pr-preview/pr-569/user-guide/io/#other-systems>) to convert your own complex-valued arrays.
 
 > [!TIP]
 >
@@ -23168,7 +23170,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_24782/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_22239/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -23185,19 +23187,19 @@ xarray.DataArray
   \-18.69 -18.57 -18.5 -18.46 -18.38 ... -13.37 -13.36 -13.33 -13.28
 
   ```
-  array([[[-18.687918, -18.569138, -18.501253, ..., -17.95731 ,
+  array([[[-18.687918, -18.569138, -18.501255, ..., -17.95731 ,
            -17.939037, -17.964108],
           [-18.535534, -18.445446, -18.356527, ..., -17.885906,
            -17.885307, -17.89217 ],
-          [-18.489779, -18.407112, -18.328487, ..., -17.793516,
-           -17.804783, -17.829912],
+          [-18.489779, -18.407112, -18.328487, ..., -17.793518,
+           -17.804783, -17.829914],
           ...,
-          [-12.315687, -13.394131, -13.825215, ..., -13.536497,
-           -13.521714, -13.627705],
-          [-12.319635, -13.353611, -13.749181, ..., -13.457007,
-           -13.386364, -13.444546],
+          [-12.315687, -13.394132, -13.825216, ..., -13.536499,
+           -13.521715, -13.627706],
+          [-12.319636, -13.353613, -13.749182, ..., -13.457008,
+           -13.386365, -13.444547],
           [-12.376516, -13.219033, -13.602533, ..., -13.36433 ,
-           -13.333444, -13.279077]]], shape=(1, 125, 80), dtype=float32)
+           -13.333445, -13.279077]]], shape=(1, 125, 80), dtype=float32)
   ```
 - [x] Coordinates: (6)
 
@@ -23385,7 +23387,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x74669f3c1d00>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7b50db595d00>
     ```
 - [ ] Attributes: (26)
 
@@ -23544,7 +23546,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 
 `get_masks` accepts parent acronyms from the Allen ontology (e.g. `"SSp-bfd"`) and automatically aggregates every descendant region, so we can request a handful of coarse regions per area of interest instead of individual cortical layers or thalamic nuclei. We pick three regions each from cortex, hippocampus, thalamus, and hypothalamus.
 
-We extract left and right hemispheres separately via `get_masks`'s `sides` argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. `get_masks` names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and `extract_with_labels` carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
+We extract left and right hemispheres separately via `get_masks`'s `sides` argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. `get_masks` names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and `.vd.extract_with_labels` carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
 
 ```python
 groups = {
@@ -23764,7 +23766,7 @@ connectivity = cf.connectivity.ConnectivityMatrix(kind="correlation").fit_transf
 )[0]
 ```
 
-`plot_matrix`'s `groups` parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. `group_colors` lets us reuse the atlas's own official colors for each area, computed above from `atlas.atlas.lookup`, instead of arbitrary ones. The default diverging colormap follows `bg_color`: `"coolwarm"` on a light background, `"berlin"` on a dark one.
+`plot_matrix`'s `groups` parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. `group_colors` lets us reuse the atlas's own official colors for each area, computed above from `lookup`, instead of arbitrary ones. The default diverging colormap follows `bg_color`: `"coolwarm"` on a light background, `"berlin"` on a dark one.
 
 ```python
 fig, ax = cf.plotting.plot_matrix(
@@ -23781,7 +23783,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 13.8 s
+**Total running time:** 11.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 
@@ -23850,7 +23852,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_26305/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_23761/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -24118,7 +24120,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7cec9449d0f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7841b01a1160>
     ```
   - region
 
@@ -24237,7 +24239,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x7cec946c30e0\>
+  \<matplotlib.colors.Normalize object at 0x7841b03cb0e0\>
 
 ## Plot the seed maps
 
@@ -24273,7 +24275,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 14.5 s
+**Total running time:** 12.3 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_seed_map.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/connectivity/atlas_seed_map.ipynb>)
 
@@ -24617,7 +24619,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7502c012e710>
+    <voxeldata.index.VoxelToWorldIndex object at 0x742c250aa710>
     ```
 - [ ] Attributes: (20)
 
@@ -25010,7 +25012,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7502b6a99610>
+    <voxeldata.index.VoxelToWorldIndex object at 0x742c1b941610>
     ```
 - [ ] Attributes: (22)
 
@@ -25170,7 +25172,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 86.7 s
+**Total running time:** 68.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decoding/searchlight_speed.ipynb>)
 
@@ -25518,7 +25520,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x751c63424690>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7d58f6c94690>
     ```
 - [ ] Attributes: (24)
 
@@ -25657,22 +25659,22 @@ xarray.DataArray
 
 - [ ]
 
-  1.705 0.4722 0.6064 0.5975 0.3297 ... 0.2545 1.129 0.08549 -0.1394
+  1.705 0.4722 0.6067 0.5974 0.3297 ... 0.2544 1.129 0.08552 -0.1393
 
   ```
-  array([[ 1.7054038 ,  0.47218907,  0.6064326 , ...,  0.90661407,
-           0.8411919 , -1.3073498 ],
-         [ 3.314502  ,  1.4946285 ,  0.28877422, ...,  0.22849068,
-           0.29297888,  0.74503154],
-         [ 3.6042025 ,  0.43766832,  0.08901776, ..., -0.78946877,
-           0.82339287,  0.83835304],
+  array([[ 1.7053471 ,  0.47218508,  0.60667574, ...,  0.9067501 ,
+           0.8413501 , -1.3073945 ],
+         [ 3.3142476 ,  1.4946027 ,  0.289191  , ...,  0.22860953,
+           0.29316697,  0.7450524 ],
+         [ 3.6038916 ,  0.4376343 ,  0.08941008, ..., -0.78943026,
+           0.82355165,  0.8383995 ],
          ...,
-         [ 0.19027728,  0.06551931,  1.6410432 , ...,  0.31593418,
-           1.4230698 ,  0.11517171],
-         [ 0.18749171,  1.7544034 ,  2.287215  , ...,  1.4634942 ,
-           0.67545384,  0.908817  ],
-         [ 0.6320407 ,  0.7464211 ,  1.4051484 , ...,  1.12944   ,
-           0.08549026, -0.1394371 ]], shape=(751, 10), dtype=float32)
+         [ 0.19005749,  0.06548941,  1.6409812 , ...,  0.31566784,
+           1.4230514 ,  0.11540988],
+         [ 0.18706222,  1.7543579 ,  2.2873359 , ...,  1.463107  ,
+           0.6754403 ,  0.90918803],
+         [ 0.6318028 ,  0.74639934,  1.4053494 , ...,  1.1292399 ,
+           0.08552428, -0.13928768]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -25778,22 +25780,22 @@ xarray.DataArray
 
 - [ ]
 
-  \-519.2 -3.525e+03 1.596e+03 -784.8 ... 1.026e+03 2.485e+03 1.667e+03
+  \-520.3 3.505e+03 1.6e+03 -779.5 ... 1.028e+03 2.523e+03 -1.685e+03
 
   ```
-  array([[ -519.1568  , -3524.992   ,  1596.1387  , ...,   668.32086 ,
-           1224.2369  ,  1221.0983  ],
-         [ 1309.4406  , -2365.1877  ,   315.39682 , ...,   -10.108643,
-           1006.35046 , -1100.6206  ],
-         [  344.98694 , -2330.7832  ,   614.9462  , ...,   272.7893  ,
-           1223.0826  , -1656.1445  ],
+  array([[ -520.2989 ,  3504.755  ,  1599.7559 , ...,   669.60266,
+           1261.5713 , -1242.1854 ],
+         [ 1308.4633 ,  2354.9707 ,   317.7082 , ...,    -9.72171,
+           1024.7684 ,  1084.4003 ],
+         [  343.88522,  2318.199  ,   617.4685 , ...,   272.92017,
+           1235.4524 ,  1638.7083 ],
          ...,
-         [-1045.5885  , -2484.69    ,  3381.5269  , ...,   948.50446 ,
-           1858.6206  ,  1249.6975  ],
-         [  468.08606 , -2381.7354  ,  2844.24    , ...,   688.9029  ,
-           2480.0574  ,  1800.4146  ],
-         [ -451.43054 , -2493.9385  ,  1233.4158  , ...,  1026.327   ,
-           2484.9666  ,  1666.9863  ]], shape=(751, 10), dtype=float32)
+         [-1046.7009 ,  2457.6367 ,  3385.7192 , ...,   949.4414 ,
+           1884.1799 , -1266.8386 ],
+         [  466.82806,  2348.8738 ,  2849.441  , ...,   690.0863 ,
+           2512.9348 , -1817.8994 ],
+         [ -452.74954,  2462.4834 ,  1238.6765 , ...,  1027.5919 ,
+           2522.82   , -1685.204  ]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -25884,7 +25886,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 284.9 s
+**Total running time:** 232.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/02_fastica_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/fastica_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/fastica_single_recording.ipynb>)
 
@@ -26226,7 +26228,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7e9919100690>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7517f6ce0690>
     ```
 - [ ] Attributes: (24)
 
@@ -26371,22 +26373,22 @@ xarray.DataArray
 
 - [ ]
 
-  0.1625 0.013 0.0 0.1839 0.0006829 ... 0.04623 0.0 0.3544 0.0 0.06981
+  0.1626 0.013 0.0 0.1839 0.0006832 ... 0.04623 0.0 0.3545 0.0 0.06981
 
   ```
-  array([[0.16254492, 0.01299528, 0.        , ..., 0.17457072, 0.5560084 ,
+  array([[0.16255698, 0.01299934, 0.        , ..., 0.17457205, 0.55600464,
           0.        ],
-         [0.08055529, 0.        , 0.        , ..., 0.05789686, 0.51770246,
+         [0.08055934, 0.        , 0.        , ..., 0.05789696, 0.51770186,
           0.        ],
-         [0.0236888 , 0.        , 0.02398688, ..., 0.01567485, 0.35746264,
+         [0.02368935, 0.        , 0.023984  , ..., 0.0156738 , 0.35746408,
           0.        ],
          ...,
-         [0.09452122, 0.01986888, 0.        , ..., 0.0882831 , 0.2666772 ,
+         [0.09453033, 0.01987509, 0.        , ..., 0.0882846 , 0.26667225,
           0.        ],
-         [0.20229632, 0.01958919, 0.        , ..., 0.10854644, 0.13272034,
+         [0.20231232, 0.01959528, 0.        , ..., 0.10854763, 0.13271652,
           0.        ],
-         [0.18282148, 0.01474581, 0.        , ..., 0.3544487 , 0.        ,
-          0.06980908]], shape=(751, 10), dtype=float32)
+         [0.18283577, 0.01475037, 0.        , ..., 0.35445145, 0.        ,
+          0.06981277]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -26444,8 +26446,8 @@ print(f"n_iter_: {nmf_t.n_iter_}")
 ```
 
 ```text
-reconstruction_err_: 1911.470
-n_iter_: 664
+reconstruction_err_: 1911.557
+n_iter_: 663
 ```
 
 ## Spatial maps and time courses
@@ -26511,22 +26513,22 @@ xarray.DataArray
 
 - [ ]
 
-  \-48.81 -107.2 23.77 475.0 275.0 ... 34.6 -75.95 839.3 361.2 -68.61
+  \-48.81 -107.2 23.77 475.0 274.9 ... 34.6 -75.95 839.4 361.2 -68.61
 
   ```
-  array([[ -48.810886, -107.219315,   23.76653 , ..., 1357.0415  ,
-           305.827   ,  -81.77564 ],
-         [ -46.597748, -101.35974 ,   89.079384, ..., 1052.7065  ,
-           200.54016 , -314.65317 ],
-         [ -48.1858  ,  -88.04905 ,   50.88931 , ...,  991.12646 ,
-            59.3195  , -347.92407 ],
+  array([[ -48.810776 , -107.21934  ,   23.766613 , ..., 1357.0479   ,
+           305.8229   ,  -81.77524  ],
+         [ -46.59765  , -101.35976  ,   89.079865 , ..., 1052.711    ,
+           200.53772  , -314.652    ],
+         [ -48.18569  ,  -88.049095 ,   50.88957  , ...,  991.1305   ,
+            59.319008 , -347.92282  ],
          ...,
-         [ -52.892544, -145.73178 ,    5.839569, ..., 1228.5282  ,
-           263.20367 , -264.38132 ],
-         [ -48.556408, -139.85194 ,   34.902218, ..., 1233.0979  ,
-           494.41037 , -215.83047 ],
-         [ -40.80987 , -106.20432 ,  -33.665436, ...,  839.34906 ,
-           361.19934 ,  -68.610725]], shape=(751, 10), dtype=float32)
+         [ -52.89242  , -145.73181  ,    5.8395586, ..., 1228.5333   ,
+           263.19995  , -264.38028  ],
+         [ -48.556282 , -139.85196  ,   34.902374 , ..., 1233.1041   ,
+           494.40372  , -215.82959  ],
+         [ -40.809776 , -106.204285 ,  -33.665638 , ...,  839.35266  ,
+           361.19443  ,  -68.61046  ]], shape=(751, 10), dtype=float32)
   ```
 - [x] Coordinates: (2)
 
@@ -26620,7 +26622,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 299.9 s
+**Total running time:** 246.4 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/nmf_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/nmf_single_recording.ipynb>)
 
@@ -26968,7 +26970,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x724048d9c690>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7d60790fc690>
     ```
 - [ ] Attributes: (24)
 
@@ -27105,22 +27107,22 @@ xarray.DataArray
 
 - [ ]
 
-  73.07 -8.361 -4.076 11.58 11.83 ... 0.01418 -0.8985 -0.2969 2.585e-05
+  73.07 -8.361 -4.076 11.58 11.83 ... 0.01418 -0.8985 -0.297 1.711e-05
 
   ```
-  array([[ 7.3066635e+01, -8.3605871e+00, -4.0763474e+00, ...,
-           1.0820087e+00,  1.6663245e+00,  4.5841425e-06],
-         [ 5.2037041e+01,  2.2309393e+01, -1.4225260e+01, ...,
-           8.1314236e-01, -4.4685099e-01, -5.7125599e-06],
-         [ 4.5891487e+01,  2.2932837e+01, -2.1960238e+01, ...,
-          -7.2199710e-02, -7.4381337e-02,  1.8829988e-07],
+  array([[ 7.3066635e+01, -8.3605938e+00, -4.0763493e+00, ...,
+           1.0819744e+00,  1.6663108e+00,  4.4641160e-06],
+         [ 5.2037067e+01,  2.2309378e+01, -1.4225268e+01, ...,
+           8.1317788e-01, -4.4685724e-01, -5.8623887e-06],
+         [ 4.5891502e+01,  2.2932816e+01, -2.1960232e+01, ...,
+          -7.2219506e-02, -7.4409738e-02,  8.7668259e-06],
          ...,
-         [ 7.4077148e+01, -5.9905901e+00,  4.1795812e+00, ...,
-           1.2390802e+00,  8.1381299e-02,  8.2125753e-06],
-         [ 7.5606850e+01, -6.2057152e+00,  1.7687132e+01, ...,
-          -1.1357043e+00, -4.9657997e-01,  5.2099913e-06],
-         [ 5.1808723e+01, -1.8981842e+01,  1.5910512e+01, ...,
-          -8.9847302e-01, -2.9692146e-01,  2.5848100e-05]],
+         [ 7.4077156e+01, -5.9905930e+00,  4.1795883e+00, ...,
+           1.2390769e+00,  8.1436560e-02,  5.4601655e-06],
+         [ 7.5606865e+01, -6.2057152e+00,  1.7687122e+01, ...,
+          -1.1357114e+00, -4.9661902e-01, -5.1508582e-06],
+         [ 5.1808727e+01, -1.8981846e+01,  1.5910517e+01, ...,
+          -8.9845270e-01, -2.9696307e-01,  1.7107752e-05]],
         shape=(751, 751), dtype=float32)
   ```
 - [x] Coordinates: (2)
@@ -27251,22 +27253,22 @@ xarray.DataArray
 
 - [ ]
 
-  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.222 39.7 15.21 -0.0009351
+  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.22 39.7 15.21 0.0007041
 
   ```
-  array([[-3.18660137e+04, -1.54776685e+03,  8.83627747e+02, ...,
-          -4.14212151e+01, -7.76363373e+01, -7.46693288e-04],
-         [-7.83757812e+03, -7.99474463e+03,  1.94659033e+03, ...,
-          -3.73594131e+01,  1.92134819e+01, -8.50242039e-04],
-         [-7.64179932e+03, -1.13111875e+04,  3.10128125e+03, ...,
-           7.67992020e+00,  5.17666149e+00, -9.07336478e-04],
+  array([[-3.1866018e+04, -1.5477708e+03,  8.8362970e+02, ...,
+          -4.1422390e+01, -7.7635834e+01, -1.7511325e-04],
+         [-7.8375811e+03, -7.9947441e+03,  1.9465931e+03, ...,
+          -3.7357880e+01,  1.9214939e+01, -5.8000605e-04],
+         [-7.6417998e+03, -1.1311187e+04,  3.1012839e+03, ...,
+           7.6817799e+00,  5.1758451e+00, -2.5194747e-04],
          ...,
-         [-3.34484570e+04,  1.15906836e+03,  5.94009717e+03, ...,
-          -5.00937042e+01, -3.77178717e+00, -1.44857180e-03],
-         [-3.14558066e+04,  6.79484033e+03,  4.77665283e+03, ...,
-           4.78399200e+01,  2.48789673e+01, -7.70006678e-04],
-         [-2.85970098e+04,  7.54298926e+03,  2.42949936e+02, ...,
-           3.97029877e+01,  1.52076645e+01, -9.35096759e-04]],
+         [-3.3448461e+04,  1.1590634e+03,  5.9401001e+03, ...,
+          -5.0094185e+01, -3.7692327e+00, -5.7497656e-04],
+         [-3.1455812e+04,  6.7948394e+03,  4.7766562e+03, ...,
+           4.7841347e+01,  2.4876919e+01, -2.5275841e-04],
+         [-2.8597014e+04,  7.5429858e+03,  2.4295175e+02, ...,
+           3.9704731e+01,  1.5206790e+01,  7.0413668e-04]],
         shape=(751, 751), dtype=float32)
   ```
 - [x] Coordinates: (2)
@@ -27356,7 +27358,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 281.7 s
+**Total running time:** 228.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/pca_single_recording.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/decomposition/pca_single_recording.ipynb>)
 
@@ -27614,7 +27616,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x717d2b208720>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x70a3e1df0720>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -27648,7 +27650,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x717d275b3ed0\>, \<confusius.gl...x717d276275c0\>, \<confusius.gl...x717cfa5160f0\>, \<confusius.gl...x717d109ebce0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x70a3ddf37ed0\>, \<confusius.gl...x70a3ddfaf5c0\>, \<confusius.gl...x70a3b41f20f0\>, \<confusius.gl...x70a3c83d3ce0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -27760,7 +27762,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 114.4 s
+**Total running time:** 109.8 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level.ipynb>)
 
@@ -28127,7 +28129,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x78cff4998690>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7644e2a60690>
     ```
 - [ ] Attributes: (20)
 
@@ -28358,7 +28360,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 26.5 s
+**Total running time:** 24.9 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level_continuous.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/glm/first_level_continuous.ipynb>)
 
@@ -28426,7 +28428,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_7822/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_4919/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -28640,7 +28642,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x72be900dc050>
+    <voxeldata.index.VoxelToWorldIndex object at 0x707c680c4050>
     ```
 - [ ] Attributes: (1)
 
@@ -28681,7 +28683,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 5.7 s
+**Total running time:** 5.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/interoperability/nilearn.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/interoperability/nilearn.ipynb>)
 
@@ -28949,7 +28951,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbf470c0ec0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7325ebb627b0>
     ```
 - [ ] Attributes: (24)
 
@@ -29049,7 +29051,7 @@ xarray.DataArray
 
   25.0
 
-Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling, plotting, and saving. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
+Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling and plotting. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
 
 ```python
 data.vd.spacing, data.vd.dt
@@ -29369,7 +29371,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbfa4cf6490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x732650826490>
     ```
 - [ ] Attributes: (24)
 
@@ -29725,7 +29727,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbf4480f390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7325e9140a50>
     ```
 - [ ] Attributes: (24)
 
@@ -30057,17 +30059,18 @@ plotter = mean_db_masked.fusi.plot.volume(
 
 ## Save a processed result
 
-ConfUSIus can also save DataArrays back to disk through the `.fusi.save` method. For example, we can save the masked mean image as a NIfTI file.
+`confusius.save` writes DataArrays back to disk. For example, we can save the masked mean image as a NIfTI file.
 
 ```python
-mean_db_masked.fusi.save(
-    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz"
+cf.save(
+    mean_db_masked,
+    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz",
 )
 ```
 
 ---
 
-**Total running time:** 9.9 s
+**Total running time:** 11.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.ipynb>)
 
@@ -30408,7 +30411,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7dd8dc8d96e0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7e1d0b8fd6e0>
     ```
   - time
 
@@ -30689,7 +30692,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7dd8cce91320>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7e1cfcef1400>
     ```
 - [ ] Attributes: (6)
 
@@ -30761,7 +30764,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 56.3 s
+**Total running time:** 46.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/create_voxeldata_from_mat.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/create_voxeldata_from_mat.ipynb>)
 
@@ -30887,7 +30890,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 5.3 s
+**Total running time:** 4.8 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/dataset_collection.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/dataset_collection.ipynb>)
 
@@ -31099,7 +31102,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7234f9117610>
+    <voxeldata.index.VoxelToWorldIndex object at 0x70116891f610>
     ```
 - [ ] Attributes: (4)
 
@@ -31501,7 +31504,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 31.4 s
+**Total running time:** 23.2 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/transforms_101.ipynb>)
 
@@ -31750,7 +31753,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ce694ade3c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7e25e1ffea50>
     ```
 - [x] Attributes: (9)
 
@@ -31873,7 +31876,7 @@ plt.show()
 
 ---
 
-**Total running time:** 11.2 s
+**Total running time:** 10.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/iq/process_beamformed_iq.ipynb>)
 
@@ -32162,7 +32165,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x766f5df2c1d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cf3749481d0>
     ```
 - [ ] Attributes: (24)
 
@@ -32274,19 +32277,17 @@ xarray.DataArray
 > multipose = cf.multipose.stack_poses(poses)
 > ```
 >
-> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose=[...]` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
+> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
 
 ## Geometry of a multi-pose array
 
-In ConfUSIus, `pose` is always a geometry dimension: the array carries one voxel-to-world affine per pose. `.vd.geometry_dims` names the dimensions the geometry depends on, and `.vd.voxel_to_world` returns the affines stacked along `pose`.
+A multi-pose array carries one voxel-to-world affine per pose: `.vd.voxel_to_world` returns them stacked along `pose`.
 
 ```python
-print("geometry dimensions:", multipose.vd.geometry_dims)
 print("voxel-to-world shape:", multipose.vd.voxel_to_world.shape)
 ```
 
 ```text
-geometry dimensions: ('pose',)
 voxel-to-world shape: (4, 4, 4)
 ```
 
@@ -32307,12 +32308,6 @@ Origin and direction, however, are inherently single-grid concepts, so `.vd.orig
 
 Looking at each pose's origin confirms they sit at different physical positions along the elevation axis (`z`), stepped by about 1 mm. Their time origins give us their offset start times.
 
-> [!WARNING]
->
-> **World-coordinate `.sel()` requires a scalar pose**
->
-> `.sel(z=..., y=..., x=...)` raises `ValueError` on pose-dependent data unless `pose` was already reduced to a scalar, e.g. `.isel(pose=0).sel(z=..., y=..., x=...)`. Resolving a world coordinate to a voxel means picking one pose first; ConfUSIus never resamples poses onto a shared grid implicitly.
-
 ```python
 origins = [multipose.isel(pose=p).vd.origin for p in range(multipose.sizes["pose"])]
 for dim in ("z", "y", "x"):
@@ -32329,9 +32324,15 @@ time origins: (np.float64(0.0), np.float64(0.6), np.float64(1.2), np.float64(1.8
 time step (pose 0): 2.4
 ```
 
+> [!WARNING]
+>
+> **World-coordinate `.sel()` requires a scalar pose**
+>
+> `.sel(z=..., y=..., x=...)` raises `ValueError` on pose-dependent data unless `pose` was already reduced to a scalar, e.g. `.isel(pose=0).sel(z=..., y=..., x=...)`. Resolving a world coordinate to a voxel means picking one pose first; ConfUSIus never resamples poses onto a shared grid implicitly.
+
 ## Visualize each pose
 
-We plot the temporal mean of each pose side by side with `plot_volume`'s `slice_mode="pose"`, which labels each panel by its `pose` value.
+We plot the temporal mean of each pose side by side with `plot_volume` and `slice_mode="pose"`, which labels each panel by its `pose` value.
 
 > [!WARNING]
 >
@@ -32353,19 +32354,19 @@ plotter = cf.plotting.plot_volume(
 
 ## Save back to per-pose NIfTI files
 
-Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel a geometry dimension with Xarray's `assign_coords`, which does not update the geometry.
+Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel `pose` with Xarray's `assign_coords`, which does not update the geometry.
 
 This demonstration saves only the first ten frames to a temporary directory to keep the example quick and avoid leaving files behind.
 
 ```python
 with TemporaryDirectory() as output_dir:
     output_pattern = Path(output_dir) / chunk_pattern
-    multipose.isel(time=slice(0, 10)).fusi.save(output_pattern)
+    cf.save(multipose.isel(time=slice(0, 10)), output_pattern)
 ```
 
 ## Consolidate poses into a single volume
 
-Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (`k`, the default) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
+Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (detected from the geometry, `k` here) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
 
 ```python
 consolidated = cf.multipose.consolidate_poses(multipose)
@@ -32612,7 +32613,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x766f5832ac10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cf370b32b30>
     ```
 - [ ] Attributes: (24)
 
@@ -32727,7 +32728,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 16.0 s
+**Total running time:** 12.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.ipynb>)
 
@@ -32810,19 +32811,19 @@ xarray.DataArray
   \-18.69 -18.57 -18.5 -18.46 -18.38 ... -13.37 -13.36 -13.33 -13.28
 
   ```
-  array([[[-18.687603 , -18.568825 , -18.500853 , ..., -17.956797 ,
+  array([[[-18.687603 , -18.568825 , -18.500853 , ..., -17.956799 ,
            -17.938179 , -17.963793 ],
           [-18.534925 , -18.445103 , -18.356045 , ..., -17.885395 ,
-           -17.884909 , -17.891798 ],
+           -17.88491  , -17.8918   ],
           [-18.489155 , -18.406622 , -18.328014 , ..., -17.79321  ,
            -17.804344 , -17.82952  ],
           ...,
-          [-12.314958 , -13.393738 , -13.82475  , ..., -13.536392 ,
-           -13.5213375, -13.627226 ],
-          [-12.319061 , -13.352966 , -13.748854 , ..., -13.4567585,
-           -13.385921 , -13.444569 ],
-          [-12.375978 , -13.218855 , -13.602357 , ..., -13.363947 ,
-           -13.333372 , -13.279113 ]]], shape=(1, 125, 80), dtype=float32)
+          [-12.314958 , -13.39374  , -13.824751 , ..., -13.536394 ,
+           -13.521338 , -13.627226 ],
+          [-12.319063 , -13.352967 , -13.748854 , ..., -13.456759 ,
+           -13.3859215, -13.444571 ],
+          [-12.375979 , -13.218855 , -13.602358 , ..., -13.363948 ,
+           -13.333373 , -13.279113 ]]], shape=(1, 125, 80), dtype=float32)
   ```
 - [x] Coordinates: (6)
 
@@ -33010,7 +33011,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fac524ace90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7b2fbc888e90>
     ```
 - [ ] Attributes: (26)
 
@@ -33221,7 +33222,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 118.8 s
+**Total running time:** 90.3 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/03_register_to_allen_fusi_template.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_to_allen_fusi_template.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_to_allen_fusi_template.ipynb>)
 
@@ -33469,7 +33470,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x783c7f0c7950>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0af52d3950>
     ```
 - [ ] Attributes: (22)
 
@@ -33746,7 +33747,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x783c7c862ad0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0af2a6aad0>
     ```
 - [ ] Attributes: (22)
 
@@ -33875,9 +33876,9 @@ print(f"Rigid transform:\n{rigid_transform}")
 
 ```text
 Rigid transform:
-[[ 1.00000000e+00 -8.56493346e-21  8.59601164e-21  8.96755349e-20]
- [ 9.02544086e-21  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
- [-8.11116013e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
+[[ 1.00000000e+00 -1.19034059e-20 -6.54108347e-21  1.24629613e-19]
+ [ 1.15250165e-20  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
+ [ 7.18685176e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
  [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
 ```
 
@@ -33945,49 +33946,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-2.888e-13 2.539e-14 3.831e-14 -1.897e-13 ... -365.3 -251.6 -13.4
+  6.156e-11 2.272e-12 1.068e-12 ... -3.378e+03 -1.444e+03 -1.213e+03
 
   ```
-  array([[[[-2.88792618e-13,  2.53867385e-14,  3.83108396e-14, ...,
-            -6.29608061e-13, -8.65440239e-14, -6.60803034e-15],
-           [-1.13117933e-13, -4.32978564e-15, -4.43137250e-15, ...,
-            -2.01238123e-13, -2.85529412e-14,  2.11360026e-15],
-           [-6.96812321e-13, -1.14928602e-13, -1.05598022e-13, ...,
-            -8.53508129e-14,  3.38293100e-14,  4.85087372e-14],
+  array([[[[ 6.15583886e-11,  2.27231924e-12,  1.06751851e-12, ...,
+            -1.08596551e-12, -8.93427597e-13, -4.27575539e-13],
+           [ 6.30765234e-13,  5.89690946e-14,  1.77126347e-14, ...,
+            -2.58394375e-13, -7.84282885e-14,  8.75742683e-15],
+           [-4.98719261e-13, -1.09492517e-13, -1.07853523e-13, ...,
+            -9.21365150e-14,  2.79826598e-14,  2.09939856e-14],
            ...,
-           [-3.18483987e-13, -1.06260073e-14,  2.83830664e-13, ...,
-             1.91347638e-13,  8.29235445e-14,  9.76395518e-15],
-           [ 9.39230023e-13,  9.32593668e-14,  3.39768208e-13, ...,
-             1.05450115e-13,  8.75376262e-14,  1.74962088e-14],
-           [ 3.51060356e-12,  1.71306925e-13,  4.80214471e-13, ...,
-             2.43951276e-13,  2.26217082e-12,  1.09557013e-12]],
+           [-1.76351266e-13,  1.11423462e-14,  2.78706637e-13, ...,
+             1.51132121e-13,  9.78496573e-14,  2.30212137e-14],
+           [ 1.81150980e-13,  7.57368948e-14,  3.06458680e-13, ...,
+             1.08220348e-13,  6.59115909e-14,  1.61526757e-14],
+           [ 4.77169955e-13,  1.67243059e-13,  4.87221444e-13, ...,
+             2.48033176e-13,  1.79967417e-13,  1.55229659e-13]],
 
-          [[-3.38412037e-16,  2.97486063e-17,  4.48932849e-17, ...,
-            -7.37785294e-16, -1.01413740e-16, -7.74340087e-18],
-           [-1.32553492e-16, -5.07371548e-18, -5.19275668e-18, ...,
-            -2.35814210e-16, -3.34588158e-17,  2.47675226e-18],
-           [-8.16536374e-16, -1.34675265e-16, -1.23741535e-16, ...,
-            -1.00015515e-16,  3.96417532e-17,  5.68433525e-17],
+          [[ 7.21351536e-14,  2.66274183e-15,  1.25093611e-15, ...,
+            -1.27255262e-15, -1.04693345e-15, -5.01040197e-16],
+           [ 7.39141289e-16,  6.91009749e-17,  2.07559626e-17, ...,
+            -3.02790866e-16, -9.19035849e-17,  1.02620998e-17],
+           [-5.84407601e-16, -1.28305169e-16, -1.26384568e-16, ...,
+            -1.07967115e-16,  3.27905505e-17,  2.46011047e-17],
   ...
-            -9.93311683e-02, -4.80304398e-02, -3.61581198e-03],
-           [ 4.15079488e-02,  1.01718096e-01,  1.35615170e-01, ...,
-            -1.02439374e-01, -5.11009790e-02, -3.72462265e-03],
-           [ 3.47469868e+00,  4.29440131e-01,  1.69318240e-01, ...,
-            -4.28081360e-01, -2.94824392e-01, -1.57046924e-02]],
+            -7.99745856e-02, -4.89727585e-02, -5.92449324e-03],
+           [ 2.24378420e+01,  1.08537684e-01,  1.08263596e-01, ...,
+            -7.99280577e-02, -6.55374880e-02, -7.43030139e-02],
+           [ 3.36859566e+02,  6.64473678e-01,  1.33924894e-02, ...,
+            -3.95811655e+00, -1.69196495e+00, -1.42198667e+00]],
 
-          [[ 1.63160757e+03,  2.02333122e+02, -3.05161651e+02, ...,
-            -1.26544744e+02, -6.72614491e-01,  4.99897611e+01],
-           [ 1.76959465e+02,  4.22776558e+01, -8.57135094e+01, ...,
-            -5.54299183e+01,  5.77738449e+00,  6.70330179e+01],
-           [-4.28831335e+02,  5.43844177e+01,  4.75213047e+01, ...,
-            -1.02699988e+02,  5.39816098e+00,  2.84747574e+01],
+          [[ 4.96323330e+03,  3.06723668e+02, -3.08108733e+02, ...,
+            -7.70963911e+01,  3.66847484e+02,  3.44050949e+05],
+           [ 1.25257028e+02,  2.01657859e+01, -8.56701394e+01, ...,
+            -5.04420395e+01,  8.50389763e+01,  6.74973133e+01],
+           [-8.69977636e+02,  1.06720027e+02,  3.98256383e+01, ...,
+            -1.13554592e+02,  1.04795698e+01,  5.88976525e+00],
            ...,
-           [-2.34381781e+01,  6.80369404e+01,  1.98500629e+02, ...,
-            -8.47668078e+01, -4.09880114e+01, -3.08564617e+00],
-           [ 3.54218760e+01,  8.68037545e+01,  1.15730694e+02, ...,
-            -8.74192756e+01, -4.36083352e+01, -3.17850259e+00],
-           [ 2.96522437e+03,  3.66473785e+02,  1.44492076e+02, ...,
-            -3.65314243e+02, -2.51595981e+02, -1.34020042e+01]]]],
+           [-7.20311772e+02,  1.08824669e+02,  1.68226623e+02, ...,
+            -6.82483700e+01, -4.17921633e+01, -5.05581876e+00],
+           [ 1.91479097e+04,  9.26234249e+01,  9.23895249e+01, ...,
+            -6.82086642e+01, -5.59281014e+01, -6.34083888e+01],
+           [ 2.87467545e+05,  5.67045713e+02,  1.14288253e+01, ...,
+            -3.37776057e+03, -1.44388180e+03, -1.21348892e+03]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -34142,7 +34143,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x783c7a7bde80>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0af09c5e80>
     ```
 - [x] Attributes: (3)
 
@@ -34169,7 +34170,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8930
+Rigid + B-spline final metric: -0.8937
 ```
 
 ```python
@@ -34255,7 +34256,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 59.7 s
+**Total running time:** 88.0 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_volume_same_subject.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/register_volume_same_subject.ipynb>)
 
@@ -34621,7 +34622,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x777066060910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cb3291dc910>
     ```
 - [ ] Attributes: (20)
 
@@ -34730,10 +34731,10 @@ motion_df.head()
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | time |  |  |  |  |  |  |  |  |  |  |  |  |
 | 88.401400 | 0.000000e+00 | \-0.000000e+00 | 0.000000 | 0.000000 | 0.000000 | 0.000000e+00 | 0.000988 | 0.002016 | 0.001064 | \-1.000000 | 31 | completed |
-| 88.801400 | \-4.441134e-21 | \-2.322813e-21 | \-0.000198 | 0.001800 | 0.000109 | \-4.650384e-20 | 0.036117 | 0.042061 | 0.036201 | \-0.950641 | 32 | completed |
-| 89.201400 | \-2.287485e-21 | 1.893490e-21 | 0.000507 | 0.023651 | \-0.020930 | \-2.396020e-20 | 0.038505 | 0.058450 | 0.039453 | \-0.973224 | 33 | completed |
-| 89.601425 | \-2.064631e-21 | \-1.442767e-22 | 0.002885 | 0.025834 | \-0.046818 | \-2.161240e-20 | 0.003992 | 0.006048 | 0.004089 | \-0.971765 | 30 | completed |
-| 90.001425 | \-3.812090e-21 | \-1.622439e-21 | 0.002614 | 0.032245 | \-0.045404 | \-3.986836e-20 | 0.008309 | 0.012347 | 0.008534 | \-0.969238 | 37 | completed |
+| 88.801400 | \-1.719862e-21 | \-1.379504e-21 | \-0.000198 | 0.001800 | 0.000109 | \-1.800995e-20 | 0.036117 | 0.042061 | 0.036201 | \-0.950641 | 32 | completed |
+| 89.201400 | 5.060800e-21 | 1.657826e-21 | 0.000507 | 0.023651 | \-0.020930 | 5.297817e-20 | 0.038505 | 0.058450 | 0.039453 | \-0.973224 | 33 | completed |
+| 89.601425 | \-3.202291e-21 | 3.400277e-22 | 0.002885 | 0.025834 | \-0.046818 | \-3.353837e-20 | 0.003992 | 0.006048 | 0.004089 | \-0.971765 | 30 | completed |
+| 90.001425 | \-5.642973e-21 | 3.699684e-22 | 0.002614 | 0.032245 | \-0.045404 | \-5.909230e-20 | 0.008309 | 0.012347 | 0.008534 | \-0.969238 | 37 | completed |
 
 ## Plot the motion diagnostics
 
@@ -34824,7 +34825,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 43.7 s
+**Total running time:** 35.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/volumewise_motion_correction.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/registration/volumewise_motion_correction.ipynb>)
 

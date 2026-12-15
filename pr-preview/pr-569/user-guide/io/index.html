@@ -4370,12 +4370,13 @@ such as <code>transmit_frequency</code> and <code>beamforming_sound_velocity</co
 <p>See <a href="../beamformed-iq/#data-format-and-metadata">Processing Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data</a> for the
 required dimensions, metadata fields, and processing assumptions.</p>
 <h2 id="saving-data">Saving Data<a class="headerlink" href="#saving-data" title="Permanent link">&para;</a></h2>
-<p>Save VoxelData arrays with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a> or the
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a> accessor method. The file extension
+<p>Save VoxelData arrays with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a>. The file extension
 picks the format:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.zarr&quot;</span><span class="p">)</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.zarr&quot;</span><span class="p">)</span>
 </span></code></pre></div>
+<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a> accessor method does the same,
+as in <code>pwd.fusi.save(path)</code>.</p>
 <p>Both formats keep the voxel-to-world geometry, the world units, and the space transforms
 of <code>.vd.transforms</code>. Arrays without VoxelData geometry are rejected: build them with
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> first.</p>
@@ -4383,9 +4384,10 @@ of <code>.vd.transforms</code>. Arrays without VoxelData geometry are rejected: 
 <p class="admonition-title">Save and load with ConfUSIus, not Xarray</p>
 <p>Xarray's own writers and readers don't handle VoxelData geometry.
 <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_zarr.html#xarray.DataArray.to_zarr"><code>DataArray.to_zarr</code></a> and
-<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_netcdf.html#xarray.DataArray.to_netcdf"><code>DataArray.to_netcdf</code></a> lose it, and <code>cf.load</code> rejects
-the result. <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> opens a store written by
-<code>cf.save</code> without world coordinates.</p>
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_netcdf.html#xarray.DataArray.to_netcdf"><code>DataArray.to_netcdf</code></a> lose it, and
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>cf.load</code></a> rejects the result.
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> opens a store written by
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>cf.save</code></a> without world coordinates.</p>
 </div>
 <h3 id="saving-to-nifti">Saving to NIfTI<a class="headerlink" href="#saving-to-nifti" title="Permanent link">&para;</a></h3>
 <p>Saving to NIfTI also writes a

@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbf470c0ec0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7325ebb627b0>
     ```
 - [ ] Attributes: (24)
 
@@ -360,7 +360,7 @@ xarray.DataArray
 
   25.0
 
-Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling, plotting, and saving. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
+Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling and plotting. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-569/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
 
 ```python
 data.vd.spacing, data.vd.dt
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbfa4cf6490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x732650826490>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbf4480f390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7325e9140a50>
     ```
 - [ ] Attributes: (24)
 
@@ -1368,17 +1368,18 @@ plotter = mean_db_masked.fusi.plot.volume(
 
 ## Save a processed result
 
-ConfUSIus can also save DataArrays back to disk through the `.fusi.save` method. For example, we can save the masked mean image as a NIfTI file.
+`confusius.save` writes DataArrays back to disk. For example, we can save the masked mean image as a NIfTI file.
 
 ```python
-mean_db_masked.fusi.save(
-    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz"
+cf.save(
+    mean_db_masked,
+    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz",
 )
 ```
 
 ---
 
-**Total running time:** 9.9 s
+**Total running time:** 11.7 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/io/confusius_xarray_101.ipynb>)
 

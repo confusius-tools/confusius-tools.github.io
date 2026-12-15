@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x766f5df2c1d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cf3749481d0>
     ```
 - [ ] Attributes: (24)
 
@@ -395,19 +395,17 @@ xarray.DataArray
 > multipose = cf.multipose.stack_poses(poses)
 > ```
 >
-> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose=[...]` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
+> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
 
 ## Geometry of a multi-pose array
 
-In ConfUSIus, `pose` is always a geometry dimension: the array carries one voxel-to-world affine per pose. `.vd.geometry_dims` names the dimensions the geometry depends on, and `.vd.voxel_to_world` returns the affines stacked along `pose`.
+A multi-pose array carries one voxel-to-world affine per pose: `.vd.voxel_to_world` returns them stacked along `pose`.
 
 ```python
-print("geometry dimensions:", multipose.vd.geometry_dims)
 print("voxel-to-world shape:", multipose.vd.voxel_to_world.shape)
 ```
 
 ```text
-geometry dimensions: ('pose',)
 voxel-to-world shape: (4, 4, 4)
 ```
 
@@ -428,12 +426,6 @@ Origin and direction, however, are inherently single-grid concepts, so `.vd.orig
 
 Looking at each pose's origin confirms they sit at different physical positions along the elevation axis (`z`), stepped by about 1 mm. Their time origins give us their offset start times.
 
-> [!WARNING]
->
-> **World-coordinate `.sel()` requires a scalar pose**
->
-> `.sel(z=..., y=..., x=...)` raises `ValueError` on pose-dependent data unless `pose` was already reduced to a scalar, e.g. `.isel(pose=0).sel(z=..., y=..., x=...)`. Resolving a world coordinate to a voxel means picking one pose first; ConfUSIus never resamples poses onto a shared grid implicitly.
-
 ```python
 origins = [multipose.isel(pose=p).vd.origin for p in range(multipose.sizes["pose"])]
 for dim in ("z", "y", "x"):
@@ -450,9 +442,15 @@ time origins: (np.float64(0.0), np.float64(0.6), np.float64(1.2), np.float64(1.8
 time step (pose 0): 2.4
 ```
 
+> [!WARNING]
+>
+> **World-coordinate `.sel()` requires a scalar pose**
+>
+> `.sel(z=..., y=..., x=...)` raises `ValueError` on pose-dependent data unless `pose` was already reduced to a scalar, e.g. `.isel(pose=0).sel(z=..., y=..., x=...)`. Resolving a world coordinate to a voxel means picking one pose first; ConfUSIus never resamples poses onto a shared grid implicitly.
+
 ## Visualize each pose
 
-We plot the temporal mean of each pose side by side with `plot_volume`'s `slice_mode="pose"`, which labels each panel by its `pose` value.
+We plot the temporal mean of each pose side by side with `plot_volume` and `slice_mode="pose"`, which labels each panel by its `pose` value.
 
 > [!WARNING]
 >
@@ -474,19 +472,19 @@ plotter = cf.plotting.plot_volume(
 
 ## Save back to per-pose NIfTI files
 
-Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel a geometry dimension with Xarray's `assign_coords`, which does not update the geometry.
+Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel `pose` with Xarray's `assign_coords`, which does not update the geometry.
 
 This demonstration saves only the first ten frames to a temporary directory to keep the example quick and avoid leaving files behind.
 
 ```python
 with TemporaryDirectory() as output_dir:
     output_pattern = Path(output_dir) / chunk_pattern
-    multipose.isel(time=slice(0, 10)).fusi.save(output_pattern)
+    cf.save(multipose.isel(time=slice(0, 10)), output_pattern)
 ```
 
 ## Consolidate poses into a single volume
 
-Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (`k`, the default) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
+Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (detected from the geometry, `k` here) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
 
 ```python
 consolidated = cf.multipose.consolidate_poses(multipose)
@@ -733,7 +731,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x766f5832ac10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cf370b32b30>
     ```
 - [ ] Attributes: (24)
 
@@ -848,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 16.0 s
+**Total running time:** 12.6 s
 
 [Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/feat/voxeldata-integration?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/pr-preview/pr-569/examples/_built/multipose/load_multipose_recordings.ipynb>)
 

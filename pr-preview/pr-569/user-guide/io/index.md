@@ -430,12 +430,14 @@ See [Processing Beamformed IQ Data](<https://confusius.tools/pr-preview/pr-569/u
 
 ## Saving Data
 
-Save VoxelData arrays with `confusius.save` or the `.fusi.save` accessor method. The file extension picks the format:
+Save VoxelData arrays with `confusius.save`. The file extension picks the format:
 
 ```python
 cf.save(pwd, "sub-01_task-awake_pwd.nii.gz")
-pwd.fusi.save("sub-01_task-awake_pwd.zarr")
+cf.save(pwd, "sub-01_task-awake_pwd.zarr")
 ```
+
+The `.fusi.save` accessor method does the same, as in `pwd.fusi.save(path)`.
 
 Both formats keep the voxel-to-world geometry, the world units, and the space transforms of `.vd.transforms`. Arrays without VoxelData geometry are rejected: build them with `create_voxeldata` first.
 

@@ -4049,8 +4049,8 @@ positioning errors.</p>
 <p>A consolidated volume saves like any other VoxelData array. Without consolidation, Zarr
 keeps the <code>pose</code> dimension and its per-pose geometry, while NIfTI needs one file per
 pose, written with the <code>{chunk}</code> filename pattern:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">pwd</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii.gz&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.zarr&quot;</span><span class="p">)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii.gz&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Files are numbered by pose label, so the labels must be unique non-negative integers;
 relabel other poses with
