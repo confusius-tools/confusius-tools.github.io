@@ -4621,9 +4621,9 @@ and manual napari layer transforms.</p>
 </tr>
 </tbody>
 </table>
-<p>B-spline transforms saved by earlier ConfUSIus versions may load with a warning and
-without their affine initialization: run the registration again to save a current
-file.</p>
+<p>B-spline transforms saved by earlier ConfUSIus versions still load with their affine
+initialization, with a <code>FutureWarning</code>: ConfUSIus 0.12.0 will ignore it. Run the
+registration again to save a current file.</p>
 
 
 
