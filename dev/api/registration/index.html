@@ -5944,7 +5944,10 @@ profile of the similarity metric.</p>
 optimization:</p>
 <ul>
 <li><code>"center_geometry"</code>: aligns image centers.</li>
-<li><code>"center_moments"</code>: aligns centers of mass.</li>
+<li><code>"center_moments"</code>: aligns centers of mass, computed on the original
+  intensities regardless of <code>fixed_intensity_scaling</code> and
+  <code>moving_intensity_scaling</code>. Inputs must thus be non-negative (e.g. not
+  already in dB).</li>
 <li><code>(N+1, N+1)</code> homogeneous affine matrix: uses a precomputed affine
   transform, held fixed while optimizing the requested <code>transform_type</code>.</li>
 <li><code>None</code>: uses the identity transform.</li>

@@ -5549,17 +5549,19 @@ deprecation and now live in <code>voxeldata</code>.</p>
   such as from a single timestamp, instead of reporting that the <code>time</code> coordinate
   lacks <code>volume_acquisition_duration</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> keeps one-frame events such as
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volume&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volume"><code>register_volume</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a> with
+  <code>initialization="center_moments"</code> align centers of mass of the original intensities,
+  so <code>intensity_scaling="db"</code> no longer pulls the initial alignment towards dim
+  voxels. They now warn when inputs contain negative values, such as data already in
+  dB (<a href="https://github.com/confusius-tools/confusius/pull/651">#651</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> keeps one-frame events such as
   motion spikes visible when it downsamples long recordings: each block of frames
   shows its value of largest magnitude instead of only its first frame
-  (<a href="https://github.com/confusius-tools/confusius/pull/647">#647</a>).</p>
-</li>
-<li>
-<p>Hovering a plot drawn from a label map or mask that holds NaN or infinite values,
+  (<a href="https://github.com/confusius-tools/confusius/pull/647">#647</a>).</li>
+<li>Hovering a plot drawn from a label map or mask that holds NaN or infinite values,
   such as a mask resampled with NaN fill, no longer raises; those voxels show no
-  label (<a href="https://github.com/confusius-tools/confusius/pull/648">#648</a>).</p>
-</li>
+  label (<a href="https://github.com/confusius-tools/confusius/pull/648">#648</a>).</li>
 </ul>
 <h3 id="documentation"><img alt="📚" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4da.svg" title=":books:" /> Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <ul>
