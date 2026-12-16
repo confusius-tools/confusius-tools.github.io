@@ -5587,6 +5587,11 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>Adding the <code>docs-preview</code> label deploys a PR preview again, and a nightly job
   deletes previews of closed PRs and of PRs without the label
   (<a href="https://github.com/confusius-tools/confusius/pull/638">#638</a>).</li>
+<li>The test suite checks results against reference implementations (nilearn, SciPy,
+  scikit-learn, SimpleITK) instead of shapes, drops duplicated tests and tests of
+  behavior VoxelData owns, and runs in about a third less time; pre-commit now also
+  lints and type-checks the tests
+  (<a href="https://github.com/confusius-tools/confusius/pull/627">#627</a>).</li>
 </ul>
 <h3 id="napari-plugin"><img alt="🖼" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f5bc.svg" title=":frame_photo:" /> Napari plugin<a class="headerlink" href="#napari-plugin" title="Permanent link">&para;</a></h3>
 <ul>
