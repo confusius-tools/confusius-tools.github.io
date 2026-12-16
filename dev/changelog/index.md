@@ -90,6 +90,7 @@ Current development version for the next ConfUSIus release.
 - Closing the QC Plots dock, or the viewer, right after the dock opens no longer raises an error about a deleted object ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Closing the viewer while the Signal Plot is docked no longer raises errors about deleted Qt objects ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Signals exported from the signal plot name their first column after the plot's x-axis dimension, such as `component`, instead of always `time` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The signal plot always shows the x-axis cursor, so traces show the current slider position; the **Show x-axis cursor** option is gone ([\#650](<https://github.com/confusius-tools/confusius/pull/650>)).
 
 ## 0.10.0
 
