@@ -275,9 +275,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7311d7908640>
+    <voxeldata.index.VoxelToWorldIndex object at 0x751a26e24050>
     ```
-- [ ] Attributes: (27)
+- [ ] Attributes: (26)
 
   **sform\_code :**
 
@@ -375,10 +375,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
   **units :**
 
   dB
@@ -407,7 +403,7 @@ initialization = np.linalg.inv(napari_affine)
 
 # Crop the template to a thin band around the recording's expected location to improve
 # registration speed and visualization.
-target_z = napari_affine[0, 3] + moving.fusi.origin["z"]
+target_z = napari_affine[0, 3] + moving.vd.origin["z"]
 fixed = template.sel(z=slice(target_z - 1.0, target_z + 1.0)).fusi.scale.db()
 
 initialized = cf.registration.resample_like(moving, fixed, initialization)
@@ -459,12 +455,12 @@ _ = fig.suptitle("Template (red) / recording (cyan)")
 
 ## Resample the Allen atlas onto the recording's native grid
 
-The template is not itself expressed in Allen space, but it carries the affine transform to get there in `template.attrs["affines"]["world_to_sform"]`. Composing it with the inverse of the estimated registration affine gives a single transform from the recording's native coordinates directly to Allen atlas coordinates.
+The template is not itself expressed in Allen space, but it carries the affine transform to get there in `template.vd.transforms["sform"]`. Composing it with the inverse of the estimated registration affine gives a single transform from the recording's native coordinates directly to Allen atlas coordinates.
 
 `resample_like` then brings the atlas's template volume, annotations, and hemisphere map onto the recording's grid in one call.
 
 ```python
-world_to_sform = template.attrs["affines"]["world_to_sform"]
+world_to_sform = template.vd.transforms["sform"]
 subject_to_atlas = world_to_sform @ np.linalg.inv(affine)
 
 atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um", check_latest=False)
@@ -490,10 +486,10 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 89.0 s
+**Total running time:** 113.7 s
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.resample_like` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `get_datasets_dir` `load_atlas` `save_atlas` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_composite` `plot_volume` `RegistrationDiagnostics` `resample_like` `register_volume` `FUSIAccessor` `FUSIAccessor.origin`
+`AtlasAccessor` `AtlasAccessor.resample_like` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `get_datasets_dir` `load_atlas` `save_atlas` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_composite` `plot_volume` `RegistrationDiagnostics` `resample_like` `register_volume`
 
 [^/pr-preview/pr-519/examples/_built/registration/register_to_allen_fusi_template/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

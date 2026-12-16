@@ -358,9 +358,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7b69fd2d1950>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ecf54683b10>
     ```
-- [ ] Attributes: (21)
+- [ ] Attributes: (20)
 
   **sform\_code :**
 
@@ -441,10 +441,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Register every frame to the first frame
 
@@ -565,7 +561,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 35.2 s
+**Total running time:** 38.2 s
 
 ## API used in this example
 

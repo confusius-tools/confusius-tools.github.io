@@ -2,7 +2,7 @@
 
 > Python package for analysis and visualization of functional ultrasound imaging data.
 
-This file describes ConfUSIus version 0.10.0.dev0. ConfUSIus is a Python library built on xarray for loading, registering, extracting signals from, and visualizing functional ultrasound imaging (fUSI) data. Every spatial array is a VoxelData `xarray.DataArray` with dims `(..., time, pose, k, j, i)` and a voxel-to-world affine index. Install with `pip install confusius`. The package is in beta and the API may change between releases.
+This file describes ConfUSIus version 0.11.0.dev0. ConfUSIus is a Python library built on xarray for loading, registering, extracting signals from, and visualizing functional ultrasound imaging (fUSI) data. Every spatial array follows the external VoxelData package's `xarray.DataArray` model: trailing `(k, j, i)` dimensions, optional leading `time`/`pose` dimensions in any order, and a voxel-to-world affine index. Use `.vd` for geometry and `.fusi` for fUSI analysis. Install with `pip install confusius`. The package is in beta and the API may change between releases.
 
 ## User guide
 
@@ -41,7 +41,6 @@ This file describes ConfUSIus version 0.10.0.dev0. ConfUSIus is a Python library
 - [Datasets](<https://confusius.tools/pr-preview/pr-519/api/datasets/index.md>)
 - [Decoding](<https://confusius.tools/pr-preview/pr-519/api/decoding/index.md>)
 - [Decomposition](<https://confusius.tools/pr-preview/pr-519/api/decomposition/index.md>)
-- [Signal Extraction](<https://confusius.tools/pr-preview/pr-519/api/extract/index.md>)
 - [General Linear Model](<https://confusius.tools/pr-preview/pr-519/api/glm/index.md>)
 - [Overview](<https://confusius.tools/pr-preview/pr-519/api/index.md>)
 - [Input/Output](<https://confusius.tools/pr-preview/pr-519/api/io/index.md>)
@@ -71,11 +70,15 @@ This file describes ConfUSIus version 0.10.0.dev0. ConfUSIus is a Python library
 - [First-level GLM analysis of fUSI data](<https://confusius.tools/pr-preview/pr-519/examples/_built/glm/first_level/index.md>)
 - [Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/pr-preview/pr-519/examples/_built/glm/first_level_continuous/index.md>)
 - [GLM](<https://confusius.tools/pr-preview/pr-519/examples/_built/glm/index.md>)
+- [Interoperability](<https://confusius.tools/pr-preview/pr-519/examples/_built/interoperability/index.md>)
+- [Use nilearn on a VoxelData array](<https://confusius.tools/pr-preview/pr-519/examples/_built/interoperability/nilearn/index.md>)
 - [ConfUSIus and Xarray 101](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/confusius_xarray_101/index.md>)
 - [Create a VoxelData array from a MAT file](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/create_voxeldata_from_mat/index.md>)
 - [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>)
 - [Getting Started](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/index.md>)
 - [Transforms 101](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/transforms_101/index.md>)
+- [Beamformed IQ](<https://confusius.tools/pr-preview/pr-519/examples/_built/iq/index.md>)
+- [Processing beamformed IQ recordings](<https://confusius.tools/pr-preview/pr-519/examples/_built/iq/process_beamformed_iq/index.md>)
 - [Multi-Pose](<https://confusius.tools/pr-preview/pr-519/examples/_built/multipose/index.md>)
 - [Load and save multi-pose recordings](<https://confusius.tools/pr-preview/pr-519/examples/_built/multipose/load_multipose_recordings/index.md>)
 - [Registration](<https://confusius.tools/pr-preview/pr-519/examples/_built/registration/index.md>)

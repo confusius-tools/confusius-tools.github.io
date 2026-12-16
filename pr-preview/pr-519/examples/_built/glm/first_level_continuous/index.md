@@ -359,9 +359,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x71a2543e9590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x78fe764e3750>
     ```
-- [ ] Attributes: (21)
+- [ ] Attributes: (20)
 
   **sform\_code :**
 
@@ -442,10 +442,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for motion
 
@@ -565,7 +561,7 @@ def run_lagged_glm(
 lags = range(9)
 z_scores = run_lagged_glm(data, glm, design_matrix, lags=lags)
 z_score = xr.concat(z_scores, dim="lag").assign_coords(
-    lag=data.fusi.spacing["time"] * np.asarray(lags)
+    lag=data.vd.dt * np.asarray(lags)
 )
 z_score.lag.attrs["units"] = data.time.units
 ```
@@ -594,10 +590,10 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 22.2 s
+**Total running time:** 31.1 s
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `make_first_level_design_matrix` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `compute_compcor_confounds` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.plot` `FUSIAccessor.spacing`
+`fetch_cybis_pereira_2026` `make_first_level_design_matrix` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `compute_compcor_confounds` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.plot`
 
 [^/pr-preview/pr-519/examples/_built/glm/first_level_continuous/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

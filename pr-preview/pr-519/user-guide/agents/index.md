@@ -13,6 +13,7 @@ confusius skills list
 | Skill | Description |
 | --- | --- |
 | `confusius-load-data` | Load any spatially referenced voxel array into ConfUSIus, including fUSI recordings, derived maps, anatomical images, and atlases. Use when importing data from files or arrays, choosing loaders, or constructing VoxelData with correct dimensions, coordinates, timing, and spatial geometry. |
+| `confusius-process-iq` | Process beamformed complex IQ with ConfUSIus into B-mode, power Doppler, axial velocity, or custom windowed measurements and filters. Use for IQ timing/windows, clutter filtering, SVD cutoffs, custom block processing, and Dask execution. |
 
 ## Install Skills
 
@@ -57,3 +58,5 @@ ConfUSIus also provides agent-friendly documentation:
 - [llms-full.txt](<https://confusius.tools/latest/llms-full.txt>): the complete documentation in a single, much larger file.
 
 These resources can be used with any agent, even without skills support. The links above point to the latest documentation; use the version matching your installed ConfUSIus release.
+
+To hand a single page to an assistant, use the **Copy as Markdown** button next to its title.

@@ -389,7 +389,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Spatial DataArray defining the world grid (spacing and origin derived from its coordinates).
+  Spatial VoxelData array defining the world grid (spacing and origin are read from its voxel-to-world geometry).
 - #### **`mask`**
 
   (`ndarray`, default: `None` ) –
@@ -461,13 +461,13 @@ Returns:
 
   DataFrame with the following columns:
 
-  - `rot_x, rot_y, rot_z`: Rotation angles around the DataArray's `x`, `y`, and `z` axes, in radians.
-  - `trans_x, trans_y, trans_z`: Translations along the DataArray's `x`, `y`, and `z` axes (mm), even when one spatial axis is singleton.
-  - `mean_fd`: Mean framewise displacement (mm).
-  - `max_fd`: Maximum framewise displacement (mm).
-  - `rms_fd`: RMS framewise displacement (mm).
+  - `rot_x, rot_y, rot_z`: Rotation angles around the world `x`, `y`, and `z` axes, in radians.
+  - `trans_x, trans_y, trans_z`: Translations along the world `x`, `y`, and `z` axes, even when one voxel dimension is singleton.
+  - `mean_fd`: Mean framewise displacement.
+  - `max_fd`: Maximum framewise displacement.
+  - `rms_fd`: RMS framewise displacement.
 
-  Motion columns are reported in named-axis order (`x`, `y`, `z`), even when the input DataArray stores its spatial dimensions in a different order such as `(z, y, x)`.
+  Translations and displacements are in `reference`'s world units, normally millimeters. Motion columns are reported in world-axis order (`x`, `y`, `z`), whereas affines and voxel dimensions follow `(z, y, x)` and `(k, j, i)`.
 
 Raises:
 
@@ -603,7 +603,7 @@ Raises:
 
 - `ValueError` –
 
-  If either input is not a VoxelData array with a time-free, pose-free, 3D voxel-to-world grid (see `confusius.validation.ensure_voxeldata`), or if a voxel dim has irregular coordinates.
+  If either input is not a VoxelData array with a time-free, pose-free, 3D voxel-to-world grid (see `confusius.validation.canonicalize_voxeldata`), or if a voxel dim has irregular coordinates.
 
 ### invert\_displacement\_field
 
@@ -857,7 +857,7 @@ register_volume(
 
 Register a single 3D volume to a fixed reference.
 
-Voxel spacing and origin are automatically extracted from the DataArray coordinates. Both inputs must be spatial-only (no `time` dimension). Single-slice recordings are supported as 3D volumes with a singleton `k` axis.
+Voxel spacing, origin, and direction are read from each array's voxel-to-world geometry. Both inputs must be spatial-only (no `time` dimension). Single-slice recordings are supported as 3D volumes with a singleton `k` axis.
 
 Parameters:
 
@@ -870,7 +870,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Reference volume. Must be a 3D volume with dimensions `k`, `j`, `i`. Need not have the same shape as `moving`. When spatial coordinate `units` metadata is present on both `moving` and `fixed`, it must match.
+  Reference volume. Must be a 3D volume with dimensions `k`, `j`, `i`. Need not have the same shape as `moving`. Its world units (`.vd.world_units`) must match those of `moving`; convert one with `.vd.convert_world_units()` otherwise.
 - #### **`fixed_mask`**
 
   (`DataArray`, default: `None` ) –
@@ -1028,10 +1028,10 @@ Returns:
 
 - **`registered`** ( `DataArray` ) –
 
-  When `resample=True`, the moving volume resampled onto the fixed grid with coordinates matching `fixed` and world-space affines inherited from `fixed`. When `resample=False`, the original moving volume with its original coordinates and attributes.
+  When `resample=True`, the moving volume resampled onto the fixed grid with coordinates matching `fixed` and space transforms inherited from `fixed`. When `resample=False`, the original moving volume with its original coordinates and attributes.
 - **`transform`** ( `(4, 4) numpy.ndarray or xarray.DataArray or None` ) –
 
-  Estimated registration transform. For linear transforms (`"translation"`, `"rigid"`, `"affine"`), returns a homogeneous `(4, 4)` affine matrix in world space. Follows SimpleITK's pull/inverse convention: the matrix maps fixed-space coordinates to moving-space coordinates. For `transform_type="bspline"`, returns an `xarray.DataArray` containing the B-spline control-point grid, not a dense deformation field. The first dimension is `component` with length 3, followed by spatial dimensions in ConfUSIus order (`("k", "j", "i")`). The coordinate values along each spatial axis are the world positions of the control points. Attributes include `type = "bspline_transform"`, the spline `order`, and the control-grid `direction` matrix. When an affine `initialization` was also supplied, the DataArray also includes `attrs["affines"]["bspline_initialization"]` so that the full composite transform (pre-affine + B-spline) can be reconstructed for later resampling.
+  Estimated registration transform. For linear transforms (`"translation"`, `"rigid"`, `"affine"`), returns a homogeneous `(4, 4)` affine matrix in world space. Follows SimpleITK's pull/inverse convention: the matrix maps fixed-space coordinates to moving-space coordinates. For `transform_type="bspline"`, returns an `xarray.DataArray` containing the B-spline control-point grid, not a dense deformation field. The first dimension is `component` with length 3, followed by spatial dimensions in ConfUSIus order (`("k", "j", "i")`). The world positions of the control points are its derived `z`/`y`/`x` coordinates. The spline order is stored in `attrs["order"]` and the control-grid orientation is available through `.vd.direction`. When supplied, `.vd.transforms["bspline_initialization"]` holds the fixed-to-moving affine applied to the output of the spline during resampling.
 - **`diagnostics`** ( `RegistrationDiagnostics` ) –
 
   Per-iteration metric values, final metric value, iteration count, and the optimizer stop condition. Useful for plotting convergence curves, comparing runs, and detecting registrations that did not converge.
@@ -1247,7 +1247,7 @@ Returns:
 
 - `DataArray` –
 
-  Registered data with the same coordinates as input, input attributes, and added motion metadata in `attrs["reference_time"]` (the index of the frame used as target, or `None` when `fixed` was given) and `attrs["motion_params"]`. `motion_params` always carries per-frame `final_metric_value`, `n_iterations`, and `status` columns. When `keep_diagnostics=True`, `attrs["registration_diagnostics"]` also carries a list of `RegistrationDiagnostics` (one entry per frame) with the full per-iteration metric trace.
+  Registered data with the same coordinates as input (a scalar-selected voxel dimension, as in `data.isel(k=0)`, is restored), input attributes, and added motion metadata in `attrs["reference_time"]` (the index of the frame used as target, or `None` when `fixed` was given) and `attrs["motion_params"]`. `motion_params` always carries per-frame `final_metric_value`, `n_iterations`, and `status` columns. When `keep_diagnostics=True`, `attrs["registration_diagnostics"]` also carries a list of `RegistrationDiagnostics` (one entry per frame) with the full per-iteration metric trace.
 
 Raises:
 
@@ -1291,7 +1291,7 @@ resample_like(
 
 Resample a volume onto the grid of a reference DataArray.
 
-Convenience wrapper around `resample_volume` that extracts the position-anchored output grid (`sizes`, `spacing`, `origin`, `direction`) from `reference`'s coordinates via the `fusi` accessor, so the grid is correct even if `reference` has been cropped or strided from a larger DataArray.
+Convenience wrapper around `resample_volume` that extracts the position-anchored output grid (`sizes`, `spacing`, `origin`, `direction`) from `reference`'s geometry via the `vd` accessor, so the grid is correct even if `reference` has been cropped or strided from a larger DataArray.
 
 Parameters:
 
@@ -1304,18 +1304,18 @@ Parameters:
 
   (`DataArray`) –
 
-  VoxelData array defining the output grid. Only its `k`/`j`/`i` grid (`sizes`/`spacing`/`origin`/`direction`) is used, so `time` or other extra dimensions, if present, are ignored. When spatial coordinate `units` metadata is present on both `moving` and `reference`, they must match.
+  VoxelData array defining the output grid. Only its `k`/`j`/`i` grid (`sizes`/`spacing`/`origin`/`direction`) is used, so `time` or other extra dimensions, if present, are ignored. Its world units (`.vd.world_units`) must match those of `moving`; convert one with `.vd.convert_world_units()` otherwise.
 - #### **`transform`**
 
   (`(4, 4) numpy.ndarray or xarray.DataArray`) –
 
   Registration transform, as returned by `register_volume`. Maps points from the reference world space to moving world space (pull/inverse convention).
 
-  - **Affine** (`numpy.ndarray`): homogeneous matrix whose translation entries are expressed in the same physical units as `moving` and `reference`.
+  - **Affine** (`numpy.ndarray`): homogeneous matrix whose translation entries are expressed in the same world units as `moving` and `reference`.
   - **B-spline** (`xarray.DataArray`): control-point DataArray.
   - **Displacement field** (`xarray.DataArray`): dense field with `attrs["type"]   == "displacement_field_transform"`.
 
-  When `transform` is a DataArray and spatial coordinate `units` metadata is present on both it and `reference`, those units must also match.
+  When `transform` is a DataArray, its world units must also match those of `reference`.
 - #### **`interpolation`**
 
   (`(auto, linear, nearest, bspline)`, default: `"auto"` ) –
@@ -1330,7 +1330,7 @@ Parameters:
 
   (`float`, default: `None` ) –
 
-  Alias for `fill_value` kept for compatibility with older branch code. If both values are provided, `fill_value` takes precedence.
+  Alias for `fill_value` kept for backward compatibility. If both values are provided, `fill_value` takes precedence.
 - #### **`sitk_threads`**
 
   (`int`, default: `-1` ) –
@@ -1376,7 +1376,7 @@ Resample a volume onto an explicit output grid using a pre-computed transform.
 
 Low-level resampling primitive. For the common case of resampling onto the grid of another DataArray, use `resample_like` instead.
 
-The output grid is specified as position-anchored `sizes`/`spacing`/`origin`/ `direction` metadata (matching what a SimpleITK image expects), not as a single affine. A DataArray's `voxel_to_world` affine is defined in terms of its voxel coordinate values, which stay unchanged across cropping or striding; it does not generally describe where the array's position `(0, ..., 0)` sits, or the world distance between consecutive positions, once the array has been cropped or strided. Use `reference.fusi.spacing`/`reference.fusi.origin` (as `resample_like` does) to derive a position-anchored grid from an existing DataArray.
+The output grid is specified as position-anchored `sizes`/`spacing`/`origin`/ `direction` metadata (matching what a SimpleITK image expects), not as a single affine. A DataArray's `voxel_to_world` affine is defined in terms of its voxel coordinate values, which stay unchanged across cropping or striding; it does not generally describe where the array's position `(0, ..., 0)` sits, or the world distance between consecutive positions, once the array has been cropped or strided. Use `reference.vd.spacing`/`reference.vd.origin` (as `resample_like` does) to derive a position-anchored grid from an existing DataArray.
 
 Parameters:
 
@@ -1403,17 +1403,17 @@ Parameters:
 
   (`mapping of str to float`) –
 
-  World distance between consecutive voxel positions along each output voxel axis, read by `k`/`j`/`i` keys. `reference.fusi.spacing` can be passed directly.
+  World distance between consecutive voxel positions along each output voxel axis, read by `k`/`j`/`i` keys. `reference.vd.spacing` can be passed directly.
 - #### **`output_origin`**
 
   (`mapping of str to float`) –
 
-  World location of output voxel position `(0, 0, 0)`, read by `z`/`y`/`x` keys. `reference.fusi.origin` can be passed directly.
+  World location of output voxel position `(0, 0, 0)`, read by `z`/`y`/`x` keys. `reference.vd.origin` can be passed directly.
 - #### **`output_direction`**
 
   (`ArrayLike`) –
 
-  `(3, 3)` matrix whose columns are the unit world-space direction of each output voxel axis, in native `k/j/i` column order. `reference.fusi.direction` can be passed directly.
+  `(3, 3)` matrix whose columns are the unit world-space direction of each output voxel axis, in native `k/j/i` column order. `reference.vd.direction` can be passed directly.
 - #### **`interpolation`**
 
   (`(auto, linear, nearest, bspline)`, default: `"auto"` ) –
@@ -1518,7 +1518,7 @@ sample_displacement_field_like(
 
 Sample a registration transform onto the grid of a reference DataArray.
 
-Convenience wrapper around `sample_displacement_field` that extracts the output grid from `reference`'s coordinates.
+Convenience wrapper around `sample_displacement_field` that extracts the output grid from `reference`'s voxel-to-world geometry.
 
 Parameters:
 
@@ -1531,7 +1531,7 @@ Parameters:
 
   (`DataArray`) –
 
-  DataArray defining the output grid. Must be a 3D spatial volume (no time dimension) with dimensions `k`, `j`, `i`. When spatial coordinate `units` metadata is present on both `transform` and `reference`, they must match.
+  DataArray defining the output grid. Must be a 3D spatial volume (no time dimension) with dimensions `k`, `j`, `i`. Its world units (`.vd.world_units`) must match those of `transform`.
 - #### **`sitk_threads`**
 
   (`int`, default: `-1` ) –

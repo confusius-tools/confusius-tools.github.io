@@ -95,7 +95,7 @@ events
 
 ## Load the recordings and fix their spatial convention
 
-This dataset is stored with a spatial convention that differs from the [spatial convention that ConfUSIus assumes](<https://confusius.tools/pr-preview/pr-519/user-guide/voxeldata/index.md>) (the axes are labelled differently, the depth direction is flipped, and the stored world-space affine is not metric). We correct these differences so the data conform to ConfUSIus's spatial convention. The collapsed `_load_and_prepare_fusi` helper explains each step; otherwise, continue to the next cell.
+This dataset doesn't follow the [spatial convention that ConfUSIus assumes](<https://confusius.tools/pr-preview/pr-519/user-guide/voxeldata/#spatial-conventions>): its axes come in a different order, depth points the other way, and its world-space affine isn't metric. The collapsed `_load_and_prepare_fusi` helper converts each recording; expand it to see how, or skip to the next cell.
 
 > [!NOTE]
 >
@@ -103,117 +103,35 @@ This dataset is stored with a spatial convention that differs from the [spatial 
 >
 > ```python
 > def _load_and_prepare_fusi(pwd_path: Path) -> xr.DataArray:
->     """Load fUSI data and prepare geometry for analysis and visualization.
+>     """Load a recording and convert it to ConfUSIus's spatial convention.
 >
->     The Khallaf et al. 2026 dataset is stored with a different spatial convention than
->     ConfUSIus. The main differences are:
+>     The Khallaf et al. 2026 files store `(k, j, i)` as `(depth, elevation, lateral)`,
+>     with depth pointing toward the transducer. Their `sform` affines, which ConfUSIus
+>     uses by default because `sform_code` is non-zero, map to an undocumented world
+>     space that isn't metric, so we load the metric `qform` instead.
 >
->     - The dataset uses `(k, j, i) = (depth, elevation, lateral)` instead of `(elevation,
->       depth, lateral)`.
->     - The depth direction is toward the transducer instead of away.
->     - The files' `sform` affines target a non-metric custom world space that isn't
->       documented. Because its `sform_code` is non-zero, this affine is used to define
->       the world coordinates.
->
->     In this function, we prepare the data as follows:
->
->     1. Permute "k" and "j" so native voxel dim `k` carries elevation and `j` carries
->        depth.
->     2. Apply the `world_to_qform` affine to the coordinates to have metric
->        coordinates.
->     3. Cyclically permute "z", "y", "x" in world space so elevation lands on `z`,
->        depth on `y`, and lateral on `x` (`world_to_qform` leaves them on `x`,
->        `z`, and `y` respectively).
->     4. Flip "x" to restore a proper (non-reflective) direction matrix.
->     5. Flip "y" to have a depth direction "away" from the transducer, and flip "z"
->        to match the atlas orientation.
->     6. Convert the coordinates units to millimeter.
->
+>     We only change the world geometry, so the array is never rebuilt and `k` still runs
+>     along depth. The recordings are therefore not axis-aligned. That's fine here: we
+>     only average them, register them, and resample them onto the atlas grid.
 >     """
 >     with warnings.catch_warnings():
->         # This dataset omits FrameAcquisitionDuration, which the fUSI-BIDS validator
->         # flags on load; it is irrelevant to this analysis, so we silence it.
+>         # The fUSI-BIDS validator warns that this dataset lacks
+>         # FrameAcquisitionDuration, which this analysis doesn't use.
 >         warnings.filterwarnings(
 >             "ignore", message="fUSI-BIDS validation warning", category=UserWarning
 >         )
->         da = cf.load(pwd_path)
+>         da = cf.load(pwd_path, coordinate_affine="qform")
 >
->     # 1. Relabel the k/j axes (no data copy needed): `create_voxeldata` accepts
->     # `dims` in any order -- it builds world coordinates from whichever dim is
->     # *named* k/j/i, independent of its world axis position, and transposes to
->     # canonical order internally. So swapping the k/j *labels* on the still-raw
->     # array is enough; the underlying values never need to move. (Avoid
->     # `.transpose().rename()` on the already voxel-to-world-index-backed array
->     # instead, which hits an upstream xarray bug:
->     # CoordinateTransformIndexingAdapter.shape ignores the adapter's own transposed
->     # dim order and returns the untransposed transform's shape, desyncing dims from
->     # shape.)
->     relabeled_dims = tuple({"k": "j", "j": "k"}.get(dim, dim) for dim in da.dims)
->
->     # `voxel_to_world`'s columns still need the matching k/j swap, so that column 0
->     # (now labeled `j` on the input) keeps its original k-associated coefficients
->     # and vice versa.
->     permute_kj = np.eye(4)
->     permute_kj[[0, 1]] = permute_kj[[1, 0]]
->     swapped_voxel_to_world = da.fusi.affine.voxel_to_world @ permute_kj
->
->     da = cf.create_voxeldata(
->         da.values,
->         dims=relabeled_dims,
->         time=da.time,
->         voxel_to_world=swapped_voxel_to_world,
->         attrs=da.attrs,
->         name=str(da.name) if da.name is not None else None,
+>     # In `qform` space, elevation runs along world x, depth along z, and lateral along y
+>     # (we checked this on the data). Rename them z, y, and x, then flip y so depth points
+>     # away from the transducer, and flip z and x to match the atlas orientation. Each
+>     # flip mirrors the data about its geometry center. Last, convert meters to
+>     # millimeters, which also rescales the space transforms.
+>     return (
+>         da.vd.permute("xzy")
+>         .vd.flip("zyx")
+>         .vd.convert_world_units("mm")
 >     )
->
->     # 2. Apply the `world_to_qform` affine to the coordinates to have metric
->     #    coordinates. This is the affine that settles which world row (z/y/x) each
->     #    voxel column ends up mapping to, so it is applied in full (rotation
->     #    included) -- the voxel-to-world index can represent rotations exactly,
->     #    unlike a plain z/y/x DataArray's independent 1D coordinates.
->     da.fusi.affine.apply(da.affines["world_to_qform"], inplace=True)
->
->     # 3. `world_to_qform` (checked empirically) lands elevation on world "x",
->     #    depth on world "z", and lateral on world "y" -- a 3-cycle, not a pairwise
->     #    swap. Permute rows so elevation->z, depth->y, lateral->x, matching
->     #    ConfUSIus's convention.
->     permute_zyx_cycle = np.zeros((4, 4))
->     permute_zyx_cycle[0, 2] = 1  # z <- old x (elevation)
->     permute_zyx_cycle[1, 0] = 1  # y <- old z (depth)
->     permute_zyx_cycle[2, 1] = 1  # x <- old y (lateral)
->     permute_zyx_cycle[3, 3] = 1
->     da.fusi.affine.apply(permute_zyx_cycle, inplace=True)
->
->     # 4. Flip "x" (lateral). The cyclic permutation above leaves the direction matrix
->     #    improper (det -1, a reflection): `plot_volume`'s world-grid resampling
->     #    (`slice_mode="z"`/`"y"`/`"x"`) silently produces empty/garbage slices for a
->     #    reflection. Mirroring one axis restores a proper rotation (det +1).
->     flip_x = np.eye(4)
->     flip_x[2, 2] = -1
->     flip_x[2, 3] = da.x.max().item() + da.x.min().item()
->     da.fusi.affine.apply(flip_x, inplace=True)
->
->     # 5. Flip "y" to have a depth direction "away" from the transducer, and flip "z"
->     #    to match the atlas orientation. Two more mirrors keep the direction matrix
->     #    proper (each flip multiplies det by -1; three total flips, including step 4,
->     #    nets back to det +1).
->     flip_y = np.eye(4)
->     flip_y[1, 1] = -1
->     flip_y[1, 3] = da.y.max().item() + da.y.min().item()
->     da.fusi.affine.apply(flip_y, inplace=True)
->
->     flip_z = np.eye(4)
->     flip_z[0, 0] = -1
->     flip_z[0, 3] = da.z.max().item() + da.z.min().item()
->     da.fusi.affine.apply(flip_z, inplace=True)
->
->     # 6. Convert the coordinates units to millimeter (nice to have).
->     m_to_mm = np.eye(4)
->     m_to_mm[:3, :3] *= 1e3
->     da.fusi.affine.apply(m_to_mm, inplace=True)
->     da.fusi.affine.set_units("mm", inplace=True)
->
->     return da
 > ```
 
 ```python
@@ -232,7 +150,7 @@ average_fusi = xr.concat([fusi.mean("time") for fusi in fusi_list], dim="extra")
 
 To interpret the activation map anatomically (and to define the masks the analysis needs) we register the averaged recording to the Pepe, Mariani et al. 2026 mouse fUSI template, which is itself registered to the Allen Mouse Brain atlas. This gives us a common space in which we can draw region boundaries and pull out anatomically defined masks.
 
-`fetch_brainglobe_atlas` gives us the Allen atlas as an `xarray.Dataset`, holding the `template`, `annotation` and `hemispheres` volumes on a common grid plus an `.atlas` accessor for structure queries. The template carries its scanner-to-Allen transform in `world_to_sform`. Composing its inverse with the estimated registration transform maps atlas coordinates back to the recording's world space.
+`fetch_brainglobe_atlas` gives us the Allen atlas as an `xarray.Dataset`, holding the `template`, `annotation` and `hemispheres` volumes on a common grid plus an `.atlas` accessor for structure queries. The template carries its scanner-to-Allen transform in `sform`. Composing its inverse with the estimated registration transform maps atlas coordinates back to the recording's world space.
 
 The registration itself gives us the transform between template and average fUSI image. We initialize the registration from a coarse manual alignment (`napari_transform`) that we previously obtained using [napari's manual transform tool](<https://napari.org/stable/howtos/layers/image.html#buttons>). The call returns the resampled moving image, the estimated transform, and a diagnostics object; here we only keep the transform.
 
@@ -265,7 +183,7 @@ The estimated transform maps template scanner coordinates back onto the recordin
 ```python
 atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um")
 atlas_to_fusi_transform = template_to_fusi_transform @ np.linalg.inv(
-    template_pepe_mariani.affines["world_to_sform"]
+    template_pepe_mariani.vd.transforms["sform"]
 )
 
 resampled_average_in_atlas = cf.registration.resample_like(
@@ -324,13 +242,13 @@ glm = cf.glm.FirstLevelModel(
     drift_model="cosine",
     low_cutoff=0.01,
     noise_model="ar1",
-    show_progress=True
+    show_progress=True,
 )
 glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x71c774a1a610>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x77152844d170>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -345,7 +263,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...10\>, beta=6.7) |
+|  | hrf\_model | functools.par...70\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -364,7 +282,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x71c775a6ae90\>, \<confusius.gl...x71c775be3490\>, \<confusius.gl...x71c7687bc3b0\>, \<confusius.gl...x71c774bdcaf0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7714ecc56fd0\>, \<confusius.gl...x7714ecbcd480\>, \<confusius.gl...x77151c328cb0\>, \<confusius.gl...x7714ec924f30\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -476,10 +394,10 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 97.5 s
+**Total running time:** 148.2 s
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.get_masks` `fetch_brainglobe_atlas` `fetch_khallaf_2026` `fetch_template_pepe_mariani_2026` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `plot_contrast_matrix` `plot_design_matrix` `RegistrationDiagnostics` `resample_like` `register_volume` `compute_compcor_confounds` `adjust_pvalues` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.scale` `create_voxeldata`
+`AtlasAccessor` `AtlasAccessor.get_masks` `fetch_brainglobe_atlas` `fetch_khallaf_2026` `fetch_template_pepe_mariani_2026` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `plot_contrast_matrix` `plot_design_matrix` `RegistrationDiagnostics` `resample_like` `register_volume` `compute_compcor_confounds` `adjust_pvalues` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.scale`
 
 [^/pr-preview/pr-519/examples/_built/glm/first_level/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

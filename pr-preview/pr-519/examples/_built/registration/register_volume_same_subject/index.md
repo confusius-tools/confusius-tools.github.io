@@ -53,7 +53,7 @@ def _load_angio_for_registration(session: str) -> xr.DataArray:
         / f"sub-rat75_ses-{session}_acq-{acq}_rec-minframe2d_pwd.nii.gz"
     )
     angio = cf.load(path).fusi.scale.db().compute()
-    return angio.fusi.affine.apply(angio.affines["world_to_qform"])
+    return angio.vd.set_world_space("qform")
 
 
 fixed = _load_angio_for_registration(sessions[0])
@@ -240,9 +240,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7ff467066d70>
+    <voxeldata.index.VoxelToWorldIndex object at 0x75b2bc970b00>
     ```
-- [ ] Attributes: (23)
+- [ ] Attributes: (22)
 
   **sform\_code :**
 
@@ -323,10 +323,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[ 1.28309483e-17, -5.62707691e-03, 1.15276755e-01, -2.23374989e-01\], \[-4.77415914e-19, 1.24250907e-01, 4.02555295e-03, -1.50084791e+00\], \[-3.22580659e-02, -5.19576136e-20, 6.51250392e-18, -4.62365597e-01\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\]), 'world\_to\_qform': array(\[\[ 1.00000000e+00, 7.45635985e-34, -1.62669570e-32, 1.77635684e-15\], \[ 1.07125958e-33, 1.00000000e+00, -6.72286444e-19, 0.00000000e+00\], \[ 4.39209002e-34, 3.16910450e-18, 1.00000000e+00, 0.00000000e+00\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\])}
 
   **units :**
 
@@ -521,9 +517,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7ff43e845e50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x75b2bc3e1370>
     ```
-- [ ] Attributes: (23)
+- [ ] Attributes: (22)
 
   **sform\_code :**
 
@@ -605,10 +601,6 @@ xarray.DataArray
 
   15
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[ 1.28246348e-17, -1.08396994e-02, 1.13934288e-01, -3.21704996e-01\], \[-3.74197435e-19, 1.23898326e-01, 9.96795933e-03, -1.49673076e+00\], \[-3.22580659e-02, 5.17612180e-20, 6.45905865e-18, -4.62365597e-01\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\]), 'world\_to\_qform': array(\[\[ 1.00000000e+00, 6.58614509e-34, -2.77831769e-32, 1.77635684e-15\], \[ 6.91900880e-34, 1.00000000e+00, 5.31740400e-18, -1.77635684e-15\], \[-9.17339236e-33, 3.35821769e-18, 1.00000000e+00, 0.00000000e+00\], \[ 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.00000000e+00\]\])}
-
   **units :**
 
   dB
@@ -629,7 +621,7 @@ _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 
 A rigid transform captures the rotation and translation difference between the two sessions. `register_volume` returns three values:
 
-1. the moving image (only aligned to the fixed grid if `resample=True` is used);
+1. the moving image, resampled onto the fixed grid (the default, `resample=True`);
 2. the rigid transform matrix that maps fixed-world coordinates to moving-world coordinates;
 3. a `RegistrationDiagnostics` dataclass holding the per-iteration metric values and the optimizer stop condition, which we use below to plot the convergence curve.
 
@@ -724,49 +716,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-8.011e-13 1.645e-14 -1.384e-14 ... -522.9 -6.732e+03 -8.435e+03
+  3.637e-12 9.528e-13 5.294e-14 -2.889e-13 ... -1.357e+04 -456.9 -21.38
 
   ```
-  array([[[[-8.01076967e-13,  1.64537604e-14, -1.38427724e-14, ...,
-            -4.55428064e-13, -1.13895857e-13, -3.63641579e-15],
-           [-2.62885108e-13, -8.78765433e-15, -1.72356122e-14, ...,
-            -2.14715830e-13, -2.87952501e-14,  7.71312656e-15],
-           [-9.12935874e-13, -1.51475467e-13, -1.64772649e-13, ...,
-            -8.94677214e-14,  4.87679986e-14,  4.33515478e-14],
+  array([[[[ 3.63675974e-12,  9.52763679e-13,  5.29367766e-14, ...,
+            -1.05707367e-12, -3.39738115e-12, -3.33549132e-09],
+           [ 1.94556361e-14,  2.81982327e-14, -3.85122632e-15, ...,
+            -2.25628586e-13, -2.85172649e-13,  3.83881708e-14],
+           [-3.68616445e-13, -1.57844105e-13, -1.66329655e-13, ...,
+            -1.18960938e-13,  3.88747087e-14,  2.55958892e-14],
            ...,
-           [-1.08104941e-12, -1.35127424e-14,  3.90043312e-13, ...,
-             1.59604370e-13,  1.85856784e-13,  1.27876344e-13],
-           [ 3.16744378e-12,  1.51663057e-13,  3.33771124e-13, ...,
-             1.11688333e-13,  4.60818753e-13,  7.62407458e-12],
-           [ 2.79617048e-11,  3.96521931e-13,  7.18791455e-13, ...,
-             4.56230780e-13,  1.69576081e-12,  3.54220038e-09]],
+           [-2.42613394e-13, -8.61624934e-15,  3.48447420e-13, ...,
+             1.83118280e-13,  1.00791657e-13,  1.09761213e-14],
+           [ 2.25434368e-13,  9.96977600e-14,  2.84524069e-13, ...,
+             1.60037286e-13,  8.47201961e-14,  3.91394260e-14],
+           [ 1.15872153e-12,  4.26096872e-13,  4.59225326e-13, ...,
+             7.03180595e-13,  6.88326318e-13,  3.19395372e-13]],
 
-          [[-9.38715437e-16,  1.92807926e-17, -1.62211931e-17, ...,
-            -5.33678250e-16, -1.33465077e-16, -4.26121306e-18],
-           [-3.08053182e-16, -1.02975208e-17, -2.01969797e-17, ...,
-            -2.51607613e-16, -3.37427574e-17,  9.03837116e-18],
-           [-1.06979358e-15, -1.77501495e-16, -1.93083356e-16, ...,
-            -1.04839778e-16,  5.71471593e-17,  5.08000713e-17],
+          [[ 4.26161612e-15,  1.11646447e-15,  6.20322034e-17, ...,
+            -1.23869666e-15, -3.98110826e-15, -3.90858307e-12],
+           [ 2.27984410e-17,  3.30431624e-17, -4.51293164e-18, ...,
+            -2.64395364e-16, -3.34170097e-16,  4.49839029e-17],
+           [-4.31950937e-16, -1.84964372e-16, -1.94907881e-16, ...,
+            -1.39400424e-16,  4.55540362e-17,  2.99936926e-17],
   ...
-            -8.23631323e-02, -6.26373974e-02, -1.83903960e-02],
-           [ 1.36650868e-01,  7.38658243e-02,  1.49210095e-01, ...,
-            -1.13474421e-01, -1.34761832e-01, -2.12230590e-01],
-           [ 5.90319468e-01,  3.62782727e-01,  1.45435404e-01, ...,
-            -6.12717416e-01, -7.88862444e+00, -9.88393381e+00]],
+            -9.28850609e-02, -6.73785329e-02, -7.76706496e-03],
+           [ 7.22011909e-02,  6.32199639e-02,  1.52792968e-01, ...,
+            -9.30049272e-02, -2.58718005e-02, -4.42948736e-03],
+           [ 1.52297423e-01,  2.26193829e-01,  1.52442778e-01, ...,
+            -1.59042323e+01, -5.35382404e-01, -2.50592573e-02]],
 
-          [[ 1.98382334e+03,  3.26593325e+02, -4.37451439e+02, ...,
-            -1.79213187e+02, -3.73626628e+00,  1.35822390e+03],
-           [ 1.44360896e+02,  4.76361330e+01, -9.11441377e+01, ...,
-            -7.08793981e+01,  2.00752132e+01,  7.01116319e+02],
-           [-6.39887053e+02,  6.16057601e+01,  4.89740470e+01, ...,
-            -9.33717945e+01,  1.76749895e+01,  9.93471054e+01],
+          [[ 5.29392237e+03,  4.13378494e+02, -1.03104664e+03, ...,
+            -9.02588350e+02,  9.66262028e+01,  6.84856796e+02],
+           [ 1.54141568e+02,  4.43103281e+01, -1.01073437e+02, ...,
+            -6.47817181e+01,  2.51359748e+01,  3.62495458e+01],
+           [-1.21487006e+03,  1.35153456e+02,  5.65428891e+01, ...,
+            -9.86153670e+01,  1.77711993e+01,  7.24413462e+00],
            ...,
-           [-9.56665637e+01,  8.23369097e+01,  2.31498446e+02, ...,
-            -7.02866980e+01, -5.34532345e+01, -1.56939173e+01],
-           [ 1.16614533e+02,  6.30353014e+01,  1.27332273e+02, ...,
-            -9.68363162e+01, -1.15002477e+02, -1.81112435e+02],
-           [ 5.03764211e+02,  3.09589974e+02,  1.24111043e+02, ...,
-            -5.22878168e+02, -6.73196043e+03, -8.43470698e+03]]]],
+           [-2.84324841e+01,  7.86678107e+01,  2.28015912e+02, ...,
+            -7.92658564e+01, -5.74992043e+01, -6.62822473e+00],
+           [ 6.16147438e+01,  5.39503827e+01,  1.30389810e+02, ...,
+            -7.93681474e+01, -2.20783666e+01, -3.78001698e+00],
+           [ 1.29966929e+02,  1.93028325e+02,  1.30090966e+02, ...,
+            -1.35722858e+04, -4.56882353e+02, -2.13849616e+01]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -921,9 +913,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7ff4200f4e90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x75b29f340980>
     ```
-- [x] Attributes: (4)
+- [x] Attributes: (3)
 
   **type :**
 
@@ -937,10 +929,6 @@ xarray.DataArray
 
   3
 
-  **affines :**
-
-  {'bspline\_initialization': \[\[1.0, -1.1903405882410274e-20, -6.541083465249015e-21, 1.2462961252218086e-19\], \[1.1525016541509118e-20, 0.9984816653136261, -0.05508506179108768, -0.17708957996671354\], \[7.186851759894228e-21, 0.05508506179108768, 0.9984816653136261, 0.8544666816293937\], \[0.0, 0.0, 0.0, 1.0\]\]}
-
 ## Check the alignment after B-spline refinement
 
 Comparing the rigid-only result against the B-spline-refined result shows the extra local correction the B-spline step adds on top of rigid, especially in deeper vessels where the brain might have contracted slightly between sessions.
@@ -952,7 +940,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8919
+Rigid + B-spline final metric: -0.8953
 ```
 
 ```python
@@ -980,7 +968,7 @@ _ = ax.set_title(diagnostics_bspline.stop_condition)
 
 ## Visualize the deformation
 
-To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with `sample_displacement_field_like`, which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, giving the *combined* rigid + B-spline warp; dropping that pre-affine leaves only the *local* B-spline deformation.
+To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with `sample_displacement_field_like`, which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, stored in `bspline_transform.vd.transforms["bspline_initialization"]`, giving the *combined* rigid + B-spline warp; removing that frame leaves only the *local* B-spline deformation.
 
 The sampled field follows the pull convention (fixed-to-moving): at each fixed-grid point it indicates where to look in `moving`. That is correct for warping, but less intuitive to read as motion, so for the figure below we invert the field and plot the approximate moving-to-fixed displacement instead. The inverse is only approximate, because a B-spline transform has no closed-form inverse and must be inverted through its sampled displacement field.
 
@@ -990,9 +978,9 @@ composite_field = cf.registration.sample_displacement_field_like(
     bspline_transform, fixed
 )
 
-# Local-only field: copy the transform and drop the rigid pre-affine before sampling.
-local_bspline = bspline_transform.copy()
-local_bspline.attrs = {**local_bspline.attrs, "affines": {}}
+# Local-only field: drop the rigid pre-affine, stored as a space transform, before
+# sampling.
+local_bspline = bspline_transform.vd.drop_transforms("bspline_initialization")
 local_field = cf.registration.sample_displacement_field_like(local_bspline, fixed)
 
 # For display, invert the pull fields so the arrows show apparent motion toward
@@ -1038,7 +1026,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 46.4 s
+**Total running time:** 64.8 s
 
 ## API used in this example
 

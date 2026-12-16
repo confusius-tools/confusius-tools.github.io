@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://confusius.tools/pr-preview/pr-519/user-guide/io/">
       
       
-        <link rel="prev" href="../agents/">
+        <link rel="prev" href="../xarray/">
       
       
-        <link rel="next" href="../voxeldata/">
+        <link rel="next" href="../multipose/">
       
       
         
@@ -373,8 +373,6 @@
       
         
       
-        
-      
     
     
     
@@ -401,6 +399,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -742,6 +744,64 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../voxeldata/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  The VoxelData Model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xarray/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-brackets" viewBox="0 0 24 24"><path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Working with Xarray
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -819,49 +879,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#working-with-xarray" class="md-nav__link">
+  <a href="#storage-formats" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Working with Xarray
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Working with Xarray">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#xarray-compatible-formats" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Xarray-Compatible Formats
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#recommended-formats-for-fusi" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Recommended Formats for fUSI
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fusi-data-types" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        fUSI Data Types
+        Storage Formats
       </span>
     </span>
   </a>
@@ -896,17 +917,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Loading EchoFrame DAT Files
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#loading-iconeus-raw-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Loading Iconeus RAW Files
       </span>
     </span>
   </a>
@@ -999,6 +1009,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Saving Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving-to-nifti" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving to NIfTI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-to-zarr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving to Zarr
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1016,64 +1054,6 @@
   
 </nav>
       
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../voxeldata/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16M5 19l6-6"/><path d="m2 6 3-3 3 3M18 16l3 3-3 3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  The VoxelData Model
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../xarray/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-brackets" viewBox="0 0 24 24"><path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Working with Xarray
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1698,8 +1678,6 @@
       
         
       
-        
-      
     
     
     
@@ -2110,35 +2088,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/extract/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Signal Extraction
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/signal/" class="md-nav__link">
         
   
@@ -2354,6 +2303,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -2628,6 +2581,192 @@
     
       
         
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interoperability
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Interoperability
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/_built/interoperability/nilearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use nilearn on a VoxelData array
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beamformed IQ
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Beamformed IQ
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/_built/iq/process_beamformed_iq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Processing beamformed IQ recordings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -2648,7 +2787,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2669,15 +2808,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_3">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2758,7 +2897,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2779,15 +2918,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_4">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2922,7 +3061,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_7" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2943,15 +3082,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_5">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3084,7 +3223,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3105,15 +3244,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_6">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3219,7 +3358,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3240,15 +3379,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_7">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_9">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3352,7 +3491,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3373,15 +3512,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_8">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3570,49 +3709,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#working-with-xarray" class="md-nav__link">
+  <a href="#storage-formats" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Working with Xarray
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Working with Xarray">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#xarray-compatible-formats" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Xarray-Compatible Formats
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#recommended-formats-for-fusi" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Recommended Formats for fUSI
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fusi-data-types" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        fUSI Data Types
+        Storage Formats
       </span>
     </span>
   </a>
@@ -3647,17 +3747,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Loading EchoFrame DAT Files
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#loading-iconeus-raw-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Loading Iconeus RAW Files
       </span>
     </span>
   </a>
@@ -3749,6 +3838,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Saving Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving-to-nifti" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving to NIfTI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-to-zarr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving to Zarr
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3887,173 +4004,103 @@
 
 <h1 id="inputoutput">Input/Output<a class="headerlink" href="#inputoutput" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>ConfUSIus is designed to handle large-scale <abbr title="Functional Ultrasound Imaging">fUSI</abbr> datasets efficiently. This guide
-explains how to load supported formats directly in ConfUSIus, choose appropriate storage
-formats for your workflow, and convert beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data when needed.</p>
-<h2 id="working-with-xarray">Working with Xarray<a class="headerlink" href="#working-with-xarray" title="Permanent link">&para;</a></h2>
-<p>ConfUSIus uses <a href="https://docs.xarray.dev/">Xarray</a> as its core data structure for
-representing multi-dimensional <abbr title="Functional Ultrasound Imaging">fUSI</abbr> data. Xarray provides several advantages over raw
-NumPy arrays:</p>
-<ul>
-<li><strong>Named dimensions</strong>: Access data using meaningful names (e.g., <code>i</code>, <code>j</code>, <code>k</code>, <code>pose</code>,
-  <code>time</code>) instead of remembering axis indices.</li>
-<li><strong>Coordinates</strong>: Associate time and world coordinates with the native dimensions
-  (e.g., <code>x</code>, <code>y</code>, and <code>z</code> in millimeters).</li>
-<li><strong>Metadata storage</strong>: Keep acquisition parameters, units, and other metadata alongside
-  your data.</li>
-<li><strong>Unified API</strong>: Use the same operations regardless of the underlying storage format.</li>
-</ul>
-<p>Every loader in this guide returns <strong>VoxelData arrays</strong>: DataArrays with <code>(k, j, i)</code>
-voxel dimensions backed by a <code>VoxelToWorldIndex</code>, which derives world coordinates <code>(z,
-y, x)</code> from voxel-to-world affine transformations. See <a href="../voxeldata/">The VoxelData
-Model</a> for details on the coordinate model.</p>
-<h3 id="xarray-compatible-formats">Xarray-Compatible Formats<a class="headerlink" href="#xarray-compatible-formats" title="Permanent link">&para;</a></h3>
-<p>Xarray can read and write data from multiple storage formats, including:</p>
-<ul>
-<li><strong><a href="https://zarr.dev/">Zarr</a></strong>: Chunked, compressed, cloud-native format (recommended for large datasets).</li>
-<li><strong><a href="https://www.hdfgroup.org/solutions/hdf5/">HDF5</a></strong>: Hierarchical format widely used in research.</li>
-<li><strong><a href="https://www.unidata.ucar.edu/software/netcdf">netCDF</a></strong>: Self-describing format
-  common in scientific computing (e.g., basis of the
-  <a href="https://mcin.ca/technology/minc/">MINC</a> 1.0 format).</li>
-</ul>
-<p>Additionally, ConfUSIus provides utilities to read and write
-<a href="https://nifti.nimh.nih.gov/"><strong>NIfTI</strong></a> files (the standard neuroimaging format for
-<abbr title="Brain Imaging Data Structure">BIDS</abbr>) as VoxelData arrays, automatically reading and writing matching <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> JSON
-sidecars when present.</p>
-<h3 id="recommended-formats-for-fusi">Recommended Formats for <abbr title="Functional Ultrasound Imaging">fUSI</abbr><a class="headerlink" href="#recommended-formats-for-fusi" title="Permanent link">&para;</a></h3>
-<p>ConfUSIus works with all Xarray-compatible formats, but two formats are particularly
-well-suited for <abbr title="Functional Ultrasound Imaging">fUSI</abbr> workflows:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">NIfTI for Sharing and Interoperability</label><label for="__tabbed_1_2">Zarr for Large-Scale Processing</label></div>
+<p>This guide shows how to load the formats ConfUSIus supports, which format to save your
+data to, and how to convert beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data to Zarr. Every loader returns a
+<a href="../voxeldata/">VoxelData array</a>, whatever the file format.</p>
+<h2 id="storage-formats">Storage Formats<a class="headerlink" href="#storage-formats" title="Permanent link">&para;</a></h2>
+<p>Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data, the complex-valued output of beamforming, takes tens of gigabytes to
+terabytes per session, in layouts specific to each acquisition system (Iconeus, <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr>,
+EchoFrame, etc.). Signals derived from it, such as power Doppler or velocity, are
+usually 10 to 100 times smaller. ConfUSIus saves VoxelData arrays to two formats suited
+to these sizes:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">NIfTI</label><label for="__tabbed_1_2">Zarr</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><a href="https://nifti.nimh.nih.gov/">NIfTI</a> is the standard format for:</p>
-<ul>
-<li><strong><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> compliance</strong>: Required for sharing datasets following the <abbr title="Brain Imaging Data Structure">BIDS</abbr>
-  specification.</li>
-<li><strong>Neuroimaging pipelines</strong>: Compatible with tools like
-  <a href="https://nilearn.github.io/">Nilearn</a>,
-  <a href="https://antspy.readthedocs.io/en/stable/">ANTsPy</a>, and
-  <a href="https://fsl.fmrib.ox.ac.uk/fsl/docs/">FSL</a>, which have been used in some <abbr title="Functional Ultrasound Imaging">fUSI</abbr>
-  studies.</li>
-<li><strong>Regular recordings</strong>: Power Doppler, velocity, and other processed signals.</li>
-</ul>
-<p>Use NIfTI when you need to share data, ensure <abbr title="Brain Imaging Data Structure">BIDS</abbr> compliance, or integrate with
-existing neuroimaging analysis tools.</p>
+<p><a href="https://nifti.nimh.nih.gov/">NIfTI</a> is the standard format for regular recordings,
+such as power Doppler or velocity. Use it to share data following
+<a href="https://bids-specification.readthedocs.io/en/stable/"><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr></a>, or with
+neuroimaging tools such as <a href="https://nilearn.github.io/">Nilearn</a>,
+<a href="https://antspy.readthedocs.io/en/stable/">ANTsPy</a>, and
+<a href="https://fsl.fmrib.ox.ac.uk/fsl/docs/">FSL</a>.</p>
 </div>
 <div class="tabbed-block">
-<p><a href="https://zarr.readthedocs.io/">Zarr</a> excels at handling massive datasets through:</p>
-<ul>
-<li><strong>Out-of-core processing</strong>: Work with datasets larger than memory by loading only
-  needed chunks.</li>
-<li><strong>Compression</strong>: Reduce storage footprint without sacrificing access speed.</li>
-<li><strong>Concurrent chunk access</strong>: Multiple workers can read or write different
-  chunks efficiently.</li>
-<li><strong>Cloud compatibility</strong>: Store and access data on remote object storage (S3, GCS,
-  etc.).</li>
-</ul>
-<p>Use Zarr for beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data, large-scale analyses, and cloud-based processing
-workflows. ConfUSIus converts beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data to Zarr by default for optimal
-performance with large-scale datasets.</p>
-</div>
-</div>
-</div>
-<h2 id="fusi-data-types"><abbr title="Functional Ultrasound Imaging">fUSI</abbr> Data Types<a class="headerlink" href="#fusi-data-types" title="Permanent link">&para;</a></h2>
-<p><abbr title="Functional Ultrasound Imaging">fUSI</abbr> workflows involve two main categories of data:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data</label><label for="__tabbed_2_2">Power Doppler, velocity, etc.</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>Complex-valued signals resulting from ultrasound beamforming of RF signals. These
-signals are typically further processed to extract derived signals such as power
-Doppler or velocity. Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> datasets are typically very large (10s to 100s of
-GB per acquisition session), and stored in system-specific layouts depending on the
-acquisition system (e.g., Iconeus, <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr>, EchoFrame).</p>
-</div>
-<div class="tabbed-block">
-<p>Processed data such as power Doppler, velocity, or other signals derived from
-beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data. These datasets are generally much smaller than the original <abbr title="In-phase and Quadrature">IQ</abbr>
-data (often 10-100x smaller) and are frequently stored in standardized formats like
-NIfTI for interoperability and <abbr title="Brain Imaging Data Structure">BIDS</abbr> compliance. </p>
-<div class="admonition tip">
-<p class="admonition-title">Zarr for large recordings</p>
-<p>Large-scale <abbr title="Functional Ultrasound Imaging">fUSI</abbr> recordings (e.g., using matrix probes) can also benefit from
-storage in Zarr for efficient processing.</p>
-</div>
+<p><a href="https://zarr.readthedocs.io/">Zarr</a> stores large arrays as compressed chunks, so
+you can process data larger than memory, read and write chunks in parallel, and keep
+data on cloud storage such as S3. Use it for beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data and large volumetric
+recordings.</p>
 </div>
 </div>
 </div>
 <h2 id="loading-data">Loading Data<a class="headerlink" href="#loading-data" title="Permanent link">&para;</a></h2>
-<p>The universal <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> function allows loading VoxelData
-arrays from multiple formats, including NIfTI, Zarr, EchoFrame DAT, and Iconeus
-SCAN files. It automatically detects the file format and dispatches to the
-appropriate loader (<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.load_nifti"><code>load_nifti</code></a>,
+<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> loads VoxelData arrays from NIfTI, Zarr, EchoFrame
+DAT, Iconeus SCAN, and other formats. It detects the file format and dispatches to the
+matching loader (<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.load_nifti"><code>load_nifti</code></a>,
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_echoframe_dat&lt;/span&gt;" href="../../api/io/#confusius.io.load_echoframe_dat"><code>load_echoframe_dat</code></a>,
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_scan&lt;/span&gt;" href="../../api/io/#confusius.io.load_scan"><code>load_scan</code></a>, etc.).</p>
-<p>All ConfUSIus loaders return <strong>lazy</strong> DataArrays backed by Dask—data stays on disk until
-an operation requires it.</p>
+<p>All ConfUSIus loaders return <strong>lazy</strong> DataArrays backed by Dask: data stays on disk
+until an operation needs it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Load into memory when it fits</p>
-<p>Lazy loading is essential for datasets larger than available RAM, but it introduces
-Dask scheduling overhead on every operation and can make things difficult if your
-data chunking layout doesn't fit your operation. If your data fits comfortably in
-memory (leaving enough headroom for intermediate results), load it eagerly with
+<p>Lazy loading lets you work with datasets larger than your RAM, but every operation
+pays Dask's scheduling overhead, and operations that don't suit the chunk layout can
+be slow or awkward. If your data fits comfortably in memory (leaving enough
+headroom for intermediate results), load it eagerly with
 <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute"><code>.compute()</code></a> for better performance:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 </span></code></pre></div>
-<p>For gzip-compressed NIfTI files (<code>.nii.gz</code>), repeated lazy partial reads such as
-per-frame loops may decompress the file again for each independent Dask computation.
-Use <code>.compute()</code> for ordinary eager processing, or <code>.persist()</code> before many
-downstream Dask operations that should stay chunked and parallel:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">persist</span><span class="p">()</span>
-</span></code></pre></div>
-<p>For larger repeated random-access workloads, prefer Zarr or uncompressed <code>.nii</code>.</p>
+<p>For data that stays lazy and is read repeatedly, prefer Zarr or uncompressed <code>.nii</code>
+to <code>.nii.gz</code>, whose reads can decompress the file again each time.</p>
 </div>
 <h3 id="loading-zarr-files">Loading Zarr Files<a class="headerlink" href="#loading-zarr-files" title="Permanent link">&para;</a></h3>
-<p>Xarray treats Zarr stores as multi-variable datasets. ConfUSIus'
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>load</code></a> returns the first variable as a DataArray by default. If the
-Zarr store contains multiple variables, you can specify which one to load with the
-<code>variable</code> argument.</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Load beamformed IQ data (returns the first variable as a DataArray by default).</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">iq_data</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Or specify the variable name if there are multiple variables in the Zarr store.</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">iq_data</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">,</span> <span class="n">variable</span><span class="o">=</span><span class="s2">&quot;iq&quot;</span><span class="p">)</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">iq_data</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">&lt;xarray.DataArray &#39;iq&#39; (time: 1168500, k: 1, j: 118, i: 52)&gt; Size: 57GB</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="go">dask.array&lt;open_dataset-iq, shape=(1168500, 1, 118, 52), dtype=complex64, chunksize=(300, 1, 118, 52), chunktype=numpy.ndarray&gt;</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="go">Coordinates:</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="go">  * time     (time) float64 9MB 5.551 5.553 5.555 ... 2.355e+03 2.355e+03</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="go">  * k        (k) float64 8B 0.0</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="go">  * j        (j) float64 944B 0.0 1.0 2.0 3.0 ... 114.0 115.0 116.0 117.0</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="go">  * i        (i) float64 416B 0.0 1.0 2.0 3.0 ... 48.0 49.0 50.0 51.0</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="go">  * z        (k, j, i) float64 ... 0.0 0.0 0.0 ...</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="go">  * y        (k, j, i) float64 ... 4.656 4.705 4.753 ...</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="go">  * x        (k, j, i) float64 ... -2.671 -2.57 -2.469 ...</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="go">Indexes:</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="go">  │ y</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="go">  └ x</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="go">Attributes:</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="go">    transmit_frequency:             15625000.0</span>
-</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="go">    probe_number_of_elements:       128</span>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="go">    probe_pitch:                    0.0001</span>
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="go">    beamforming_sound_velocity:     1510.0</span>
-</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="go">    plane_wave_angles:              [-10.0, -9.310344696044922, -8.620689392089...</span>
-</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="go">    compound_sampling_frequency:    500.0</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="go">    pulse_repetition_frequency:     15000.0</span>
-</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="go">    beamforming_method:             Fourier</span>
+<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>load</code></a> opens a Zarr store written by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>save</code></a> as a
+lazy DataArray, keeping the store's chunks unless you pass <code>chunks</code>:</p>
+<div class="language-pycon highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp">&gt;&gt;&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">iq</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">&lt;xarray.DataArray &#39;iq&#39; (time: 1168500, k: 1, j: 118, i: 52)&gt; Size: 57GB</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">dask.array&lt;open_dataset-iq, shape=(1168500, 1, 118, 52), dtype=complex64, chunksize=(300, 1, 118, 52), chunktype=numpy.ndarray&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">Coordinates:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">  * time     (time) float64 9MB 5.551 5.553 5.555 ... 2.355e+03 2.355e+03</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go">  * k        (k) int64 8B 0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">  * j        (j) int64 944B 0 1 2 3 4 5 6 7 ... 111 112 113 114 115 116 117</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="go">  * i        (i) int64 416B 0 1 2 3 4 5 6 7 8 ... 43 44 45 46 47 48 49 50 51</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go">  * z        (k, j, i) float64 49kB 0.0 0.0 0.0 0.0 0.0 ... 0.0 0.0 0.0 0.0 0.0</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">  * y        (k, j, i) float64 49kB 4.656 4.656 4.656 ... 10.33 10.33 10.33</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="go">  * x        (k, j, i) float64 49kB -2.671 -2.57 -2.469 ... 2.278 2.379 2.48</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="go">Indexes:</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="go">  │ y</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="go">  └ x</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="go">Attributes:</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="go">    transmit_frequency:             15625000.0</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="go">    probe_number_of_elements:       128</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="go">    probe_pitch:                    0.0001</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="go">    beamforming_sound_velocity:     1510.0</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="go">    plane_wave_angles:              [-10.0, -9.310344696044922, -8.620689392089...</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="go">    compound_sampling_frequency:    500.0</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="go">    pulse_repetition_frequency:     15000.0</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="go">    beamforming_method:             Fourier</span>
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">Loading a full Dataset</p>
-<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> always returns a single DataArray. To load all
-variables in a Zarr store as a Dataset, use <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a>
-directly:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
+<p><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> always returns a single DataArray; from a store
+with several variables, pick one with <code>variable</code>. To load them all as a VoxelData
+dataset, use <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset"><code>voxeldata.load_dataset</code></a>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">voxeldata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vd</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">results</span> <span class="o">=</span> <span class="n">vd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_results.zarr&quot;</span><span class="p">)</span>
 </span></code></pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Stores written by earlier versions</p>
+<p>Zarr recordings and atlases written before ConfUSIus 0.11 keep their geometry
+metadata in an older layout. Upgrade each store once, in place, with the
+<a href="../../downloads/migrate_voxeldata_zarr.py">metadata migration script</a>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>migrate_voxeldata_zarr.py<span class="w"> </span>store.zarr
+</span></code></pre></div>
+<p>Without it, atlases and multi-pose recordings fail to load, and other recordings
+load without their space transforms.</p>
 </div>
 <h3 id="loading-echoframe-dat-files">Loading EchoFrame DAT Files<a class="headerlink" href="#loading-echoframe-dat-files" title="Permanent link">&para;</a></h3>
 <p>For one-time processing, load EchoFrame DAT files directly with
@@ -4068,7 +4115,8 @@ directly:</p>
 </span></code></pre></div>
 <p>When you expect to process the same recording repeatedly, <a href="#converting-beamformed-iq-data-to-zarr">save it to
 Zarr</a> instead for better performance.</p>
-<h3 id="loading-iconeus-raw-files">Loading Iconeus RAW Files<a class="headerlink" href="#loading-iconeus-raw-files" title="Permanent link">&para;</a></h3>
+<h3 id="loading-iconeus-files">Loading Iconeus Files<a class="headerlink" href="#loading-iconeus-files" title="Permanent link">&para;</a></h3>
+<h4 id="raw-files">RAW Files<a class="headerlink" href="#raw-files" title="Permanent link">&para;</a></h4>
 <p>Iconeus beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data is stored as a binary <code>.raw</code> payload paired with an HDF5
 <code>.hraw</code> metadata sidecar. Load it with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a>, which finds
 the matching <code>.hraw</code> file next to the payload:</p>
@@ -4084,23 +4132,23 @@ stored with the <code>iconeus_</code> prefix.</p>
 <p class="admonition-title">Iconeus RAW timestamps are theoretical</p>
 <p>Iconeus RAW files do not store acquisition timestamps, so the <code>time</code> coordinate is
 computed from the compound sampling frequency metadata in the HRAW file. If you
-know the real acquisition timings (e.g. from external triggers), override the <code>time</code>
-coordinate with <code>iq.assign_coords(time=...)</code> after loading.</p>
+know the real acquisition timings (e.g. from external triggers), replace the <code>time</code>
+coordinate after loading, keeping its attributes:
+<code>iq.assign_coords(time=("time", real_times, iq.time.attrs))</code>.</p>
 </div>
 <p>When you expect to process the same recording repeatedly, <a href="#converting-beamformed-iq-data-to-zarr">save it to
 Zarr</a> instead for better performance.</p>
-<h3 id="loading-iconeus-files">Loading Iconeus Files<a class="headerlink" href="#loading-iconeus-files" title="Permanent link">&para;</a></h3>
 <h4 id="scan-files">SCAN Files<a class="headerlink" href="#scan-files" title="Permanent link">&para;</a></h4>
 <p>Iconeus SCAN files use two formats depending on the IcoScan version: <strong>SCAN v1</strong>
 (HDF5, before IcoScan 2.0) and <strong>SCAN v2</strong> (binary, IcoScan 2.0 and later).
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> automatically detects the format:</p>
 <div class="language-pycon highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">)</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="go">&lt;xarray.DataArray &#39;sub-01_task-awake_pwd&#39; (time: 800, k: 1, j: 92, i: 128)&gt; Size: 84MB</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="go">dask.array&lt;getitem, shape=(800, 1, 92, 128), dtype=float64, chunksize=(800, 1, 92, 128), chunktype=numpy.ndarray&gt;</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="go">Coordinates:</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="go">  * time     (time) float64 304B 0.4 0.8 1.2 1.6 2.0 ... 318.8, 319.2, 319.6, 320.0</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="go">  * time     (time) float64 6kB 0.4 0.8 1.2 1.6 2.0 ... 318.8 319.2 319.6 320.0</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="go">  * k        (k) int64 8B 0</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="go">  * j        (j) int64 736B 0 1 2 3 4 5 6 7 8 9 ... 83 84 85 86 87 88 89 90 91</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="go">  * i        (i) int64 1kB 0 1 2 3 4 5 6 7 8 ... 120 121 122 123 124 125 126 127</span>
@@ -4111,40 +4159,38 @@ Zarr</a> instead for better performance.</p>
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
 </span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="go">  │ y</span>
 </span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="go">  └ x</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="go">Attributes: (12/26)</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="go">    affines:                           {&#39;world_to_lab&#39;: array([[1., 0., 0.,...</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="go">    iconeus_scan_format:               v2</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="go">    iconeus_acquisition_mode:          2Dscan</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="go">    iconeus_datetime:                  2026-07-14T05:00:00+00:00</span>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="go">    device_serial_number:              XXXXXXX</span>
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="go">    iconeus_hardware:                  Hardware_1_0-0123</span>
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="go">    ...                                ...</span>
-</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="go">    probe_pitch:                       0.11</span>
-</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="go">    probe_focal_depth:                 8.0</span>
-</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="go">    depth:                             (1.0, 10.0)</span>
-</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="go">    transmit_frequency:                15625000.0</span>
-</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="go">    pulse_repetition_frequency:        5500.0</span>
-</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="go">    plane_wave_angles:                 [-10.0, -8.0, -6.0, -4.0, -2.0, 0.0, 2...</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="go">Attributes:</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="go">    iconeus_scan_format:               v2</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="go">    iconeus_acquisition_mode:          2Dscan</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="go">    iconeus_datetime:                  2026-07-14T05:00:00+00:00</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="go">    device_serial_number:              XXXXXXX</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="go">    iconeus_hardware:                  Hardware_1_0-0123</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="go">    ...                                ...</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="go">    probe_pitch:                       0.11</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="go">    probe_focal_depth:                 8.0</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="go">    depth:                             (1.0, 10.0)</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="go">    transmit_frequency:                15625000.0</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="go">    pulse_repetition_frequency:        5500.0</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="go">    plane_wave_angles:                 [-10.0, -8.0, -6.0, -4.0, -2.0, 0.0, 2...</span>
 </span></code></pre></div>
-<p>Both formats are loaded lazily as <a href="../voxeldata/">VoxelData</a> arrays, preserving
-acquisition timing, spatial geometry, and provenance metadata in <code>.attrs</code>. SCAN v2
-additionally provides more detailed acquisition parameters, such as probe
-specifications, transmit frequency, and plane-wave angles.</p>
+<p>Both formats load lazily, with acquisition timing, geometry, and provenance metadata.
+SCAN v2 also stores more acquisition parameters, such as probe specifications, transmit
+frequency, and plane-wave angles.</p>
 <div class="admonition warning">
 <p class="admonition-title">Parallel processing with SCAN v1</p>
 <p>SCAN v1 files are HDF5-backed, and h5py datasets <strong>cannot be pickled</strong>. Operations
 using separate worker processes, such as
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a> with <code>n_jobs &gt;
 1</code>, therefore require loading the data into memory first:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;recording.scan&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;recording.scan&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Alternatively, use <code>n_jobs=1</code> for serial processing. This limitation does not apply
 to SCAN v2.</p>
 </div>
 <p>World coordinates <code>(z, y, x)</code> are expressed in millimeters in the Iconeus laboratory
 space, rotated by 90° about the axial axis. For typical coronal acquisitions, this gives
-<code>z</code> elevation, <code>y</code> depth, and <code>x</code> lateral. <code>.attrs["affines"]</code> contains <code>world_to_lab</code>
-(identity) and <code>world_to_probe</code> (the transformation to the first pose's probe space).</p>
+<code>z</code> elevation, <code>y</code> depth, and <code>x</code> lateral. <code>.vd.transforms</code> contains <code>lab</code>
+(identity) and <code>probe</code> (the transformation to the first pose's probe space).</p>
 <div class="admonition note">
 <p class="admonition-title">Why the 90° rotation?</p>
 <p>The Iconeus laboratory space is defined relative to the motors' initial position,
@@ -4156,44 +4202,8 @@ constant across recordings, preserving their relative positions and orientations
 including those acquired at other probe angles.</p>
 </div>
 <p>For multi-pose recordings, ConfUSIus preserves the acquisition timing and spatial
-geometry of each pose. See <a href="../multipose/">Multi-Pose Imaging</a> for details on handling
+geometry of each pose. See <a href="../multipose/">Multi-Pose Data</a> for details on handling
 these recordings and the differences between SCAN v1 and v2.</p>
-<h4 id="converting-scan-to-nifti">Converting SCAN to NIfTI<a class="headerlink" href="#converting-scan-to-nifti" title="Permanent link">&para;</a></h4>
-<p>Since <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>load</code></a> returns a VoxelData array, you can save it directly to
-NIfTI using <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>save</code></a> or the Xarray accessor.</p>
-<p>For <strong>2Dscan</strong> data, save it directly:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.scan&quot;</span><span class="p">)</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Or equivalently:</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">da</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<p>For <strong>3Dscan</strong> and <strong>4Dscan</strong> data, consolidate the poses into a single volume before
-saving, or save each pose separately if you want to retain the multi-pose structure. See
-the <a href="../multipose/">Multi-Pose Data guide</a> for details on working with multi-pose
-acquisitions.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Consolidation</label><label for="__tabbed_3_2">Separate pose files</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">anat</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_acq-anat_pwd.scan&quot;</span><span class="p">)</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">volume</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">multipose</span><span class="o">.</span><span class="n">consolidate_poses</span><span class="p">(</span><span class="n">anat</span><span class="p">)</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">volume</span><span class="p">,</span> <span class="s2">&quot;sub-01_acq-anat_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">anat</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_acq-anat_pwd.scan&quot;</span><span class="p">)</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">for</span> <span class="n">pose</span> <span class="ow">in</span> <span class="n">anat</span><span class="o">.</span><span class="n">pose</span><span class="p">:</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">pose_da</span> <span class="o">=</span> <span class="n">anat</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">pose</span><span class="o">=</span><span class="n">pose</span><span class="p">)</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pose_da</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;sub-01_acq-anat_pose-</span><span class="si">{</span><span class="n">pose</span><span class="o">.</span><span class="n">values</span><span class="si">}</span><span class="s2">.nii.gz&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
 <h4 id="bps-files">BPS Files<a class="headerlink" href="#bps-files" title="Permanent link">&para;</a></h4>
 <p>Iconeus' BPS files are HDF5 containers produced by Iconeus' Brain Positioning System.
 They contain an affine matrix that maps Iconeus "brain space" coordinates <code>(x_brain,
@@ -4201,206 +4211,204 @@ y_brain, z_brain, 1)</code> to Iconeus laboratory space coordinates <code>(x_lab
 1)</code> in meters. ConfUSIus transforms the laboratory space by reordering it to <code>(z_lab,
 y_lab, x_lab)</code> (in millimeters), and rotating it by 90 degrees about the axial axis (see
 <a href="#scan-files">Why the 90° rotation?</a>).</p>
-<p>The affine matrix in the BPS file can be loaded with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_bps&lt;/span&gt;" href="../../api/io/#confusius.io.load_bps"><code>confusius.io.load_bps</code></a>. It is generally a good idea to store
-it in the <code>.attrs["affines"]</code> attribute of the DataArray:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">)</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">brain_to_world</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">load_bps</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.bps&quot;</span><span class="p">)</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;affines&quot;</span><span class="p">][</span><span class="s2">&quot;world_to_brain&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">brain_to_world</span><span class="p">)</span>
+<p>Load the affine with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_bps&lt;/span&gt;" href="../../api/io/#confusius.io.load_bps"><code>confusius.io.load_bps</code></a> and store it as a
+space transform, in <code>data.vd.transforms</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">brain_to_world</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">load_bps</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.bps&quot;</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Space transforms map world coordinates to the named space, so invert brain-to-world.</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">pwd</span><span class="o">.</span><span class="n">vd</span><span class="o">.</span><span class="n">assign_transforms</span><span class="p">(</span><span class="n">brain</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">brain_to_world</span><span class="p">))</span>
 </span></code></pre></div>
-<p>Passing the BPS file path using the <code>bps_path</code> argument when loading a SCAN file offers
-a convenient shortcut:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">,</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">bps_path</span><span class="o">=</span><span class="s2">&quot;sub-01_task-awake_pwd.bps&quot;</span><span class="p">,</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">)</span>
+<p>Or pass the BPS file to <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;bps_path&lt;/code&gt;&lt;/b&gt;" href="../../api/io/#confusius.io.load_scan(bps_path)"><code>bps_path</code></a> when loading the
+SCAN file:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="s2">&quot;sub-01_task-awake_pwd.source.scan&quot;</span><span class="p">,</span> <span class="n">bps_path</span><span class="o">=</span><span class="s2">&quot;sub-01_task-awake_pwd.bps&quot;</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>Compose it with brain-side affines (e.g. brain-to-CCFv3 from a brain atlas) to register
-<abbr title="Functional Ultrasound Imaging">fUSI</abbr> data into atlas space directly. It is a single <code>(4, 4)</code> affine, even for multi-pose
-files (<code>3Dscan</code>, <code>4Dscan</code>), since lab space is shared by every pose.</p>
+<p>The <code>brain</code> transform is a single <code>(4, 4)</code> affine, even for multi-pose files, since
+every pose shares lab space. Compose it with brain-side affines (e.g. brain-to-CCFv3
+from a brain atlas) to register <abbr title="Functional Ultrasound Imaging">fUSI</abbr> data into atlas space directly.</p>
 <h3 id="loading-nifti-files">Loading NIfTI Files<a class="headerlink" href="#loading-nifti-files" title="Permanent link">&para;</a></h3>
-<p>When loading NIfTI files, ConfUSIus automatically loads
-<a href="https://bids-specification.readthedocs.io/en/stable/"><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr></a> metadata. For files 
-inside a <abbr title="Brain Imaging Data Structure">BIDS</abbr> folder tree, matching sidecars are inherited from the dataset root (the 
-folder containing <code>dataset_description.json</code>) down to the recording folder, with more 
-specific sidecars overriding shared values. Metadata fields are interpreted using the 
-<abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> naming conventions and converted back to the usual ConfUSIus attribute names 
-on the loaded DataArray. Timing metadata in the sidecar takes precedence over the 
-NIfTI header when both are available.</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Load with automatic fUSI-BIDS sidecar metadata.</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">da</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="go">&lt;xarray.DataArray &#39;sub-CR020_ses-20191122_task-checkerboard_acq-slice01_pwd&#39; (</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="go">                                                                              time: 1280,</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="go">                                                                              k: 1,</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="go">                                                                              j: 125,</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="go">                                                                              i: 80)&gt; Size: 51MB</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="go">dask.array&lt;transpose, shape=(1280, 1, 125, 80), dtype=float32, chunksize=(1280, 1, 125, 80), chunktype=numpy.ndarray&gt;</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="go">Coordinates:</span>
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="go">  * time     (time) float64 10kB 10.42 10.72 11.02 11.32 ... 393.6 393.9 394.2</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="go">  * k        (k) int64 8B 0</span>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="go">  * j        (j) int64 1kB 0 1 2 3 4 5 6 7 8 ... 117 118 119 120 121 122 123 124</span>
-</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="go">  * i        (i) int64 640B 0 1 2 3 4 5 6 7 8 9 ... 71 72 73 74 75 76 77 78 79</span>
-</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="go">  * z        (k, j, i) float64 80kB 0.3 0.3 0.3 0.3 0.3 ... 0.3 0.3 0.3 0.3 0.3</span>
-</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="go">  * y        (k, j, i) float64 80kB 2.996 2.996 2.996 ... 8.988 8.988 8.988</span>
-</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="go">  * x        (k, j, i) float64 80kB -3.95 -3.85 -3.75 -3.65 ... 3.75 3.85 3.95</span>
-</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="go">Indexes:</span>
-</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
-</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="go">  │ y</span>
-</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a><span class="go">  └ x</span>
-</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a><span class="go">Attributes: (12/24)</span>
-</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a><span class="go">    qform_code:                          1</span>
-</span><span id="__span-13-26"><a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a><span class="go">    manufacturer:                        Verasonics</span>
-</span><span id="__span-13-27"><a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a><span class="go">    manufacturers_model_name:            Vantage 128</span>
-</span><span id="__span-13-28"><a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a><span class="go">    software_version:                    Alan Urban Technology &amp; Consulting (...</span>
-</span><span id="__span-13-29"><a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a><span class="go">    probe_manufacturer:                  Vermon</span>
-</span><span id="__span-13-30"><a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a><span class="go">    probe_type:                          linear</span>
-</span><span id="__span-13-31"><a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a><span class="go">    ...                                  ...</span>
-</span><span id="__span-13-32"><a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a><span class="go">    task_description:                    Visual stimulation using a flickerin...</span>
-</span><span id="__span-13-33"><a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a><span class="go">    depth:                               [0.0, 5.991680000000001]</span>
-</span><span id="__span-13-34"><a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a><span class="go">    transmit_frequency:                  15625000.0</span>
-</span><span id="__span-13-35"><a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a><span class="go">    compound_sampling_frequency:         500.0</span>
-</span><span id="__span-13-36"><a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a><span class="go">    plane_wave_angles:                   [-10.0, -7.9, -5.8, -3.6999999999999...</span>
-</span><span id="__span-13-37"><a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a><span class="go">    transmit_voltage:                    25.0</span>
+<p>When loading NIfTI files, ConfUSIus also reads their
+<a href="https://bids-specification.readthedocs.io/en/stable/"><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr></a> JSON sidecars. Inside
+a <abbr title="Brain Imaging Data Structure">BIDS</abbr> folder tree, sidecars are inherited from the dataset root (the folder containing
+<code>dataset_description.json</code>) down to the recording folder, and more specific sidecars
+override shared values. Fields are read with the <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> naming conventions and
+renamed to the usual ConfUSIus attribute names. Timing metadata in the sidecar takes
+precedence over the NIfTI header.</p>
+<div class="language-pycon highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="gp">&gt;&gt;&gt;</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Load with automatic fUSI-BIDS sidecar metadata.</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-CR020_ses-20191122_task-checkerboard_acq-slice01_pwd.nii.gz&quot;</span><span class="p">)</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">pwd</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="go">&lt;xarray.DataArray &#39;sub-CR020_ses-20191122_task-checkerboard_acq-slice01_pwd&#39; (</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="go">                                                                              time: 1280,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="go">                                                                              k: 1,</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="go">                                                                              j: 125,</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="go">                                                                              i: 80)&gt; Size: 51MB</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="go">dask.array&lt;transpose, shape=(1280, 1, 125, 80), dtype=float32, chunksize=(1280, 1, 125, 80), chunktype=numpy.ndarray&gt;</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="go">Coordinates:</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="go">  * time     (time) float64 10kB 10.42 10.72 11.02 11.32 ... 393.6 393.9 394.2</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="go">  * k        (k) int64 8B 0</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="go">  * j        (j) int64 1kB 0 1 2 3 4 5 6 7 8 ... 117 118 119 120 121 122 123 124</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="go">  * i        (i) int64 640B 0 1 2 3 4 5 6 7 8 9 ... 71 72 73 74 75 76 77 78 79</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="go">  * z        (k, j, i) float64 80kB 0.3 0.3 0.3 0.3 0.3 ... 0.3 0.3 0.3 0.3 0.3</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="go">  * y        (k, j, i) float64 80kB 2.996 2.996 2.996 ... 8.988 8.988 8.988</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="go">  * x        (k, j, i) float64 80kB -3.95 -3.85 -3.75 -3.65 ... 3.75 3.85 3.95</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="go">Indexes:</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="go">  ┌ z        VoxelToWorldIndex</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="go">  │ y</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="go">  └ x</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="go">Attributes: (12/24)</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="go">    sform_code:                          2</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="go">    qform_code:                          2</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="go">    manufacturer:                        Verasonics</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="go">    manufacturers_model_name:            Vantage 128</span>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="go">    software_version:                    Alan Urban Technology &amp; Consulting (...</span>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="go">    probe_manufacturer:                  Vermon</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="go">    ...                                  ...</span>
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="go">    task_description:                    Visual stimulation using a flickerin...</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="go">    depth:                               [0.0, 5.991680000000001]</span>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="go">    transmit_frequency:                  15625000.0</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="go">    compound_sampling_frequency:         500.0</span>
+</span><span id="__span-10-36"><a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a><span class="go">    plane_wave_angles:                   [-10.0, -7.9, -5.8, -3.6999999999999...</span>
+</span><span id="__span-10-37"><a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a><span class="go">    transmit_voltage:                    25.0</span>
 </span></code></pre></div>
+<p>World coordinates come from the header's <code>sform</code> when it is valid, and from its <code>qform</code>
+otherwise; pass <code>coordinate_affine="qform"</code> or <code>"sform"</code> to choose. The other valid
+header affine is kept as a space transform, <code>qform</code> or <code>sform</code>, in <code>.vd.transforms</code>. See
+<a href="../voxeldata/#world-space">World Space</a> for details.</p>
 <p>To load multiple probe poses that were split into multiple NIfTI files using the
 <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> <code>chunk</code> entity, put <code>{chunk}</code> in the filename:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">da</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_ses-01_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sub-01_ses-01_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii&quot;</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Matching integer chunk indices are sorted numerically then combined lazily with
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a>. The chunks must meet <code>stack_poses</code>'
-requirements, including equal time lengths and compatible voxel grids.</p>
-<p>Use the same pattern to save a multi-pose VoxelData array back to separate files:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">da</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;sub-01_ses-01_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii&quot;</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Each pose gets its own NIfTI file and JSON sidecar, preserving its geometry and
-timing. Chunk indices come from the <code>pose</code> labels, which must be unique
-non-negative integers. Without <code>{chunk}</code>, select a single pose before saving to
-NIfTI, since one file cannot represent distinct per-pose affines.</p>
+<p>The chunks are sorted by index and stacked lazily with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a>, so they need equal time lengths and
+compatible voxel grids. <a href="#saving-to-nifti">Saving to NIfTI</a> writes such files with the
+same pattern.</p>
+<div class="admonition note">
+<p class="admonition-title">Headers without orientation</p>
+<p>A NIfTI header with both <code>sform_code</code> and <code>qform_code</code> set to 0 has no orientation.
+For such files, and for such NiBabel images passed to
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_from_nifti&lt;/span&gt;" href="../../api/io/#confusius.io.convert_from_nifti"><code>convert_from_nifti</code></a>, ConfUSIus warns and follows
+the <a href="https://github.com/NIFTI-Imaging/nifti_clib/blob/master/niftilib/nifti1.h">NIfTI-1
+standard</a>:
+the affine only scales by the voxel sizes, with the first voxel at the origin.
+NiBabel-based tools such as nilearn use NiBabel's <code>img.affine</code> instead, which
+follows SPM: it puts the central voxel at the origin and flips the x axis (see
+<a href="https://nipy.org/nibabel/nifti_images.html#the-fall-back-header-affine">NiBabel's fall-back affine</a>).
+World coordinates from ConfUSIus and from those tools therefore differ for these
+files.</p>
+</div>
 <h3 id="loading-other-formats">Loading Other Formats<a class="headerlink" href="#loading-other-formats" title="Permanent link">&para;</a></h3>
 <p>For unsupported formats, such as lab-specific MAT-files, load the array with the
 appropriate Python tool and use <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>
 to attach dimensions, coordinates, and metadata:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># Replace this with scipy.io.loadmat, h5py, mat73, or your lab&#39;s loader.</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">raw_power</span> <span class="o">=</span> <span class="n">load_my_mat_file</span><span class="p">(</span><span class="s2">&quot;path/to/power_doppler.mat&quot;</span><span class="p">)</span>  <span class="c1"># source array, (i, j, time)</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">power</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="n">raw_power</span><span class="p">,</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">),</span>  <span class="c1"># missing k is added as a singleton voxel dimension</span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="n">dt</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mf">2.5</span><span class="p">,</span>  <span class="c1"># 2.5 Hz frame rate</span>
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
-</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Power Doppler from my system&quot;</span><span class="p">},</span>
-</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Replace this with scipy.io.loadmat, h5py, mat73, or your lab&#39;s loader.</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">raw_pwd</span> <span class="o">=</span> <span class="n">load_my_mat_file</span><span class="p">(</span><span class="s2">&quot;path/to/power_doppler.mat&quot;</span><span class="p">)</span>  <span class="c1"># source array, (i, j, time)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">pwd</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">raw_pwd</span><span class="p">,</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">),</span>  <span class="c1"># missing k is added as a singleton voxel dimension</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">dt</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mf">2.5</span><span class="p">,</span>  <span class="c1"># 2.5 Hz frame rate</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Power Doppler from my system&quot;</span><span class="p">},</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>See the <a href="../../examples/_built/io/create_voxeldata_from_mat/">Create a VoxelData array from a MAT
 file</a> example for a complete
 walkthrough, from a real lab-specific MAT file to motion correction and a task <abbr title="General Linear Model">GLM</abbr>.</p>
 <h2 id="converting-beamformed-iq-data-to-zarr">Converting Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data to Zarr<a class="headerlink" href="#converting-beamformed-iq-data-to-zarr" title="Permanent link">&para;</a></h2>
-<p>Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> exports are often stored as large binary files together with acquisition
-metadata. When you expect to process the same recording repeatedly, converting it to
-Zarr is recommended for better performance. Zarr is a chunked, compressed format that
-allows efficient out-of-core processing and parallel access to large datasets.</p>
-<p>ConfUSIus loads <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT, EchoFrame DAT, and Iconeus RAW files directly. <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT
-folders are split across multiple binary files, so they use the dedicated
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a> converter.
-EchoFrame DAT and Iconeus RAW files load lazily as VoxelData arrays, so conversion to
-Zarr is as simple as loading the data with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> followed
-by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a>; data is streamed chunk by chunk.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1"><abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DATs</label><label for="__tabbed_4_2">EchoFrame DAT</label><label for="__tabbed_4_3">Iconeus RAW</label></div>
+<p>When you expect to process the same beamformed <abbr title="In-phase and Quadrature">IQ</abbr> recording repeatedly, convert it to
+Zarr for better performance. For EchoFrame DAT and Iconeus RAW files, call
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> then <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a>, which
+streams the data chunk by chunk. <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT folders need the dedicated
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a> converter.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DATs</label><label for="__tabbed_2_2">EchoFrame DAT</label><label for="__tabbed_2_3">Iconeus RAW</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>This format consists of a series of binary <code>.dat</code> files (often split into parts),
 where each file contains multiple acquisition blocks.</p>
-<p>To convert a folder of <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT files to Zarr, use the
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a> function.
-ConfUSIus does not provide direct lazy loading for <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT acquisitions because
-they are split across multiple binary files, which makes practical Dask parallel
-processing difficult.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_autc_dats_to_zarr</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">convert_autc_dats_to_zarr</span><span class="p">(</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">dats_root</span><span class="o">=</span><span class="s2">&quot;path/to/data_folder&quot;</span><span class="p">,</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">,</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="c1"># Optional: specify block start times, transmit frequency, axis coordinates, and</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="c1"># other metadata via keyword arguments (see API for details).</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">block_times</span><span class="o">=</span><span class="n">block_times</span><span class="p">,</span>
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">compound_sampling_frequency</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span>
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="n">transmit_frequency</span><span class="o">=</span><span class="mf">15.625e6</span><span class="p">,</span>
-</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    <span class="n">beamforming_sound_velocity</span><span class="o">=</span><span class="mf">1510.0</span><span class="p">,</span>
-</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="p">)</span>
+<p>Convert a folder of <abbr title="Alan Urban Technology &amp; Consulting">AUTC</abbr> DAT files to Zarr with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;convert_autc_dats_to_zarr&lt;/span&gt;" href="../../api/io/#confusius.io.convert_autc_dats_to_zarr"><code>convert_autc_dats_to_zarr</code></a>. ConfUSIus
+can't load them lazily, because the split across many binary files makes parallel
+Dask processing impractical.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_autc_dats_to_zarr</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">convert_autc_dats_to_zarr</span><span class="p">(</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">dats_root</span><span class="o">=</span><span class="s2">&quot;path/to/data_folder&quot;</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="c1"># AUTC files carry no calibration: voxel spacing along k/j/i, in mm.</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="c1"># Optional: block start times, origin, and acquisition metadata (see API for</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="c1"># details).</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="n">block_times</span><span class="o">=</span><span class="n">block_times</span><span class="p">,</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="n">compound_sampling_frequency</span><span class="o">=</span><span class="mf">500.0</span><span class="p">,</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="n">transmit_frequency</span><span class="o">=</span><span class="mf">15.625e6</span><span class="p">,</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">beamforming_sound_velocity</span><span class="o">=</span><span class="mf">1510.0</span><span class="p">,</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>This will create a Zarr group containing:</p>
-<ul>
-<li><code>iq</code>: Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> data with native dimensions <code>(time, k, j, i)</code>.</li>
-<li><code>time</code>, <code>k</code>, <code>j</code>, <code>i</code>: Native time and voxel-space dimension coordinates.</li>
-<li><code>voxel_to_world</code> and <code>voxel_to_world_units</code>: Attributes on <code>iq</code> used to restore
-  the <code>VoxelToWorldIndex</code> and derive <code>z</code>/<code>y</code>/<code>x</code> world coordinates.</li>
-<li>Metadata attributes (e.g., <code>transmit_frequency</code>, <code>plane_wave_angles</code>)
-  as provided via keyword arguments.</li>
-</ul>
+<p>Load the result with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a>, like any other Zarr store.</p>
 </div>
 <div class="tabbed-block">
 <p>This format consists of a binary <code>.dat</code> file containing the beamformed data and a
 <code>.mat</code> file containing metadata (sequence parameters).</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Finds ScanParameters.mat next to the DAT file by default.</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path/to/data.dat&quot;</span><span class="p">)</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># Replace the theoretical time coordinate with external trigger timestamps when</span>
-</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="c1"># available.</span>
-</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Volumes in the first acquisition block.</span>
-</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="n">block_starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_block_start_times</span><span class="p">)</span>  <span class="c1"># One per block, in seconds.</span>
-</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
-</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="p">[</span>
-</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>        <span class="n">start</span>
-</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_volumes</span><span class="p">)</span> <span class="o">/</span> <span class="n">iq</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;compound_sampling_frequency&quot;</span><span class="p">]</span>
-</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="n">block_starts</span>
-</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="p">]</span>
-</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="p">)</span>
-</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">iq</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">))</span>
-</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>
-</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Finds ScanParameters.mat next to the DAT file by default.</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path/to/data.dat&quot;</span><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># Replace the theoretical time coordinate with external trigger timestamps when</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="c1"># available.</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Volumes in the first acquisition block.</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="n">block_starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_block_start_times</span><span class="p">)</span>  <span class="c1"># One per block, in seconds.</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    <span class="p">[</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        <span class="n">start</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_volumes</span><span class="p">)</span> <span class="o">/</span> <span class="n">iq</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;compound_sampling_frequency&quot;</span><span class="p">]</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="n">block_starts</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="p">]</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="p">)</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">iq</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">))</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>This format consists of a binary <code>.raw</code> payload paired with an HDF5 <code>.hraw</code>
 metadata sidecar.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># Finds the matching .hraw file next to the payload.</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path/to/acquisition.raw&quot;</span><span class="p">)</span>
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="c1"># Replace the theoretical time coordinate with external trigger timestamps when</span>
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="c1"># available.</span>
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Volumes in the first acquisition block.</span>
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="n">block_starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_block_start_times</span><span class="p">)</span>  <span class="c1"># One per block, in seconds.</span>
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
-</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>    <span class="p">[</span>
-</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>        <span class="n">start</span>
-</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_volumes</span><span class="p">)</span> <span class="o">/</span> <span class="n">iq</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;compound_sampling_frequency&quot;</span><span class="p">]</span>
-</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="n">block_starts</span>
-</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>    <span class="p">]</span>
-</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a><span class="p">)</span>
-</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">iq</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">))</span>
-</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>
-</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Finds the matching .hraw file next to the payload.</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path/to/acquisition.raw&quot;</span><span class="p">)</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># Replace the theoretical time coordinate with external trigger timestamps when</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1"># available.</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Volumes in the first acquisition block.</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">block_starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">measured_block_start_times</span><span class="p">)</span>  <span class="c1"># One per block, in seconds.</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="p">[</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>        <span class="n">start</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_volumes</span><span class="p">)</span> <span class="o">/</span> <span class="n">iq</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;compound_sampling_frequency&quot;</span><span class="p">]</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="n">block_starts</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    <span class="p">]</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="p">)</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">iq</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">))</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -4409,21 +4417,21 @@ metadata sidecar.</p>
 <p>To reduce the number of Zarr files, bundle several acquisition blocks into each shard.
 The encoding key must match the DataArray name, so name it <code>iq</code> first. Dask chunks must
 align with shard boundaries, which <code>align_chunks=True</code> handles:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Frames in the first acquisition block.</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">shard_volumes</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n_volumes</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">iq</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;iq&quot;</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">iq</span><span class="p">,</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>    <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">,</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="n">encoding</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>        <span class="s2">&quot;iq&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>            <span class="s2">&quot;chunks&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">n_volumes</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">iq</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">:]),</span>
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>            <span class="s2">&quot;shards&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">shard_volumes</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">iq</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">:]),</span>
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>        <span class="p">}</span>
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>    <span class="p">},</span>
-</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>    <span class="n">align_chunks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">n_volumes</span> <span class="o">=</span> <span class="n">iq</span><span class="o">.</span><span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Frames in the first acquisition block.</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">shard_volumes</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n_volumes</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">iq</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;iq&quot;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="n">iq</span><span class="p">,</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="s2">&quot;sub-01_task-awake_iq.zarr&quot;</span><span class="p">,</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">encoding</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="s2">&quot;iq&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>            <span class="s2">&quot;chunks&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">n_volumes</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">iq</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">:]),</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>            <span class="s2">&quot;shards&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">shard_volumes</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">iq</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">:]),</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>        <span class="p">}</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="p">},</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="n">align_chunks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Sharding increases the amount of data held by each write task to one shard. To keep only
 one chunk or shard in flight, add <code>chunkmanager_store_kwargs={"scheduler":
@@ -4434,81 +4442,80 @@ complex array with the tool appropriate for your file format, then wrap it as a
 VoxelData array with
 <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>. Put <abbr title="In-phase and Quadrature">IQ</abbr>-specific metadata
 such as <code>transmit_frequency</code> and <code>beamforming_sound_velocity</code> in <code>attrs</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_voxeldata</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">raw_iq</span> <span class="o">=</span> <span class="n">load_my_iq_file</span><span class="p">(</span><span class="s2">&quot;path/to/iq.mat&quot;</span><span class="p">)</span>  <span class="c1"># complex array, (time, k, j, i)</span>
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>
-</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
-</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="n">raw_iq</span><span class="p">,</span>
-</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">),</span>
-</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    <span class="n">dt</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span>
-</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
-</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="n">volume_acquisition_duration</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span>
-</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
-</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>        <span class="s2">&quot;transmit_frequency&quot;</span><span class="p">:</span> <span class="mf">15.625e6</span><span class="p">,</span>
-</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>        <span class="s2">&quot;beamforming_sound_velocity&quot;</span><span class="p">:</span> <span class="mf">1540.0</span><span class="p">,</span>
-</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    <span class="p">},</span>
-</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="p">)</span>
-</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="n">validate_voxeldata</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="n">require_velocity_attrs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">confusius.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_voxeldata</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">raw_iq</span> <span class="o">=</span> <span class="n">load_my_iq_file</span><span class="p">(</span><span class="s2">&quot;path/to/iq.mat&quot;</span><span class="p">)</span>  <span class="c1"># complex array, (time, k, j, i)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">iq</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">create_voxeldata</span><span class="p">(</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">raw_iq</span><span class="p">,</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;j&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">),</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">dt</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>  <span class="c1"># world spacing in z/y/x order, in mm.</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    <span class="n">volume_acquisition_duration</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>        <span class="s2">&quot;transmit_frequency&quot;</span><span class="p">:</span> <span class="mf">15.625e6</span><span class="p">,</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>        <span class="s2">&quot;beamforming_sound_velocity&quot;</span><span class="p">:</span> <span class="mf">1540.0</span><span class="p">,</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>    <span class="p">},</span>
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="p">)</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="n">validate_voxeldata</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="n">require_velocity_attrs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
-<p>See <a href="../beamformed-iq/#expected-data-structure">Processing Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data</a> for the
+<p>See <a href="../beamformed-iq/#data-format-and-metadata">Processing Beamformed <abbr title="In-phase and Quadrature">IQ</abbr> Data</a> for the
 required dimensions, metadata fields, and processing assumptions.</p>
 <h2 id="saving-data">Saving Data<a class="headerlink" href="#saving-data" title="Permanent link">&para;</a></h2>
-<p>You can save VoxelData arrays to NIfTI and Zarr using the universal
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a> function or the Xarray accessor:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1"><code>confusius.save</code></label><label for="__tabbed_5_2">Xarray accessor</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># Save to NIfTI with automatic fUSI-BIDS JSON sidecar creation.</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">data_array</span><span class="p">,</span> <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="c1"># Save to Zarr.</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">data_array</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<p>Save VoxelData arrays with <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a>. The file extension
+picks the format:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">)</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.zarr&quot;</span><span class="p">)</span>
 </span></code></pre></div>
+<p>The <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a> accessor method does the same,
+as in <code>pwd.fusi.save(path)</code>.</p>
+<p>Both formats keep the voxel-to-world geometry, the world units, and the space transforms
+of <code>.vd.transforms</code>. Arrays without VoxelData geometry are rejected: build them with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Save and load with ConfUSIus, not Xarray</p>
+<p>Xarray's own writers and readers don't handle VoxelData geometry.
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_zarr.html#xarray.DataArray.to_zarr"><code>DataArray.to_zarr</code></a> and
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_netcdf.html#xarray.DataArray.to_netcdf"><code>DataArray.to_netcdf</code></a> lose it, and
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>cf.load</code></a> rejects the result.
+<a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> opens a store written by
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>cf.save</code></a> without world coordinates.</p>
 </div>
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Save to NIfTI with automatic fUSI-BIDS JSON sidecar creation.</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="n">data_array</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;output.nii.gz&quot;</span><span class="p">)</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="c1"># Save to Zarr.</span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="n">data_array</span><span class="o">.</span><span class="n">fusi</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<h3 id="saving-to-nifti">Saving to NIfTI<a class="headerlink" href="#saving-to-nifti" title="Permanent link">&para;</a></h3>
+<p>Saving to NIfTI also writes a
+<a href="https://bids-specification.readthedocs.io/en/stable/"><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr></a> JSON sidecar with the
+timing and other metadata; the header holds the geometry and units.</p>
+<p>A NIfTI header holds a single voxel-to-world geometry, in meters, millimeters, or
+micrometers. Convert other world units with <code>.vd.convert_world_units("mm")</code> before
+saving (see <a href="../voxeldata/#world-units">World units</a>).</p>
+<p>Multi-pose data has one geometry per pose, so it doesn't fit in one file. Either merge
+the poses into one volume with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;consolidate_poses&lt;/span&gt;" href="../../api/multipose/#confusius.multipose.consolidate_poses"><code>consolidate_poses</code></a> (see <a href="../multipose/">Multi-Pose
+Data</a>), or write one file per pose by putting the <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> <code>{chunk}</code>
+entity in the filename:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_ses-01_chunk-</span><span class="si">{chunk}</span><span class="s2">_pwd.nii&quot;</span><span class="p">)</span>
 </span></code></pre></div>
-</div>
-</div>
-</div>
-<p>When saving to NIfTI, a
-<a href="https://bids-specification.readthedocs.io/en/stable/"><abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr></a> JSON sidecar file
-will be automatically created in <abbr title="Functional Ultrasound Imaging">fUSI</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> style. Spatial coordinates and units are
-encoded in the NIfTI header itself; the sidecar stores converted metadata fields, custom
-attributes, and timing metadata such as <code>RepetitionTime</code>, <code>DelayAfterTrigger</code>, or
-<code>VolumeTiming</code>. When possible, <code>RepetitionTime</code> is inferred directly from the <code>time</code>
-coordinate so the sidecar stays consistent with the data being saved. Multi-pose data
-cannot be written directly to a single NIfTI file; save it to Zarr, consolidate poses
-first, or save one pose per file instead.</p>
-<p>If <code>data_array.attrs["affines"]</code> contains named world-to-reference affines, you can
-choose which ones are written into the NIfTI header:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">confusius</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="n">data_array</span><span class="p">,</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>    <span class="s2">&quot;output.nii.gz&quot;</span><span class="p">,</span>
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>    <span class="n">qform</span><span class="o">=</span><span class="s2">&quot;world_to_scanner&quot;</span><span class="p">,</span>
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;world_to_template&quot;</span><span class="p">,</span>
-</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="p">)</span>
+<p>Each pose gets its own NIfTI file and JSON sidecar, with its geometry and timing.
+Chunk indices come from the <code>pose</code> labels, which must be unique non-negative integers;
+relabel other poses with
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>.vd.assign_geometry_coords(pose=[...])</code></a>
+first. <code>{chunk}</code> must appear exactly once, in the filename and not in a directory name.</p>
+<p>To write space transforms from <code>.vd.transforms</code> into the header, name them:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">cf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-awake_pwd.nii.gz&quot;</span><span class="p">,</span> <span class="n">qform</span><span class="o">=</span><span class="s2">&quot;scanner&quot;</span><span class="p">,</span> <span class="n">sform</span><span class="o">=</span><span class="s2">&quot;template&quot;</span><span class="p">)</span>
 </span></code></pre></div>
-<p>When <code>qform</code> and/or <code>sform</code> are omitted, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>save</code></a> first looks for
-<code>"world_to_qform"</code> and <code>"world_to_sform"</code> in <code>attrs["affines"]</code>. If those keys are not
-present, the NIfTI header falls back to the DataArray's coordinate-defining
-<code>voxel_to_world</code> geometry. Any named affine from <code>attrs["affines"]</code> that is actually
-written into the NIfTI <code>qform</code> or <code>sform</code> header is omitted from the <code>ConfUSIusAffines</code>
-JSON sidecar field so it is not stored twice.</p>
+<p>By default, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>save</code></a> uses the transforms named <code>qform</code> and <code>sform</code>, if
+present, and otherwise the array's own voxel-to-world affine. After reloading, the
+header affines come back as <code>qform</code> and <code>sform</code>, whatever they were called when saving;
+the other space transforms keep their names.</p>
+<h3 id="saving-to-zarr">Saving to Zarr<a class="headerlink" href="#saving-to-zarr" title="Permanent link">&para;</a></h3>
+<p>Zarr stores are written by VoxelData, so its <a href="https://confusius.tools/voxeldata/latest/user-guide/io/">saving
+rules</a> apply: saving onto an
+existing store raises unless you pass <code>mode="w"</code>, appending isn't supported, and
+attributes JSON can't encode are dropped with a warning. Save atlases with
+<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_atlas&lt;/span&gt;" href="../../api/io/#confusius.io.save_atlas"><code>save_atlas</code></a>, and VoxelData datasets with and trees with
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save"><code>voxeldata.save</code></a>.</p>
 <h2 id="format-conversion-reference">Format Conversion Reference<a class="headerlink" href="#format-conversion-reference" title="Permanent link">&para;</a></h2>
-<p>Quick reference for converting between formats:</p>
 <table>
 <thead>
 <tr>
@@ -4526,7 +4533,7 @@ JSON sidecar field so it is not stored twice.</p>
 <tr>
 <td>EchoFrame DAT</td>
 <td>VoxelData array</td>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_echoframe_dat&lt;/span&gt;" href="../../api/io/#confusius.io.load_echoframe_dat"><code>confusius.io.load_echoframe_dat</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a></td>
 </tr>
 <tr>
 <td>EchoFrame DAT</td>
@@ -4556,7 +4563,7 @@ JSON sidecar field so it is not stored twice.</p>
 <tr>
 <td>Zarr</td>
 <td>VoxelData array or Dataset</td>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> / <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr"><code>xarray.open_zarr</code></a> (Dataset)</td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../../api/io/#confusius.io.load"><code>confusius.load</code></a> / <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset"><code>voxeldata.load_dataset</code></a> (Dataset)</td>
 </tr>
 <tr>
 <td>VoxelData array</td>
@@ -4566,7 +4573,7 @@ JSON sidecar field so it is not stored twice.</p>
 <tr>
 <td>VoxelData array</td>
 <td>Zarr</td>
-<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a> / <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a> / <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_zarr.html#xarray.DataArray.to_zarr"><code>.to_zarr</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/io/#confusius.io.save"><code>confusius.save</code></a> / <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save&lt;/span&gt;" href="../../api/xarray/#confusius.xarray.FUSIAccessor.save"><code>.fusi.save</code></a></td>
 </tr>
 </tbody>
 </table>

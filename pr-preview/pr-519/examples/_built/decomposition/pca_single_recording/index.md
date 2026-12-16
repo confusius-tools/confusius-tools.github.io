@@ -338,9 +338,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7da45cee1590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x798ec7aef750>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -437,10 +437,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   25.0
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for brain motion
 
@@ -730,7 +726,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 227.4 s
+**Total running time:** 238.1 s
 
 ## API used in this example
 

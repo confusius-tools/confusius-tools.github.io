@@ -52,7 +52,7 @@ Parameters:
 
   (`float`, default: `1.0` ) –
 
-  Neighborhood radius, in the units of the data's spatial coordinates. Check `X.coords[dim].attrs.get("units")` if unsure. Radii are measured in world coordinates rather than voxel indices, so anisotropic voxels behave correctly.
+  Neighborhood radius, in the data's world units (`X.vd.world_units`). Radii are measured in world coordinates rather than voxel indices, so anisotropic voxels behave correctly.
 - #### **`process_mask`**
 
   (`DataArray`, default: `None` ) –
@@ -83,7 +83,7 @@ Attributes:
 
 - **`scores_`** (`(k, j, i) xarray.DataArray`) –
 
-  Mean cross-validation score at each `process_mask` center, in the spatial geometry of `process_mask`. Voxels outside `process_mask` are `numpy.nan`. The input's attributes are carried over, including any `affines`, so the map stays in the same world space. `long_name` is set to `"Searchlight CV score"` and `units` to the metric implied by `scoring`: the scorer string when one is given, otherwise `"accuracy"` for a classifier or `"R²"` for a regressor. A callable scorer leaves `units` unset.
+  Mean cross-validation score at each `process_mask` center, in the spatial geometry of `process_mask`. Voxels outside `process_mask` are `numpy.nan`. The input's attributes and space transforms are carried over, so the map stays in the same world space. `long_name` is set to `"Searchlight CV score"` and `units` to the metric implied by `scoring`: the scorer string when one is given, otherwise `"accuracy"` for a classifier or `"R²"` for a regressor. A callable scorer leaves `units` unset.
 
 Warns:
 

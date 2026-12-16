@@ -340,9 +340,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7461409f1590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x70f1ff0cf750>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -439,10 +439,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   25.0
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for brain motion
 
@@ -669,7 +665,7 @@ xarray.DataArray
 
 ### Spatial maps and time courses
 
-`maps_` is a `(component, j, i)` DataArray whose rows are the independent spatial patterns themselves, in contrast to temporal ICA where `maps_` stores mixing weights. Comparing each map with its time course helps judge whether a component reflects a plausible functional or vascular source, or an artefact such as motion or physiological noise.
+`maps_` is a `(component, k, j, i)` DataArray whose rows are the independent spatial patterns themselves, in contrast to temporal ICA where `maps_` stores mixing weights. Comparing each map with its time course helps judge whether a component reflects a plausible functional or vascular source, or an artefact such as motion or physiological noise.
 
 ```python
 n_show = 10
@@ -710,7 +706,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 232.6 s
+**Total running time:** 242.8 s
 
 ## API used in this example
 

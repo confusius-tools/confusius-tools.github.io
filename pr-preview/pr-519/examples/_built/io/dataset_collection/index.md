@@ -6,7 +6,7 @@ This example introduces the collection's organization and access conventions. Th
 
 ## Browse the collection
 
-The public S3 bucket contains two prefixes, `datasets/` and `templates/`, with immutable releases under `<identifier>/<version>/`. The `last_versions.conf` catalog lists the latest published versions; each release's `manifest.json` records its file paths, sizes, and SHA-256 checksums.
+The public S3 bucket contains two prefixes, `datasets/` and `templates/`, with immutable releases under `<identifier>/<version>/`. The `last_versions.conf` catalog lists the latest published versions; each release's `manifest.json` records its file paths, sizes, and SHA-256 checksums. The [online explorer](<https://confusius-datasets.s3.amazonaws.com/index.html>) shows this layout in your browser.
 
 Fetchers resolve the latest published release on the first download, then reuse the cached version. Pass `refresh=True` to check for a newer release without overwriting an earlier one. Set `data_dir` for a particular fetch, or the `CONFUSIUS_DATA` environment variable to choose the download-cache directory for all fetchers (for example, `export CONFUSIUS_DATA=/path/to/cache`). `data_dir` takes priority; otherwise the platform cache directory is used by default.
 
@@ -36,6 +36,7 @@ cf.datasets.list_datasets()
 │ fetch_pepe_mariani_2026             │ 37.56 GB │    ✓    │
 │ fetch_landemard_2026                │ 42.04 GB │    ✓    │
 │ fetch_khallaf_2026                  │ 24.02 GB │    ✓    │
+│ fetch_sample_beamformed_iq          │ 84.61 GB │    ✗    │
 │ fetch_template_brunner_grillet_2021 │ 16.34 MB │    ✗    │
 │ fetch_template_pepe_mariani_2026    │ 5.508 MB │    ✓    │
 └─────────────────────────────────────┴──────────┴─────────┘
@@ -94,7 +95,7 @@ Voxel dimensions: {'k': 1, 'j': 112, 'i': 128}
 This is a static anatomical reference, with vessels that can serve as alignment landmarks. Display it in the source's metric `qform` space, as in [two-session registration](<https://confusius.tools/pr-preview/pr-519/examples/_built/registration/register_volume_same_subject/index.md>).
 
 ```python
-image_qform = image.fusi.affine.apply(image.attrs["affines"]["world_to_qform"])
+image_qform = image.vd.set_world_space("qform")
 plotter = image_qform.fusi.scale.db().fusi.plot.volume(
     cmap="gray",
     cbar_label="Power Doppler (dB)",
@@ -115,8 +116,8 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 5.0 s
+**Total running time:** 5.8 s
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `list_datasets` `load` `VolumePlotter` `FUSIAccessor` `FUSIAccessor.affine` `FUSIAccessor.scale`
+`fetch_cybis_pereira_2026` `list_datasets` `load` `VolumePlotter` `FUSIAccessor` `FUSIAccessor.scale`

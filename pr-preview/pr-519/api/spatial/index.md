@@ -28,7 +28,7 @@ smooth_volume(
 
 Smooth a DataArray spatially using a Gaussian kernel.
 
-FWHM values are specified in physical units and converted to voxel-space sigma values using the coordinate spacing of each dimension. Smoothing is only applied to dimensions with uniform coordinate spacing.
+FWHM values are specified in world units and converted to voxel-space sigma values using the world spacing of each voxel dimension (`.vd.spacing`). Only the native voxel dimensions `k`, `j`, and `i` are smoothed; other dimensions, such as `time` or `pose`, are never smoothed.
 
 Parameters:
 
@@ -45,7 +45,7 @@ Parameters:
 
   (`float or dict[str, float]`) –
 
-  Full width at half maximum of the Gaussian kernel in world unit. A scalar applies the same FWHM to all dimensions except `"time"`. A dict maps dimension names to per-dimension FWHM values, e.g. `{"k": 0.5, "j": 0.2, "i": 0.2}`; only the listed dimensions are smoothed. Dimensions of length 1 are left untouched.
+  Full width at half maximum of the Gaussian kernel in world unit. A scalar applies the same FWHM to `k`, `j`, and `i`. A dict maps voxel dimension names to per-dimension FWHM values, e.g. `{"k": 0.5, "j": 0.2, "i": 0.2}`; only the listed dimensions are smoothed. Dimensions of length 1 are left untouched.
 - #### **`ensure_finite`**
 
   (`bool`, default: `False` ) –
@@ -65,7 +65,7 @@ Raises:
   If `data` is not an `xarray.DataArray`.
 - `ValueError` –
 
-  If `fwhm` is a dict and any key is not present in the DataArray, or if any smoothed dimension has non-uniform or undefined coordinate spacing, or is chunked (for Dask-backed arrays).
+  If `fwhm` is a dict and any key is not one of `k`, `j`, `i`, if any smoothed dimension has irregular voxel labels (undefined spacing) or is chunked (for Dask-backed arrays), or if voxel spacing differs across geometry dimensions such as `pose`.
 
 > [!NOTE]
 >
@@ -75,13 +75,13 @@ Raises:
 >
 > \\\[ \\sigma\_{\\text{vox}} = \\frac{\\text{FWHM}}{ 2 \\sqrt{2 \\ln 2} \\cdot \\Delta} \\\]
 >
-> where \\(\\Delta\\) is the coordinate spacing for that dimension, in the same physical units as `fwhm`.
+> where \\(\\Delta\\) is the world spacing of that voxel dimension (`.vd.spacing`), in the same world units as `fwhm`.
 >
 > Smoothing is applied via `scipy.ndimage.gaussian_filter` with zero sigma for non-smoothed dimensions, making the operation separable and efficient.
 
 Examples:
 
-Smooth isotropically with a 0.3 (coordinate-unit) FWHM kernel:
+Smooth isotropically with a 0.3 (world-unit) FWHM kernel:
 
 ```pycon
 >>> import xarray as xr

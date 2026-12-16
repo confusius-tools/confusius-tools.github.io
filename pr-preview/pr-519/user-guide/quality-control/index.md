@@ -57,7 +57,7 @@ ConfUSIus provides three QC metrics, divided into two categories:
 > with np.load(region_matches_path, allow_pickle=True) as region_matches:
 >     region_map = region_matches[session]
 > brain_mask = pwd.isel(time=0, drop=True).copy(data=(region_map != 0)[None])
-> signals = pwd.fusi.extract.with_mask(brain_mask)
+> signals = pwd.vd.extract_with_mask(brain_mask)
 > ```
 
 ## DVARS
@@ -227,13 +227,6 @@ tsnr = compute_tsnr(pwd)
 ```
 
 Comparing tSNR to the mean power Doppler image makes the paradox concrete: low-signal regions—gel layers, shadow zones—appear bright in tSNR because their mean signal, though small in absolute terms, remains large relative to their near-zero temporal variability.
-
-## Next Steps
-
-After quality control, you're ready to move on to:
-
-1. **[Registration](<https://confusius.tools/pr-preview/pr-519/user-guide/registration/index.md>)**: Correct for motion and align acquisitions to an anatomical template.
-2. **[Signal Processing](<https://confusius.tools/pr-preview/pr-519/user-guide/signal/index.md>)**: Extract regional signals and apply denoising.
 
 ## API Reference
 

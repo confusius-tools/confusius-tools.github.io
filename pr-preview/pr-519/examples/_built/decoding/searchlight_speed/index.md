@@ -336,9 +336,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x79f54f092210>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7189ac4091d0>
     ```
-- [ ] Attributes: (21)
+- [ ] Attributes: (20)
 
   **sform\_code :**
 
@@ -419,10 +419,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   15
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for motion
 
@@ -733,9 +729,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x79f541b5de10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7189a04ef890>
     ```
-- [ ] Attributes: (23)
+- [ ] Attributes: (22)
 
   **sform\_code :**
 
@@ -817,10 +813,6 @@ xarray.DataArray
 
   15
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
   **units :**
 
   R²
@@ -841,7 +833,7 @@ z_scores = glm.compute_contrast("speed")
 
 ## Compare the two maps
 
-The searchlight reports a cross-validated coefficient of determination, so values at or below zero mean the local neighborhood predicts the speed regressor no better than the fold mean; we clip the color scale at zero. The GLM reports a z-score for the speed contrast. Both maps cover the whole plane.
+The searchlight reports a cross-validated coefficient of determination, so values at or below zero mean the local neighborhood predicts the speed regressor no better than the fold mean; we clip the color scale at zero. The GLM reports a z-score for the speed contrast. Both maps are restricted to the masked top half of the plane.
 
 ```python
 background_data = data.mean("time").fusi.scale.db()
@@ -897,7 +889,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 67.3 s
+**Total running time:** 83.6 s
 
 ## API used in this example
 

@@ -40,7 +40,7 @@ This estimator wraps `sklearn.decomposition.FastICA` while keeping xarray metada
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray of IC time courses.
-- `inverse_transform` reconstructs to `(time, ...)` using the fitted spatial coordinates.
+- `inverse_transform` reconstructs to `(time, ...)` on the fitted voxel grid.
 
 Two ICA modes are supported, selected via the `mode` parameter.
 
@@ -450,7 +450,7 @@ This estimator wraps `sklearn.decomposition.NMF` while keeping xarray metadata t
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray.
-- `inverse_transform` reconstructs to `(time, ...)` using the fitted spatial coordinates.
+- `inverse_transform` reconstructs to `(time, ...)` on the fitted voxel grid.
 
 Parameters:
 
@@ -869,7 +869,7 @@ This estimator wraps `sklearn.decomposition.PCA` while keeping xarray metadata t
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray.
-- `inverse_transform` reconstructs to `(time, ...)` using the fitted spatial coordinates.
+- `inverse_transform` reconstructs to `(time, ...)` on the fitted voxel grid.
 
 Parameters:
 

@@ -25,9 +25,6 @@
         <loc>https://confusius.tools/pr-preview/pr-519/api/decomposition/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/api/extract/</loc>
-      </url>
-      <url>
         <loc>https://confusius.tools/pr-preview/pr-519/api/glm/</loc>
       </url>
       <url>
@@ -82,22 +79,28 @@
         <loc>https://confusius.tools/pr-preview/pr-519/examples/01_io/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/02_multipose/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/02_interoperability/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/03_registration/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/02_iq/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/04_decomposition/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/03_multipose/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/05_connectivity/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/04_registration/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/06_glm/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/05_decomposition/_section/</loc>
       </url>
       <url>
-        <loc>https://confusius.tools/pr-preview/pr-519/examples/07_decoding/_section/</loc>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/06_connectivity/_section/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/07_glm/_section/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/08_decoding/_section/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/connectivity/</loc>
@@ -136,6 +139,12 @@
         <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/glm/first_level_continuous/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/interoperability/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/interoperability/nilearn/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/io/</loc>
       </url>
       <url>
@@ -149,6 +158,12 @@
       </url>
       <url>
         <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/io/transforms_101/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/iq/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/iq/process_beamformed_iq/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/pr-preview/pr-519/examples/_built/multipose/</loc>

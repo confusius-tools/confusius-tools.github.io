@@ -260,9 +260,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x79a54d9da120>
+    <voxeldata.index.VoxelToWorldIndex object at 0x799419ee82f0>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -360,21 +360,15 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
-ConfUSIus also registers a `.fusi` accessor on every DataArray, which exposes fUSI-specific helpers and methods. For example, we can inspect the sampling step along each dimension. Note that for this recording, the temporal step isn't defined because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-519/user-guide/xarray/index.md>) guide for a broader overview of the accessor.
+Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling and plotting. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/pr-preview/pr-519/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
 
 ```python
-data.fusi.spacing
+data.vd.spacing, data.vd.dt
 ```
 
 ```text
-{'time': None,
- 'k': 0.4000000059604645,
- 'j': 0.04831999912858009,
- 'i': 0.10000000149011612}
+({'k': 0.4000000059604645, 'j': 0.04831999912858009, 'i': 0.10000000149011612},
+ None)
 ```
 
 ## Lazy loading and when to compute
@@ -686,9 +680,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x79a574eca490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x79947cd42350>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -786,17 +780,13 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
 Here we define a region of interest (ROI) in world coordinates. This is often more meaningful than index-based slicing because the bounds are expressed directly in physical units (e.g., millimeters) rather than in terms of array indices, which may not be as intuitive to interpret.
 
 > [!WARNING]
 >
-> **World-coordinate `.sel` requires an axis-aligned recording**
+> **World-coordinate ranges require an axis-aligned recording**
 >
-> `.sel` works because this recording's voxel-to-world affine is axis-aligned (no rotation or shear), so a range of `y`/`x` values maps onto a rectangular block of `j`/`i` indices. When the affine is oblique, a range of world coordinates no longer picks out an axis-aligned block of voxels, so `.sel` cannot be used for ROI selection. Instead, index into `k`/`j`/`i` directly or resample the recording.
+> `.sel` works because this recording's voxel-to-world affine is axis-aligned (no rotation or shear), so a range of `y`/`x` values maps onto a rectangular block of `j`/`i` indices. When the affine is oblique, a range of world coordinates no longer picks out a block of voxels, so `.sel` cannot select a range: only point lookups giving `z`, `y`, and `x` together work. To select a block, index into `k`/`j`/`i` directly or resample the recording.
 
 ```python
 roi = data.sel(y=slice(3.5, 7.5), x=slice(-2.0, 2.0))
@@ -1046,9 +1036,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x79a520ab2850>
+    <voxeldata.index.VoxelToWorldIndex object at 0x799417758a50>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -1145,10 +1135,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   25.0
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Plot a regional time course
 
@@ -1239,7 +1225,7 @@ xarray.DataArray
     ```
     array([ 10.608,  10.908,  11.208, ..., 235.095, 235.395, 235.695], shape=(751,))
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -1337,10 +1323,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
 The resulting 1D DataArray keeps the time coordinate from the original recording, so plotting it with Xarray's built-in plotting function automatically uses the time values on the *x*-axis. As one slightly more advanced example, we can also compute a rolling mean with Xarray to smooth short-term fluctuations, while still keeping the same labeled time axis.
 
 ```python
@@ -1359,13 +1341,16 @@ _ = ax.legend(loc="upper right")
 
 ## Compute and plot the mean power Doppler volume
 
-This recording has a single brain slice, so averaging over time leaves a 2D image. We convert it to decibel-scale and display it using ConfUSIus's `plot_volume` and `.fusi.scale` accessors.
+This recording has a single brain slice, so averaging over time leaves a 2D image. We convert it to decibel-scale with the `.fusi.scale` accessor and display it with `plot_volume`.
 
 ```python
 mean_db = data.mean("time").fusi.scale.db()
 
 plotter = cf.plotting.plot_volume(
-    mean_db, cmap="gray", cbar_label="Power Doppler (dB)", bg_color=bg_color,
+    mean_db,
+    cmap="gray",
+    cbar_label="Power Doppler (dB)",
+    bg_color=bg_color,
 )
 ```
 
@@ -1383,20 +1368,21 @@ plotter = mean_db_masked.fusi.plot.volume(
 
 ## Save a processed result
 
-ConfUSIus can also save DataArrays back to disk through the `.fusi.save` method. For example, we can save the masked mean image as a NIfTI file.
+`confusius.save` writes DataArrays back to disk. For example, we can save the masked mean image as a NIfTI file.
 
 ```python
-mean_db_masked.fusi.save(
-    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz"
+cf.save(
+    mean_db_masked,
+    "sub-CR022_ses-20201011_task-spontaneous_acq-slice03_desc-maskedmean_pwd.nii.gz",
 )
 ```
 
 ---
 
-**Total running time:** 8.5 s
+**Total running time:** 9.9 s
 
 ## API used in this example
 
-`fetch_nunez_elizalde_2022` `load` `VolumePlotter` `plot_volume` `FUSIAccessor` `FUSIAccessor.plot` `FUSIAccessor.save` `FUSIAccessor.spacing`
+`fetch_nunez_elizalde_2022` `load` `save` `VolumePlotter` `plot_volume` `FUSIAccessor` `FUSIAccessor.plot`
 
 [^/pr-preview/pr-519/examples/_built/io/confusius_xarray_101/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

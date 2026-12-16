@@ -332,9 +332,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x7c7c802cd590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x792039577750>
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -431,10 +431,6 @@ xarray.DataArray
   **transmit\_voltage :**
 
   25.0
-
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
 
 ## Correct for brain motion
 
@@ -730,7 +726,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 245.2 s
+**Total running time:** 257.0 s
 
 ## API used in this example
 

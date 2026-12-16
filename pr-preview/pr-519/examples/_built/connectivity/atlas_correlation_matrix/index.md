@@ -65,7 +65,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_24228/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_24545/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -282,9 +282,9 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <confusius._utils.geometry.VoxelToWorldIndex object at 0x760a915ff680>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7cb5450139b0>
     ```
-- [ ] Attributes: (27)
+- [ ] Attributes: (26)
 
   **sform\_code :**
 
@@ -382,10 +382,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
   **units :**
 
   dB
@@ -394,7 +390,7 @@ xarray.DataArray
 
   10\*log10(x/max)
 
-We don't describe the registration process here to keep the notebook focused on seed-based connectivity, but the key steps are:
+We don't describe the registration process here to keep the notebook focused on regional connectivity, but the key steps are:
 
 - Get an initial affine transform using napari's "Transform" tool.
 - Use `register_volume` to refine the alignment.
@@ -419,7 +415,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 >
 > # Crop the template to a thin band around the recording's expected location to improve
 > # registration speed and visualization.
-> target_z = napari_affine[0, 3] + moving.fusi.origin["z"]
+> target_z = napari_affine[0, 3] + moving.vd.origin["z"]
 > fixed = template.sel(z=slice(target_z - 1.0, target_z + 1.0))
 >
 > registered, affine, diagnostics = cf.registration.register_volume(
@@ -434,7 +430,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 >     show_progress=False,
 > )
 >
-> world_to_sform = template.attrs["affines"]["world_to_sform"]
+> world_to_sform = template.vd.transforms["sform"]
 > subject_to_atlas = world_to_sform @ np.linalg.inv(affine)
 >
 > atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um", check_latest=False)
@@ -445,7 +441,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 
 `get_masks` accepts parent acronyms from the Allen ontology (e.g. `"SSp-bfd"`) and automatically aggregates every descendant region, so we can request a handful of coarse regions per area of interest instead of individual cortical layers or thalamic nuclei. We pick three regions each from cortex, hippocampus, thalamus, and hypothalamus.
 
-We extract left and right hemispheres separately via `get_masks`'s `sides` argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. `get_masks` names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and `extract_with_labels` carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
+We extract left and right hemispheres separately via `get_masks`'s `sides` argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. `get_masks` names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and `.vd.extract_with_labels` carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
 
 ```python
 groups = {
@@ -480,9 +476,9 @@ for area, acronyms in groups.items():
 sides = ["left"] * len(region_acronyms) + ["right"] * len(region_acronyms)
 masks = atlas_native.atlas.get_masks(region_acronyms * 2, sides=sides)
 
-signals = cf.extract.extract_with_labels(data, masks, reduction="mean")
-# extract_with_labels does not guarantee any particular region order, so reindex
-# explicitly into the left-right sweep computed above.
+signals = data.vd.extract_with_labels(masks, reduction="mean")
+# Regions come back in the order of the mask layers; reorder them into the left-right
+# sweep computed above.
 signals = signals.sel(region=region_order)
 
 signals
@@ -543,7 +539,7 @@ xarray.DataArray
            'PO_R', 'VPM_R', 'RT_R', 'ZI_L', 'LHA_L', 'PH_L', 'PH_R', 'LHA_R',
            'ZI_R'], dtype='<U9')
     ```
-- [ ] Attributes: (25)
+- [ ] Attributes: (24)
 
   **sform\_code :**
 
@@ -641,10 +637,6 @@ xarray.DataArray
 
   25.0
 
-  **affines :**
-
-  {'world\_to\_sform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\]), 'world\_to\_qform': array(\[\[1., 0., 0., 0.\], \[0., 1., 0., 0.\], \[0., 0., 1., 0.\], \[0., 0., 0., 1.\]\])}
-
 ## Clean the region signals
 
 Before correlating regions we remove nuisance variance that would otherwise inflate their apparent FC: a 0.01 Hz high-pass cosine filter for slow drift, and one aCompCor component regressed out. aCompCor components are extracted from white matter voxels—the Allen ontology's `"fiber tracts"` division—so they must be computed from the voxelwise recording rather than the already-averaged regions.
@@ -669,7 +661,7 @@ connectivity = cf.connectivity.ConnectivityMatrix(kind="correlation").fit_transf
 )[0]
 ```
 
-`plot_matrix`'s `groups` parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. `group_colors` lets us reuse the atlas's own official colors for each area, computed above from `atlas.lookup`, instead of arbitrary ones. The default diverging colormap follows `bg_color`: `"coolwarm"` on a light background, `"berlin"` on a dark one.
+`plot_matrix`'s `groups` parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. `group_colors` lets us reuse the atlas's own official colors for each area, computed above from `lookup`, instead of arbitrary ones. The default diverging colormap follows `bg_color`: `"coolwarm"` on a light background, `"berlin"` on a dark one.
 
 ```python
 fig, ax = cf.plotting.plot_matrix(
@@ -686,10 +678,10 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 11.6 s
+**Total running time:** 13.6 s
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.get_masks` `AtlasAccessor.lookup` `AtlasAccessor.resample_like` `ConnectivityMatrix` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `extract_with_labels` `load` `plot_matrix` `RegistrationDiagnostics` `register_volume` `compute_compcor_confounds` `clean` `resample_to_uniform_time` `FUSIAccessor` `FUSIAccessor.origin`
+`AtlasAccessor` `AtlasAccessor.get_masks` `AtlasAccessor.lookup` `AtlasAccessor.resample_like` `ConnectivityMatrix` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `load` `plot_matrix` `RegistrationDiagnostics` `register_volume` `compute_compcor_confounds` `clean` `resample_to_uniform_time`
 
 [^/pr-preview/pr-519/examples/_built/connectivity/atlas_correlation_matrix/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

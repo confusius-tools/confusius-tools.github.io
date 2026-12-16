@@ -17,7 +17,7 @@ First steps with ConfUSIus: loading a recording, working with Xarray-backed data
   ---
 
   **[The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-519/examples/_built/io/dataset_collection/index.md>)**
-- A VoxelData array stores values on a voxel grid positioned in world space by a voxel-to-world affine. The `.fusi` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+- A VoxelData array stores values on a voxel grid positioned in world space by a voxel-to-world affine. The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
 
   ---
 

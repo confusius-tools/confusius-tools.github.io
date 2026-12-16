@@ -467,6 +467,9 @@ Raises:
 - `ValueError` –
 
   If `mask` is not 3D or 4D with a leading `mask` dimension.
+- `ValueError` –
+
+  If `mask` uses other world units than the arrays already drawn.
 
 #### add\_stat\_map
 
@@ -645,10 +648,10 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_volume
->>> anatomical = xr.open_zarr("output.zarr")["power_doppler"]
->>> t_map = xr.open_zarr("output.zarr")["t_stat"]
+>>> anatomical = cf.load("output.zarr", variable="power_doppler")
+>>> t_map = cf.load("output.zarr", variable="t_stat")
 >>> plotter = plot_volume(anatomical, show_colorbar=False)
 >>> plotter = plotter.add_stat_map(t_map, threshold=3.0)
 ```
@@ -878,7 +881,7 @@ draw_napari_labels(
 
 Open a napari viewer to interactively paint integer labels over fUSI data.
 
-Displays the data as an image layer and adds an empty Labels layer on top. The user can paint integer labels directly on the image using napari's brush tool. After painting, call `extract_labels_from_layer` with the returned Labels layer and the original data to obtain an integer label map as a DataArray with the same spatial coordinates.
+Displays the data as an image layer and adds an empty Labels layer on top. The user can paint integer labels directly on the image using napari's brush tool. After painting, call `extract_labels_from_layer` with the returned Labels layer and the original data to obtain an integer label map as a DataArray on the same voxel grid.
 
 Parameters:
 
@@ -924,7 +927,7 @@ Raises:
 >
 > The Labels layer is initialised with the same `scale` and `translate` parameters as the image layer so that the napari canvas shows a consistent world coordinate frame regardless of voxel spacing or data origin.
 >
-> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with `.fusi.affine.apply` without resampling voxels; labels must be transformed consistently when changing frames.
+> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with `.vd.apply_affine` without resampling voxels; labels must be transformed consistently when changing frames.
 
 Examples:
 
@@ -948,7 +951,7 @@ extract_labels_from_layer(
 
 Convert a napari Labels layer to an integer label map DataArray.
 
-Reads the integer array painted in `labels_layer` and wraps it in a DataArray whose spatial dimensions and coordinates match those of `data`. The result is compatible with `extract_with_labels`, `plot_contours`, and `VolumePlotter.add_contours`.
+Reads the integer array painted in `labels_layer` and wraps it in a VoxelData array on `data`'s voxel grid. The result is compatible with `extract_with_labels`, `plot_contours`, and `VolumePlotter.add_contours`.
 
 Parameters:
 
@@ -961,7 +964,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Reference data array. Its spatial dimensions and coordinates define the shape and labelling of the output. A time dimension, if present, is ignored: the label map is purely spatial.
+  Reference VoxelData array. Its voxel grid defines the shape, labels, and geometry of the output. A time dimension, if present, is ignored: the label map is purely spatial.
 
 Returns:
 
@@ -990,9 +993,8 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
->>> import confusius  # Register accessor.
->>> pwd = xr.open_zarr("output.zarr")["power_doppler"].compute()
+>>> import confusius as cf
+>>> pwd = cf.load("output.zarr", variable="power_doppler").compute()
 >>> viewer, labels_layer = draw_napari_labels(pwd.mean("time"))
 >>> # … paint labels in the viewer …
 >>> label_map = extract_labels_from_layer(labels_layer, pwd.mean("time"))
@@ -1001,7 +1003,7 @@ Examples:
 >>> # Slice a single label for display alongside a seed map.
 >>> label_map.sel(mask=2)
 >>> # Use the label map for region-based analysis.
->>> from confusius.extract import extract_with_labels
+>>> from voxeldata.extract import extract_with_labels
 >>> signals = extract_with_labels(pwd, label_map)
 ```
 
@@ -1041,7 +1043,7 @@ Parameters:
 
   (`DataArray`, default: `None` ) –
 
-  Boolean mask with the same non-`time` dimensions and coordinates as `data`. True values indicate elements to include. If not provided, all non-zero elements from the data are included.
+  Boolean mask or integer label map with the same non-`time` dimensions and coordinates as `data`. True or non-zero values indicate elements to include. If not provided, all non-zero elements from the data are included.
 - #### **`detrend_order`**
 
   (`int`, default: `None` ) –
@@ -1133,9 +1135,9 @@ Returns:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_carpet
->>> data = xr.open_zarr("output.zarr")["iq"]
+>>> data = cf.load("output.zarr", variable="iq")
 >>> fig, ax = plot_carpet(data)
 ```
 
@@ -1147,10 +1149,7 @@ Examples:
 ```pycon
 >>> # With mask
 >>> import numpy as np
->>> mask = xr.DataArray(
-...     np.abs(data.isel(time=0)) > threshold,
-...     dims=["z", "y", "x"],
-... )
+>>> mask = np.abs(data.isel(time=0)) > threshold
 >>> fig, ax = plot_carpet(data, mask=mask)
 ```
 
@@ -1362,10 +1361,10 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_composite
->>> fixed = xr.open_zarr("fixed.zarr")["power_doppler"]
->>> moving = xr.open_zarr("moving.zarr")["power_doppler"]
+>>> fixed = cf.load("fixed.zarr", variable="power_doppler")
+>>> moving = cf.load("moving.zarr", variable="power_doppler")
 >>> plotter = plot_composite(fixed, moving, slice_mode="z")
 ```
 
@@ -1415,8 +1414,8 @@ Parameters:
 
   Integer label map in one of two formats:
 
-  - **Flat label map**: Spatial dims only, e.g. `(k, j, i)`. Background voxels labeled `0`; each unique non-zero integer identifies a distinct, non-overlapping region. The `regions` coordinate of the output holds the integer label values.
-  - **Stacked mask format**: Has a leading `masks` dimension followed by spatial dims, e.g. `(masks, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap. The `regions` coordinate of the output holds the `masks` coordinate values (e.g., region label).
+  - **Flat label map**: Spatial dims only, e.g. `(k, j, i)`. Background voxels labeled `0`; each unique non-zero integer identifies a distinct, non-overlapping region.
+  - **Stacked mask format**: Has a leading `mask` dimension followed by spatial dims, e.g. `(mask, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap. Regions are named after the `mask` coordinate values (e.g., region label).
 - #### **`colors`**
 
   (`dict[int | str, str] or str`, default: `None` ) –
@@ -1519,9 +1518,9 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_contours
->>> mask = xr.open_zarr("output.zarr")["roi_mask"]
+>>> mask = cf.load("output.zarr", variable="roi_mask")
 >>> plotter = plot_contours(mask, slice_mode="z")
 ```
 
@@ -1533,7 +1532,7 @@ Examples:
 ```pycon
 >>> # Overlay contours on an existing volume plot.
 >>> from confusius.plotting import plot_volume
->>> volume = xr.open_zarr("output.zarr")["power_doppler"]
+>>> volume = cf.load("output.zarr", variable="power_doppler")
 >>> plotter = plot_volume(volume, slice_mode="z")
 >>> plotter.add_contours(mask, colors="yellow")
 ```
@@ -1974,7 +1973,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Input data array to visualize. Must carry a `VoxelToWorldIndex` (native voxel dimensions `(..., time, pose, k, j, i)` deriving world `z/y/x` coordinates). Use `dim_order` to specify a different displayed spatial ordering. Can be image data or label/mask data (e.g., ROIs, segmentations). Arrays with a `pose` dimension are split into one layer per pose, each positioned using its own voxel-to-world affine.
+  Input data array to visualize. Must carry a `VoxelToWorldIndex` (native voxel dimensions `(..., k, j, i)` deriving world `z/y/x` coordinates). Use `dim_order` to specify a different displayed spatial ordering. Can be image data or label/mask data (e.g., ROIs, segmentations). Arrays with a `pose` dimension are split into one layer per pose, each positioned using its own voxel-to-world affine.
 - #### **`show_colorbar`**
 
   (`bool`, default: `True` ) –
@@ -1989,7 +1988,7 @@ Parameters:
 
   (`tuple[str, ...]`, default: `None` ) –
 
-  Dimension ordering for the spatial axes (last three dimensions). If not provided, singleton spatial dimensions (e.g. the elevation axis of a single-slice acquisition) are placed first so the canvas always shows the two axes that actually vary; otherwise the dimensions' native ordering in `data` is used.
+  Dimension ordering for the spatial axes (last three dimensions), given as world axis names, e.g. `("y", "z", "x")` to slice along depth. If not provided, singleton spatial dimensions (e.g. the elevation axis of a single-slice acquisition) are placed first so the canvas always shows the two axes that actually vary; otherwise the `(z, y, x)` order is used.
 - #### **`viewer`**
 
   (`Viewer`, default: `None` ) –
@@ -2031,15 +2030,11 @@ Returns:
 >
 > Complex-valued data is converted to magnitude (`abs(data)`) before display.
 >
-> Napari's axis labels always show world `z`/`y`/`x` names, even though the displayed layer keeps `data`'s native voxel dims and index. Oblique or sheared data is resampled to an axis-aligned world grid first, because this display path does not yet pass `data.fusi.affine`'s rotation/shear through as a napari layer `affine`.
+> Napari's axis labels always show world `z`/`y`/`x` names, even though the displayed layer keeps `data`'s native voxel dims and index. Oblique or sheared data is resampled to an axis-aligned world grid first, because this display path does not yet pass `data.vd`'s rotation/shear through as a napari layer `affine`.
 >
-> If all displayed dimensions have coordinates, their spacing is used as the scale parameter for napari to ensure correct world scaling. If any displayed dimension is missing coordinates, no scaling is applied for that dimension. The spacing is computed as the median difference between consecutive coordinate values.
+> The layer's `scale` and `translate` come from the array's voxel-to-world geometry: the world spacing of each voxel dimension (`.vd.spacing`), including singleton ones such as the elevation axis of a single-slice acquisition, and the world origin (`.vd.origin`). Datasets with different fields of view therefore overlay correctly when added to the same viewer. Other displayed dimensions, such as `time`, use the median step and first value of their own coordinate, with a warning when it is not uniformly sampled; a single-point coordinate gets unit spacing.
 >
-> When spatial coordinates carry a `units` attribute (e.g. `"m"`), the unit list is forwarded to napari as the `units` layer parameter, which populates the status bar with world coordinates and sets the scale bar unit if units are consistent across displayed axes.
->
-> For unitary voxel dimensions (e.g., a single-slice elevation axis in 2D+t data), the spacing cannot be inferred from consecutive coordinate differences. In that case, `.fusi.spacing` derives it from the voxel-to-world affine column norm instead. For unitary non-voxel dimensions with no affine to fall back on, unit spacing is assumed and a warning is emitted.
->
-> The first coordinate value of each displayed dimension is used as the `translate` parameter so that the image is positioned at its correct world origin. For dimensions without coordinates, a translate of `0.0` is used. This ensures that multiple datasets with different fields of view overlay correctly when added to the same viewer.
+> The world units (`.vd.world_units`) and the `time` coordinate's units are forwarded to napari as the `units` layer parameter, which populates the status bar with world coordinates and sets the scale bar unit.
 
 Examples:
 
@@ -2326,10 +2321,10 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_stat_map
->>> anatomical = xr.open_zarr("output.zarr")["power_doppler"]
->>> t_map = xr.open_zarr("output.zarr")["t_stat"]
+>>> anatomical = cf.load("output.zarr", variable="power_doppler")
+>>> t_map = cf.load("output.zarr", variable="t_stat")
 >>> plotter = plot_stat_map(t_map, bg_volume=anatomical, slice_mode="z")
 ```
 
@@ -2352,7 +2347,7 @@ Examples:
 ```pycon
 >>> # Non-diverging statistic (e.g. R²): sequential range and colormap picked
 >>> # automatically since r2_map has only non-negative values.
->>> r2_map = xr.open_zarr("output.zarr")["r2"]
+>>> r2_map = cf.load("output.zarr", variable="r2")
 >>> plotter = plot_stat_map(r2_map, bg_volume=anatomical)
 ```
 
@@ -2605,9 +2600,9 @@ Raises:
 Examples:
 
 ```pycon
->>> import xarray as xr
+>>> import confusius as cf
 >>> from confusius.plotting import plot_volume
->>> data = xr.open_zarr("output.zarr")["power_doppler"]
+>>> data = cf.load("output.zarr", variable="power_doppler")
 >>> plotter = plot_volume(data, slice_mode="z")
 ```
 
