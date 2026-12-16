@@ -14152,7 +14152,7 @@ Parameters:
 
   (`int or None`, default: `800` ) –
 
-  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance. Set to `None` to disable downsampling.
+  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance: each block of frames is reduced to its signed value of largest magnitude, so one-frame events such as motion spikes stay visible. Magnitude is measured from zero, so with `standardize=False` and no detrending, each block of positive data such as power Doppler shows its maximum. Set to `None` to disable downsampling.
 - #### **`figsize`**
 
   (`tuple[float, float]`, default: `(10, 5)` ) –
@@ -34906,6 +34906,7 @@ Current development version for the next ConfUSIus release.
 - `save_atlas` saves an atlas resampled with a B-spline or with a displacement field on another grid. It raised an unrelated error about conflicting dimension sizes ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Axial velocity estimation with a `spatial_kernel` larger than the volume filters with the largest odd kernel that fits each axis, without SciPy warning that the kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - `create_voxeldata` raises an error asking for `dt` or `volume_acquisition_duration` when it can't infer the volume acquisition duration, such as from a single timestamp, instead of reporting that the `time` coordinate lacks `volume_acquisition_duration` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- `plot_carpet` keeps one-frame events such as motion spikes visible when it downsamples long recordings: each block of frames shows its value of largest magnitude instead of only its first frame ([\#647](<https://github.com/confusius-tools/confusius/pull/647>)).
 - Hovering a plot drawn from a label map or mask that holds NaN or infinite values, such as a mask resampled with NaN fill, no longer raises; those voxels show no label ([\#648](<https://github.com/confusius-tools/confusius/pull/648>)).
 
 ### 📚 Documentation

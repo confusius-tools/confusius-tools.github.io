@@ -6220,8 +6220,11 @@ If not provided, all non-zero elements from the data are included.</p>
           –
           <div class="doc-md-description">
             <p>If the number of timepoints exceeds this value, data is downsampled
-along the time axis to improve plotting performance. Set to <code>None</code> to
-disable downsampling.</p>
+along the time axis to improve plotting performance: each block of frames is
+reduced to its signed value of largest magnitude, so one-frame events such as
+motion spikes stay visible. Magnitude is measured from zero, so with
+<code>standardize=False</code> and no detrending, each block of positive data such as
+power Doppler shows its maximum. Set to <code>None</code> to disable downsampling.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
