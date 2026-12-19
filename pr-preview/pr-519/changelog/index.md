@@ -65,6 +65,8 @@ Current development version for the next ConfUSIus release.
 - `save_atlas` saves an atlas resampled with a B-spline or with a displacement field on another grid. It raised an unrelated error about conflicting dimension sizes ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Axial velocity estimation with a `spatial_kernel` larger than the volume filters with the largest odd kernel that fits each axis, without SciPy warning that the kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - `create_voxeldata` raises an error asking for `dt` or `volume_acquisition_duration` when it can't infer the volume acquisition duration, such as from a single timestamp, instead of reporting that the `time` coordinate lacks `volume_acquisition_duration` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- `register_volume` and `register_volumewise` with `initialization="center_moments"` align centers of mass of the original intensities, so `intensity_scaling="db"` no longer pulls the initial alignment towards dim voxels. They now warn when inputs contain negative values, such as data already in dB ([\#651](<https://github.com/confusius-tools/confusius/pull/651>)).
+- `plot_carpet` keeps one-frame events such as motion spikes visible when it downsamples long recordings: each block of frames shows its value of largest magnitude instead of only its first frame ([\#647](<https://github.com/confusius-tools/confusius/pull/647>)).
 - Hovering a plot drawn from a label map or mask that holds NaN or infinite values, such as a mask resampled with NaN fill, no longer raises; those voxels show no label ([\#648](<https://github.com/confusius-tools/confusius/pull/648>)).
 
 ### 📚 Documentation
@@ -80,6 +82,7 @@ Current development version for the next ConfUSIus release.
 
 - Adding the `docs-preview` label deploys a PR preview again, and a nightly job deletes previews of closed PRs and of PRs without the label ([\#638](<https://github.com/confusius-tools/confusius/pull/638>)).
 - The examples gallery is built with the [zallery](<https://github.com/confusius-tools/zallery>) package, extracted from ConfUSIus ([\#519](<https://github.com/confusius-tools/confusius/pull/519>)).
+- The test suite checks results against reference implementations (nilearn, SciPy, scikit-learn, SimpleITK) instead of shapes, drops duplicated tests and tests of behavior VoxelData owns, and runs in about a third less time; pre-commit now also lints and type-checks the tests ([\#627](<https://github.com/confusius-tools/confusius/pull/627>)).
 
 ### 🖼 Napari plugin
 
@@ -91,6 +94,7 @@ Current development version for the next ConfUSIus release.
 - Closing the QC Plots dock, or the viewer, right after the dock opens no longer raises an error about a deleted object ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Closing the viewer while the Signal Plot is docked no longer raises errors about deleted Qt objects ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Signals exported from the signal plot name their first column after the plot's x-axis dimension, such as `component`, instead of always `time` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The signal plot always shows the x-axis cursor, so traces show the current slider position; the **Show x-axis cursor** option is gone ([\#650](<https://github.com/confusius-tools/confusius/pull/650>)).
 
 ## 0.10.0
 

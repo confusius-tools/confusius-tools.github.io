@@ -333,7 +333,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79bfbbd4afd0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff87721afd0>
     ```
   - time
 
@@ -614,7 +614,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79bfa4ac35b0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff868067460>
     ```
 - [ ] Attributes: (6)
 
@@ -686,7 +686,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 50.8 s
+**Total running time:** 59.5 s
 
 ## API used in this example
 

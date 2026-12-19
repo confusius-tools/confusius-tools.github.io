@@ -58,10 +58,10 @@ multipose
 ```
 
 ```text
-sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-1_pwd.nii.gz
 sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-3_pwd.nii.gz
-sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-0_pwd.nii.gz
 sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-2_pwd.nii.gz
+sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-1_pwd.nii.gz
+sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-0_pwd.nii.gz
 ```
 
 xarray.DataArray
@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x719fd9436ed0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4f77022e10>
     ```
 - [ ] Attributes: (24)
 
@@ -731,7 +731,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x719f9885c3d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4f2c96c360>
     ```
 - [ ] Attributes: (24)
 
@@ -846,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 16.7 s
+**Total running time:** 15.9 s
 
 ## API used in this example
 

@@ -2602,6 +2602,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2621,8 +2625,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/_built/interoperability/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2635,8 +2640,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
@@ -2648,6 +2659,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2695,6 +2708,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2714,8 +2731,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/_built/iq/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2728,8 +2746,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
@@ -2741,6 +2765,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -6099,7 +6125,10 @@ profile of the similarity metric.</p>
 optimization:</p>
 <ul>
 <li><code>"center_geometry"</code>: aligns image centers.</li>
-<li><code>"center_moments"</code>: aligns centers of mass.</li>
+<li><code>"center_moments"</code>: aligns centers of mass, computed on the original
+  intensities regardless of <code>fixed_intensity_scaling</code> and
+  <code>moving_intensity_scaling</code>. Inputs must thus be non-negative (e.g. not
+  already in dB).</li>
 <li><code>(N+1, N+1)</code> homogeneous affine matrix: uses a precomputed affine
   transform, held fixed while optimizing the requested <code>transform_type</code>.</li>
 <li><code>None</code>: uses the identity transform.</li>
@@ -6917,7 +6946,7 @@ SCAN data).</p>
               <p><strong><a href="../../examples/_built/decomposition/fastica_single_recording/#fastica-on-a-single-fusi-recording">FastICA on a single fUSI recording</a></strong></p>
             </li>
             <li>
-                <p><a href="../../examples/_built/registration/volumewise_motion_correction/#motion-correction-of-a-single-recording"><img class="skip-lightbox" src="../../../../shared-assets/2e3144b172dbc7427876c7d8ccfd42b9c24880f9d91dc501b7eea8dd383e1f50.png#only-light" alt="Motion correction of a single recording"><img class="skip-lightbox" src="../../../../shared-assets/d5fab5ad26c82b0beda291103fc7c9e3dcb33556bcd2f430f703105f46acd829.png#only-dark" alt="Motion correction of a single recording"></a></p>
+                <p><a href="../../examples/_built/registration/volumewise_motion_correction/#motion-correction-of-a-single-recording"><img class="skip-lightbox" src="../../../../shared-assets/2e3144b172dbc7427876c7d8ccfd42b9c24880f9d91dc501b7eea8dd383e1f50.png#only-light" alt="Motion correction of a single recording"><img class="skip-lightbox" src="../../../../shared-assets/96bfc597b5e47c2d279de275309cd8d862aa9474cbe530efc765b983b9c628b3.png#only-dark" alt="Motion correction of a single recording"></a></p>
                 <hr>
               <p><strong><a href="../../examples/_built/registration/volumewise_motion_correction/#motion-correction-of-a-single-recording">Motion correction of a single recording</a></strong></p>
             </li>

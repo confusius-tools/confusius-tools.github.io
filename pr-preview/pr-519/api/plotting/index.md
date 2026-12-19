@@ -1079,7 +1079,7 @@ Parameters:
 
   (`int or None`, default: `800` ) –
 
-  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance. Set to `None` to disable downsampling.
+  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance: each block of frames is reduced to its signed value of largest magnitude, so one-frame events such as motion spikes stay visible. Magnitude is measured from zero, so with `standardize=False` and no detrending, each block of positive data such as power Doppler shows its maximum. Set to `None` to disable downsampling.
 - #### **`figsize`**
 
   (`tuple[float, float]`, default: `(10, 5)` ) –

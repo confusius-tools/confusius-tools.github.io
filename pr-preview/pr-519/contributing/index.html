@@ -2348,6 +2348,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2367,8 +2371,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../examples/_built/interoperability/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2381,8 +2386,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
@@ -2394,6 +2405,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2441,6 +2454,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2460,8 +2477,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../examples/_built/iq/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2474,8 +2492,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
@@ -2487,6 +2511,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -3845,10 +3871,12 @@ the <code>nav</code> in <code>zensical.toml</code>. A new section also lists its
 <code>examples/_built/&lt;section&gt;/index.md</code>, which makes the section name a link in the
 navigation.</p>
 <p>The gallery is built by <a href="https://github.com/confusius-tools/zallery">zallery</a>
-(<code>just gallery</code>). Its
-<a href="https://github.com/confusius-tools/zallery/tree/main/docs/user-guide">user guide</a>
-covers the example format, the cell tags, and how a single run yields both the light
-and the dark figures. What is specific to ConfUSIus:</p>
+(<code>just gallery</code>). Its user guide covers the
+<a href="https://confusius.tools/zallery/user-guide/writing-examples/">example format and the cell tags</a>,
+the <a href="https://confusius.tools/zallery/user-guide/light-and-dark-figures/">light and dark figures</a>,
+the <a href="https://confusius.tools/zallery/user-guide/api-references/">links between examples and the API reference</a>
+and the <a href="https://confusius.tools/zallery/user-guide/zensical-integration/#styles">gallery styles</a>.
+What is specific to ConfUSIus:</p>
 <ul>
 <li>Pass the background to the plotting functions rather than relying on their
   <code>"black"</code> default: <code>bg_color = mpl.colors.to_hex(mpl.rcParams["figure.facecolor"])</code>.
@@ -3857,22 +3885,9 @@ and the dark figures. What is specific to ConfUSIus:</p>
   pure-white data colors included.</li>
 <li>Leave <code>cmap</code> unset on <code>plot_stat_map</code> and <code>plot_matrix</code> so the library's
   background-aware default applies.</li>
-<li>For brand-colored lines, draw with the light-page variants <code>#d93a54</code> (red) and
-  <code>#27906d</code> (turquoise); the dark rendering switches them to <code>#e94b5f</code> and <code>#3ad9a4</code>,
-  and <code>inferno_r</code> becomes <code>inferno</code>. Default-cycle colors are the same on both pages.
-  These pairs are the data of the <code>Figures</code> class in
-  <code>tools/gallery.py</code>, a zallery
-  <a href="https://github.com/confusius-tools/zallery/blob/main/docs/user-guide/integrations.md">integration class</a>;
-  editing it invalidates the gallery cache.</li>
-<li>Nothing to write for the API links: each example page ends with the ConfUSIus
-  functions and classes its cells use, linked to the API reference, and each of those
-  API entries shows the example back as a card under "Examples using:". Only objects held
-  by a name in a cell are found, so a method called on the result of another call
-  (<code>cf.load(path).mean()</code>) is not listed.</li>
-<li>The gallery styles (cards, cell outputs, pandas tables, light and dark images) come
-  from <code>zallery.css</code>, which zallery writes next to the built pages and <code>zensical.toml</code>
-  lists before <code>docs/stylesheets/extra.css</code>. To change one, write a rule for the same
-  class in <code>extra.css</code>, which wins; do not copy zallery's rules there.</li>
+<li><code>inferno_r</code> becomes <code>inferno</code> on the dark page. To add another colormap pair, extend
+  the <code>Figures</code> class of <code>tools/gallery.py</code>, a zallery
+  <a href="https://confusius.tools/zallery/user-guide/integrations/">integration class</a>.</li>
 </ul>
 <h3 id="reporting-issues">Reporting Issues<a class="headerlink" href="#reporting-issues" title="Permanent link">&para;</a></h3>
 <p>If you find a bug or have a feature request:</p>

@@ -3467,7 +3467,6 @@ In Points and Labels modes, the **Reference** dropdown selects which image layer
 | Option | Description |
 | --- | --- |
 | **Show grid** | Show or hide the background grid. |
-| **Show x-axis cursor** | Draw a vertical line on the plot that follows the napari dimension slider for the selected *x*-axis dimension. |
 | **Z-score signal** | Normalize each signal to zero mean and unit variance before plotting. The *y*-axis label changes from "Intensity" to "Z-score". |
 
 > [!TIP]
@@ -14152,7 +14151,7 @@ Parameters:
 
   (`int or None`, default: `800` ) –
 
-  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance. Set to `None` to disable downsampling.
+  If the number of timepoints exceeds this value, data is downsampled along the time axis to improve plotting performance: each block of frames is reduced to its signed value of largest magnitude, so one-frame events such as motion spikes stay visible. Magnitude is measured from zero, so with `standardize=False` and no detrending, each block of positive data such as power Doppler shows its maximum. Set to `None` to disable downsampling.
 - #### **`figsize`**
 
   (`tuple[float, float]`, default: `(10, 5)` ) –
@@ -16906,7 +16905,7 @@ Parameters:
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
   - `"center_geometry"`: aligns image centers.
-  - `"center_moments"`: aligns centers of mass.
+  - `"center_moments"`: aligns centers of mass, computed on the original intensities regardless of `fixed_intensity_scaling` and `moving_intensity_scaling`. Inputs must thus be non-negative (e.g. not already in dB).
   - `(N+1, N+1)` homogeneous affine matrix: uses a precomputed affine transform, held fixed while optimizing the requested `transform_type`.
   - `None`: uses the identity transform.
 
@@ -23174,7 +23173,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_24545/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_33785/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -23391,7 +23390,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7cb5450139b0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7fc50f3ac0>
     ```
 - [ ] Attributes: (26)
 
@@ -23787,7 +23786,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 13.6 s
+**Total running time:** 14.2 s
 
 ## API used in this example
 
@@ -23858,7 +23857,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_26070/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_35311/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -24126,7 +24125,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x773dec2faeb0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7efcb7bcec80>
     ```
   - region
 
@@ -24245,7 +24244,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x773dec4dfcb0\>
+  \<matplotlib.colors.Normalize object at 0x7efcb7dc3b60\>
 
 ## Plot the seed maps
 
@@ -24281,7 +24280,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 14.4 s
+**Total running time:** 14.8 s
 
 ## API used in this example
 
@@ -24652,7 +24651,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7189ac4091d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0b8dbf91d0>
     ```
 - [ ] Attributes: (20)
 
@@ -25045,7 +25044,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7189a04ef890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0b80aab7d0>
     ```
 - [ ] Attributes: (22)
 
@@ -25205,7 +25204,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 83.6 s
+**Total running time:** 95.0 s
 
 ## API used in this example
 
@@ -25555,7 +25554,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x70f1ff0cf750>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7faa9e76f750>
     ```
 - [ ] Attributes: (24)
 
@@ -25921,7 +25920,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 242.8 s
+**Total running time:** 313.8 s
 
 ## API used in this example
 
@@ -26285,7 +26284,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x792039577750>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2c51a87750>
     ```
 - [ ] Attributes: (24)
 
@@ -26679,7 +26678,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 257.0 s
+**Total running time:** 330.6 s
 
 ## API used in this example
 
@@ -27029,7 +27028,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x798ec7aef750>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd5c2eb7750>
     ```
 - [ ] Attributes: (24)
 
@@ -27417,7 +27416,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 238.1 s
+**Total running time:** 308.7 s
 
 ## API used in this example
 
@@ -27677,7 +27676,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x77152844d170>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7ff223a08b40>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -27692,7 +27691,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...70\>, beta=6.7) |
+|  | hrf\_model | functools.par...40\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -27711,7 +27710,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7714ecc56fd0\>, \<confusius.gl...x7714ecbcd480\>, \<confusius.gl...x77151c328cb0\>, \<confusius.gl...x7714ec924f30\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7ff2305d7c50\>, \<confusius.gl...x7ff230a13ce0\>, \<confusius.gl...x7ff223340cb0\>, \<confusius.gl...x7ff20c1afdf0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -27823,7 +27822,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 148.2 s
+**Total running time:** 133.5 s
 
 ## API used in this example
 
@@ -28192,7 +28191,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x78fe764e3750>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4c59727750>
     ```
 - [ ] Attributes: (20)
 
@@ -28423,7 +28422,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 31.1 s
+**Total running time:** 29.7 s
 
 ## API used in this example
 
@@ -28518,7 +28517,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_7531/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_9053/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -28732,7 +28731,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7c37508e9810>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd6ef101810>
     ```
 - [ ] Attributes: (1)
 
@@ -28773,7 +28772,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 6.0 s
+**Total running time:** 5.7 s
 
 ## API used in this example
 
@@ -29043,7 +29042,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x799419ee82f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd9b7f741a0>
     ```
 - [ ] Attributes: (24)
 
@@ -29463,7 +29462,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79947cd42350>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fda14b5a350>
     ```
 - [ ] Attributes: (24)
 
@@ -29819,7 +29818,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x799417758a50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd9b7888a50>
     ```
 - [ ] Attributes: (24)
 
@@ -30505,7 +30504,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79bfbbd4afd0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff87721afd0>
     ```
   - time
 
@@ -30786,7 +30785,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79bfa4ac35b0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff868067460>
     ```
 - [ ] Attributes: (6)
 
@@ -30858,7 +30857,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 50.8 s
+**Total running time:** 59.5 s
 
 ## API used in this example
 
@@ -30986,7 +30985,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 5.8 s
+**Total running time:** 5.6 s
 
 ## API used in this example
 
@@ -31225,7 +31224,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7516053cac10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd45ecfac10>
     ```
 - [ ] Attributes: (4)
 
@@ -31627,7 +31626,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 31.0 s
+**Total running time:** 30.5 s
 
 ## API used in this example
 
@@ -31888,7 +31887,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x712e765d7a10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fe16ee17cb0>
     ```
 - [x] Attributes: (9)
 
@@ -32011,7 +32010,7 @@ plt.show()
 
 ---
 
-**Total running time:** 12.2 s
+**Total running time:** 11.0 s
 
 ## API used in this example
 
@@ -32087,10 +32086,10 @@ multipose
 ```
 
 ```text
-sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-1_pwd.nii.gz
 sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-3_pwd.nii.gz
-sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-0_pwd.nii.gz
 sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-2_pwd.nii.gz
+sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-1_pwd.nii.gz
+sub-cp230420a_ses-1MEDISOses5_task-rest_acq-3dfusi_probe-linear_chunk-0_pwd.nii.gz
 ```
 
 xarray.DataArray
@@ -32312,7 +32311,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x719fd9436ed0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4f77022e10>
     ```
 - [ ] Attributes: (24)
 
@@ -32760,7 +32759,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x719f9885c3d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4f2c96c360>
     ```
 - [ ] Attributes: (24)
 
@@ -32875,7 +32874,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 16.7 s
+**Total running time:** 15.9 s
 
 ## API used in this example
 
@@ -33180,7 +33179,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x751a26e24050>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f089a5ec180>
     ```
 - [ ] Attributes: (26)
 
@@ -33391,7 +33390,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 113.7 s
+**Total running time:** 116.9 s
 
 ## API used in this example
 
@@ -33641,7 +33640,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x75b2bc970b00>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fdb3a92cb00>
     ```
 - [ ] Attributes: (22)
 
@@ -33918,7 +33917,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x75b2bc3e1370>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fdb382ed480>
     ```
 - [ ] Attributes: (22)
 
@@ -34117,49 +34116,49 @@ xarray.DataArray
 
 - [ ]
 
-  3.637e-12 9.528e-13 5.294e-14 -2.889e-13 ... -1.357e+04 -456.9 -21.38
+  \-4.235e-13 3.465e-14 5.702e-15 -5.671e-13 ... -559.1 -315.3 -1.332e+03
 
   ```
-  array([[[[ 3.63675974e-12,  9.52763679e-13,  5.29367766e-14, ...,
-            -1.05707367e-12, -3.39738115e-12, -3.33549132e-09],
-           [ 1.94556361e-14,  2.81982327e-14, -3.85122632e-15, ...,
-            -2.25628586e-13, -2.85172649e-13,  3.83881708e-14],
-           [-3.68616445e-13, -1.57844105e-13, -1.66329655e-13, ...,
-            -1.18960938e-13,  3.88747087e-14,  2.55958892e-14],
+  array([[[[-4.23503682e-13,  3.46477758e-14,  5.70236376e-15, ...,
+            -4.57675107e-13, -1.93382854e-13, -1.16812654e-14],
+           [-9.98610879e-14, -5.49695980e-15, -1.20454341e-14, ...,
+            -1.57955436e-13, -2.97125909e-14,  9.64764813e-15],
+           [-5.25973430e-13, -1.46751279e-13, -1.31573517e-13, ...,
+            -8.97725835e-14,  5.57889618e-14,  4.23564062e-14],
            ...,
-           [-2.42613394e-13, -8.61624934e-15,  3.48447420e-13, ...,
-             1.83118280e-13,  1.00791657e-13,  1.09761213e-14],
-           [ 2.25434368e-13,  9.96977600e-14,  2.84524069e-13, ...,
-             1.60037286e-13,  8.47201961e-14,  3.91394260e-14],
-           [ 1.15872153e-12,  4.26096872e-13,  4.59225326e-13, ...,
-             7.03180595e-13,  6.88326318e-13,  3.19395372e-13]],
+           [-1.76926629e-13, -1.74286627e-14,  3.72122531e-13, ...,
+             1.69593738e-13,  9.28672743e-14,  2.30163402e-14],
+           [ 1.58831484e-13,  1.71912300e-13,  2.47369190e-13, ...,
+             1.31841891e-13,  4.90786910e-14,  3.61014724e-15],
+           [ 9.35871808e-11,  4.61668288e-13,  3.92277328e-13, ...,
+             6.14948518e-13,  1.99422911e-13,  1.43598133e-14]],
 
-          [[ 4.26161612e-15,  1.11646447e-15,  6.20322034e-17, ...,
-            -1.23869666e-15, -3.98110826e-15, -3.90858307e-12],
-           [ 2.27984410e-17,  3.30431624e-17, -4.51293164e-18, ...,
-            -2.64395364e-16, -3.34170097e-16,  4.49839029e-17],
-           [-4.31950937e-16, -1.84964372e-16, -1.94907881e-16, ...,
-            -1.39400424e-16,  4.55540362e-17,  2.99936926e-17],
+          [[-4.96268724e-16,  4.06008453e-17,  6.68212557e-18, ...,
+            -5.36311372e-16, -2.26609275e-16, -1.36883028e-17],
+           [-1.17018899e-16, -6.44142976e-18, -1.41150419e-17, ...,
+            -1.85094832e-16, -3.48177128e-17,  1.13052760e-17],
+           [-6.16344493e-16, -1.71965611e-16, -1.54180055e-16, ...,
+            -1.05197020e-16,  6.53744418e-17,  4.96339477e-17],
   ...
-            -9.28850609e-02, -6.73785329e-02, -7.76706496e-03],
-           [ 7.22011909e-02,  6.32199639e-02,  1.52792968e-01, ...,
-            -9.30049272e-02, -2.58718005e-02, -4.42948736e-03],
-           [ 1.52297423e-01,  2.26193829e-01,  1.52442778e-01, ...,
-            -1.59042323e+01, -5.35382404e-01, -2.50592573e-02]],
+            -8.87578476e-02, -1.01837676e-01, -3.20438093e-02],
+           [ 1.46546739e-02,  4.28891318e-02,  1.45974406e-01, ...,
+            -1.11190372e-01, -1.17940858e-01, -1.72182399e-01],
+           [ 1.27720856e-02,  7.71061227e-02,  2.47075879e-01, ...,
+            -6.55121394e-01, -3.69517108e-01, -1.56056313e+00]],
 
-          [[ 5.29392237e+03,  4.13378494e+02, -1.03104664e+03, ...,
-            -9.02588350e+02,  9.66262028e+01,  6.84856796e+02],
-           [ 1.54141568e+02,  4.43103281e+01, -1.01073437e+02, ...,
-            -6.47817181e+01,  2.51359748e+01,  3.62495458e+01],
-           [-1.21487006e+03,  1.35153456e+02,  5.65428891e+01, ...,
-            -9.86153670e+01,  1.77711993e+01,  7.24413462e+00],
+          [[ 6.02380554e+04,  6.61336058e+02, -2.62363601e+03, ...,
+            -1.59269187e+02,  5.83336427e+02,  3.87601483e+03],
+           [-1.56344411e+03, -3.94055522e+01, -2.22064847e+00, ...,
+            -4.89027709e+01,  3.41161673e+01,  1.85737727e+02],
+           [-6.94757115e+02,  1.03436543e+02,  6.82557905e+01, ...,
+            -1.09406883e+02,  1.71303325e+01,  1.08972113e+01],
            ...,
-           [-2.84324841e+01,  7.86678107e+01,  2.28015912e+02, ...,
-            -7.92658564e+01, -5.74992043e+01, -6.62822473e+00],
-           [ 6.16147438e+01,  5.39503827e+01,  1.30389810e+02, ...,
-            -7.93681474e+01, -2.20783666e+01, -3.78001698e+00],
-           [ 1.29966929e+02,  1.93028325e+02,  1.30090966e+02, ...,
-            -1.35722858e+04, -4.56882353e+02, -2.13849616e+01]]]],
+           [-6.62940217e+01,  8.52399286e+01,  2.02645630e+02, ...,
+            -7.57437927e+01, -8.69058006e+01, -2.73454086e+01],
+           [ 1.25059430e+01,  3.66005440e+01,  1.24571015e+02, ...,
+            -9.48871642e+01, -1.00647866e+02, -1.46936276e+02],
+           [ 1.08993880e+01,  6.58004939e+01,  2.10848559e+02, ...,
+            -5.59064695e+02, -3.15336930e+02, -1.33174705e+03]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -34314,7 +34313,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x75b29f340980>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fdb1e4f2040>
     ```
 - [x] Attributes: (3)
 
@@ -34341,7 +34340,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8953
+Rigid + B-spline final metric: -0.8940
 ```
 
 ```python
@@ -34427,7 +34426,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 64.8 s
+**Total running time:** 166.9 s
 
 ## API used in this example
 
@@ -34795,7 +34794,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ecf54683b10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7758537b10>
     ```
 - [ ] Attributes: (20)
 
@@ -34998,7 +34997,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 38.2 s
+**Total running time:** 45.7 s
 
 ## API used in this example
 
@@ -35077,6 +35076,8 @@ Current development version for the next ConfUSIus release.
 - `save_atlas` saves an atlas resampled with a B-spline or with a displacement field on another grid. It raised an unrelated error about conflicting dimension sizes ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Axial velocity estimation with a `spatial_kernel` larger than the volume filters with the largest odd kernel that fits each axis, without SciPy warning that the kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - `create_voxeldata` raises an error asking for `dt` or `volume_acquisition_duration` when it can't infer the volume acquisition duration, such as from a single timestamp, instead of reporting that the `time` coordinate lacks `volume_acquisition_duration` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- `register_volume` and `register_volumewise` with `initialization="center_moments"` align centers of mass of the original intensities, so `intensity_scaling="db"` no longer pulls the initial alignment towards dim voxels. They now warn when inputs contain negative values, such as data already in dB ([\#651](<https://github.com/confusius-tools/confusius/pull/651>)).
+- `plot_carpet` keeps one-frame events such as motion spikes visible when it downsamples long recordings: each block of frames shows its value of largest magnitude instead of only its first frame ([\#647](<https://github.com/confusius-tools/confusius/pull/647>)).
 - Hovering a plot drawn from a label map or mask that holds NaN or infinite values, such as a mask resampled with NaN fill, no longer raises; those voxels show no label ([\#648](<https://github.com/confusius-tools/confusius/pull/648>)).
 
 ### 📚 Documentation
@@ -35092,6 +35093,7 @@ Current development version for the next ConfUSIus release.
 
 - Adding the `docs-preview` label deploys a PR preview again, and a nightly job deletes previews of closed PRs and of PRs without the label ([\#638](<https://github.com/confusius-tools/confusius/pull/638>)).
 - The examples gallery is built with the [zallery](<https://github.com/confusius-tools/zallery>) package, extracted from ConfUSIus ([\#519](<https://github.com/confusius-tools/confusius/pull/519>)).
+- The test suite checks results against reference implementations (nilearn, SciPy, scikit-learn, SimpleITK) instead of shapes, drops duplicated tests and tests of behavior VoxelData owns, and runs in about a third less time; pre-commit now also lints and type-checks the tests ([\#627](<https://github.com/confusius-tools/confusius/pull/627>)).
 
 ### 🖼 Napari plugin
 
@@ -35103,6 +35105,7 @@ Current development version for the next ConfUSIus release.
 - Closing the QC Plots dock, or the viewer, right after the dock opens no longer raises an error about a deleted object ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Closing the viewer while the Signal Plot is docked no longer raises errors about deleted Qt objects ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - Signals exported from the signal plot name their first column after the plot's x-axis dimension, such as `component`, instead of always `time` ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- The signal plot always shows the x-axis cursor, so traces show the current slider position; the **Show x-axis cursor** option is gone ([\#650](<https://github.com/confusius-tools/confusius/pull/650>)).
 
 ## 0.10.0
 
@@ -35652,13 +35655,11 @@ just sd
 
 **Adding examples.** Example scripts live in `docs/examples/` and are discovered automatically by the gallery builder — no cache update needed (the cache key already covers `docs/examples/**/*.py`). After adding a script, add its built output path to the `nav` in `zensical.toml`. A new section also lists its own page first, `examples/_built/<section>/index.md`, which makes the section name a link in the navigation.
 
-The gallery is built by [zallery](<https://github.com/confusius-tools/zallery>) (`just gallery`). Its [user guide](<https://github.com/confusius-tools/zallery/tree/main/docs/user-guide>) covers the example format, the cell tags, and how a single run yields both the light and the dark figures. What is specific to ConfUSIus:
+The gallery is built by [zallery](<https://github.com/confusius-tools/zallery>) (`just gallery`). Its user guide covers the [example format and the cell tags](<https://confusius.tools/zallery/user-guide/writing-examples/>), the [light and dark figures](<https://confusius.tools/zallery/user-guide/light-and-dark-figures/>), the [links between examples and the API reference](<https://confusius.tools/zallery/user-guide/api-references/>) and the [gallery styles](<https://confusius.tools/zallery/user-guide/zensical-integration/#styles>). What is specific to ConfUSIus:
 
 - Pass the background to the plotting functions rather than relying on their `"black"` default: `bg_color = mpl.colors.to_hex(mpl.rcParams["figure.facecolor"])`. A figure left on pure black (the registration progress plot, a plotting call that makes its own figure without `bg_color`) is themed as a whole for both pages, pure-white data colors included.
 - Leave `cmap` unset on `plot_stat_map` and `plot_matrix` so the library's background-aware default applies.
-- For brand-colored lines, draw with the light-page variants `#d93a54` (red) and `#27906d` (turquoise); the dark rendering switches them to `#e94b5f` and `#3ad9a4`, and `inferno_r` becomes `inferno`. Default-cycle colors are the same on both pages. These pairs are the data of the `Figures` class in `tools/gallery.py`, a zallery [integration class](<https://github.com/confusius-tools/zallery/blob/main/docs/user-guide/integrations.md>); editing it invalidates the gallery cache.
-- Nothing to write for the API links: each example page ends with the ConfUSIus functions and classes its cells use, linked to the API reference, and each of those API entries shows the example back as a card under "Examples using:". Only objects held by a name in a cell are found, so a method called on the result of another call (`cf.load(path).mean()`) is not listed.
-- The gallery styles (cards, cell outputs, pandas tables, light and dark images) come from `zallery.css`, which zallery writes next to the built pages and `zensical.toml` lists before `docs/stylesheets/extra.css`. To change one, write a rule for the same class in `extra.css`, which wins; do not copy zallery's rules there.
+- `inferno_r` becomes `inferno` on the dark page. To add another colormap pair, extend the `Figures` class of `tools/gallery.py`, a zallery [integration class](<https://confusius.tools/zallery/user-guide/integrations/>).
 
 ### Reporting Issues
 

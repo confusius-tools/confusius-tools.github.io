@@ -943,7 +943,7 @@ Parameters:
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
   - `"center_geometry"`: aligns image centers.
-  - `"center_moments"`: aligns centers of mass.
+  - `"center_moments"`: aligns centers of mass, computed on the original intensities regardless of `fixed_intensity_scaling` and `moving_intensity_scaling`. Inputs must thus be non-negative (e.g. not already in dB).
   - `(N+1, N+1)` homogeneous affine matrix: uses a precomputed affine transform, held fixed while optimizing the requested `transform_type`.
   - `None`: uses the identity transform.
 

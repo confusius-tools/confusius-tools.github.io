@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x799419ee82f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd9b7f741a0>
     ```
 - [ ] Attributes: (24)
 
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x79947cd42350>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fda14b5a350>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x799417758a50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd9b7888a50>
     ```
 - [ ] Attributes: (24)
 

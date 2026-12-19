@@ -241,7 +241,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x712e765d7a10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fe16ee17cb0>
     ```
 - [x] Attributes: (9)
 
@@ -364,7 +364,7 @@ plt.show()
 
 ---
 
-**Total running time:** 12.2 s
+**Total running time:** 11.0 s
 
 ## API used in this example
 

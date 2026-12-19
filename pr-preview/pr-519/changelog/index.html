@@ -2348,6 +2348,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2367,8 +2371,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../examples/_built/interoperability/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2381,8 +2386,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
@@ -2394,6 +2405,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2441,6 +2454,10 @@
     
       
         
+          
+        
+      
+        
       
     
     
@@ -2460,8 +2477,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../examples/_built/iq/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2474,8 +2492,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
@@ -2487,6 +2511,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -5637,18 +5663,24 @@ deprecation and now live in <code>voxeldata</code>.</p>
   with the largest odd kernel that fits each axis, without SciPy warning that the
   kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>
-<p><code>create_voxeldata</code> raises an error asking for <code>dt</code> or
+<li><code>create_voxeldata</code> raises an error asking for <code>dt</code> or
   <code>volume_acquisition_duration</code> when it can't infer the volume acquisition duration,
   such as from a single timestamp, instead of reporting that the <code>time</code> coordinate
   lacks <code>volume_acquisition_duration</code>
-  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</p>
-</li>
-<li>
-<p>Hovering a plot drawn from a label map or mask that holds NaN or infinite values,
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volume&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volume"><code>register_volume</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a> with
+  <code>initialization="center_moments"</code> align centers of mass of the original intensities,
+  so <code>intensity_scaling="db"</code> no longer pulls the initial alignment towards dim
+  voxels. They now warn when inputs contain negative values, such as data already in
+  dB (<a href="https://github.com/confusius-tools/confusius/pull/651">#651</a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> keeps one-frame events such as
+  motion spikes visible when it downsamples long recordings: each block of frames
+  shows its value of largest magnitude instead of only its first frame
+  (<a href="https://github.com/confusius-tools/confusius/pull/647">#647</a>).</li>
+<li>Hovering a plot drawn from a label map or mask that holds NaN or infinite values,
   such as a mask resampled with NaN fill, no longer raises; those voxels show no
-  label (<a href="https://github.com/confusius-tools/confusius/pull/648">#648</a>).</p>
-</li>
+  label (<a href="https://github.com/confusius-tools/confusius/pull/648">#648</a>).</li>
 </ul>
 <h3 id="documentation"><img alt="📚" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4da.svg" title=":books:" /> Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5680,6 +5712,11 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>The examples gallery is built with the
   <a href="https://github.com/confusius-tools/zallery">zallery</a> package, extracted from
   ConfUSIus (<a href="https://github.com/confusius-tools/confusius/pull/519">#519</a>).</li>
+<li>The test suite checks results against reference implementations (nilearn, SciPy,
+  scikit-learn, SimpleITK) instead of shapes, drops duplicated tests and tests of
+  behavior VoxelData owns, and runs in about a third less time; pre-commit now also
+  lints and type-checks the tests
+  (<a href="https://github.com/confusius-tools/confusius/pull/627">#627</a>).</li>
 </ul>
 <h3 id="napari-plugin"><img alt="🖼" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f5bc.svg" title=":frame_photo:" /> Napari plugin<a class="headerlink" href="#napari-plugin" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5713,6 +5750,9 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>Signals exported from the signal plot name their first column after the plot's
   x-axis dimension, such as <code>component</code>, instead of always <code>time</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>The signal plot always shows the x-axis cursor, so traces show the current slider
+  position; the <strong>Show x-axis cursor</strong> option is gone
+  (<a href="https://github.com/confusius-tools/confusius/pull/650">#650</a>).</li>
 </ul>
 <h2 id="0100">0.10.0<a class="headerlink" href="#0100" title="Permanent link">&para;</a></h2>
 <p>Released 2026-11-27.</p>
