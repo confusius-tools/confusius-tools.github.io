@@ -9529,11 +9529,12 @@ does not yet pass <code>data.vd</code>'s rotation/shear through as a napari laye
 <p>The layer's <code>scale</code> and <code>translate</code> come from the array's voxel-to-world
 geometry: the world spacing of each voxel dimension (<code>.vd.spacing</code>), including
 singleton ones such as the elevation axis of a single-slice acquisition, and
-the world origin (<code>.vd.origin</code>). Datasets with different fields of view
-therefore overlay correctly when added to the same viewer. Other displayed
-dimensions, such as <code>time</code>, use the median step and first value of their own
-coordinate, with a warning when it is not uniformly sampled; a single-point
-coordinate gets unit spacing.</p>
+the world origin (<code>.vd.origin</code>). <code>scale</code> is negative along a voxel dimension that
+runs against its world axis, such as after a flip or a 180° rotation. Datasets with
+different fields of view therefore overlay correctly when added to the same viewer.
+Other displayed dimensions, such as <code>time</code>, use the median step and first value of
+their own coordinate, with a warning when it is not uniformly sampled; a
+single-point coordinate gets unit spacing.</p>
 <p>The world units (<code>.vd.world_units</code>) and the <code>time</code> coordinate's units are
 forwarded to napari as the <code>units</code> layer parameter, which populates the status
 bar with world coordinates and sets the scale bar unit.</p>
@@ -9609,9 +9610,20 @@ bar with world coordinates and sets the scale bar unit.</p>
       <a href="../../changelog/#0110dev0">0.11.0.dev0</a>
   </span>
 
+            <ul class="doc doc-backlink-list">
+      <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
       <a href="../../changelog/#breaking-changes">Breaking changes</a>
   </span>
+
+      </li>
+      <li class="doc doc-backlink">
+            <span class="doc doc-backlink-crumb last">
+      <a href="../../changelog/#fixes">Fixes</a>
+  </span>
+
+      </li>
+  </ul>
 
       </li>
       <li class="doc doc-backlink">

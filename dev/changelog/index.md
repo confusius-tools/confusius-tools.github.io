@@ -69,6 +69,7 @@ Current development version for the next ConfUSIus release.
 - `plot_carpet` keeps one-frame events such as motion spikes visible when it downsamples long recordings: each block of frames shows its value of largest magnitude instead of only its first frame ([\#647](<https://github.com/confusius-tools/confusius/pull/647>)).
 - Hovering a plot drawn from a label map or mask that holds NaN or infinite values, such as a mask resampled with NaN fill, no longer raises; those voxels show no label ([\#648](<https://github.com/confusius-tools/confusius/pull/648>)).
 - `load_nifti` re-expresses the space transforms kept in the JSON sidecar, such as the `lab` and `probe` transforms of SCAN data, relative to the world space it loads. Before, a file saved with an `sform` transform reloaded them unchanged, relative to the wrong world space. Files saved before this fix with both an `sform` transform and sidecar transforms still hold the old values: load them, right-multiply each sidecar transform by `da.vd.transforms["qform"]`, and save them again ([\#666](<https://github.com/confusius-tools/confusius/pull/666>)).
+- `plot_napari` and the napari plugin draw volumes with reversed axes, such as after a flip or a 180° rotation, at their world position and orientation. The `scale` of these layers is negative along reversed axes ([\#667](<https://github.com/confusius-tools/confusius/pull/667>)).
 
 ### 📚 Documentation
 
