@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_5875/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_8082/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -274,7 +274,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fee908c8180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2eb172d6e0>
     ```
 - [ ] Attributes: (1)
 
@@ -315,8 +315,10 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 5.5 s
+**Total running time:** 5.9 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [Download .py](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.ipynb>)
+## API used in this example
+
+`fetch_cybis_pereira_2026` `load` `convert_from_nifti` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `FUSIAccessor` `FUSIAccessor.to_nifti`
 
 [^/dev/examples/_built/interoperability/nilearn/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

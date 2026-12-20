@@ -76,10 +76,12 @@ Current development version for the next ConfUSIus release.
 - The Visualization guide is easier to read and ends with a table of the plotting functions ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - The Multi-Pose Imaging guide is shorter, describes the pose rules of the VoxelData model, and lists which operations need a single pose first ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
 - The home page shows the DOI badge of the ConfUSIus preprint and the quick start before the features, and its quick start code reproduces the figure next to it. Documentation for AI assistants is now only in the Agents guide ([\#569](<https://github.com/confusius-tools/confusius/pull/569>)).
+- Each example page lists the ConfUSIus functions and classes it uses, linked to the API reference, and each API entry shows the examples that use it as cards ([\#519](<https://github.com/confusius-tools/confusius/pull/519>)).
 
 ### 🔧 Maintenance
 
 - Adding the `docs-preview` label deploys a PR preview again, and a nightly job deletes previews of closed PRs and of PRs without the label ([\#638](<https://github.com/confusius-tools/confusius/pull/638>)).
+- The examples gallery is built with the [zallery](<https://github.com/confusius-tools/zallery>) package, extracted from ConfUSIus ([\#519](<https://github.com/confusius-tools/confusius/pull/519>)).
 - The test suite checks results against reference implementations (nilearn, SciPy, scikit-learn, SimpleITK) instead of shapes, drops duplicated tests and tests of behavior VoxelData owns, and runs in about a third less time; pre-commit now also lints and type-checks the tests ([\#627](<https://github.com/confusius-tools/confusius/pull/627>)).
 
 ### 🖼 Napari plugin

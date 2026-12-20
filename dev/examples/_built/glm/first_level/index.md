@@ -248,7 +248,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f910bdf7e20>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f2b17a28a90>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -263,7 +263,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...20\>, beta=6.7) |
+|  | hrf\_model | functools.par...90\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -282,7 +282,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f90e30c07d0\>, \<confusius.gl...x7f91080335c0\>, \<confusius.gl...x7f90dc712210\>, \<confusius.gl...x7f90f03e3f00\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f2b17379590\>, \<confusius.gl...x7f2afc283a80\>, \<confusius.gl...x7f2b17210cb0\>, \<confusius.gl...x7f2ae4f9fbd0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -394,8 +394,10 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 111.1 s
+**Total running time:** 111.6 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [Download .py](<https://confusius.tools/dev/examples/_built/glm/first_level.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/glm/first_level.ipynb>)
+## API used in this example
+
+`AtlasAccessor` `AtlasAccessor.get_masks` `fetch_brainglobe_atlas` `fetch_khallaf_2026` `fetch_template_pepe_mariani_2026` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `plot_contrast_matrix` `plot_design_matrix` `RegistrationDiagnostics` `resample_like` `register_volume` `compute_compcor_confounds` `adjust_pvalues` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.scale`
 
 [^/dev/examples/_built/glm/first_level/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

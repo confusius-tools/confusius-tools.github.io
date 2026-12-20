@@ -336,7 +336,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fb8d6666490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2d39be1310>
     ```
 - [ ] Attributes: (20)
 
@@ -729,7 +729,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fb8d1069610>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2d2c95f710>
     ```
 - [ ] Attributes: (22)
 
@@ -889,8 +889,10 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 85.2 s
+**Total running time:** 71.5 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [Download .py](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.ipynb>)
+## API used in this example
+
+`fetch_cybis_pereira_2026` `SearchLight` `SearchLight.fit` `make_first_level_design_matrix` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `compute_compcor_confounds` `clean` `smooth_volume` `FUSIAccessor` `FUSIAccessor.plot`
 
 [^/dev/examples/_built/decoding/searchlight_speed/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

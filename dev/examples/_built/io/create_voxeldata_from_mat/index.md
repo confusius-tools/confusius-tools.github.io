@@ -333,7 +333,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1f71a41810>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f45c0cdaea0>
     ```
   - time
 
@@ -614,7 +614,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1f60fc10f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f45b095b460>
     ```
 - [ ] Attributes: (6)
 
@@ -686,9 +686,11 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 56.3 s
+**Total running time:** 47.3 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [Download .py](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.ipynb>)
+## API used in this example
+
+`gamma_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `VolumePlotter` `smooth_volume` `resample_to_uniform_time` `FUSIAccessor` `FUSIAccessor.plot` `FUSIAccessor.register` `create_voxeldata`
 
 [^/dev/examples/_built/io/create_voxeldata_from_mat/#collection]: This example downloads an external archive, not a collection release. See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for the fUSI-BIDS studies and templates hosted by ConfUSIus.
 

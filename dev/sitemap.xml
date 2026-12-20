@@ -103,13 +103,22 @@
         <loc>https://confusius.tools/dev/examples/08_decoding/_section/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/connectivity/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/decoding/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/decoding/searchlight_speed/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/dev/examples/_built/decomposition/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/</loc>
@@ -121,13 +130,22 @@
         <loc>https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/glm/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/glm/first_level/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/glm/first_level_continuous/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/interoperability/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/interoperability/nilearn/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/dev/examples/_built/io/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/io/confusius_xarray_101/</loc>
@@ -142,10 +160,19 @@
         <loc>https://confusius.tools/dev/examples/_built/io/transforms_101/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/iq/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/</loc>
       </url>
       <url>
+        <loc>https://confusius.tools/dev/examples/_built/multipose/</loc>
+      </url>
+      <url>
         <loc>https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/dev/examples/_built/registration/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/</loc>
@@ -155,6 +182,9 @@
       </url>
       <url>
         <loc>https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/</loc>
+      </url>
+      <url>
+        <loc>https://confusius.tools/dev/examples/_index/</loc>
       </url>
       <url>
         <loc>https://confusius.tools/dev/gui/overview/</loc>

@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5ef0a36270>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7aa532c1a0>
     ```
 - [ ] Attributes: (24)
 
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5f54686490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7af8e56490>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5eedfc0910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7aa4c34b90>
     ```
 - [ ] Attributes: (24)
 
@@ -1379,8 +1379,10 @@ cf.save(
 
 ---
 
-**Total running time:** 14.2 s
+**Total running time:** 9.0 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [Download .py](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.ipynb>)
+## API used in this example
+
+`fetch_nunez_elizalde_2022` `load` `save` `VolumePlotter` `plot_volume` `FUSIAccessor` `FUSIAccessor.plot`
 
 [^/dev/examples/_built/io/confusius_xarray_101/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

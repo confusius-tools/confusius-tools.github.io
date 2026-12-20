@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1498c7c110>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5da0a06d50>
     ```
 - [ ] Attributes: (24)
 
@@ -731,7 +731,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f148df96b30>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5d5e220360>
     ```
 - [ ] Attributes: (24)
 
@@ -846,8 +846,10 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 15.6 s
+**Total running time:** 14.0 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [Download .py](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.ipynb>)
+## API used in this example
+
+`fetch_pepe_mariani_2026` `load` `save` `consolidate_poses` `VolumePlotter` `plot_volume`
 
 [^/dev/examples/_built/multipose/load_multipose_recordings/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

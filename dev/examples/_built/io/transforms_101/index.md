@@ -206,7 +206,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc7f14cb390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fdefe7ded50>
     ```
 - [ ] Attributes: (4)
 
@@ -608,8 +608,10 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 30.9 s
+**Total running time:** 25.0 s
 
-[Launch in Binder](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [Download .py](<https://confusius.tools/dev/examples/_built/io/transforms_101.py>) [Download .ipynb](<https://confusius.tools/dev/examples/_built/io/transforms_101.ipynb>)
+## API used in this example
+
+`fetch_template_pepe_mariani_2026` `VolumePlotter` `FUSIAccessor` `FUSIAccessor.plot`
 
 [^/dev/examples/_built/io/transforms_101/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.
