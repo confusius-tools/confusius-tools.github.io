@@ -338,7 +338,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd6c116b890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6aa592f750>
     ```
 - [ ] Attributes: (24)
 
@@ -726,7 +726,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 230.7 s
+**Total running time:** 304.9 s
 
 ## API used in this example
 

@@ -65,7 +65,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_32365/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_33302/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -282,7 +282,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd1ef4dfac0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7facb34afbd0>
     ```
 - [ ] Attributes: (26)
 
@@ -678,7 +678,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 12.3 s
+**Total running time:** 13.7 s
 
 ## API used in this example
 

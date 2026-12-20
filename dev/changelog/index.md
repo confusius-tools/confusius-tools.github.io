@@ -68,6 +68,7 @@ Current development version for the next ConfUSIus release.
 - `register_volume` and `register_volumewise` with `initialization="center_moments"` align centers of mass of the original intensities, so `intensity_scaling="db"` no longer pulls the initial alignment towards dim voxels. They now warn when inputs contain negative values, such as data already in dB ([\#651](<https://github.com/confusius-tools/confusius/pull/651>)).
 - `plot_carpet` keeps one-frame events such as motion spikes visible when it downsamples long recordings: each block of frames shows its value of largest magnitude instead of only its first frame ([\#647](<https://github.com/confusius-tools/confusius/pull/647>)).
 - Hovering a plot drawn from a label map or mask that holds NaN or infinite values, such as a mask resampled with NaN fill, no longer raises; those voxels show no label ([\#648](<https://github.com/confusius-tools/confusius/pull/648>)).
+- The napari registration panel uses the latest edits to fixed and moving masks, including masks drawn on cropped or strided images. It now flags masks on a different grid before registration starts ([\#670](<https://github.com/confusius-tools/confusius/pull/670>)).
 
 ### 📚 Documentation
 
