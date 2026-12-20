@@ -7797,7 +7797,9 @@ in a Dask array for out-of-core computation.</p>
             –
           <div class="doc-md-description">
             <p>If <code>{chunk}</code> occurs outside the filename or more than once, or the loaded
-chunks cannot be stacked with <code>stack_poses</code>.</p>
+chunks cannot be stacked with <code>stack_poses</code>.
+If <code>coordinate_affine</code> is <code>"sform"</code> or <code>"qform"</code> and that header form is
+not valid: only <code>"auto"</code> falls back to the other form or to <code>pixdim</code>.</p>
           </div>
         </li>
     </ul>
@@ -7805,48 +7807,28 @@ chunks cannot be stacked with <code>stack_poses</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>In memory, the coordinate-defining geometry uses native voxel dimensions <code>k</code>, <code>j</code>,
-<code>i</code> and derived world coordinates <code>z</code>, <code>y</code>, <code>x</code>. <code>coordinate_affine</code> controls which
-NIfTI header affine defines that voxel-to-world mapping.</p>
-<p>Gzip-compressed <code>.nii.gz</code> files do not support true random access. Repeated lazy
-partial reads, such as per-frame loops, may decompress the file again for each
-independent Dask computation. If the file fits in memory, use <code>.compute()</code> for
-ordinary eager processing, or <code>.persist()</code> before many downstream Dask operations
-that should stay chunked and parallel. For larger repeated random-access workloads,
-prefer Zarr or uncompressed <code>.nii</code>.</p>
-<p>World-to-world affines are stored in <code>da.vd.transforms</code>, a dict keyed by
-affine name. Each value is a 4×4 affine in ConfUSIus <code>(z, y, x)</code> convention that
-maps <strong>world coordinates</strong> (as stored in <code>da.coords</code>) to world-space
-coordinates. Apply as <code>da.vd.transforms["sform"] @ np.array([pz, py,
-px, 1.0])</code> to get <code>[wz, wy, wx, 1]</code>, where <code>pz</code>, <code>py</code>, <code>px</code> come from
-<code>da.coords["z"]</code>, <code>da.coords["y"]</code>, <code>da.coords["x"]</code> respectively.</p>
-<p>Unlike the NIfTI affine (which maps voxel <em>indices</em> to world space), the
-<code>world_to_*</code> affines are invariant to any slicing or downsampling because they
-operate on world positions, not grid indices.</p>
-<p>With <code>coordinate_affine="auto"</code>, affine selection follows NIfTI conventions:</p>
-<ul>
-<li>If <code>sform_code &gt; 0</code>: sform is used as the primary affine; an identity
-  <code>"sform"</code> entry is written. When <code>qform_code &gt; 0</code> as well, a
-  <code>"qform"</code> entry is also stored as secondary.</li>
-<li>Else, if only <code>qform_code &gt; 0</code>: qform is used as the primary affine; only an
-  identity <code>"qform"</code> entry is written.</li>
-</ul>
-<p>The primary form's identity entry is what keeps that form recoverable after
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a> re-anchors the world
-frame elsewhere: it is re-expressed along with the other entries, so
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> can still write the original header form.</p>
-<p>If both codes are zero, a warning is emitted, coordinates are built from <code>pixdim</code>
-only (origin 0, step = voxel size), and <code>da.vd.transforms</code> stays empty.</p>
-<p>Choosing <code>coordinate_affine="sform"</code> or <code>"qform"</code> <em>forces</em> that header affine:
-unlike <code>"auto"</code>, there is no fallback to the other form or to <code>pixdim</code> when the
-requested affine is not valid -- <code>load_nifti</code> raises <code>ValueError</code> instead.</p>
-<p>Processing-window durations and strides in JSON (including ConfUSIus-prefixed
-B-mode and axial-velocity durations) are converted from milliseconds to the loaded
-time coordinate's units. Without a time coordinate or declared time units, seconds
-are assumed.</p>
-<p>The raw integer form codes are stored as <code>da.attrs["qform_code"]</code> and
-<code>da.attrs["sform_code"]</code> (only when &gt; 0) so that a save/load roundtrip can
-reproduce the original NIfTI header codes.</p>
+  <p>Gzip-compressed <code>.nii.gz</code> files do not support random access: each independent
+Dask computation may decompress the file again. Use <code>.compute()</code> if the file fits
+in memory, <code>.persist()</code> before many chunked operations, or prefer Zarr or
+uncompressed <code>.nii</code> for larger random-access workloads.</p>
+<p>Each valid header form (<code>sform_code &gt; 0</code>, <code>qform_code &gt; 0</code>) gets a <code>"sform"</code> or
+<code>"qform"</code> entry in <code>da.vd.transforms</code>: a 4×4 affine in <code>(z, y, x)</code> convention
+mapping loaded world coordinates to that form's world space. Since these affines
+act on world positions rather than voxel indices, they survive slicing and
+downsampling. The form defining the loaded geometry gets an identity entry, which
+keeps it recoverable by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="./#confusius.io.save_nifti"><code>save_nifti</code></a> after
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>set_world_space</code></a>
+re-anchors the world space. The raw codes are kept in <code>da.attrs["sform_code"]</code> and
+<code>da.attrs["qform_code"]</code> (only when &gt; 0) so a save/load roundtrip reproduces them.</p>
+<p>With <code>coordinate_affine="auto"</code>, if neither form is valid, a warning is emitted,
+coordinates are built from <code>pixdim</code> only (origin 0, step = voxel size), and
+<code>da.vd.transforms</code> stays empty.</p>
+<p>Transforms stored in the JSON sidecar (<code>ConfUSIusAffines</code>) are relative to the
+world space of the form <code>coordinate_affine="auto"</code> selects. They are re-expressed
+relative to the loaded world space, whichever header form defines it.</p>
+<p>Processing-window durations and strides in the JSON sidecar are converted from
+milliseconds to the loaded time coordinate's units, or to seconds without a time
+coordinate or declared time units.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -7894,6 +7876,16 @@ reproduce the original NIfTI header codes.</p>
 
             <span class="doc doc-backlink-crumb last">
       <a href="../../changelog/#fixes_1">Fixes</a>
+  </span>
+
+      </li>
+      <li class="doc doc-backlink">
+            <span class="doc doc-backlink-crumb">
+      <a href="../../changelog/#0110dev0">0.11.0.dev0</a>
+  </span>
+
+            <span class="doc doc-backlink-crumb last">
+      <a href="../../changelog/#fixes">Fixes</a>
   </span>
 
       </li>
