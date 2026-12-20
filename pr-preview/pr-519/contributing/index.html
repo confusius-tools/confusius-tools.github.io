@@ -3855,6 +3855,9 @@ A nightly job deletes previews of closed PRs and of PRs without the label.</p>
 <p>To build and serve the docs locally:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>sd
 </span></code></pre></div>
+<p>To only build them, run <code>just docs</code>. It takes the examples from the gallery cache and
+runs none: an example that is new, changed or not in the cache shows its code without
+outputs. <code>just docs --run-zallery</code> runs those examples first.</p>
 <p><strong>Adding documentation images.</strong> Image generators live in <code>docs/images/&lt;topic&gt;/generate.py</code>
 (outputs are gitignored; only the script is committed). If you add a new one:</p>
 <ul>
@@ -3871,7 +3874,7 @@ the <code>nav</code> in <code>zensical.toml</code>. A new section also lists its
 <code>examples/_built/&lt;section&gt;/index.md</code>, which makes the section name a link in the
 navigation.</p>
 <p>The gallery is built by <a href="https://github.com/confusius-tools/zallery">zallery</a>
-(<code>just gallery</code>). Its user guide covers the
+(<code>just gallery</code>, or <code>just gallery --no-run</code> to run no example). Its user guide covers the
 <a href="https://confusius.tools/zallery/user-guide/writing-examples/">example format and the cell tags</a>,
 the <a href="https://confusius.tools/zallery/user-guide/light-and-dark-figures/">light and dark figures</a>,
 the <a href="https://confusius.tools/zallery/user-guide/api-references/">links between examples and the API reference</a>
