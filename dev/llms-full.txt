@@ -23160,7 +23160,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_33042/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_32596/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -23377,7 +23377,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f78fea13ce0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6d0be0bce0>
     ```
 - [ ] Attributes: (26)
 
@@ -23773,7 +23773,7 @@ fig, ax = cf.plotting.plot_matrix(
 
 ---
 
-**Total running time:** 14.1 s
+**Total running time:** 14.2 s
 
 ## API used in this example
 
@@ -23844,7 +23844,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_34566/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_34119/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -24112,7 +24112,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f362ce7eeb0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f3592d9ee40>
     ```
   - region
 
@@ -24231,7 +24231,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x7f3640133cb0\>
+  \<matplotlib.colors.Normalize object at 0x7f3592f87cb0\>
 
 ## Plot the seed maps
 
@@ -24267,7 +24267,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 14.9 s
+**Total running time:** 14.8 s
 
 ## API used in this example
 
@@ -24638,7 +24638,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fdb33f4d310>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f167ce35310>
     ```
 - [ ] Attributes: (20)
 
@@ -25031,7 +25031,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fdb22daf650>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f1667c5f650>
     ```
 - [ ] Attributes: (22)
 
@@ -25191,7 +25191,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 88.9 s
+**Total running time:** 90.9 s
 
 ## API used in this example
 
@@ -25541,7 +25541,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f977513b890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fa7a156b890>
     ```
 - [ ] Attributes: (24)
 
@@ -25907,7 +25907,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 289.7 s
+**Total running time:** 285.9 s
 
 ## API used in this example
 
@@ -26271,7 +26271,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc10187b890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f047e2e7890>
     ```
 - [ ] Attributes: (24)
 
@@ -26665,7 +26665,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 303.3 s
+**Total running time:** 302.5 s
 
 ## API used in this example
 
@@ -27015,7 +27015,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd04a8db890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2846f63890>
     ```
 - [ ] Attributes: (24)
 
@@ -27403,7 +27403,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 282.9 s
+**Total running time:** 282.6 s
 
 ## API used in this example
 
@@ -27663,7 +27663,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f2f4c435590>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f58e8f45430>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -27678,7 +27678,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...90\>, beta=6.7) |
+|  | hrf\_model | functools.par...30\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -27697,7 +27697,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f2fcfb4c2d0\>, \<confusius.gl...x7f2f34c6fce0\>, \<confusius.gl...x7f2f40318cb0\>, \<confusius.gl...x7f2f34aa7df0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f597863c2d0\>, \<confusius.gl...x7f58c496fce0\>, \<confusius.gl...x7f58e872ccb0\>, \<confusius.gl...x7f58c47a7df0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -27809,7 +27809,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 114.9 s
+**Total running time:** 114.4 s
 
 ## API used in this example
 
@@ -28178,7 +28178,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fea700af890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc08b15b890>
     ```
 - [ ] Attributes: (20)
 
@@ -28409,7 +28409,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 27.5 s
+**Total running time:** 27.3 s
 
 ## API used in this example
 
@@ -28504,7 +28504,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8480/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_8399/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -28718,7 +28718,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f0fda717130>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f192809b130>
     ```
 - [ ] Attributes: (1)
 
@@ -28759,7 +28759,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 6.4 s
+**Total running time:** 5.9 s
 
 ## API used in this example
 
@@ -29029,7 +29029,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc77ad342f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0ab81002f0>
     ```
 - [ ] Attributes: (24)
 
@@ -29449,7 +29449,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc7dc6be490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0b14aa6490>
     ```
 - [ ] Attributes: (24)
 
@@ -29805,7 +29805,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc77a63cb90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0ab7a08b90>
     ```
 - [ ] Attributes: (24)
 
@@ -30148,7 +30148,7 @@ cf.save(
 
 ---
 
-**Total running time:** 10.3 s
+**Total running time:** 10.4 s
 
 ## API used in this example
 
@@ -30491,7 +30491,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f89ae152fd0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f152611efd0>
     ```
   - time
 
@@ -30772,7 +30772,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f8990fe7700>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f1510f7f700>
     ```
 - [ ] Attributes: (6)
 
@@ -30844,7 +30844,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 57.0 s
+**Total running time:** 57.1 s
 
 ## API used in this example
 
@@ -30972,7 +30972,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 5.9 s
+**Total running time:** 5.8 s
 
 ## API used in this example
 
@@ -31211,7 +31211,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fabe86cad50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4b905d6d50>
     ```
 - [ ] Attributes: (4)
 
@@ -31613,7 +31613,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 33.0 s
+**Total running time:** 31.4 s
 
 ## API used in this example
 
@@ -31874,7 +31874,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5b82243a10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f99347b3620>
     ```
 - [x] Attributes: (9)
 
@@ -31997,7 +31997,7 @@ plt.show()
 
 ---
 
-**Total running time:** 12.2 s
+**Total running time:** 12.5 s
 
 ## API used in this example
 
@@ -32298,7 +32298,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1f17e36c90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f52f6556c90>
     ```
 - [ ] Attributes: (24)
 
@@ -32746,7 +32746,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1ed74584b0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f52b1b64520>
     ```
 - [ ] Attributes: (24)
 
@@ -32861,7 +32861,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 16.4 s
+**Total running time:** 15.9 s
 
 ## API used in this example
 
@@ -33166,7 +33166,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f036f35c3e0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f9ee4a4c3e0>
     ```
 - [ ] Attributes: (26)
 
@@ -33377,7 +33377,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 124.5 s
+**Total running time:** 118.6 s
 
 ## API used in this example
 
@@ -33627,7 +33627,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe2383b0c30>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb0fd0a4c30>
     ```
 - [ ] Attributes: (22)
 
@@ -33904,7 +33904,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1ff5216a0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb0d00196a0>
     ```
 - [ ] Attributes: (22)
 
@@ -34103,49 +34103,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-1.055e-12 1.118e-13 2.485e-13 -4.213e-12 ... -690.5 -273.3 -46.62
+  5.086e-12 5.091e-12 1.422e-13 ... -1.855e+03 -1.828e+03 -382.3
 
   ```
-  array([[[[-1.05517194e-12,  1.11821389e-13,  2.48525356e-13, ...,
-            -5.36554577e-12, -4.07747615e-13, -5.35660174e-14],
-           [-1.28043950e-13,  2.64099310e-15,  2.29656577e-14, ...,
-            -7.57706934e-13, -1.02319644e-13,  1.18731500e-14],
-           [-6.19721673e-13, -2.30050668e-13, -2.11845584e-13, ...,
-            -2.76605462e-13,  4.34833047e-14,  6.89798055e-14],
+  array([[[[ 5.08573213e-12,  5.09117439e-12,  1.42229018e-13, ...,
+            -6.95629407e-13, -1.02757798e-13, -4.12135612e-15],
+           [ 2.56387481e-14,  4.54091877e-14,  1.28499860e-14, ...,
+            -2.38914347e-13, -3.95416081e-14,  3.65741896e-15],
+           [-6.20414187e-13, -1.31939493e-13, -1.45807461e-13, ...,
+            -1.39409920e-13,  4.05777055e-14,  3.68936636e-14],
            ...,
-           [-3.10127544e-13, -6.90974487e-15,  5.89540970e-13, ...,
-             3.47869678e-13,  1.73398327e-13,  1.97951482e-14],
-           [ 6.72449216e-13,  1.91922989e-13,  4.43114237e-13, ...,
-             2.98563117e-13,  1.06173794e-13,  1.29446029e-14],
-           [ 1.30717008e-11,  4.60673626e-13,  9.68478634e-13, ...,
-             1.36482384e-12,  2.72575341e-13,  1.14941604e-13]],
+           [-4.20684943e-12, -3.98908785e-15,  3.97400583e-13, ...,
+             2.48653041e-13,  1.40529594e-13,  6.60610808e-14],
+           [ 1.14725720e-12,  1.51291714e-13,  3.12213314e-13, ...,
+             1.48693110e-13,  6.15157044e-14,  4.48731165e-15],
+           [ 3.59954355e-11,  5.48200891e-12,  6.16928783e-13, ...,
+             3.52779123e-13,  1.32183309e-13,  9.33447196e-15]],
 
-          [[-1.23646819e-15,  1.31034180e-16,  2.91226184e-16, ...,
-            -6.28743659e-15, -4.77805499e-16, -6.27695582e-17],
-           [-1.50044050e-16,  3.09476005e-18,  2.69115432e-17, ...,
-            -8.87893704e-16, -1.19899877e-16,  1.39131564e-17],
-           [-7.26200258e-16, -2.69577234e-16, -2.48244212e-16, ...,
-            -3.24130923e-16,  5.09544663e-17,  8.08316939e-17],
+          [[ 5.95954627e-15,  5.96592361e-15,  1.66666350e-16, ...,
+            -8.15150215e-16, -1.20413313e-16, -4.82947428e-18],
+           [ 3.00439154e-17,  5.32112484e-17,  1.50578292e-17, ...,
+            -2.79963842e-16, -4.63355201e-17,  4.28582493e-18],
+           [-7.27011759e-16, -1.54608912e-16, -1.70859630e-16, ...,
+            -1.63362884e-16,  4.75496364e-17,  4.32326143e-17],
   ...
-            -8.87737883e-02, -8.33628168e-02, -7.69667326e-03],
-           [ 1.29533685e-01,  2.30201322e-02,  2.01754406e-01, ...,
-            -2.04278058e-01, -1.14696546e-01, -2.58171106e-02],
-           [-6.24391607e-01,  5.71741168e-02, -3.15711569e-01, ...,
-            -8.09186925e-01, -3.20241189e-01, -5.46251688e-02]],
+            -8.08914232e-02, -6.49863605e-02, -5.68085362e-03],
+           [ 2.06847877e-02,  5.25063591e-02,  1.44030443e-01, ...,
+            -1.72429656e-01, -9.04245496e-02, -2.45490426e-02],
+           [ 5.47949576e-02,  5.41863705e-01,  1.40049083e-01, ...,
+            -2.17401576e+00, -2.14223383e+00, -4.47964107e-01]],
 
-          [[ 1.19680376e+04,  1.47562233e+02, -6.14859369e+02, ...,
-            -6.09925596e+02,  4.79025352e+00,  1.69061822e+02],
-           [ 1.23719710e+02,  2.14485199e+01, -1.42500846e+02, ...,
-            -7.07845242e+01,  2.85229997e+01,  1.33197727e+02],
-           [-1.73250573e+03,  2.44981784e+02,  6.42524217e+01, ...,
-            -9.54644046e+01,  2.01466543e+01,  2.65611786e+00],
+          [[ 2.14767072e+03,  2.83295714e+02, -4.08684872e+02, ...,
+            -3.10604529e+03, -4.00733281e+02, -3.04554266e+03],
+           [ 2.47295073e+02,  6.15130729e+01, -1.01065270e+02, ...,
+            -1.64077066e+02,  2.56649036e+01,  1.37830602e+02],
+           [-1.11680287e+03,  1.21273955e+02,  5.56502575e+01, ...,
+            -8.27144009e+01,  2.06727671e+01,  4.42987626e+00],
            ...,
-           [-2.78016765e+02,  7.83760336e+01,  2.47682268e+02, ...,
-            -7.57573960e+01, -7.11398044e+01, -6.56815412e+00],
-           [ 1.10540900e+02,  1.96448220e+01,  1.72172313e+02, ...,
-            -1.74325936e+02, -9.78792487e+01, -2.20316955e+01],
-           [-5.32840651e+02,  4.87910030e+01, -2.69420588e+02, ...,
-            -6.90540472e+02, -2.73286058e+02, -4.66157919e+01]]]],
+           [-5.20296989e+02,  1.80925715e+02,  2.31800507e+02, ...,
+            -6.90307770e+01, -5.54577827e+01, -4.84790262e+00],
+           [ 1.76518953e+01,  4.48076523e+01,  1.22912084e+02, ...,
+            -1.47147283e+02, -7.71661157e+01, -2.09495572e+01],
+           [ 4.67606880e+01,  4.62413325e+02,  1.19514488e+02, ...,
+            -1.85525227e+03, -1.82813032e+03, -3.82281678e+02]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)
@@ -34300,7 +34300,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1e27aaac0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb0b31baac0>
     ```
 - [x] Attributes: (3)
 
@@ -34327,7 +34327,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8951
+Rigid + B-spline final metric: -0.8953
 ```
 
 ```python
@@ -34413,7 +34413,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 124.1 s
+**Total running time:** 76.0 s
 
 ## API used in this example
 
@@ -34781,7 +34781,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fb29573fc50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fdba1133c50>
     ```
 - [ ] Attributes: (20)
 
@@ -34984,7 +34984,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 44.2 s
+**Total running time:** 43.4 s
 
 ## API used in this example
 
@@ -35001,6 +35001,10 @@ For a full visual check of the corrected movie, open the result in napari with `
 ## 0.11.1.dev0
 
 Current development version for the next ConfUSIus release.
+
+### 🖼 Napari plugin
+
+- The ConfUSIus widget opens again on fresh installs. It failed with an `ImportError` when napari-video 0.3.0 was installed, so ConfUSIus now requires napari-video below 0.3 ([\#680](<https://github.com/confusius-tools/confusius/pull/680>)).
 
 ## 0.11.0
 

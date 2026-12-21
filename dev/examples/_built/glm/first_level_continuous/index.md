@@ -359,7 +359,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fea700af890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc08b15b890>
     ```
 - [ ] Attributes: (20)
 
@@ -590,7 +590,7 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 ---
 
-**Total running time:** 27.5 s
+**Total running time:** 27.3 s
 
 ## API used in this example
 
