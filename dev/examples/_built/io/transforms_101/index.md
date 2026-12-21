@@ -206,7 +206,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f93d16cad50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fabe86cad50>
     ```
 - [ ] Attributes: (4)
 
@@ -608,7 +608,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 34.0 s
+**Total running time:** 33.0 s
 
 ## API used in this example
 

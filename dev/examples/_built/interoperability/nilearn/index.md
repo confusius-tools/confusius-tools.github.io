@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8142/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_8480/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -274,7 +274,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f64d2f7b130>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f0fda717130>
     ```
 - [ ] Attributes: (1)
 
@@ -315,7 +315,7 @@ _ = ax.legend()
 
 ---
 
-**Total running time:** 6.6 s
+**Total running time:** 6.4 s
 
 ## API used in this example
 
