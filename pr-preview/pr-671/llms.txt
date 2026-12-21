@@ -1,0 +1,93 @@
+# ConfUSIus
+
+> Python package for analysis and visualization of functional ultrasound imaging data.
+
+This file describes ConfUSIus version 0.11.0. ConfUSIus is a Python library built on xarray for loading, registering, extracting signals from, and visualizing functional ultrasound imaging (fUSI) data. Every spatial array follows the external VoxelData package's `xarray.DataArray` model: trailing `(k, j, i)` dimensions, optional leading `time`/`pose` dimensions in any order, and a voxel-to-world affine index. Use `.vd` for geometry and `.fusi` for fUSI analysis. Install with `pip install confusius`. The package is in beta and the API may change between releases.
+
+## User guide
+
+- [Getting Started](<https://confusius.tools/pr-preview/pr-671/user-guide/getting-started/index.md>)
+- [Installation](<https://confusius.tools/pr-preview/pr-671/user-guide/installation/index.md>)
+- [Agents](<https://confusius.tools/pr-preview/pr-671/user-guide/agents/index.md>)
+- [Input/Output](<https://confusius.tools/pr-preview/pr-671/user-guide/io/index.md>)
+- [The VoxelData Model](<https://confusius.tools/pr-preview/pr-671/user-guide/voxeldata/index.md>)
+- [Working with Xarray](<https://confusius.tools/pr-preview/pr-671/user-guide/xarray/index.md>)
+- [Multi-Pose Imaging](<https://confusius.tools/pr-preview/pr-671/user-guide/multipose/index.md>)
+- [Beamformed IQ](<https://confusius.tools/pr-preview/pr-671/user-guide/beamformed-iq/index.md>)
+- [Visualization](<https://confusius.tools/pr-preview/pr-671/user-guide/visualization/index.md>)
+- [Quality Control](<https://confusius.tools/pr-preview/pr-671/user-guide/quality-control/index.md>)
+- [Atlases](<https://confusius.tools/pr-preview/pr-671/user-guide/atlas/index.md>)
+- [Datasets](<https://confusius.tools/pr-preview/pr-671/user-guide/datasets/index.md>)
+- [Registration](<https://confusius.tools/pr-preview/pr-671/user-guide/registration/index.md>)
+- [Temporal Resampling](<https://confusius.tools/pr-preview/pr-671/user-guide/timing/index.md>)
+- [Spatial Processing](<https://confusius.tools/pr-preview/pr-671/user-guide/spatial/index.md>)
+- [Signal Processing](<https://confusius.tools/pr-preview/pr-671/user-guide/signal/index.md>)
+- [Decomposition](<https://confusius.tools/pr-preview/pr-671/user-guide/decomposition/index.md>)
+- [Decoding](<https://confusius.tools/pr-preview/pr-671/user-guide/decoding/index.md>)
+- [Functional Connectivity](<https://confusius.tools/pr-preview/pr-671/user-guide/connectivity/index.md>)
+- [General Linear Model](<https://confusius.tools/pr-preview/pr-671/user-guide/glm/index.md>)
+- [Statistical Inference](<https://confusius.tools/pr-preview/pr-671/user-guide/stats/index.md>)
+
+## Graphical interface
+
+- [Overview](<https://confusius.tools/pr-preview/pr-671/gui/overview/index.md>)
+- [Using the Plugin](<https://confusius.tools/pr-preview/pr-671/gui/plugin/index.md>)
+
+## API reference
+
+- [Atlases](<https://confusius.tools/pr-preview/pr-671/api/atlas/index.md>)
+- [fUSI-BIDS](<https://confusius.tools/pr-preview/pr-671/api/bids/index.md>)
+- [Functional Connectivity](<https://confusius.tools/pr-preview/pr-671/api/connectivity/index.md>)
+- [Datasets](<https://confusius.tools/pr-preview/pr-671/api/datasets/index.md>)
+- [Decoding](<https://confusius.tools/pr-preview/pr-671/api/decoding/index.md>)
+- [Decomposition](<https://confusius.tools/pr-preview/pr-671/api/decomposition/index.md>)
+- [General Linear Model](<https://confusius.tools/pr-preview/pr-671/api/glm/index.md>)
+- [Overview](<https://confusius.tools/pr-preview/pr-671/api/index.md>)
+- [Input/Output](<https://confusius.tools/pr-preview/pr-671/api/io/index.md>)
+- [Beamformed IQ](<https://confusius.tools/pr-preview/pr-671/api/iq/index.md>)
+- [Multi-Pose Imaging](<https://confusius.tools/pr-preview/pr-671/api/multipose/index.md>)
+- [Plotting](<https://confusius.tools/pr-preview/pr-671/api/plotting/index.md>)
+- [Quality Control](<https://confusius.tools/pr-preview/pr-671/api/qc/index.md>)
+- [Registration](<https://confusius.tools/pr-preview/pr-671/api/registration/index.md>)
+- [Signal Processing](<https://confusius.tools/pr-preview/pr-671/api/signal/index.md>)
+- [Spatial Processing](<https://confusius.tools/pr-preview/pr-671/api/spatial/index.md>)
+- [Statistical Inference](<https://confusius.tools/pr-preview/pr-671/api/stats/index.md>)
+- [Temporal Resampling](<https://confusius.tools/pr-preview/pr-671/api/timing/index.md>)
+- [Data Validation](<https://confusius.tools/pr-preview/pr-671/api/validation/index.md>)
+- [Xarray Integration](<https://confusius.tools/pr-preview/pr-671/api/xarray/index.md>)
+
+## Examples
+
+- [Atlas-based region correlation matrix](<https://confusius.tools/pr-preview/pr-671/examples/_built/connectivity/atlas_correlation_matrix/index.md>)
+- [Atlas-based seed connectivity maps](<https://confusius.tools/pr-preview/pr-671/examples/_built/connectivity/atlas_seed_map/index.md>)
+- [Functional Connectivity](<https://confusius.tools/pr-preview/pr-671/examples/_built/connectivity/index.md>)
+- [Decoding](<https://confusius.tools/pr-preview/pr-671/examples/_built/decoding/index.md>)
+- [Searchlight decoding of a continuous variable](<https://confusius.tools/pr-preview/pr-671/examples/_built/decoding/searchlight_speed/index.md>)
+- [FastICA on a single fUSI recording](<https://confusius.tools/pr-preview/pr-671/examples/_built/decomposition/fastica_single_recording/index.md>)
+- [Decomposition](<https://confusius.tools/pr-preview/pr-671/examples/_built/decomposition/index.md>)
+- [NMF on a single fUSI recording](<https://confusius.tools/pr-preview/pr-671/examples/_built/decomposition/nmf_single_recording/index.md>)
+- [PCA on a single fUSI recording](<https://confusius.tools/pr-preview/pr-671/examples/_built/decomposition/pca_single_recording/index.md>)
+- [First-level GLM analysis of fUSI data](<https://confusius.tools/pr-preview/pr-671/examples/_built/glm/first_level/index.md>)
+- [Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/pr-preview/pr-671/examples/_built/glm/first_level_continuous/index.md>)
+- [GLM](<https://confusius.tools/pr-preview/pr-671/examples/_built/glm/index.md>)
+- [Interoperability](<https://confusius.tools/pr-preview/pr-671/examples/_built/interoperability/index.md>)
+- [Use nilearn on a VoxelData array](<https://confusius.tools/pr-preview/pr-671/examples/_built/interoperability/nilearn/index.md>)
+- [ConfUSIus and Xarray 101](<https://confusius.tools/pr-preview/pr-671/examples/_built/io/confusius_xarray_101/index.md>)
+- [Create a VoxelData array from a MAT file](<https://confusius.tools/pr-preview/pr-671/examples/_built/io/create_voxeldata_from_mat/index.md>)
+- [The ConfUSIus Dataset Collection](<https://confusius.tools/pr-preview/pr-671/examples/_built/io/dataset_collection/index.md>)
+- [Getting Started](<https://confusius.tools/pr-preview/pr-671/examples/_built/io/index.md>)
+- [Transforms 101](<https://confusius.tools/pr-preview/pr-671/examples/_built/io/transforms_101/index.md>)
+- [Beamformed IQ](<https://confusius.tools/pr-preview/pr-671/examples/_built/iq/index.md>)
+- [Processing beamformed IQ recordings](<https://confusius.tools/pr-preview/pr-671/examples/_built/iq/process_beamformed_iq/index.md>)
+- [Multi-Pose](<https://confusius.tools/pr-preview/pr-671/examples/_built/multipose/index.md>)
+- [Load and save multi-pose recordings](<https://confusius.tools/pr-preview/pr-671/examples/_built/multipose/load_multipose_recordings/index.md>)
+- [Registration](<https://confusius.tools/pr-preview/pr-671/examples/_built/registration/index.md>)
+- [Register a recording to an Allen fUSI template](<https://confusius.tools/pr-preview/pr-671/examples/_built/registration/register_to_allen_fusi_template/index.md>)
+- [Registration of two sessions from the same subject](<https://confusius.tools/pr-preview/pr-671/examples/_built/registration/register_volume_same_subject/index.md>)
+- [Motion correction of a single recording](<https://confusius.tools/pr-preview/pr-671/examples/_built/registration/volumewise_motion_correction/index.md>)
+
+## Optional
+
+- [Changelog](<https://confusius.tools/pr-preview/pr-671/changelog/index.md>)
+- [Community](<https://confusius.tools/pr-preview/pr-671/contributing/index.md>)
+- [Citing](<https://confusius.tools/pr-preview/pr-671/citing/index.md>)
