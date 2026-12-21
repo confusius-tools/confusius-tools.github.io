@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6f9a550440>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f595fcbc2f0>
     ```
 - [ ] Attributes: (24)
 
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6fecea6350>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f59c05da490>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6f99e68a50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f595d51cb90>
     ```
 - [ ] Attributes: (24)
 
@@ -1379,7 +1379,7 @@ cf.save(
 
 ---
 
-**Total running time:** 9.5 s
+**Total running time:** 10.4 s
 
 ## API used in this example
 

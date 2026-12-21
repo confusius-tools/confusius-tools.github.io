@@ -3438,15 +3438,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0110dev0" class="md-nav__link">
+  <a href="#0110" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        0.11.0.dev0
+        0.11.0
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="0.11.0.dev0">
+    <nav class="md-nav" aria-label="0.11.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4462,15 +4462,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0110dev0" class="md-nav__link">
+  <a href="#0110" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        0.11.0.dev0
+        0.11.0
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="0.11.0.dev0">
+    <nav class="md-nav" aria-label="0.11.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5417,17 +5417,17 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
-<h2 id="0110dev0">0.11.0.dev0<a class="headerlink" href="#0110dev0" title="Permanent link">&para;</a></h2>
-<p>Current development version for the next ConfUSIus release.</p>
+<h2 id="0110">0.11.0<a class="headerlink" href="#0110" title="Permanent link">&para;</a></h2>
+<p>Released 2026-12-20.</p>
 <h3 id="breaking-changes"><img alt="💥" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4a5.svg" title=":boom:" /> Breaking changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>ConfUSIus now builds on the standalone
   <a href="https://confusius.tools/voxeldata/">VoxelData</a> package: geometry, space transforms,
   mask and label extraction, and Zarr persistence move to its
-  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a> accessor and functions, while <code>.fusi</code>
-  keeps fUSI analysis, plotting, and I/O. The earlier calls still work but raise a
-  <code>FutureWarning</code> and will be removed in 0.12.0
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a> accessor and functions, while
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FUSIAccessor&lt;/span&gt;" href="../api/xarray/#confusius.xarray.FUSIAccessor"><code>.fusi</code></a> keeps fUSI analysis, plotting, and I/O. The
+  earlier calls still work but raise a <code>FutureWarning</code> and will be removed in 0.12.0
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>):</p>
 <table>
 <thead>
@@ -5439,55 +5439,55 @@
 <tbody>
 <tr>
 <td><code>.fusi.affine.voxel_to_world</code>, <code>.fusi.affine.set_voxel_to_world()</code></td>
-<td><code>.vd.voxel_to_world</code>, <code>.vd.set_voxel_to_world()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world"><code>.vd.voxel_to_world</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world"><code>.vd.set_voxel_to_world()</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.affine.units</code>, <code>.fusi.affine.set_units()</code></td>
-<td><code>.vd.world_units</code>, <code>.vd.set_world_units()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.world_units"><code>.vd.world_units</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_units"><code>.vd.set_world_units()</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.affine.apply()</code></td>
-<td><code>.vd.set_world_space()</code> for a space name, <code>.vd.apply_affine()</code> for a matrix</td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space"><code>.vd.set_world_space()</code></a> for a space name, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine"><code>.vd.apply_affine()</code></a> for a matrix</td>
 </tr>
 <tr>
 <td><code>.fusi.affine.to(other, via=...)</code></td>
-<td><code>.vd.get_relative_transform(other, via=...)</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform"><code>.vd.get_relative_transform(other, via=...)</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.affine.bounding_box</code>, <code>.fusi.affine.geometry_center</code></td>
-<td><code>.vd.bounding_box</code>, <code>.vd.geometry_center</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box"><code>.vd.bounding_box</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_center"><code>.vd.geometry_center</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.affine.reindex_voxels()</code>, <code>.fusi.affine.reindex_voxels_like()</code></td>
-<td><code>.vd.reindex_voxels()</code>, <code>.vd.reindex_voxels_like()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels"><code>.vd.reindex_voxels()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels_like"><code>.vd.reindex_voxels_like()</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.translate()</code>, <code>.fusi.rotate()</code>, <code>.fusi.zoom()</code>, <code>.fusi.flip()</code></td>
-<td><code>.vd.translate()</code>, <code>.vd.rotate()</code>, <code>.vd.zoom()</code>, <code>.vd.flip()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.translate"><code>.vd.translate()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.rotate"><code>.vd.rotate()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.zoom"><code>.vd.zoom()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.flip"><code>.vd.flip()</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.origin</code>, <code>.fusi.spacing</code>, <code>.fusi.direction</code></td>
-<td><code>.vd.origin</code>, <code>.vd.spacing</code>, <code>.vd.direction</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin"><code>.vd.origin</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction"><code>.vd.direction</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.spacing["time"]</code></td>
-<td><code>.vd.dt</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt"><code>.vd.dt</code></a></td>
 </tr>
 <tr>
 <td><code>.fusi.extract.with_mask()</code>, <code>.fusi.extract.with_labels()</code>, <code>.fusi.extract.unmask()</code></td>
-<td><code>.vd.extract_with_mask()</code>, <code>.vd.extract_with_labels()</code>, <code>.vd.unmask()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_mask"><code>.vd.extract_with_mask()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_labels"><code>.vd.extract_with_labels()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.unmask"><code>.vd.unmask()</code></a></td>
 </tr>
 <tr>
 <td><code>confusius.extract.extract_with_mask()</code>, <code>extract_with_labels()</code>, <code>unmask()</code></td>
-<td><code>voxeldata.extract_with_mask()</code>, <code>extract_with_labels()</code>, <code>unmask()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_mask"><code>voxeldata.extract_with_mask()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels()</code></a>, <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.unmask"><code>unmask()</code></a></td>
 </tr>
 <tr>
 <td><code>confusius.xarray.apply_affine()</code>, <code>apply_translation()</code>, <code>apply_rotation()</code>, <code>apply_zoom()</code>, <code>apply_flip()</code>, <code>get_bounding_box()</code>, <code>get_geometry_center()</code>, <code>reindex_voxels()</code>, <code>reindex_voxels_like()</code></td>
-<td>The same functions in <code>voxeldata</code></td>
+<td>The same functions in <code>voxeldata</code>, such as <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/geometry/#voxeldata.geometry.apply_affine"><code>voxeldata.apply_affine()</code></a></td>
 </tr>
 <tr>
 <td><code>confusius.xarray.get_relative_affine()</code></td>
-<td><code>voxeldata.get_relative_transform()</code></td>
+<td><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/geometry/#voxeldata.geometry.get_relative_transform"><code>voxeldata.get_relative_transform()</code></a></td>
 </tr>
 <tr>
 <td><code>ensure_voxeldata()</code></td>
@@ -5495,17 +5495,26 @@
 </tr>
 </tbody>
 </table>
-<p>The <code>FUSIAffineAccessor</code> and <code>FUSIExtractAccessor</code> classes are no longer
-importable; <code>check_mask_dtype</code> and <code>check_spatial_alignment</code> are removed without
-deprecation and now live in <code>voxeldata</code>.</p>
+<p>The deprecated functions are only importable from <code>confusius.extract</code> and
+<code>confusius.xarray</code>: the <code>confusius.extract.mask</code>, <code>confusius.extract.labels</code>, and
+<code>confusius.extract.reconstruction</code> submodules are removed, and
+<code>confusius.xarray.affine</code> no longer holds the geometry functions. The
+<code>FUSIAffineAccessor</code> and <code>FUSIExtractAccessor</code> classes are no longer importable
+from <code>confusius.xarray</code>. <code>check_mask_dtype</code> and <code>check_spatial_alignment</code> are
+removed without deprecation and now live in <code>voxeldata</code>, as
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.check_mask_dtype"><code>voxeldata.check_mask_dtype</code></a> and
+<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.check_spatial_alignment"><code>voxeldata.check_spatial_alignment</code></a>.</p>
 </li>
 <li>
 <p><code>ensure_mask</code> and <code>ensure_labels</code> are renamed
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_mask&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_mask"><code>canonicalize_mask</code></a> and
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_labels&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_labels"><code>canonicalize_labels</code></a>, matching
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a>.
-  <code>canonicalize_voxeldata</code> now also validates its result, like <code>ensure_voxeldata</code>
-  did, so it raises for invalid input such as non-monotonic time
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> now also
+  validates its result, like <code>ensure_voxeldata</code> did, and takes the same validation
+  flags, such as
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;require_time&lt;/code&gt;&lt;/b&gt;" href="../api/validation/#confusius.validation.validate_voxeldata(require_time)"><code>require_time</code></a>, so it
+  raises for invalid input such as non-monotonic time
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</p>
 </li>
 <li>Space transforms live on the VoxelData index
@@ -5515,23 +5524,30 @@ deprecation and now live in <code>voxeldata</code>.</p>
   <code>probe</code>, and <code>brain</code>. Use
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_transforms"><code>.vd.assign_transforms()</code></a>
   and <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms"><code>.vd.drop_transforms()</code></a>
-  to change them. NIfTI sidecars saved with 0.10,
-  the <code>sform</code> and <code>qform</code> arguments of <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a>, and
-  the deprecated geometry functions get the same renaming
+  to change them. NIfTI sidecars saved with 0.10, the
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;sform&lt;/code&gt;&lt;/b&gt;" href="../api/io/#confusius.io.save_nifti(sform)"><code>sform</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;qform&lt;/code&gt;&lt;/b&gt;" href="../api/io/#confusius.io.save_nifti(qform)"><code>qform</code></a> arguments of
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a>, and the deprecated geometry functions get
+  the same renaming
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>Leading dimensions keep their input order: <code>create_voxeldata</code>,
-  <code>canonicalize_voxeldata</code>, and saving no longer move them to
-  <code>(..., time, pose, k, j, i)</code>, and validation accepts any order. Multi-pose SCAN v2
-  files and <code>stack_poses</code>, including chunked NIfTI loading, now return
-  <code>(pose, time, k, j, i)</code>, the order of the data in memory
+<li>Leading dimensions keep their input order:
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a>,
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a>, and saving
+  no longer move them to <code>(..., time, pose, k, j, i)</code>, and validation accepts any
+  order. Multi-pose SCAN v2 files and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a>, including chunked NIfTI loading,
+  now return <code>(pose, time, k, j, i)</code>, the order of the data in memory
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>.vd</code> extraction neither fills in missing acquisition metadata nor validates fUSI
-  timing; call <code>canonicalize_voxeldata</code> first when that is needed
+<li><a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor"><code>.vd</code></a> extraction neither fills in missing
+  acquisition metadata nor validates fUSI timing; call
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;canonicalize_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.canonicalize_voxeldata"><code>canonicalize_voxeldata</code></a> first when
+  that is needed
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Relabel poses with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords"><code>.vd.assign_geometry_coords()</code></a>:
-  <code>.assign_coords(pose=...)</code> and <code>.reindex()</code> along <code>pose</code> on multi-pose data raise
-  at the next geometry access instead of returning mismatched geometry
+  on multi-pose data, <code>.assign_coords(pose=...)</code> no longer works, and <code>.reindex()</code>
+  along <code>pose</code> no longer returns mismatched geometry. Both raise at the next geometry
+  access
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a> requires every pose to carry the
   same space transform names. A transform that differs between poses is stacked per
@@ -5542,16 +5558,17 @@ deprecation and now live in <code>voxeldata</code>.</p>
   array that failed validation
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Arrays in different world units no longer combine silently: arithmetic,
-  extraction, <code>.vd.get_relative_transform()</code>, and plot overlays or contours raise.
-  Convert one with
+  extraction,
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform"><code>.vd.get_relative_transform()</code></a>,
+  and plot overlays or contours raise. Convert one with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units()</code></a>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Arrays with different transforms to the same space no longer combine silently:
-  arithmetic, <code>xr.concat</code>, and extraction raise, as do estimators given such a
+  arithmetic and <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.concat.html#xarray.concat"><code>xr.concat</code></a> raise, as do estimators given such a
   mask, <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FirstLevelModel&lt;/span&gt;" href="../api/glm/#confusius.glm.FirstLevelModel"><code>FirstLevelModel</code></a> given such runs, and
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;SecondLevelModel&lt;/span&gt;" href="../api/glm/#confusius.glm.SecondLevelModel"><code>SecondLevelModel</code></a> given such maps. Arithmetic
-  dropped the transforms, and the GLM models kept those of the first run or map. Make
-  them agree with
+  and the GLM models dropped the transforms, and <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.concat.html#xarray.concat"><code>xr.concat</code></a> kept
+  those of the first array. Make them agree with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_transforms"><code>.vd.assign_transforms()</code></a>
   or remove them with
   <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms"><code>.vd.drop_transforms()</code></a>
@@ -5567,18 +5584,23 @@ deprecation and now live in <code>voxeldata</code>.</p>
   changes. Without it, atlases and per-pose recordings fail to load, and other
   recordings load their space transforms with a warning until ConfUSIus 0.12.0
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>Loading a Zarr store with several data variables without <code>variable=</code> returns the
-  first one with a warning; ConfUSIus 0.12.0 will require <code>variable=</code>
+<li>Loading a Zarr store with several data variables with
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load&lt;/span&gt;" href="../api/io/#confusius.io.load"><code>cf.load</code></a> without
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;variable&lt;/code&gt;&lt;/b&gt;" href="../api/io/#confusius.io.load(variable)"><code>variable</code></a> returns the first one with a warning;
+  ConfUSIus 0.12.0 will require it
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;smooth_volume&lt;/span&gt;" href="../api/spatial/#confusius.spatial.smooth_volume"><code>smooth_volume</code></a> only smooths <code>k</code>, <code>j</code>, and <code>i</code>:
-  a scalar <code>fwhm</code> no longer smooths <code>pose</code>, and a <code>fwhm</code> dict naming any other
-  dimension raises
+  a scalar <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;fwhm&lt;/code&gt;&lt;/b&gt;" href="../api/spatial/#confusius.spatial.smooth_volume(fwhm)"><code>fwhm</code></a> no longer smooths <code>pose</code>
+  or other leading dimensions, and a
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;fwhm&lt;/code&gt;&lt;/b&gt;" href="../api/spatial/#confusius.spatial.smooth_volume(fwhm)"><code>fwhm</code></a> dict naming any other dimension
+  raises
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_napari&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_napari"><code>plot_napari</code></a> and
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;napari&lt;/span&gt;" href="../api/xarray/#confusius.xarray.FUSIPlotAccessor.napari"><code>.fusi.plot.napari()</code></a> take world axis
-  names in <code>dim_order</code>, such as <code>("y", "z", "x")</code>, matching the axes the viewer shows.
-  Voxel names (<code>k</code>, <code>j</code>, <code>i</code>) now raise; for oblique data they used to select axes of
-  the resampled display grid rather than the array's own voxel axes
+  names in <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;dim_order&lt;/code&gt;&lt;/b&gt;" href="../api/plotting/#confusius.plotting.plot_napari(dim_order)"><code>dim_order</code></a>, such as
+  <code>("y", "z", "x")</code>, matching the axes the viewer shows. Voxel names (<code>k</code>, <code>j</code>, <code>i</code>)
+  now raise; for oblique data they used to select axes of the resampled display grid
+  rather than the array's own voxel axes
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 </ul>
 <h3 id="enhancements"><img alt="✨" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2728.svg" title=":sparkles:" /> Enhancements<a class="headerlink" href="#enhancements" title="Permanent link">&para;</a></h3>
@@ -5587,93 +5609,124 @@ deprecation and now live in <code>voxeldata</code>.</p>
   as <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;transforms&lt;/code&gt;&lt;/b&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata(transforms)"><code>transforms</code></a>, and timestamps
   that depend on several dimensions, such as one series per run. Zarr round-trips
   keep both. The volume acquisition duration is only inferred from offsets between
-  poses, not between runs. As before, only <code>pose</code> may have one affine per label:
-  validation rejects an affine that depends on another dimension
+  poses, not between runs
+  (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
+<li>Poses may have different voxel spacing:
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;validate_voxeldata&lt;/span&gt;" href="../api/validation/#confusius.validation.validate_voxeldata"><code>validate_voxeldata</code></a> no longer require
+  every pose affine to share the same spatial scale. Select a single pose before
+  reading <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing"><code>.vd.spacing</code></a> or calling
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;smooth_volume&lt;/span&gt;" href="../api/spatial/#confusius.spatial.smooth_volume"><code>smooth_volume</code></a> on such data
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Atlas stores written by <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_atlas&lt;/span&gt;" href="../api/io/#confusius.io.save_atlas"><code>save_atlas</code></a> are VoxelData
-  Dataset stores: <code>voxeldata.load_dataset</code> reads their arrays with their geometry
+  Dataset stores: <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset"><code>voxeldata.load_dataset</code></a> reads their
+  arrays with their geometry
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li><code>pose</code> labels only need to be unique: they may be strings or unsorted numbers,
-  including in <code>stack_poses</code>. Saving poses as NIfTI chunks still requires
-  non-negative integers, and its error names the relabelling call
+  including in <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;stack_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.stack_poses"><code>stack_poses</code></a>. Saving poses as
+  NIfTI chunks still requires non-negative integers, and its error names the
+  relabelling call
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 </ul>
 <h3 id="fixes"><img alt="🐛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f41b.svg" title=":bug:" /> Fixes<a class="headerlink" href="#fixes" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;apply_statistical_threshold&lt;/span&gt;" href="../api/stats/#confusius.stats.apply_statistical_threshold"><code>apply_statistical_threshold</code></a> leaves
-  voxels excluded by <code>skipzero</code> or <code>skipna</code> out of the multiple-comparison correction,
-  and zeroes sub-threshold voxels of Dask-backed maps
+  voxels excluded by
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;skipzero&lt;/code&gt;&lt;/b&gt;" href="../api/stats/#confusius.stats.apply_statistical_threshold(skipzero)"><code>skipzero</code></a> or
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;skipna&lt;/code&gt;&lt;/b&gt;" href="../api/stats/#confusius.stats.apply_statistical_threshold(skipna)"><code>skipna</code></a> out of the
+  multiple-comparison correction, and accepts Dask-backed maps. They raised
   (<a href="https://github.com/confusius-tools/confusius/pull/601">#601</a>).</li>
-<li>On oblique grids, world-coordinate selection with <code>method="nearest"</code> honours
-  <code>tolerance</code>, accepts scalar labels, and raises for points outside the grid instead
-  of matching the nearest edge voxel
+<li>On oblique grids, world-coordinate selection with
+  <a class="autorefs autorefs-external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel"><code>.sel(method="nearest")</code></a> honours <code>tolerance</code>, accepts
+  scalar labels, and raises for points outside the grid instead of matching the
+  nearest edge voxel
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Arrays whose affine is axis-aligned up to single-precision noise, such as those
   loaded from a NIfTI qform, are treated as axis-aligned: they support single-axis
   and range selection by world coordinate. Selecting a range on a genuinely oblique
   grid raises an error that says so
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>plot_volume(..., slice_mode="pose")</code> accepts data whose <code>i</code> dimension was
-  selected with a scalar index. It raised
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_volume&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_volume"><code>plot_volume</code></a> with
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;slice_mode&lt;/code&gt;&lt;/b&gt;" href="../api/plotting/#confusius.plotting.plot_volume(slice_mode)"><code>slice_mode="pose"</code></a> accepts data
+  whose <code>i</code> dimension was selected with a scalar index. It raised
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Acquisition durations stored as NumPy scalars, such as <code>np.float32</code>, are no longer
-  ignored: <code>save_nifti</code> wrote the median time step as <code>FrameAcquisitionDuration</code> and
-  skipped the slice-timing reference conversion, and multi-pose time consolidation
-  warned that the duration was missing
+  ignored: <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a> wrote the median time step as
+  <code>FrameAcquisitionDuration</code> and skipped the slice-timing reference conversion, and
+  multi-pose time consolidation warned that the duration was missing
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>plot_volume</code> with a world <code>slice_mode</code> on oblique data that cannot be resampled
-  (an irregularly spaced voxel axis, or an affine singular along a world axis) raises
-  a <code>ValueError</code> that says why, like <code>plot_napari</code>, instead of an unrelated
-  <code>TypeError</code> or <code>ZeroDivisionError</code>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_volume&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_volume"><code>plot_volume</code></a> with a world
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;slice_mode&lt;/code&gt;&lt;/b&gt;" href="../api/plotting/#confusius.plotting.plot_volume(slice_mode)"><code>slice_mode</code></a> on oblique data that
+  cannot be resampled (an irregularly spaced voxel axis, or an affine singular along a
+  world axis) raises a <code>ValueError</code> that says why, like
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_napari&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_napari"><code>plot_napari</code></a>, instead of an unrelated <code>TypeError</code>
+  or <code>ZeroDivisionError</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>plot_carpet</code> labels the time axis of a VoxelData array "Time (s)" rather than
-  "Time in-plane (mm)"
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> labels the time axis of a VoxelData
+  array "Time (s)" rather than "Time in-plane (mm)"
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>Saving to NIfTI raises for world units a NIfTI header cannot declare, such as
-  <code>cm</code> or <code>nm</code>. The file was written without a unit and reloaded as millimeters
-  with unchanged numbers; convert with <code>.vd.convert_world_units("mm")</code> first
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_nifti&lt;/span&gt;" href="../api/io/#confusius.io.save_nifti"><code>save_nifti</code></a> raises for world units a NIfTI header
+  cannot declare, such as <code>cm</code> or <code>nm</code>. The file was written without a unit and
+  reloaded as millimeters with unchanged numbers; convert with
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units"><code>.vd.convert_world_units("mm")</code></a>
+  first
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>consolidate_poses</code> keeps voxels at their world positions when a non-swept voxel
-  dimension was flipped, strided, or cropped. Its labels were renumbered from
-  zero, which shifted or mirrored the consolidated volume
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;consolidate_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.consolidate_poses"><code>consolidate_poses</code></a> keeps voxels at their
+  world positions when a non-swept voxel dimension was flipped or strided. Its labels
+  were renumbered from zero, which mirrored or rescaled the consolidated volume
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>consolidate_poses</code> keeps the name of its input instead of renaming the result
-  <code>scan_data</code>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;consolidate_poses&lt;/span&gt;" href="../api/multipose/#confusius.multipose.consolidate_poses"><code>consolidate_poses</code></a> keeps the name of its
+  input instead of renaming the result <code>scan_data</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>Volumewise registration accepts a slice selected with a scalar index, such as
-  <code>data.isel(k=0)</code>, and returns it with the voxel dimension restored. It raised
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a> accepts a slice
+  selected with a scalar index, such as <code>data.isel(k=0)</code>, and returns it with the
+  voxel dimension restored. It raised
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>plot_carpet</code> keeps every non-zero voxel of an integer label map. Even labels were
-  dropped, and a map holding only even labels raised
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> keeps every non-zero voxel of an
+  integer label map. Even labels were dropped, and a map holding only even labels
+  raised
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>atlas.get_meshes(..., sides="left")</code> and <code>sides="right"</code> keep one hemisphere on an
-  atlas resampled onto a grid whose voxel axes are permuted relative to the world
-  axes. Every vertex was kept, duplicated
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;get_meshes&lt;/span&gt;" href="../api/atlas/#confusius.atlas.AtlasAccessor.get_meshes"><code>atlas.get_meshes</code></a> with
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;sides&lt;/code&gt;&lt;/b&gt;" href="../api/atlas/#confusius.atlas.AtlasAccessor.get_meshes(sides)"><code>sides="left"</code></a> or
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;sides&lt;/code&gt;&lt;/b&gt;" href="../api/atlas/#confusius.atlas.AtlasAccessor.get_meshes(sides)"><code>sides="right"</code></a> keeps one
+  hemisphere on an atlas resampled onto a grid whose voxel axes are permuted relative
+  to the world axes. Every vertex was kept, duplicated
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>resample_like</code> accepts a reference selected from a time series with a scalar
-  index, such as <code>data.isel(time=0)</code>: the output keeps the moving data's own time.
-  It raised for a moving time series, and gained the reference's scalar <code>time</code>
-  otherwise
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;resample_like&lt;/span&gt;" href="../api/registration/#confusius.registration.resample_like"><code>resample_like</code></a> accepts a reference
+  selected from a time series with a scalar index, such as <code>data.isel(time=0)</code>: the
+  output keeps the moving data's own time. It raised for a moving time series, and
+  gained the reference's scalar <code>time</code> otherwise
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_atlas&lt;/span&gt;" href="../api/io/#confusius.io.save_atlas"><code>save_atlas</code></a> saves an atlas resampled with a B-spline
-  or with a displacement field on another grid. It raised an unrelated error about
-  conflicting dimension sizes
+<li>An atlas can be resampled with a B-spline, or with a displacement field on another
+  grid, and saved.
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;resample_like&lt;/span&gt;" href="../api/atlas/#confusius.atlas.AtlasAccessor.resample_like"><code>atlas.resample_like</code></a> raised an
+  unrelated error about voxel grid shapes, and
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;save_atlas&lt;/span&gt;" href="../api/io/#confusius.io.save_atlas"><code>save_atlas</code></a> one about conflicting dimension sizes after
+  <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;resample&lt;/span&gt;" href="../api/atlas/#confusius.atlas.AtlasAccessor.resample"><code>atlas.resample</code></a>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>Axial velocity estimation with a <code>spatial_kernel</code> larger than the volume filters
-  with the largest odd kernel that fits each axis, without SciPy warning that the
-  kernel exceeds the volume extent. Even axis sizes got a kernel one voxel too large
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;process_iq_to_axial_velocity&lt;/span&gt;" href="../api/iq/#confusius.iq.process_iq_to_axial_velocity"><code>process_iq_to_axial_velocity</code></a> with a
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;spatial_kernel&lt;/code&gt;&lt;/b&gt;" href="../api/iq/#confusius.iq.process_iq_to_axial_velocity(spatial_kernel)"><code>spatial_kernel</code></a>
+  larger than the volume filters with the largest odd kernel that fits each axis,
+  without SciPy warning that the kernel exceeds the volume extent. Even axis sizes
+  got a kernel one voxel too large
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li><code>create_voxeldata</code> raises an error asking for <code>dt</code> or
-  <code>volume_acquisition_duration</code> when it can't infer the volume acquisition duration,
-  such as from a single timestamp, instead of reporting that the <code>time</code> coordinate
-  lacks <code>volume_acquisition_duration</code>
+<li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;create_voxeldata&lt;/span&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata"><code>create_voxeldata</code></a> raises an error asking for
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;dt&lt;/code&gt;&lt;/b&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata(dt)"><code>dt</code></a> or
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;volume_acquisition_duration&lt;/code&gt;&lt;/b&gt;" href="../api/xarray/#confusius.xarray.create_voxeldata(volume_acquisition_duration)"><code>volume_acquisition_duration</code></a>
+  when it can't infer the volume acquisition duration, such as from a single
+  timestamp, instead of reporting that the <code>time</code> coordinate lacks
+  <code>volume_acquisition_duration</code>
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volume&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volume"><code>register_volume</code></a> and
   <a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;register_volumewise&lt;/span&gt;" href="../api/registration/#confusius.registration.register_volumewise"><code>register_volumewise</code></a> with
-  <code>initialization="center_moments"</code> align centers of mass of the original intensities,
-  so <code>intensity_scaling="db"</code> no longer pulls the initial alignment towards dim
-  voxels. They now warn when inputs contain negative values, such as data already in
-  dB (<a href="https://github.com/confusius-tools/confusius/pull/651">#651</a>).</li>
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;initialization&lt;/code&gt;&lt;/b&gt;" href="../api/registration/#confusius.registration.register_volume(initialization)"><code>initialization="center_moments"</code></a>
+  align centers of mass of the original intensities, so
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;fixed_intensity_scaling&lt;/code&gt;&lt;/b&gt;" href="../api/registration/#confusius.registration.register_volume(fixed_intensity_scaling)"><code>fixed_intensity_scaling="db"</code></a>
+  and
+  <a class="autorefs autorefs-internal" title="&lt;b&gt;&lt;code&gt;moving_intensity_scaling&lt;/code&gt;&lt;/b&gt;" href="../api/registration/#confusius.registration.register_volume(moving_intensity_scaling)"><code>moving_intensity_scaling="db"</code></a>
+  no longer pull the initial alignment towards dim voxels. They now warn when inputs
+  contain negative values, such as data already in dB
+  (<a href="https://github.com/confusius-tools/confusius/pull/651">#651</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_carpet&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_carpet"><code>plot_carpet</code></a> keeps one-frame events such as
   motion spikes visible when it downsamples long recordings: each block of frames
   shows its value of largest magnitude instead of only its first frame
@@ -5684,10 +5737,11 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;load_nifti&lt;/span&gt;" href="../api/io/#confusius.io.load_nifti"><code>load_nifti</code></a> re-expresses the space transforms kept in
   the JSON sidecar, such as the <code>lab</code> and <code>probe</code> transforms of SCAN data, relative to
   the world space it loads. Before, a file saved with an <code>sform</code> transform reloaded
-  them unchanged, relative to the wrong world space. Files saved before this fix with
-  both an <code>sform</code> transform and sidecar transforms still hold the old values: load
-  them, right-multiply each sidecar transform by <code>da.vd.transforms["qform"]</code>, and
-  save them again
+  them unchanged, relative to the wrong world space. Files saved by ConfUSIus 0.10.0
+  or earlier with both an <code>sform</code> transform and sidecar transforms still hold the old
+  values: load them, right-multiply each sidecar transform by
+  <a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms"><code>da.vd.transforms["qform"]</code></a>,
+  and save them again
   (<a href="https://github.com/confusius-tools/confusius/pull/666">#666</a>).</li>
 <li><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_napari&lt;/span&gt;" href="../api/plotting/#confusius.plotting.plot_napari"><code>plot_napari</code></a> and the napari plugin draw volumes
   with reversed axes, such as after a flip or a 180° rotation, at their world position
@@ -5705,8 +5759,8 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>The Visualization guide is easier to read and ends with a table of the plotting
   functions
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>The Multi-Pose Imaging guide is shorter, describes the pose rules of the VoxelData
-  model, and lists which operations need a single pose first
+<li>The Multi-Pose Imaging guide describes the pose rules of the VoxelData model and
+  lists which operations need a single pose first
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>The home page shows the DOI badge of the ConfUSIus preprint and the quick start
   before the features, and its quick start code reproduces the figure next to it.
@@ -5721,6 +5775,13 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>Adding the <code>docs-preview</code> label deploys a PR preview again, and a nightly job
   deletes previews of closed PRs and of PRs without the label
   (<a href="https://github.com/confusius-tools/confusius/pull/638">#638</a>).</li>
+<li>Releases are published to PyPI from the release tag, and the release documentation
+  is deployed only after linting and tests pass
+  (<a href="https://github.com/confusius-tools/confusius/pull/603">#603</a>).</li>
+<li>The documentation is deployed to the
+  <a href="https://github.com/confusius-tools/confusius-tools.github.io">confusius-tools.github.io</a>
+  repository, the renamed <code>confusius-docs</code>
+  (<a href="https://github.com/confusius-tools/confusius/pull/641">#641</a>).</li>
 <li>The examples gallery is built with the
   <a href="https://github.com/confusius-tools/zallery">zallery</a> package, extracted from
   ConfUSIus (<a href="https://github.com/confusius-tools/confusius/pull/519">#519</a>).</li>
@@ -5746,12 +5807,12 @@ deprecation and now live in <code>voxeldata</code>.</p>
   instead of saving the resampled copy shown in the viewer
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Labels drawn in napari on data in micrometers are saved in <code>um</code>, the unit name
-  ConfUSIus uses, instead of <code>µm</code>. They could not be combined with the data and saved
-  to NIfTI without a unit, which reloaded them as millimeters
+  ConfUSIus uses, instead of <code>µm</code>. Saved to NIfTI, they lost their unit and reloaded
+  as millimeters
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
-<li>The registration panel lists only Image layers as moving and fixed images. Label
-  maps, such as an atlas opened from a file, were offered too; they remain available
-  as masks
+<li>The registration panel lists only Image layers as moving and fixed images. Labels
+  layers, such as an atlas opened from a file or a mask drawn in the viewer, were
+  offered too; they remain available as masks
   (<a href="https://github.com/confusius-tools/confusius/pull/569">#569</a>).</li>
 <li>Closing the QC Plots dock, or the viewer, right after the dock opens no longer
   raises an error about a deleted object
@@ -5765,9 +5826,9 @@ deprecation and now live in <code>voxeldata</code>.</p>
 <li>The signal plot always shows the x-axis cursor, so traces show the current slider
   position; the <strong>Show x-axis cursor</strong> option is gone
   (<a href="https://github.com/confusius-tools/confusius/pull/650">#650</a>).</li>
-<li>The napari registration panel uses the latest edits to fixed and moving masks,
-  including masks drawn on cropped or strided images. It now flags masks on a
-  different grid before registration starts
+<li>The registration panel uses the latest edits to fixed and moving masks, including
+  masks drawn on cropped or strided images. It now flags masks on a different grid
+  before registration starts
   (<a href="https://github.com/confusius-tools/confusius/pull/670">#670</a>).</li>
 </ul>
 <h2 id="0100">0.10.0<a class="headerlink" href="#0100" title="Permanent link">&para;</a></h2>
