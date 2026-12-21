@@ -336,7 +336,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f167ce35310>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f749f04d310>
     ```
 - [ ] Attributes: (20)
 
@@ -729,7 +729,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f1667c5f650>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7491eaf650>
     ```
 - [ ] Attributes: (22)
 
@@ -889,7 +889,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 90.9 s
+**Total running time:** 88.9 s
 
 ## API used in this example
 

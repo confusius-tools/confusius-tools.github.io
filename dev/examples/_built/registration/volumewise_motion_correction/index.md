@@ -358,7 +358,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fdba1133c50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6241053c50>
     ```
 - [ ] Attributes: (20)
 
@@ -561,7 +561,7 @@ For a full visual check of the corrected movie, open the result in napari with `
 
 ---
 
-**Total running time:** 43.4 s
+**Total running time:** 43.8 s
 
 ## API used in this example
 

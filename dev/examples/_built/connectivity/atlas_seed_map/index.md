@@ -61,7 +61,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_34119/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_34608/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -329,7 +329,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f3592d9ee40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f039f63eeb0>
     ```
   - region
 
@@ -448,7 +448,7 @@ xarray.DataArray
 
   **norm :**
 
-  \<matplotlib.colors.Normalize object at 0x7f3592f87cb0\>
+  \<matplotlib.colors.Normalize object at 0x7f039f82bcb0\>
 
 ## Plot the seed maps
 
@@ -484,7 +484,7 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 ---
 
-**Total running time:** 14.8 s
+**Total running time:** 14.9 s
 
 ## API used in this example
 

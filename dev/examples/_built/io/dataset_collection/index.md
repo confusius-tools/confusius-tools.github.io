@@ -116,7 +116,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 5.8 s
+**Total running time:** 7.0 s
 
 ## API used in this example
 

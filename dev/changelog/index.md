@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.11.1.dev0
+## 0.11.1
 
-Current development version for the next ConfUSIus release.
+Released 2026-12-21.
 
 ### 🖼 Napari plugin
 
