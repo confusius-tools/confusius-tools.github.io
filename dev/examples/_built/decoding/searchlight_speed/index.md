@@ -865,7 +865,7 @@ for ax in axes:
     ax.set_aspect("equal")
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)
 
 We quantify the spatial agreement between the two maps by the Dice overlap of their top 5 percent of voxels.
 

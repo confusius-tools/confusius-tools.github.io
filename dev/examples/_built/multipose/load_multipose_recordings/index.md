@@ -470,7 +470,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)
 
 ## Save back to per-pose NIfTI files
 

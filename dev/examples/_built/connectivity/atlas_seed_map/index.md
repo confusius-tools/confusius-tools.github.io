@@ -482,7 +482,7 @@ plotter.add_contours(seed_masks.rename(mask="region"), linewidths=1.5)
 _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 

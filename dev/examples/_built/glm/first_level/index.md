@@ -398,7 +398,7 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)
 
 ---
 

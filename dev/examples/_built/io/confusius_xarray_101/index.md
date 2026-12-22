@@ -1356,7 +1356,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)
 
 ## Mask low-intensity pixels with `where`
 
