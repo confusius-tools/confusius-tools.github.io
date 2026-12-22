@@ -283,7 +283,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f056e056c90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f19e7d2ac90>
     ```
 - [ ] Attributes: (24)
 
@@ -731,7 +731,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f052d474590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f19a7530440>
     ```
 - [ ] Attributes: (24)
 
@@ -846,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 13.0 s
+**Total running time:** 9.8 s
 
 ## API used in this example
 
