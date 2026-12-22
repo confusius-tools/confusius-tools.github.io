@@ -240,7 +240,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc852bf0180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35caad0180>
     ```
 - [ ] Attributes: (22)
 
@@ -517,7 +517,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc8504898c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35c83318c0>
     ```
 - [ ] Attributes: (22)
 
@@ -673,7 +673,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
@@ -726,49 +726,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-5.29e-10 1.481e-13 -4.65e-14 -1.858e-13 ... -1.111e+03 -180.7 -47.07
+  \-7.052e-10 -5.476e-12 -1.425e-13 -1.5e-13 ... -868.5 -175.8 -43.38
 
   ```
-  array([[[[-5.29018368e-10,  1.48088836e-13, -4.65007776e-14, ...,
-            -1.61784828e-12, -5.22163319e-13, -4.55698100e-13],
-           [-1.00613669e-12, -2.88114653e-14, -9.20968644e-15, ...,
-            -3.87329035e-13, -8.49944342e-14,  2.93669364e-14],
-           [-2.46818631e-13, -1.08326502e-13, -1.32165955e-13, ...,
-            -1.43174563e-13,  6.40250205e-14,  1.16971270e-13],
+  array([[[[-7.05166693e-10, -5.47583319e-12, -1.42542063e-13, ...,
+            -2.84660809e-13, -8.07880449e-14, -3.09773426e-15],
+           [-6.99123692e-12, -9.80825308e-14, -3.33583873e-14, ...,
+            -1.34257271e-13, -2.01842387e-14,  5.39864093e-15],
+           [-1.14153418e-12, -1.36952167e-13, -9.55619490e-14, ...,
+            -7.49612885e-14,  3.61470720e-14,  3.13147966e-14],
            ...,
-           [-2.56393600e-13, -8.11024475e-15,  4.81367854e-13, ...,
-             1.83423367e-13,  1.22383588e-13,  2.66809405e-14],
-           [ 1.56363266e-13,  1.39667176e-13,  2.92018385e-13, ...,
-             1.38707763e-13,  1.08482025e-13,  1.20038289e-13],
-           [ 7.88650103e-12,  1.00159354e-12,  9.49287552e-13, ...,
-             4.36490718e-13,  3.19495424e-13,  6.41343563e-13]],
+           [-1.48956110e-13, -2.56694820e-14,  2.70677775e-13, ...,
+             1.51196426e-13,  8.30903265e-14,  1.57386294e-14],
+           [ 3.29549341e-13,  2.41577258e-13,  1.74297188e-13, ...,
+             1.13575233e-13,  5.20164581e-14,  9.32887576e-15],
+           [ 3.56215304e-09,  1.56175808e-12,  4.76198710e-13, ...,
+             6.76900969e-13,  4.16703743e-13,  9.80749437e-14]],
 
-          [[-6.19912591e-13,  1.73532984e-16, -5.44903918e-17, ...,
-            -1.89582177e-15, -6.11879741e-16, -5.33994686e-16],
-           [-1.17900787e-15, -3.37617587e-17, -1.07920652e-17, ...,
-            -4.53878665e-16, -9.95979047e-17,  3.44126690e-17],
-           [-2.89226215e-16, -1.26938814e-16, -1.54874285e-16, ...,
-            -1.67774357e-16,  7.50255937e-17,  1.37068897e-16],
+          [[-8.26326189e-13, -6.41667323e-15, -1.67033182e-16, ...,
+            -3.33570314e-16, -9.46687870e-17, -3.62997701e-18],
+           [-8.19244875e-15, -1.14934756e-16, -3.90899182e-17, ...,
+            -1.57324923e-16, -2.36522298e-17,  6.32621806e-18],
+           [-1.33766891e-15, -1.60482848e-16, -1.11981096e-16, ...,
+            -8.78408961e-17,  4.23577457e-17,  3.66952043e-17],
   ...
-            -9.21016588e-02, -5.60546992e-02, -2.72617371e-03],
-           [ 2.77959099e-01,  7.51807891e-02,  1.75265869e-01, ...,
-            -1.38489028e-01, -6.84235091e-02, -1.81561543e-02],
-           [ 3.25328552e-01,  1.43411773e-01,  7.69840033e-02, ...,
-            -1.30185897e+00, -2.11745031e-01, -5.51546387e-02]],
+            -1.02312392e-01, -4.51630519e-02, -1.77835189e-03],
+           [ 4.77578006e-02,  3.72894457e-02,  1.43116663e-01, ...,
+            -1.23658034e-01, -4.91164745e-02, -4.35428430e-03],
+           [ 1.13549708e-01,  2.25854696e-01,  5.33532877e-01, ...,
+            -1.01775215e+00, -2.06016333e-01, -5.08356275e-02]],
 
-          [[ 2.71909111e+04,  5.21201096e+01, -3.90637099e+02, ...,
-            -8.36273656e+02, -4.30884747e+00,  1.70683752e+01],
-           [-8.03463840e+02,  1.82423565e+01, -1.00128754e+02, ...,
-            -7.44639917e+01,  9.56089388e+00,  2.02762040e+01],
-           [-7.82923137e+02,  1.43246858e+02,  5.25748409e+01, ...,
-            -1.05611520e+02,  1.59761587e+01,  2.08313325e+01],
+          [[ 2.66511855e+03,  4.13881050e+02, -5.22679049e+02, ...,
+            -2.07276144e+02, -1.16721985e+01,  1.25416094e+03],
+           [ 9.64749194e+01,  3.44714813e+01, -8.15093816e+01, ...,
+            -7.83062037e+01,  1.00577339e+01,  6.25503165e+01],
+           [-7.16574292e+02,  8.31125288e+01,  4.31610674e+01, ...,
+            -1.08846001e+02,  3.88406523e+00,  2.81586487e+00],
            ...,
-           [-8.80152130e+01,  6.93725846e+01,  2.13127253e+02, ...,
-            -7.85973200e+01, -4.78357198e+01, -2.32645048e+00],
-           [ 2.37203546e+02,  6.41574603e+01,  1.49567638e+02, ...,
-            -1.18183174e+02, -5.83909619e+01, -1.54940214e+01],
-           [ 2.77627526e+02,  1.22384126e+02,  6.56962797e+01, ...,
-            -1.11097485e+03, -1.80698070e+02, -4.70676308e+01]]]],
+           [-4.89478094e+01,  8.24750566e+01,  1.52583913e+02, ...,
+            -8.73109120e+01, -3.85410522e+01, -1.51760233e+00],
+           [ 4.07553477e+01,  3.18219078e+01,  1.22132286e+02, ...,
+            -1.05526765e+02, -4.19148071e+01, -3.71584051e+00],
+           [ 9.69005641e+01,  1.92738916e+02,  4.55304011e+02, ...,
+            -8.68524997e+02, -1.75809336e+02, -4.33818857e+01]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)☐ ☐
@@ -923,7 +923,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc836b2c9f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35aebedcc0>
     ```
 - [x] Attributes: (3)
 
@@ -950,7 +950,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8950
+Rigid + B-spline final metric: -0.8906
 ```
 
 ```python
@@ -1042,7 +1042,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 75.0 s
+**Total running time:** 49.8 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 

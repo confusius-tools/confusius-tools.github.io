@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8289/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_7986/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -274,7 +274,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6b7ec4bf00>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fcd8356bf00>
     ```
 - [ ] Attributes: (1)
 
@@ -313,7 +313,7 @@ for _, row in peaks.iterrows():
 _ = ax.legend()
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)
 
 ---
 

@@ -241,7 +241,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbd14863a10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f1c5341fb60>
     ```
 - [x] Attributes: (9)
 
@@ -362,11 +362,11 @@ for ax, (title, image, cmap, vmin, vmax, unit) in zip(axes.flat, panels, strict=
 plt.show()
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 34.9 s
+**Total running time:** 30.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.ipynb>)
 

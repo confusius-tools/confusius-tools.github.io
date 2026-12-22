@@ -359,7 +359,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f58d1e61f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb17ff61f90>
     ```
 - [ ] Attributes: (20)
 
@@ -590,11 +590,11 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 )
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/e60333b8dd55e120280ef9a1e990559930490700b250823611e1eb9c8324b3c1.png#only-light>)](<https://confusius.tools/shared-assets/e60333b8dd55e120280ef9a1e990559930490700b250823611e1eb9c8324b3c1.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/3789fb555afcdaa439b79aa32856a80e96459edaf785fff12781e1ad87e9c91e.png#only-dark>)](<https://confusius.tools/shared-assets/3789fb555afcdaa439b79aa32856a80e96459edaf785fff12781e1ad87e9c91e.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 23.2 s
+**Total running time:** 19.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.ipynb>)
 

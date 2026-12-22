@@ -332,7 +332,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5260a69f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc06a945f90>
     ```
 - [ ] Attributes: (24)
 
@@ -598,7 +598,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/20f17f94281bb20d3c6717f603d86da57b6116e387dba949615092dfd8fe2615.png#only-light>)](<https://confusius.tools/shared-assets/20f17f94281bb20d3c6717f603d86da57b6116e387dba949615092dfd8fe2615.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0a9830bb3279a61e0063360a65d37de76d4e774f13779959e90168e715ee161a.png#only-dark>)](<https://confusius.tools/shared-assets/0a9830bb3279a61e0063360a65d37de76d4e774f13779959e90168e715ee161a.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Spatial NMF
 
@@ -730,7 +730,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 239.7 s
+**Total running time:** 185.4 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.ipynb>)
 

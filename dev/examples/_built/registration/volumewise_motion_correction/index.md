@@ -358,7 +358,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fafa814e210>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5425d56210>
     ```
 - [ ] Attributes: (20)
 
@@ -484,7 +484,7 @@ ConfUSIus provides the function [`plot_motion_diagnostics`](<https://confusius.t
 fig, axes = cf.plotting.plot_motion_diagnostics(motion_df)
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Compare a representative time series before and after registration
 
@@ -567,7 +567,7 @@ For a full visual check of the corrected movie, open the result in napari with [
 
 ---
 
-**Total running time:** 33.0 s
+**Total running time:** 27.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.ipynb>)
 

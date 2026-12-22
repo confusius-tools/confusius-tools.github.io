@@ -8,6 +8,10 @@ Current development version for the next ConfUSIus release.
 
 - The test checking that wheel scrolling over a combo box scrolls the napari sidebar no longer fails intermittently when the machine is under load ([\#675](<https://github.com/confusius-tools/confusius/pull/675>)).
 
+### 🖼 Napari plugin
+
+- The video panel reads videos itself and works alongside napari-video 0.3. ConfUSIus no longer installs napari-video or OpenCV, and variable frame rate videos are decoded at the right frame ([\#682](<https://github.com/confusius-tools/confusius/pull/682>)).
+
 ## 0.11.1
 
 Released 2026-12-21.

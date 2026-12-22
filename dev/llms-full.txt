@@ -2062,7 +2062,7 @@ Pass an explicit `cmap` to override the automatic choice, `auto_range=False` to 
 
 To add a statistical map to an existing plot, such as one from [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>"), call [`VolumePlotter.add_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_stat_map> "<span class=\"doc doc-object-name doc-function-name\">add_stat_map</span>") on its plotter, which picks the colormap and range the same way. [`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") leaves both to you.
 
-[![Seed-based connectivity maps](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>) [![Seed-based connectivity maps](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)
+[![Seed-based connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_light.png#only-light>) [![Seed-based connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_dark.png#only-dark>)
 
 This figure comes from the [atlas-based seed connectivity maps example](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map/index.md>), which registers a recording to an Allen-space template, resamples the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") onto the recording's native grid, and computes voxel-wise seed-based correlation maps with [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>"). `SeedBasedMaps` stacks one map per seed along a `region` dimension, so the figure uses `slice_mode="region"` to draw one panel per seed (see [Slicing Over a Non-Spatial Dimension](<#slicing-over-a-non-spatial-dimension>)).
 
@@ -2095,7 +2095,7 @@ plotter = cf.plotting.plot_volume(mean_vol.fusi.scale.db(), show_colorbar=False)
 plotter.add_contours(atlas_fusi.annotation)
 ```
 
-[![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>) [![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)
+[![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_light.png#only-light>) [![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_dark.png#only-dark>)
 
 This figure comes from the [register a recording to an Allen fUSI template example](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>), which covers the full registration and atlas-resampling workflow.
 
@@ -2194,7 +2194,7 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
-[![Region correlation matrix](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>) [![Region correlation matrix](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)
+[![Region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_light.png#only-light>) [![Region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_dark.png#only-dark>)
 
 This figure comes from the [atlas-based region correlation matrix example](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/index.md>), which registers a recording to an Allen-space template, resamples the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") onto the recording's native grid, and extracts region signals. Its `group_colors` come from the atlas, so each area has its official Allen color.
 
@@ -23224,7 +23224,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_32724/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_32307/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -23441,7 +23441,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe85f1fd590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fbccea11590>
     ```
 - [ ] Attributes: (26)
 
@@ -23835,11 +23835,11 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 11.9 s
+**Total running time:** 10.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 
@@ -23912,7 +23912,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_34250/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_33831/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -24180,7 +24180,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6281c6fc40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2543dd7c40>
     ```
   - region
 
@@ -24299,7 +24299,7 @@ xarray.DataArray
 
   **norm**
 
-  \<matplotlib.colors.Normalize object at 0x7f6281068590\>
+  \<matplotlib.colors.Normalize object at 0x7f25431a4590\>
 
 ## Plot the seed maps
 
@@ -24333,11 +24333,11 @@ plotter.add_contours(seed_masks.rename(mask="region"), linewidths=1.5)
 _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 12.4 s
+**Total running time:** 10.7 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.ipynb>)
 
@@ -24351,12 +24351,12 @@ _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 
 Computing functional connectivity (FC) measures from fUSI data using brain region parcellations or data-driven approaches.
 
-- [![Atlas-based region correlation matrix](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)![Atlas-based region correlation matrix](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/index.md>)This example shows an end-to-end regional functional connectivity (FC) analysis: briefly register a single-slice fUSI recording to an Allen-space template, bring the Allen Mouse Brain Atlas into the recording's native space, extract region-averaged signals, and visualize their pairwise correlation with `plot_matrix`.
+- [![Atlas-based region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_light.png#only-light>)![Atlas-based region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/index.md>)This example shows an end-to-end regional functional connectivity (FC) analysis: briefly register a single-slice fUSI recording to an Allen-space template, bring the Allen Mouse Brain Atlas into the recording's native space, extract region-averaged signals, and visualize their pairwise correlation with `plot_matrix`.
 
   ---
 
   **[Atlas-based region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/index.md>)**
-- [![Atlas-based seed connectivity maps](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)![Atlas-based seed connectivity maps](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map/index.md>)This example computes voxel-wise seed-based functional connectivity maps: register a single-slice fUSI recording to an Allen-space template, bring an Allen Mouse Brain Atlas into the recording's native space, pick four atlas regions of interest as seeds, and correlate each seed's signal against every voxel with `SeedBasedMaps`. Each resulting map is displayed with `plot_stat_map`, using the resampled Allen template volume as background.
+- [![Atlas-based seed connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_light.png#only-light>)![Atlas-based seed connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map/index.md>)This example computes voxel-wise seed-based functional connectivity maps: register a single-slice fUSI recording to an Allen-space template, bring an Allen Mouse Brain Atlas into the recording's native space, pick four atlas regions of interest as seeds, and correlate each seed's signal against every voxel with `SeedBasedMaps`. Each resulting map is displayed with `plot_stat_map`, using the resampled Allen template volume as background.
 
   ---
 
@@ -24366,7 +24366,7 @@ Computing functional connectivity (FC) measures from fUSI data using brain regio
 
 Mapping which brain regions carry information about a behavioral or experimental variable, using cross-validated multivariate models.
 
-- [![Searchlight decoding of a continuous variable](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)![Searchlight decoding of a continuous variable](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed/index.md>)This example maps which parts of a fUSI recording carry information about how fast a rat is moving with a searchlight: a small cross-validated model run over the local neighborhood of every voxel. Unlike a GLM, which asks voxel by voxel whether one voxel's signal tracks the regressor, the searchlight asks whether the local pattern around each voxel can predict it, picking up information carried jointly by neighboring voxels rather than by any one alone.
+- [![Searchlight decoding of a continuous variable](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_thumb_light.png#only-light>)![Searchlight decoding of a continuous variable](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed/index.md>)This example maps which parts of a fUSI recording carry information about how fast a rat is moving with a searchlight: a small cross-validated model run over the local neighborhood of every voxel. Unlike a GLM, which asks voxel by voxel whether one voxel's signal tracks the regressor, the searchlight asks whether the local pattern around each voxel can predict it, picking up information carried jointly by neighboring voxels rather than by any one alone.
 
   ---
 
@@ -24710,7 +24710,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f246ec71090>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff0c923d090>
     ```
 - [ ] Attributes: (20)
 
@@ -25103,7 +25103,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f24682b62d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff0be7722d0>
     ```
 - [ ] Attributes: (22)
 
@@ -25239,7 +25239,7 @@ for ax in axes:
     ax.set_aspect("equal")
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)
 
 We quantify the spatial agreement between the two maps by the Dice overlap of their top 5 percent of voxels.
 
@@ -25265,7 +25265,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 69.3 s
+**Total running time:** 56.8 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.ipynb>)
 
@@ -25617,7 +25617,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f94e9e55f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd748d91f90>
     ```
 - [ ] Attributes: (24)
 
@@ -25983,11 +25983,11 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/76ad2b13423346e96e892d6f25bf7c7e9444e538a69dc2a12b90ea13b362ae26.png#only-light>)](<https://confusius.tools/shared-assets/76ad2b13423346e96e892d6f25bf7c7e9444e538a69dc2a12b90ea13b362ae26.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/6c4abddde2953569e527b60359f1717d0c56cdb6efea0170cec33ff1cd4d15eb.png#only-dark>)](<https://confusius.tools/shared-assets/6c4abddde2953569e527b60359f1717d0c56cdb6efea0170cec33ff1cd4d15eb.png#only-dark>)
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 225.6 s
+**Total running time:** 176.7 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/02_fastica_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording.ipynb>)
 
@@ -26003,17 +26003,17 @@ _ = fig.suptitle(
 
 Extracting spatiotemporal structure from fUSI recordings using dimensionality reduction techniques such as PCA, FastICA, and NMF.
 
-- [![PCA on a single fUSI recording](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)![PCA on a single fUSI recording](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>)This example shows how to use principal component analysis (PCA) to decompose a fUSI recording into principal axes of variance.
+- [![PCA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_thumb_light.png#only-light>)![PCA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>)This example shows how to use principal component analysis (PCA) to decompose a fUSI recording into principal axes of variance.
 
   ---
 
   **[PCA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>)**
-- [![FastICA on a single fUSI recording](<https://confusius.tools/shared-assets/76ad2b13423346e96e892d6f25bf7c7e9444e538a69dc2a12b90ea13b362ae26.png#only-light>)![FastICA on a single fUSI recording](<https://confusius.tools/shared-assets/6c4abddde2953569e527b60359f1717d0c56cdb6efea0170cec33ff1cd4d15eb.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md>)This example shows how to use FastICA to decompose a fUSI recording into independent components.
+- [![FastICA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_thumb_light.png#only-light>)![FastICA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md>)This example shows how to use FastICA to decompose a fUSI recording into independent components.
 
   ---
 
   **[FastICA on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md>)**
-- [![NMF on a single fUSI recording](<https://confusius.tools/shared-assets/20f17f94281bb20d3c6717f603d86da57b6116e387dba949615092dfd8fe2615.png#only-light>)![NMF on a single fUSI recording](<https://confusius.tools/shared-assets/0a9830bb3279a61e0063360a65d37de76d4e774f13779959e90168e715ee161a.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording/index.md>)This example shows how to use non-negative matrix factorization (NMF) to decompose a fUSI recording into non-negative spatial maps and their associated non-negative time courses. It complements the PCA and FastICA examples in the same gallery.
+- [![NMF on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_thumb_light.png#only-light>)![NMF on a single fUSI recording](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording/index.md>)This example shows how to use non-negative matrix factorization (NMF) to decompose a fUSI recording into non-negative spatial maps and their associated non-negative time courses. It complements the PCA and FastICA examples in the same gallery.
 
   ---
 
@@ -26353,7 +26353,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f5260a69f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc06a945f90>
     ```
 - [ ] Attributes: (24)
 
@@ -26619,7 +26619,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/20f17f94281bb20d3c6717f603d86da57b6116e387dba949615092dfd8fe2615.png#only-light>)](<https://confusius.tools/shared-assets/20f17f94281bb20d3c6717f603d86da57b6116e387dba949615092dfd8fe2615.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0a9830bb3279a61e0063360a65d37de76d4e774f13779959e90168e715ee161a.png#only-dark>)](<https://confusius.tools/shared-assets/0a9830bb3279a61e0063360a65d37de76d4e774f13779959e90168e715ee161a.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Spatial NMF
 
@@ -26751,7 +26751,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 239.7 s
+**Total running time:** 185.4 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.ipynb>)
 
@@ -27103,7 +27103,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f2a7766df90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fa86c555f90>
     ```
 - [ ] Attributes: (24)
 
@@ -27371,7 +27371,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Spatial PCA (`mode="spatial"`)
 
@@ -27497,7 +27497,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 221.4 s
+**Total running time:** 171.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.ipynb>)
 
@@ -27761,7 +27761,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f4a5cf46770>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f12ef18d6f0>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -27774,7 +27774,7 @@ On GitHub, the HTML representation is unable to render, please try loading this 
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...70\>, beta=6.7) |
+|  | hrf\_model | functools.par...f0\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -27793,7 +27793,7 @@ On GitHub, the HTML representation is unable to render, please try loading this 
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f4a34e0d810\>, \<confusius.gl...x7f4a34e7d220\>, \<confusius.gl...x7f4a34d34830\>, \<confusius.gl...x7f4a34d1caf0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f13124d9310\>, \<confusius.gl...x7f12b8705220\>, \<confusius.gl...x7f12ba8de210\>, \<confusius.gl...x7f12b8798af0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -27909,11 +27909,11 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 110.3 s
+**Total running time:** 87.6 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.ipynb>)
 
@@ -28284,7 +28284,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f58d1e61f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb17ff61f90>
     ```
 - [ ] Attributes: (20)
 
@@ -28515,11 +28515,11 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 )
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/e60333b8dd55e120280ef9a1e990559930490700b250823611e1eb9c8324b3c1.png#only-light>)](<https://confusius.tools/shared-assets/e60333b8dd55e120280ef9a1e990559930490700b250823611e1eb9c8324b3c1.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/3789fb555afcdaa439b79aa32856a80e96459edaf785fff12781e1ad87e9c91e.png#only-dark>)](<https://confusius.tools/shared-assets/3789fb555afcdaa439b79aa32856a80e96459edaf785fff12781e1ad87e9c91e.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 23.2 s
+**Total running time:** 19.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.ipynb>)
 
@@ -28533,12 +28533,12 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 
 Fit voxel-wise General Linear Models to fUSI recordings to map stimulus-driven activation.
 
-- [![First-level GLM analysis of fUSI data](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)![First-level GLM analysis of fUSI data](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level/index.md>)The General Linear Model (GLM) is the workhorse of task-based neuroimaging analysis. It treats every voxel independently and asks a simple question: how much of this voxel's time course can be explained by the experimental paradigm, once we account for nuisance signals such as slow drifts and physiological noise? Fitting that model voxel-by-voxel turns a fUSI recording into a statistical map that highlights where the brain responded to the stimulus.
+- [![First-level GLM analysis of fUSI data](<https://confusius.tools/dev/examples/_built/glm/first_level_thumb_light.png#only-light>)![First-level GLM analysis of fUSI data](<https://confusius.tools/dev/examples/_built/glm/first_level_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level/index.md>)The General Linear Model (GLM) is the workhorse of task-based neuroimaging analysis. It treats every voxel independently and asks a simple question: how much of this voxel's time course can be explained by the experimental paradigm, once we account for nuisance signals such as slow drifts and physiological noise? Fitting that model voxel-by-voxel turns a fUSI recording into a statistical map that highlights where the brain responded to the stimulus.
 
   ---
 
   **[First-level GLM analysis of fUSI data](<https://confusius.tools/dev/examples/_built/glm/first_level/index.md>)**
-- [![Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/shared-assets/e60333b8dd55e120280ef9a1e990559930490700b250823611e1eb9c8324b3c1.png#only-light>)![Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/shared-assets/3789fb555afcdaa439b79aa32856a80e96459edaf785fff12781e1ad87e9c91e.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous/index.md>)This example reproduces the lagged-GLM analysis reported by Cybis Pereira *et al.* 2026\[^collection\], which uses functional ultrasound imaging of a freely moving rat exploring an open field with its body position tracked from video. Unlike the block-design task in the First-level GLM analysis of fUSI data example, the regressor of interest is a *continuous* variable measured throughout the recording, the animal's locomotion speed, and we ask at every voxel how much of the power Doppler time course tracks it at different lags.
+- [![Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_thumb_light.png#only-light>)![Lagged first-level GLM analysis of fUSI data with a continuous regressor](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous/index.md>)This example reproduces the lagged-GLM analysis reported by Cybis Pereira *et al.* 2026\[^collection\], which uses functional ultrasound imaging of a freely moving rat exploring an open field with its body position tracked from video. Unlike the block-design task in the First-level GLM analysis of fUSI data example, the regressor of interest is a *continuous* variable measured throughout the recording, the animal's locomotion speed, and we ask at every voxel how much of the power Doppler time course tracks it at different lags.
 
   ---
 
@@ -28548,7 +28548,7 @@ Fit voxel-wise General Linear Models to fUSI recordings to map stimulus-driven a
 
 Use ConfUSIus data with other neuroimaging libraries, such as nilearn.
 
-- [![Use nilearn on a VoxelData array](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)![Use nilearn on a VoxelData array](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn/index.md>)This example shows how to pass data between ConfUSIus and nilearn. `convert_to_nifti` returns an in-memory NIfTI image and fUSI-BIDS metadata. `convert_from_nifti` converts a NIfTI image back to a VoxelData array.
+- [![Use nilearn on a VoxelData array](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_thumb_light.png#only-light>)![Use nilearn on a VoxelData array](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn/index.md>)This example shows how to pass data between ConfUSIus and nilearn. `convert_to_nifti` returns an in-memory NIfTI image and fUSI-BIDS metadata. `convert_from_nifti` converts a NIfTI image back to a VoxelData array.
 
   ---
 
@@ -28616,7 +28616,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8289/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_7986/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -28830,7 +28830,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6b7ec4bf00>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fcd8356bf00>
     ```
 - [ ] Attributes: (1)
 
@@ -28869,7 +28869,7 @@ for _, row in peaks.iterrows():
 _ = ax.legend()
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)
 
 ---
 
@@ -29145,7 +29145,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3c16ca900>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff240aea900>
     ```
 - [ ] Attributes: (24)
 
@@ -29565,7 +29565,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3eb42e990>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff26a952990>
     ```
 - [ ] Attributes: (24)
 
@@ -29921,7 +29921,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3bee90910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff23e2e8910>
     ```
 - [ ] Attributes: (24)
 
@@ -30241,7 +30241,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)
 
 ## Mask low-intensity pixels with `where`
 
@@ -30270,7 +30270,7 @@ cf.save(
 
 ---
 
-**Total running time:** 7.6 s
+**Total running time:** 6.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.ipynb>)
 
@@ -30615,7 +30615,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1fd652c40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fa9eaf22c40>
     ```
   - time
 
@@ -30657,7 +30657,7 @@ plotter = mean_doppler.fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Motion-correct, smooth, and fit a simple task GLM
 
@@ -30898,7 +30898,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1f42c78c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fa9d4b778c0>
     ```
 - [ ] Attributes: (6)
 
@@ -30974,7 +30974,7 @@ _ = ax.legend(loc="upper left")
 
 ---
 
-**Total running time:** 43.9 s
+**Total running time:** 37.7 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.ipynb>)
 
@@ -31091,7 +31091,7 @@ plotter = image_qform.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)
+[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)
 
 ## Explore the data further
 
@@ -31106,7 +31106,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 4.6 s
+**Total running time:** 4.5 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.ipynb>)
 
@@ -31118,22 +31118,22 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 First steps with ConfUSIus: loading a recording, working with Xarray-backed data, and building simple summaries and visualizations.
 
-- [![ConfUSIus and Xarray 101](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)![ConfUSIus and Xarray 101](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101/index.md>)This example demonstrates how to use ConfUSIus to load and handle fUSI data as DataArray instances. We will use a small subset of the Nunez-Elizalde 2022 dataset\[^collection\] and use a few basic Xarray operations to inspect, subset, and summarize the data.
+- [![ConfUSIus and Xarray 101](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_thumb_light.png#only-light>)![ConfUSIus and Xarray 101](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101/index.md>)This example demonstrates how to use ConfUSIus to load and handle fUSI data as DataArray instances. We will use a small subset of the Nunez-Elizalde 2022 dataset\[^collection\] and use a few basic Xarray operations to inspect, subset, and summarize the data.
 
   ---
 
   **[ConfUSIus and Xarray 101](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101/index.md>)**
-- [![Create a VoxelData array from a MAT file](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)![Create a VoxelData array from a MAT file](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat/index.md>)This example downloads a power Doppler MAT file from the public dataset accompanying Rabut *et al.* (2024)^1 and wraps it in a VoxelData array with `create_voxeldata`.
+- [![Create a VoxelData array from a MAT file](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_thumb_light.png#only-light>)![Create a VoxelData array from a MAT file](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat/index.md>)This example downloads a power Doppler MAT file from the public dataset accompanying Rabut *et al.* (2024)^1 and wraps it in a VoxelData array with `create_voxeldata`.
 
   ---
 
   **[Create a VoxelData array from a MAT file](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat/index.md>)**
-- [![The ConfUSIus Dataset Collection](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)![The ConfUSIus Dataset Collection](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>)ConfUSIus provides access to public fUSI datasets and brain templates from several studies. The datasets user guide describes the available data, fetchers, and source publications; the collection repository documents preparation recipes, provenance, and per-source licenses.
+- [![The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection_thumb_light.png#only-light>)![The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>)ConfUSIus provides access to public fUSI datasets and brain templates from several studies. The datasets user guide describes the available data, fetchers, and source publications; the collection repository documents preparation recipes, provenance, and per-source licenses.
 
   ---
 
   **[The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>)**
-- [![Transforms 101](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)![Transforms 101](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101/index.md>)A VoxelData array stores values on a voxel grid positioned in world space by a voxel-to-world affine. The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+- [![Transforms 101](<https://confusius.tools/dev/examples/_built/io/transforms_101_thumb_light.png#only-light>)![Transforms 101](<https://confusius.tools/dev/examples/_built/io/transforms_101_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101/index.md>)A VoxelData array stores values on a voxel grid positioned in world space by a voxel-to-world affine. The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
 
   ---
 
@@ -31347,7 +31347,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f7c24c49450>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc8bd355450>
     ```
 - [ ] Attributes: (4)
 
@@ -31403,7 +31403,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)
+[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)
 
 The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original plane in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
 
@@ -31787,7 +31787,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 23.0 s
+**Total running time:** 20.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.ipynb>)
 
@@ -31801,7 +31801,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 Load, process, and analyze beamformed IQ recordings.
 
-- [![Processing beamformed IQ recordings](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)![Processing beamformed IQ recordings](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/index.md>)This example shows how to compute B-mode, power Doppler, and axial velocity from beamformed in-phase and quadrature (IQ) data. We use a short segment of an awake mouse recording from Landemard et al. (2026) and compare the temporal-average maps, as in the ConfUSIus paper's IQ panel.
+- [![Processing beamformed IQ recordings](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_thumb_light.png#only-light>)![Processing beamformed IQ recordings](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/index.md>)This example shows how to compute B-mode, power Doppler, and axial velocity from beamformed in-phase and quadrature (IQ) data. We use a short segment of an awake mouse recording from Landemard et al. (2026) and compare the temporal-average maps, as in the ConfUSIus paper's IQ panel.
 
   ---
 
@@ -32050,7 +32050,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fbd14863a10>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f1c5341fb60>
     ```
 - [x] Attributes: (9)
 
@@ -32171,11 +32171,11 @@ for ax, (title, image, cmap, vmin, vmax, unit) in zip(axes.flat, panels, strict=
 plt.show()
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 34.9 s
+**Total running time:** 30.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.ipynb>)
 
@@ -32187,7 +32187,7 @@ plt.show()
 
 Loading, saving, and processing fUSI recordings acquired across multiple probe positions.
 
-- [![Load and save multi-pose recordings](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)![Load and save multi-pose recordings](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings/index.md>)This example shows how to load and save multi-pose fUSI recordings split into several NIfTI files.
+- [![Load and save multi-pose recordings](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_thumb_light.png#only-light>)![Load and save multi-pose recordings](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings/index.md>)This example shows how to load and save multi-pose fUSI recordings split into several NIfTI files.
 
   ---
 
@@ -32478,7 +32478,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f58ff6296d0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f79cc8196d0>
     ```
 - [ ] Attributes: (24)
 
@@ -32665,7 +32665,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)
 
 ## Save back to per-pose NIfTI files
 
@@ -32928,7 +32928,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f58e910f1c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f79b23b32a0>
     ```
 - [ ] Attributes: (24)
 
@@ -33045,7 +33045,7 @@ plotter = cf.plotting.plot_volume(
 
 ---
 
-**Total running time:** 12.6 s
+**Total running time:** 12.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.ipynb>)
 
@@ -33059,17 +33059,17 @@ plotter = cf.plotting.plot_volume(
 
 Aligning fUSI recordings across sessions, subjects, or to a reference anatomy with ConfUSIus's volume registration tools.
 
-- [![Registration of two sessions from the same subject](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)![Registration of two sessions from the same subject](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject/index.md>)This example shows how to align two power Doppler images acquired from the same subject in different sessions. We use `register_volume` with a rigid transform, which is appropriate when the imaged anatomy is the same but the probe placement differs slightly between the two recordings.
+- [![Registration of two sessions from the same subject](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_thumb_light.png#only-light>)![Registration of two sessions from the same subject](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject/index.md>)This example shows how to align two power Doppler images acquired from the same subject in different sessions. We use `register_volume` with a rigid transform, which is appropriate when the imaged anatomy is the same but the probe placement differs slightly between the two recordings.
 
   ---
 
   **[Registration of two sessions from the same subject](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject/index.md>)**
-- [![Motion correction of a single recording](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)![Motion correction of a single recording](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>)This example shows how to correct volume-to-volume brain motion in one fUSI recording with `register_volumewise`. For this example, we use a short subset of an open-field 2D+t recording from the Cybis Pereira 2026 dataset\[^collection\]. After volumewise registration, we inspect three things that are useful in practice:
+- [![Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_thumb_light.png#only-light>)![Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>)This example shows how to correct volume-to-volume brain motion in one fUSI recording with `register_volumewise`. For this example, we use a short subset of an open-field 2D+t recording from the Cybis Pereira 2026 dataset\[^collection\]. After volumewise registration, we inspect three things that are useful in practice:
 
   ---
 
   **[Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>)**
-- [![Register a recording to an Allen fUSI template](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)![Register a recording to an Allen fUSI template](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>)This example shows the full workflow for aligning a single-slice fUSI recording to one of ConfUSIus's Allen-space fUSI templates: fetch the recording and the template, initialize and refine the registration, inspect diagnostic overlays, resample the Allen Mouse Brain Atlas onto the recording's native grid, and save the aligned atlas for reuse.
+- [![Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_light.png#only-light>)![Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>)This example shows the full workflow for aligning a single-slice fUSI recording to one of ConfUSIus's Allen-space fUSI templates: fetch the recording and the template, initialize and refine the registration, inspect diagnostic overlays, resample the Allen Mouse Brain Atlas onto the recording's native grid, and save the aligned atlas for reuse.
 
   ---
 
@@ -33352,7 +33352,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f889b3fd480>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fd7d59e5480>
     ```
 - [ ] Attributes: (26)
 
@@ -33567,11 +33567,11 @@ plotter = cf.plotting.plot_volume(
 _ = plotter.add_contours(resampled_atlas.annotation)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 73.5 s
+**Total running time:** 61.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/03_register_to_allen_fusi_template.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.ipynb>)
 
@@ -33823,7 +33823,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc852bf0180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35caad0180>
     ```
 - [ ] Attributes: (22)
 
@@ -34100,7 +34100,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc8504898c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35c83318c0>
     ```
 - [ ] Attributes: (22)
 
@@ -34256,7 +34256,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
@@ -34309,49 +34309,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-5.29e-10 1.481e-13 -4.65e-14 -1.858e-13 ... -1.111e+03 -180.7 -47.07
+  \-7.052e-10 -5.476e-12 -1.425e-13 -1.5e-13 ... -868.5 -175.8 -43.38
 
   ```
-  array([[[[-5.29018368e-10,  1.48088836e-13, -4.65007776e-14, ...,
-            -1.61784828e-12, -5.22163319e-13, -4.55698100e-13],
-           [-1.00613669e-12, -2.88114653e-14, -9.20968644e-15, ...,
-            -3.87329035e-13, -8.49944342e-14,  2.93669364e-14],
-           [-2.46818631e-13, -1.08326502e-13, -1.32165955e-13, ...,
-            -1.43174563e-13,  6.40250205e-14,  1.16971270e-13],
+  array([[[[-7.05166693e-10, -5.47583319e-12, -1.42542063e-13, ...,
+            -2.84660809e-13, -8.07880449e-14, -3.09773426e-15],
+           [-6.99123692e-12, -9.80825308e-14, -3.33583873e-14, ...,
+            -1.34257271e-13, -2.01842387e-14,  5.39864093e-15],
+           [-1.14153418e-12, -1.36952167e-13, -9.55619490e-14, ...,
+            -7.49612885e-14,  3.61470720e-14,  3.13147966e-14],
            ...,
-           [-2.56393600e-13, -8.11024475e-15,  4.81367854e-13, ...,
-             1.83423367e-13,  1.22383588e-13,  2.66809405e-14],
-           [ 1.56363266e-13,  1.39667176e-13,  2.92018385e-13, ...,
-             1.38707763e-13,  1.08482025e-13,  1.20038289e-13],
-           [ 7.88650103e-12,  1.00159354e-12,  9.49287552e-13, ...,
-             4.36490718e-13,  3.19495424e-13,  6.41343563e-13]],
+           [-1.48956110e-13, -2.56694820e-14,  2.70677775e-13, ...,
+             1.51196426e-13,  8.30903265e-14,  1.57386294e-14],
+           [ 3.29549341e-13,  2.41577258e-13,  1.74297188e-13, ...,
+             1.13575233e-13,  5.20164581e-14,  9.32887576e-15],
+           [ 3.56215304e-09,  1.56175808e-12,  4.76198710e-13, ...,
+             6.76900969e-13,  4.16703743e-13,  9.80749437e-14]],
 
-          [[-6.19912591e-13,  1.73532984e-16, -5.44903918e-17, ...,
-            -1.89582177e-15, -6.11879741e-16, -5.33994686e-16],
-           [-1.17900787e-15, -3.37617587e-17, -1.07920652e-17, ...,
-            -4.53878665e-16, -9.95979047e-17,  3.44126690e-17],
-           [-2.89226215e-16, -1.26938814e-16, -1.54874285e-16, ...,
-            -1.67774357e-16,  7.50255937e-17,  1.37068897e-16],
+          [[-8.26326189e-13, -6.41667323e-15, -1.67033182e-16, ...,
+            -3.33570314e-16, -9.46687870e-17, -3.62997701e-18],
+           [-8.19244875e-15, -1.14934756e-16, -3.90899182e-17, ...,
+            -1.57324923e-16, -2.36522298e-17,  6.32621806e-18],
+           [-1.33766891e-15, -1.60482848e-16, -1.11981096e-16, ...,
+            -8.78408961e-17,  4.23577457e-17,  3.66952043e-17],
   ...
-            -9.21016588e-02, -5.60546992e-02, -2.72617371e-03],
-           [ 2.77959099e-01,  7.51807891e-02,  1.75265869e-01, ...,
-            -1.38489028e-01, -6.84235091e-02, -1.81561543e-02],
-           [ 3.25328552e-01,  1.43411773e-01,  7.69840033e-02, ...,
-            -1.30185897e+00, -2.11745031e-01, -5.51546387e-02]],
+            -1.02312392e-01, -4.51630519e-02, -1.77835189e-03],
+           [ 4.77578006e-02,  3.72894457e-02,  1.43116663e-01, ...,
+            -1.23658034e-01, -4.91164745e-02, -4.35428430e-03],
+           [ 1.13549708e-01,  2.25854696e-01,  5.33532877e-01, ...,
+            -1.01775215e+00, -2.06016333e-01, -5.08356275e-02]],
 
-          [[ 2.71909111e+04,  5.21201096e+01, -3.90637099e+02, ...,
-            -8.36273656e+02, -4.30884747e+00,  1.70683752e+01],
-           [-8.03463840e+02,  1.82423565e+01, -1.00128754e+02, ...,
-            -7.44639917e+01,  9.56089388e+00,  2.02762040e+01],
-           [-7.82923137e+02,  1.43246858e+02,  5.25748409e+01, ...,
-            -1.05611520e+02,  1.59761587e+01,  2.08313325e+01],
+          [[ 2.66511855e+03,  4.13881050e+02, -5.22679049e+02, ...,
+            -2.07276144e+02, -1.16721985e+01,  1.25416094e+03],
+           [ 9.64749194e+01,  3.44714813e+01, -8.15093816e+01, ...,
+            -7.83062037e+01,  1.00577339e+01,  6.25503165e+01],
+           [-7.16574292e+02,  8.31125288e+01,  4.31610674e+01, ...,
+            -1.08846001e+02,  3.88406523e+00,  2.81586487e+00],
            ...,
-           [-8.80152130e+01,  6.93725846e+01,  2.13127253e+02, ...,
-            -7.85973200e+01, -4.78357198e+01, -2.32645048e+00],
-           [ 2.37203546e+02,  6.41574603e+01,  1.49567638e+02, ...,
-            -1.18183174e+02, -5.83909619e+01, -1.54940214e+01],
-           [ 2.77627526e+02,  1.22384126e+02,  6.56962797e+01, ...,
-            -1.11097485e+03, -1.80698070e+02, -4.70676308e+01]]]],
+           [-4.89478094e+01,  8.24750566e+01,  1.52583913e+02, ...,
+            -8.73109120e+01, -3.85410522e+01, -1.51760233e+00],
+           [ 4.07553477e+01,  3.18219078e+01,  1.22132286e+02, ...,
+            -1.05526765e+02, -4.19148071e+01, -3.71584051e+00],
+           [ 9.69005641e+01,  1.92738916e+02,  4.55304011e+02, ...,
+            -8.68524997e+02, -1.75809336e+02, -4.33818857e+01]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)☐ ☐
@@ -34506,7 +34506,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fc836b2c9f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f35aebedcc0>
     ```
 - [x] Attributes: (3)
 
@@ -34533,7 +34533,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8950
+Rigid + B-spline final metric: -0.8906
 ```
 
 ```python
@@ -34625,7 +34625,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 75.0 s
+**Total running time:** 49.8 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 
@@ -34995,7 +34995,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fafa814e210>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5425d56210>
     ```
 - [ ] Attributes: (20)
 
@@ -35121,7 +35121,7 @@ ConfUSIus provides the function [`plot_motion_diagnostics`](<https://confusius.t
 fig, axes = cf.plotting.plot_motion_diagnostics(motion_df)
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Compare a representative time series before and after registration
 
@@ -35204,7 +35204,7 @@ For a full visual check of the corrected movie, open the result in napari with [
 
 ---
 
-**Total running time:** 33.0 s
+**Total running time:** 27.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.ipynb>)
 
@@ -35227,6 +35227,10 @@ Current development version for the next ConfUSIus release.
 ### 🔧 Maintenance
 
 - The test checking that wheel scrolling over a combo box scrolls the napari sidebar no longer fails intermittently when the machine is under load ([\#675](<https://github.com/confusius-tools/confusius/pull/675>)).
+
+### 🖼 Napari plugin
+
+- The video panel reads videos itself and works alongside napari-video 0.3. ConfUSIus no longer installs napari-video or OpenCV, and variable frame rate videos are decoded at the right frame ([\#682](<https://github.com/confusius-tools/confusius/pull/682>)).
 
 ## 0.11.1
 

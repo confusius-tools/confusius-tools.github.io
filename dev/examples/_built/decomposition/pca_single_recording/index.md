@@ -338,7 +338,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f2a7766df90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fa86c555f90>
     ```
 - [ ] Attributes: (24)
 
@@ -606,7 +606,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Spatial PCA (`mode="spatial"`)
 
@@ -732,7 +732,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 221.4 s
+**Total running time:** 171.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.ipynb>)
 
