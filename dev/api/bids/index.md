@@ -158,7 +158,7 @@ Methods:
   Returns a copy of the model.
 - **`model_computed_fields`** –
 
-  A mapping of computed field names to their respective `ComputedFieldInfo` instances.
+  A mapping of computed field names to their respective [`ComputedFieldInfo`](<https://docs.pydantic.dev/latest/api/pydantic/fields/#pydantic.fields.ComputedFieldInfo>) instances.
 - **`model_construct`** –
 
   Creates a new instance of the `Model` class with validated data.
@@ -173,7 +173,7 @@ Methods:
   > **Usage Documentation**
 - **`model_fields`** –
 
-  A mapping of field names to their respective `FieldInfo` instances.
+  A mapping of field names to their respective [`FieldInfo`](<https://docs.pydantic.dev/latest/api/pydantic/fields/#pydantic.fields.FieldInfo>) instances.
 - **`model_json_schema`** –
 
   Generates a JSON schema for a model class.
@@ -207,7 +207,7 @@ Methods:
 
 Attributes:
 
-- **`model_extra`** (`dict[str, Any] | None`) –
+- **`model_extra`** (`Dict[str, Any] | None`) –
 
   Get extra fields set during validation.
 - **`model_fields_set`** (`set[str]`) –
@@ -217,7 +217,7 @@ Attributes:
 #### model\_extra
 
 ```python
-model_extra: dict[str, Any] | None
+model_extra: Dict[str, Any] | None
 ```
 
 Get extra fields set during validation.
@@ -295,10 +295,10 @@ Returns: A copy of the model with included, excluded and updated fields as speci
 #### model\_computed\_fields
 
 ```python
-model_computed_fields() -> dict[str, ComputedFieldInfo]
+model_computed_fields() -> Dict[str, ComputedFieldInfo]
 ```
 
-A mapping of computed field names to their respective `ComputedFieldInfo` instances.
+A mapping of computed field names to their respective [`ComputedFieldInfo`](<https://docs.pydantic.dev/latest/api/pydantic/fields/#pydantic.fields.ComputedFieldInfo>) instances.
 
 > [!WARNING]
 >
@@ -320,7 +320,7 @@ Creates a new model setting `__dict__` and `__pydantic_fields_set__` from truste
 >
 > `model_construct()` generally respects the `model_config.extra` setting on the provided model. That is, if `model_config.extra == 'allow'`, then all extra passed values are added to the model instance's `__dict__` and `__pydantic_extra__` fields. If `model_config.extra == 'ignore'` (the default), then all extra passed values are ignored. Because no validation is performed with a call to `model_construct()`, having `model_config.extra == 'forbid'` does not result in an error if extra values are passed, but they will be ignored.
 
-Args: \_fields\_set: A set of field names that were originally explicitly set during instantiation. If provided, this is directly used for the `model_fields_set` attribute. Otherwise, the field names from the `values` argument will be used. values: Trusted or pre-validated data dictionary.
+Args: \_fields\_set: A set of field names that were originally explicitly set during instantiation. If provided, this is directly used for the [`model_fields_set`](<https://docs.pydantic.dev/latest/api/pydantic/base_model/#pydantic.BaseModel.model_fields_set>) attribute. Otherwise, the field names from the `values` argument will be used. values: Trusted or pre-validated data dictionary.
 
 Returns: A new instance of the `Model` class with validated data.
 
@@ -338,15 +338,15 @@ model_copy(
 >
 > **Usage Documentation**
 >
-> [`model_copy`](<https://confusius.tools/concepts/models/#model-copy>)
+> [`model_copy`](<https://confusius.tools/dev/concepts/models/index.md#model-copy>)
 
 Returns a copy of the model.
 
 > [!NOTE]
 >
-> The underlying instance's `__dict__` attribute is copied. This might have unexpected side effects if you store anything in it, on top of the model fields (e.g. the value of cached properties).
+> The underlying instance's [`__dict__`](<https://docs.python.org/3/reference/datamodel.html#object.__dict__>) attribute is copied. This might have unexpected side effects if you store anything in it, on top of the model fields (e.g. the value of [cached properties](<https://docs.python.org/3/library/functools.html#functools.cached_property>)).
 
-Args: update: Values to change/add in the new model. Note: the data is not validated before creating the new model. You should trust this data. deep: Set to `True` to make a deep copy of the model.
+Args: update: A mapping of values to update the copied model. Updates are *not* applied recursively, and no validation is performed on updated values. Only the known fields are updated (if unknown keys are being passed and the model has [`extra`](<https://docs.pydantic.dev/latest/api/pydantic/config/#pydantic.config.ConfigDict.extra>) set to `'allow'`, they are added as extra data). deep: Whether a [deep copy](<https://docs.python.org/3/library/copy.html#copy.deepcopy>) of the model should be performed.
 
 Returns: New model instance.
 
@@ -370,18 +370,18 @@ model_dump(
     fallback: Callable[[Any], Any] | None = None,
     serialize_as_any: bool = False,
     polymorphic_serialization: bool | None = None,
-) -> dict[str, Any]
+) -> Dict[str, Any]
 ```
 
 > [!NOTE]
 >
 > **Usage Documentation**
 >
-> [`model_dump`](<https://confusius.tools/concepts/serialization/#python-mode>)
+> [`model_dump`](<https://confusius.tools/dev/concepts/serialization/index.md#python-mode>)
 
 Generate a dictionary representation of the model, optionally specifying which fields to include or exclude.
 
-Args: mode: The mode in which `to_python` should run. If mode is 'json', the output will only contain JSON serializable types. If mode is 'python', the output may contain non-JSON-serializable Python objects. include: A set of fields to include in the output. exclude: A set of fields to exclude from the output. context: Additional context to pass to the serializer. by\_alias: Whether to use the field's alias in the dictionary key if defined. exclude\_unset: Whether to exclude fields that have not been explicitly set. exclude\_defaults: Whether to exclude fields that are set to their default value. exclude\_none: Whether to exclude fields that have a value of `None`. exclude\_computed\_fields: Whether to exclude computed fields. While this can be useful for round-tripping, it is usually recommended to use the dedicated `round_trip` parameter instead. round\_trip: If True, dumped values should be valid as input for non-idempotent types such as Json\[T\]. warnings: How to handle serialization errors. False/"none" ignores them, True/"warn" logs errors, "error" raises a `PydanticSerializationError`. fallback: A function to call when an unknown value is encountered. If not provided, a `PydanticSerializationError` error is raised. serialize\_as\_any: Whether to serialize fields with duck-typing serialization behavior. polymorphic\_serialization: Whether to use model and dataclass polymorphic serialization for this call.
+Args: mode: The mode in which `to_python` should run. If mode is 'json', the output will only contain JSON serializable types. If mode is 'python', the output may contain non-JSON-serializable Python objects. include: A set of fields to include in the output. exclude: A set of fields to exclude from the output. context: Additional context to pass to the serializer. by\_alias: Whether to use the field's alias in the dictionary key if defined. exclude\_unset: Whether to exclude fields that have not been explicitly set. exclude\_defaults: Whether to exclude fields that are set to their default value. exclude\_none: Whether to exclude fields that have a value of `None`. exclude\_computed\_fields: Whether to exclude computed fields. While this can be useful for round-tripping, it is usually recommended to use the dedicated `round_trip` parameter instead. round\_trip: If True, dumped values should be valid as input for non-idempotent types such as Json\[T\]. warnings: How to handle serialization errors. False/"none" ignores them, True/"warn" logs errors, "error" raises a [`PydanticSerializationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.PydanticSerializationError>). fallback: A function to call when an unknown value is encountered. If not provided, a [`PydanticSerializationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.PydanticSerializationError>) error is raised. serialize\_as\_any: Whether to serialize fields with duck-typing serialization behavior. polymorphic\_serialization: Whether to use model and dataclass polymorphic serialization for this call.
 
 Returns: A dictionary representation of the model.
 
@@ -413,21 +413,21 @@ model_dump_json(
 >
 > **Usage Documentation**
 >
-> [`model_dump_json`](<https://confusius.tools/concepts/serialization/#json-mode>)
+> [`model_dump_json`](<https://confusius.tools/dev/concepts/serialization/index.md#json-mode>)
 
 Generates a JSON representation of the model using Pydantic's `to_json` method.
 
-Args: indent: Indentation to use in the JSON output. If None is passed, the output will be compact. ensure\_ascii: If `True`, the output is guaranteed to have all incoming non-ASCII characters escaped. If `False` (the default), these characters will be output as-is. include: Field(s) to include in the JSON output. exclude: Field(s) to exclude from the JSON output. context: Additional context to pass to the serializer. by\_alias: Whether to serialize using field aliases. exclude\_unset: Whether to exclude fields that have not been explicitly set. exclude\_defaults: Whether to exclude fields that are set to their default value. exclude\_none: Whether to exclude fields that have a value of `None`. exclude\_computed\_fields: Whether to exclude computed fields. While this can be useful for round-tripping, it is usually recommended to use the dedicated `round_trip` parameter instead. round\_trip: If True, dumped values should be valid as input for non-idempotent types such as Json\[T\]. warnings: How to handle serialization errors. False/"none" ignores them, True/"warn" logs errors, "error" raises a `PydanticSerializationError`. fallback: A function to call when an unknown value is encountered. If not provided, a `PydanticSerializationError` error is raised. serialize\_as\_any: Whether to serialize fields with duck-typing serialization behavior. polymorphic\_serialization: Whether to use model and dataclass polymorphic serialization for this call.
+Args: indent: Indentation to use in the JSON output. If None is passed, the output will be compact. ensure\_ascii: If `True`, the output is guaranteed to have all incoming non-ASCII characters escaped. If `False` (the default), these characters will be output as-is. include: Field(s) to include in the JSON output. exclude: Field(s) to exclude from the JSON output. context: Additional context to pass to the serializer. by\_alias: Whether to serialize using field aliases. exclude\_unset: Whether to exclude fields that have not been explicitly set. exclude\_defaults: Whether to exclude fields that are set to their default value. exclude\_none: Whether to exclude fields that have a value of `None`. exclude\_computed\_fields: Whether to exclude computed fields. While this can be useful for round-tripping, it is usually recommended to use the dedicated `round_trip` parameter instead. round\_trip: If True, dumped values should be valid as input for non-idempotent types such as Json\[T\]. warnings: How to handle serialization errors. False/"none" ignores them, True/"warn" logs errors, "error" raises a [`PydanticSerializationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.PydanticSerializationError>). fallback: A function to call when an unknown value is encountered. If not provided, a [`PydanticSerializationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.PydanticSerializationError>) error is raised. serialize\_as\_any: Whether to serialize fields with duck-typing serialization behavior. polymorphic\_serialization: Whether to use model and dataclass polymorphic serialization for this call.
 
 Returns: A JSON string representation of the model.
 
 #### model\_fields
 
 ```python
-model_fields() -> dict[str, FieldInfo]
+model_fields() -> Dict[str, FieldInfo]
 ```
 
-A mapping of field names to their respective `FieldInfo` instances.
+A mapping of field names to their respective [`FieldInfo`](<https://docs.pydantic.dev/latest/api/pydantic/fields/#pydantic.fields.FieldInfo>) instances.
 
 > [!WARNING]
 >
@@ -437,7 +437,7 @@ A mapping of field names to their respective `FieldInfo` instances.
 
 ```python
 model_json_schema(
-    by_alias: bool = True,
+    by_alias: bool | None = None,
     ref_template: str = DEFAULT_REF_TEMPLATE,
     schema_generator: type[
         GenerateJsonSchema
@@ -447,12 +447,12 @@ model_json_schema(
     union_format: Literal[
         "any_of", "primitive_type_array"
     ] = "any_of",
-) -> dict[str, Any]
+) -> Dict[str, Any]
 ```
 
 Generates a JSON schema for a model class.
 
-Args: by\_alias: Whether to use attribute aliases or not. ref\_template: The reference template. union\_format: The format to use when combining schemas from unions together. Can be one of:
+Args: by\_alias: Whether to use field aliases as keys in the generated JSON Schema. If `None` (the default), aliases are used unless disabled by the configuration (i.e. `validate_by_alias=False` for validation schemas). An explicit value takes precedence over the configuration. ref\_template: The reference template. union\_format: The format to use when combining schemas from unions together. Can be one of:
 
 ```text
     - `'any_of'`: Use the [`anyOf`](https://json-schema.org/understanding-json-schema/reference/combining#anyOf)
@@ -472,7 +472,7 @@ Returns: The JSON schema for the given model class.
 
 ```python
 model_parametrized_name(
-    params: tuple[type[Any], ...],
+    params: tuple[TypeForm[Any], ...],
 ) -> str
 ```
 
@@ -531,7 +531,9 @@ model_validate(
 
 Validate a pydantic model instance.
 
-Args: obj: The object to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the `extra` configuration value for details. from\_attributes: Whether to extract data from object attributes. context: Additional context to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
+If validation fails, the resulting [`ValidationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.ValidationError>) reports the rejected locations and values. [Logfire](<https://confusius.tools/dev/integrations/logfire/index.md>) can retain the complete validation input and surrounding trace context for production debugging (see [Troubleshooting validation errors](<https://confusius.tools/dev/errors/troubleshooting/index.md>)).
+
+Args: obj: The object to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the [`extra` configuration value](<https://docs.pydantic.dev/latest/api/pydantic/config/#pydantic.config.ConfigDict.extra>) for details. from\_attributes: Whether to extract data from object attributes. context: Additional context to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
 
 Raises: ValidationError: If the object could not be validated.
 
@@ -555,11 +557,13 @@ model_validate_json(
 >
 > **Usage Documentation**
 >
-> [JSON Parsing](<https://confusius.tools/concepts/json/#json-parsing>)
+> [JSON Parsing](<https://confusius.tools/dev/concepts/json/index.md#json-parsing>)
 
 Validate the given JSON data against the Pydantic model.
 
-Args: json\_data: The JSON data to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the `extra` configuration value for details. context: Extra variables to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
+A [`ValidationError`](<https://docs.pydantic.dev/latest/api/pydantic-core/pydantic_core/#pydantic_core.ValidationError>) raised here reports the rejected locations and values, but may not retain the complete source document. Recording validations with [Logfire](<https://confusius.tools/dev/integrations/logfire/index.md>) keeps the complete JSON input alongside the error — see [Troubleshooting validation errors](<https://confusius.tools/dev/errors/troubleshooting/index.md>).
+
+Args: json\_data: The JSON data to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the [`extra` configuration value](<https://docs.pydantic.dev/latest/api/pydantic/config/#pydantic.config.ConfigDict.extra>) for details. context: Extra variables to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
 
 Returns: The validated Pydantic model.
 
@@ -581,7 +585,7 @@ model_validate_strings(
 
 Validate the given object with string data against the Pydantic model.
 
-Args: obj: The object containing string data to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the `extra` configuration value for details. context: Extra variables to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
+Args: obj: The object containing string data to validate. strict: Whether to enforce types strictly. extra: Whether to ignore, allow, or forbid extra data during model validation. See the [`extra` configuration value](<https://docs.pydantic.dev/latest/api/pydantic/config/#pydantic.config.ConfigDict.extra>) for details. context: Extra variables to pass to the validator. by\_alias: Whether to use the field's alias when validating against the provided input data. by\_name: Whether to use the field's name when validating against the provided input data.
 
 Returns: The validated Pydantic model.
 
@@ -671,7 +675,7 @@ Returns:
 - **`slice_timing`** ( `ndarray` ) –
 
   The slice acquisition times for one volume.
-- **`slice_encoding_direction`** ( `{i, j, k}` ) –
+- **`slice_encoding_direction`** ( `{'i', 'j', 'k'}` ) –
 
   The direction of slice acquisition.
 
@@ -730,7 +734,7 @@ Parameters:
   Array of slice acquisition times relative to the onset of each volume.
 - #### **`slice_encoding_direction`**
 
-  (`(i, j, k, 'i-', 'j-', 'k-')`, default: `"i"` ) –
+  (`('i', 'j', 'k', 'i-', 'j-', 'k-')`, default: `"i"` ) –
 
   Direction of slice acquisition. A trailing `-` indicates that `slice_timing` is defined in reverse order (the first entry corresponds to the slice with the largest index). The values are reversed internally so the stored coordinate is always aligned with natural slice index order.
 - #### **`units`**

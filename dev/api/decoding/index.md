@@ -6,7 +6,7 @@ Pattern decoding for VoxelData arrays.
 
 This package provides decoders in the spirit of [`nilearn.decoding`](<https://nilearn.github.io/dev/decoding/>):
 
-- `SearchLight`: per-voxel local decoding, also known as "spotlight" decoding.
+- [`SearchLight`](<https://confusius.tools/dev/api/decoding/index.md#confusius.decoding.SearchLight> "<span class=\"doc doc-object-name doc-class-name\">SearchLight</span>"): per-voxel local decoding, also known as "spotlight" decoding.
 
 Portions of this package are inspired by `nilearn.decoding`, which is licensed under the BSD-3-Clause License. See `NOTICE` for details.
 
@@ -42,7 +42,7 @@ Parameters:
 
   (`BaseEstimator`) –
 
-  Estimator or `Pipeline`.
+  Estimator or [`Pipeline`](<https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html#sklearn.pipeline.Pipeline>).
 - #### **`mask`**
 
   (`DataArray`, default: `None` ) –
@@ -62,12 +62,12 @@ Parameters:
 
   (`int or BaseCrossValidator`, default: `5` ) –
 
-  Cross-validation strategy. An integer builds a `KFold` for regressors, whose folds are contiguous blocks of time, or a `StratifiedKFold` for classifiers, which keeps folds class-balanced but interleaves time. Both use `shuffle=False`. Any scikit-learn splitter is accepted.
+  Cross-validation strategy. An integer builds a [`KFold`](<https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html#sklearn.model_selection.KFold>) for regressors, whose folds are contiguous blocks of time, or a [`StratifiedKFold`](<https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedKFold.html#sklearn.model_selection.StratifiedKFold>) for classifiers, which keeps folds class-balanced but interleaves time. Both use `shuffle=False`. Any scikit-learn splitter is accepted.
 - #### **`scoring`**
 
   (`str or callable`, default: `None` ) –
 
-  Scorer passed to `cross_val_score`. If not provided, the estimator's own `score` is used, which is accuracy for classifiers and the coefficient of determination for regressors.
+  Scorer passed to [`cross_val_score`](<https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_val_score.html#sklearn.model_selection.cross_val_score>). If not provided, the estimator's own `score` is used, which is accuracy for classifiers and the coefficient of determination for regressors.
 - #### **`n_jobs`**
 
   (`int`, default: `1` ) –
@@ -95,7 +95,7 @@ Warns:
 >
 > **Notes**
 >
-> Consecutive fUSI volumes are strongly autocorrelated. Passing a splitter with `shuffle=True` places near-duplicate neighboring volumes in both the training and test sets, which inflates scores. This is why an integer `cv` builds `KFold` folds with `shuffle=False` for regressors. Classifiers instead get `StratifiedKFold`, which balances classes across folds but interleaves time rather than keeping contiguous blocks, so on its own it does not prevent this leakage. For data with a run or block structure, or to keep classification folds contiguous, prefer `LeaveOneGroupOut` with `groups`.
+> Consecutive fUSI volumes are strongly autocorrelated. Passing a splitter with `shuffle=True` places near-duplicate neighboring volumes in both the training and test sets, which inflates scores. This is why an integer `cv` builds `KFold` folds with `shuffle=False` for regressors. Classifiers instead get `StratifiedKFold`, which balances classes across folds but interleaves time rather than keeping contiguous blocks, so on its own it does not prevent this leakage. For data with a run or block structure, or to keep classification folds contiguous, prefer [`LeaveOneGroupOut`](<https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.LeaveOneGroupOut.html#sklearn.model_selection.LeaveOneGroupOut>) with `groups`.
 
 **References**
 
@@ -171,7 +171,7 @@ Parameters:
 
   (`(n_samples,) array-like`, default: `None` ) –
 
-  Group labels forwarded to the cross-validator. Required by `LeaveOneGroupOut`.
+  Group labels forwarded to the cross-validator. Required by [`LeaveOneGroupOut`](<https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.LeaveOneGroupOut.html#sklearn.model_selection.LeaveOneGroupOut>).
 
 Returns:
 

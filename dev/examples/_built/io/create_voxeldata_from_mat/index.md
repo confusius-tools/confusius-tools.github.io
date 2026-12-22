@@ -1,6 +1,6 @@
 # Create a VoxelData array from a MAT file
 
-This example downloads a power Doppler MAT file from the public dataset accompanying [Rabut *et al.* (2024)](<https://doi.org/10.1126/scitranslmed.adj3143>)[^/dev/examples/_built/io/create_voxeldata_from_mat/#1][^/dev/examples/_built/io/create_voxeldata_from_mat/#collection] and wraps it in a VoxelData array with `create_voxeldata`.
+This example downloads a power Doppler MAT file from the public dataset accompanying [Rabut *et al.* (2024)](<https://doi.org/10.1126/scitranslmed.adj3143>)[^/dev/examples/_built/io/create_voxeldata_from_mat/#1][^/dev/examples/_built/io/create_voxeldata_from_mat/#collection] and wraps it in a VoxelData array with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>").
 
 Since MAT files can contain any custom data, ConfUSIus cannot read them directly. The point of this example is to show the shortest path from a lab-specific MAT file array plus metadata to a VoxelData array. This example then reproduces figure 4D from Rabut *et al.* (2024) using a simple general linear model.
 
@@ -48,7 +48,7 @@ if not mat_path.exists():
 
 ## Load the power Doppler array and metadata
 
-This MAT file v7.3 is HDF5-backed, so we use `h5py.File` to open it. We flip the lateral axis to match the orientation of the original paper figures.
+This MAT file v7.3 is HDF5-backed, so we use [`h5py.File`](<https://docs.h5py.org/en/stable/high/file.html#h5py.File>) to open it. We flip the lateral axis to match the orientation of the original paper figures.
 
 ```python
 with h5py.File(mat_path, "r") as mat:
@@ -67,9 +67,9 @@ Session 2 Run 1 - Connect-the-dots; 60 seconds off, 30 seconds on; 3 blocks
 Data shape: (270, 128, 240)
 ```
 
-## Wrap the raw array with `create_voxeldata`
+## Wrap the raw array with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>")
 
-The MATLAB array is `(time, i, j)` natively: 128 lateral positions matching the probe pitch, and 240 depth samples. ConfUSIus adds the missing singleton `k` axis and returns the canonical `(time, k, j, i)` layout, with `z`/`y`/`x` attached as world coordinates. The timestamps have small acquisition jitter, so we pass them as an exact coordinate. Following the authors' analysis code, we use the acoustic wavelength from `UF.Lambda` for axial (`y`) spacing and the 0.3 mm probe pitch for lateral (`x`) spacing. With no explicit `origin`, ConfUSIus applies its default convention of using the probe surface as the origin. See the [Spatial Conventions](<https://confusius.tools/dev/user-guide/voxeldata/#spatial-conventions>) guide for details.
+The MATLAB array is `(time, i, j)` natively: 128 lateral positions matching the probe pitch, and 240 depth samples. ConfUSIus adds the missing singleton `k` axis and returns the canonical `(time, k, j, i)` layout, with `z`/`y`/`x` attached as world coordinates. The timestamps have small acquisition jitter, so we pass them as an exact coordinate. Following the authors' analysis code, we use the acoustic wavelength from `UF.Lambda` for axial (`y`) spacing and the 0.3 mm probe pitch for lateral (`x`) spacing. With no explicit [`origin`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata(origin)> "<b><code>origin</code></b>"), ConfUSIus applies its default convention of using the probe surface as the origin. See the [Spatial Conventions](<https://confusius.tools/dev/user-guide/voxeldata/index.md#spatial-conventions>) guide for details.
 
 ```python
 power_doppler = cf.create_voxeldata(
@@ -153,7 +153,7 @@ xarray.DataArray
             2.94487654e+11, 2.65201844e+11, 2.58004632e+11]]]],
         shape=(270, 1, 97, 128), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -165,15 +165,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     1.613999999994121
 
@@ -244,7 +244,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -261,7 +261,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -278,14 +278,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [12416 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - i
 
@@ -333,7 +333,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f80a2c06fd0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1fd652c40>
     ```
   - time
 
@@ -355,11 +355,11 @@ xarray.DataArray
     ```
 - [ ] Attributes: (2)
 
-  **source :**
+  **source**
 
   https://doi.org/10.22002/f3y3k-em558
 
-  **source\_member :**
+  **source\_member**
 
   data/human/S2R1.mat
 
@@ -374,6 +374,8 @@ plotter = mean_doppler.fusi.plot.volume(
     bg_color=bg_color,
 )
 ```
+
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Motion-correct, smooth, and fit a simple task GLM
 
@@ -459,7 +461,7 @@ xarray.DataArray
           [  1.52253314,   3.68687344,   4.26127091, ..., -10.94084976,
            -13.72436883, -12.56125771]]], shape=(1, 97, 128))
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -525,7 +527,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -542,7 +544,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -559,14 +561,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [12416 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -614,31 +616,31 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f808ca83700>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fe1f42c78c0>
     ```
 - [ ] Attributes: (6)
 
-  **source :**
+  **source**
 
   https://doi.org/10.22002/f3y3k-em558
 
-  **source\_member :**
+  **source\_member**
 
   data/human/S2R1.mat
 
-  **reference\_time :**
+  **reference\_time**
 
   0
 
-  **motion\_params :**
+  **motion\_params**
 
   rot\_x rot\_y rot\_z trans\_x trans\_y \\ time 0.000 0.000000e+00 -0.000000e+00 0.000000 0.000000 0.000000 1.614 -2.385743e-20 -1.537921e-21 -0.000113 0.018049 -0.035453 3.228 1.587875e-20 2.536183e-21 0.000429 0.013651 -0.029464 4.842 -1.246469e-20 1.004451e-20 -0.002249 0.057678 -0.034945 6.456 -3.078363e-20 4.139844e-21 -0.000514 0.018776 -0.026100 ... ... ... ... ... ... 427.710 1.354237e-20 6.209528e-21 -0.002377 0.481931 -0.201410 429.324 7.081140e-21 -1.168633e-22 -0.002686 0.494626 -0.206359 430.938 1.402747e-20 -4.711797e-21 -0.002658 0.489819 -0.202756 432.552 7.098228e-21 5.861992e-21 -0.002656 0.486414 -0.201453 434.166 1.627462e-20 -1.658643e-21 -0.002366 0.479012 -0.197452 trans\_z mean\_fd max\_fd rms\_fd final\_metric\_value \\ time 0.000 0.000000e+00 0.038819 0.041227 0.038837 -1.000000 1.614 -4.776291e-19 0.010275 0.020129 0.011103 -0.955446 3.228 3.178707e-19 0.032327 0.067029 0.035230 -0.965001 4.842 -2.490902e-19 0.021443 0.047030 0.023788 -0.925374 6.456 -6.162456e-19 0.029920 0.043512 0.030456 -0.959677 ... ... ... ... ... ... 427.710 2.714131e-19 0.008720 0.014461 0.009051 -0.722658 429.324 1.417576e-19 0.005579 0.006129 0.005584 -0.722090 430.938 2.805783e-19 0.003594 0.003639 0.003594 -0.724732 432.552 1.424177e-19 0.004982 0.010523 0.005636 -0.736636 434.166 3.257384e-19 0.000000 0.000000 0.000000 -0.743093 n\_iterations status time 0.000 31 completed 1.614 14 completed 3.228 32 completed 4.842 46 completed 6.456 20 completed ... ... ... 427.710 12 completed 429.324 12 completed 430.938 13 completed 432.552 13 completed 434.166 12 completed \[270 rows x 12 columns\]
 
-  **long\_name :**
+  **long\_name**
 
   zscore
 
-  **cmap :**
+  **cmap**
 
   berlin
 
@@ -657,6 +659,8 @@ plotter = z_map.fusi.plot.stat_map(
     bg_color=bg_color,
 )
 ```
+
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Plot the strongest task-positive voxels
 
@@ -684,13 +688,17 @@ ax.set_ylabel("Signal (% rest baseline)")
 _ = ax.legend(loc="upper left")
 ```
 
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 45.9 s
+**Total running time:** 43.9 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.ipynb>)
 
 ## API used in this example
 
-`gamma_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `VolumePlotter` `smooth_volume` `resample_to_uniform_time` `FUSIAccessor` `FUSIAccessor.plot` `FUSIAccessor.register` `create_voxeldata`
+[`gamma_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.gamma_hrf> "<span class=\"doc doc-object-name doc-function-name\">gamma_hrf</span> (<code>confusius.glm._hrf_models.gamma_hrf</code>)") [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span> (<code>confusius.glm.first_level.FirstLevelModel</code>)") [`FirstLevelModel.compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span> (<code>confusius.glm.first_level.FirstLevelModel.compute_contrast</code>)") [`FirstLevelModel.fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.glm.first_level.FirstLevelModel.fit</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span> (<code>confusius.spatial.smooth.smooth_volume</code>)") [`resample_to_uniform_time`](<https://confusius.tools/dev/api/timing/index.md#confusius.timing.resample_to_uniform_time> "<span class=\"doc doc-object-name doc-function-name\">resample_to_uniform_time</span> (<code>confusius.timing.resample_to_uniform_time</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.plot> "<span class=\"doc doc-object-name doc-attribute-name\">plot</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.plot</code>)") [`FUSIAccessor.register`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.register> "<span class=\"doc doc-object-name doc-attribute-name\">register</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.register</code>)") [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span> (<code>confusius.xarray.create.create_voxeldata</code>)")
 
 [^/dev/examples/_built/io/create_voxeldata_from_mat/#collection]: This example downloads an external archive, not a collection release. See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for the fUSI-BIDS studies and templates hosted by ConfUSIus.
 

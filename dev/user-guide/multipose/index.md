@@ -8,16 +8,16 @@ Multiple fUSI systems support this approach, including Iconeus, EchoFrame, and A
 
 ## Representing Poses
 
-Each pose has its own voxel-to-world affine, so world coordinates `(z, y, x)` have dimensions `(pose, k, j, i)` (see [Probe Poses](<https://confusius.tools/dev/user-guide/voxeldata/#probe-poses>)). Poses acquired one after another also have their own timestamps, in a `(time, pose)` time coordinate; select a pose to get its 1D `time`:
+Each pose has its own voxel-to-world affine, so world coordinates `(z, y, x)` have dimensions `(pose, k, j, i)` (see [Probe Poses](<https://confusius.tools/dev/user-guide/voxeldata/index.md#probe-poses>)). Poses acquired one after another also have their own timestamps, in a `(time, pose)` time coordinate; select a pose to get its 1D `time`:
 
 ```python
 pwd.time  # (time, pose) in seconds.
 pwd.isel(pose=0).time  # (time,) in seconds, for pose 0 only.
 ```
 
-Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/dev/user-guide/voxeldata/#temporal-conventions>) for what the timestamps describe.
+Poses acquired simultaneously share a 1D `time` coordinate. See [Temporal Conventions](<https://confusius.tools/dev/user-guide/voxeldata/index.md#temporal-conventions>) for what the timestamps describe.
 
-Pose labels can be any unique values, such as integers or names. Relabel them with `.vd.assign_geometry_coords(pose=[...])`, since `.assign_coords()` can't update the geometry.
+Pose labels can be any unique values, such as integers or names. Relabel them with [`.vd.assign_geometry_coords(pose=[...])`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords>), since [`.assign_coords()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.assign_coords.html#xarray.DataArray.assign_coords>) can't update the geometry.
 
 ## Loading and Constructing Multi-Pose Data
 
@@ -62,7 +62,7 @@ Attributes:
 
 #### SCAN v2 (binary)
 
-When it can, IcoScan writes multi-pose SCAN v2 recordings as already consolidated volumes, so `confusius.load` returns an array **without `pose`**:
+When it can, IcoScan writes multi-pose SCAN v2 recordings as already consolidated volumes, so [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") returns an array **without `pose`**:
 
 ```pycon
 >>> import confusius as cf
@@ -99,7 +99,7 @@ The four arrays acquire simultaneously, so slices separated by four positions sh
 
 ### Zarr Files
 
-`confusius.load` restores a multi-pose array saved to Zarr with its per-pose geometry and timing, in the dimension order it was saved with:
+[`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") restores a multi-pose array saved to Zarr with its per-pose geometry and timing, in the dimension order it was saved with:
 
 ```python
 pwd = cf.load("sub-01_task-awake_pwd_multipose.zarr")
@@ -121,7 +121,7 @@ Matching integer chunks are sorted numerically and used as `pose` labels. Files 
 
 For other formats, build a multi-pose array in one of two ways:
 
-- **From a raw array:** Use `create_voxeldata` with a `pose` dimension. This example supplies the affine and time origin for each position of a four-pose sweep:
+- **From a raw array:** Use [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>") with a `pose` dimension. This example supplies the affine and time origin for each position of a four-pose sweep:
 
   ```python
   multipose = cf.create_voxeldata(
@@ -132,7 +132,7 @@ For other formats, build a multi-pose array in one of two ways:
       voxel_to_world=pose_affines,  # Shape: (4, 4, 4)
   )
   ```
-- **From a list of single-pose arrays:** Use `stack_poses`:
+- **From a list of single-pose arrays:** Use [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>"):
 
   ```python
   from confusius.multipose import stack_poses
@@ -143,13 +143,13 @@ For other formats, build a multi-pose array in one of two ways:
   # Dimensions: (pose, time, k, j, i)
   ```
 
-  Without `pose`, the poses are labeled `0`, `1`, and so on. If the poses have different timestamps, `stack_poses` creates a `(time, pose)` time coordinate instead of a shared 1D one.
+  Without `pose`, the poses are labeled `0`, `1`, and so on. If the poses have different timestamps, [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>") creates a `(time, pose)` time coordinate instead of a shared 1D one.
 
 ## Working with Multi-Pose Arrays
 
-Arithmetic, reductions over `time`, and selecting poses with `.isel` or `.sel` work directly on multi-pose arrays. So do `.vd.spacing` and `.vd.bounding_box`, which encloses all poses.
+Arithmetic, reductions over `time`, and selecting poses with [`.isel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel>) or [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>) work directly on multi-pose arrays. So do [`.vd.spacing`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing>) and [`.vd.bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>), which encloses all poses.
 
-For [napari visualization](<https://confusius.tools/dev/user-guide/visualization/#interactive-exploration-with-napari>), each pose appears as a separate layer, positioned using its own affine:
+For [napari visualization](<https://confusius.tools/dev/user-guide/visualization/index.md#interactive-exploration-with-napari>), each pose appears as a separate layer, positioned using its own affine:
 
 ```python
 viewer, layers = pwd.fusi.plot.napari()
@@ -168,16 +168,16 @@ Because each pose has its own grid, other operations need more care:
   subset = pose0.sel(time=slice(10, 60))
   ```
 
-  The same holds for `.vd.origin` and, with per-pose timestamps, `.vd.dt`. See [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>).
+  The same holds for [`.vd.origin`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin>) and, with per-pose timestamps, [`.vd.dt`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt>). See [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>).
 - **Masks and label maps** need a `pose` dimension of their own, such as `(pose, k, j,     i)`. A single `(k, j, i)` map is only accepted when every pose has the same grid.
-- **Reducing over `pose`**, as in `pwd.mean("pose")`, returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead.
+- **Reducing over `pose`**, as in [`pwd.mean("pose")`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.mean.html#xarray.DataArray.mean>), returns a plain array without world coordinates, since no single geometry describes the result. [Consolidate](<#pose-consolidation>) the poses instead.
 - **[Registration](<https://confusius.tools/dev/user-guide/registration/index.md>)** needs a single spatial grid: register a single pose or a [consolidated volume](<#pose-consolidation>).
 
 ## Slice Timing Correction
 
 In sequential acquisitions, different poses (or slices) are measured at different times. Comparing them at the same volume index can therefore mix signals acquired at different moments.
 
-`correct_slice_timings` resamples these time series onto a common time coordinate. It works with either:
+[`correct_slice_timings`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.correct_slice_timings> "<span class=\"doc doc-object-name doc-function-name\">correct_slice_timings</span>") resamples these time series onto a common time coordinate. It works with either:
 
 - **Unconsolidated arrays** with a `(time, pose)` `time` coordinate.
 - **Consolidated arrays** with a `(time, k)` `slice_time` coordinate.
@@ -191,13 +191,13 @@ corrected = correct_slice_timings(pwd)
 
 ## Pose Consolidation
 
-When poses are acquired sequentially and along a single translational axis, they can be combined into a single volume. `consolidate_poses` combines the `pose` dimension with the spatial dimension along which the probe moved. The result is a single regular voxel grid with one voxel-to-world affine.
+When poses are acquired sequentially and along a single translational axis, they can be combined into a single volume. [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") combines the `pose` dimension with the spatial dimension along which the probe moved. The result is a single regular voxel grid with one voxel-to-world affine.
 
 > [!WARNING]
 >
 > **Rotational sweeps are not yet supported**
 >
-> `consolidate_poses` requires a **purely translational** sweep, where the probe is shifted along one axis without rotating. Rotational sweeps (e.g., tomographic acquisitions) are not yet supported and will raise a `ValueError`.
+> [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") requires a **purely translational** sweep, where the probe is shifted along one axis without rotating. Rotational sweeps (e.g., tomographic acquisitions) are not yet supported and will raise a `ValueError`.
 >
 > Space transforms must also agree across the merged grids. Identical per-pose transforms collapse to one matrix, but transforms that vary can't describe one consolidated volume: apply a common space or remove the varying transform first.
 
@@ -232,7 +232,7 @@ The four poses, each with four slices, become **16 elevation positions spanning 
 >
 > **Regular spacing is required**
 >
-> Consolidation raises a `ValueError` if slice positions are not regularly spaced, within a default relative tolerance (`rtol`) of 1%. A regular grid is required for registration and NIfTI export. Irregular spacing can indicate motor positioning errors.
+> Consolidation raises a `ValueError` if slice positions are not regularly spaced, within a default relative tolerance ([`rtol`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses(rtol)> "<b><code>rtol</code></b>")) of 1%. A regular grid is required for registration and NIfTI export. Irregular spacing can indicate motor positioning errors.
 
 ## Saving
 
@@ -243,4 +243,4 @@ cf.save(pwd, "sub-01_task-awake_pwd.zarr")
 cf.save(pwd, "sub-01_task-awake_chunk-{chunk}_pwd.nii.gz")
 ```
 
-Files are numbered by pose label, so the labels must be unique non-negative integers; relabel other poses with `.vd.assign_geometry_coords(pose=[...])` first. `{chunk}` must appear exactly once, in the filename and not in a directory name.
+Files are numbered by pose label, so the labels must be unique non-negative integers; relabel other poses with [`.vd.assign_geometry_coords(pose=[...])`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords>) first. `{chunk}` must appear exactly once, in the filename and not in a directory name.

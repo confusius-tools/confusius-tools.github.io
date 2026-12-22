@@ -7,7 +7,7 @@ ConfUSIus supports two PCA orientations:
 - `mode="temporal"` (default): center across time for each voxel, then find orthogonal voxel-space directions that maximize variance of projected time samples.
 - `mode="spatial"`: center across voxels for each time point (after transposition), then find orthogonal spatial maps that maximize variance across voxels.
 
-Both return time courses with shape `(time, component)` via `transform`, but the statistical objective is applied along different dimensions.
+Both return time courses with shape `(time, component)` via [`transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA.transform> "<span class=\"doc doc-object-name doc-function-name\">transform</span>"), but the statistical objective is applied along different dimensions.
 
 PCA finds an ordered orthogonal set of axes in feature space[^/dev/examples/_built/decomposition/pca_single_recording/#1] such that projection onto the first *k* axes captures the maximum possible variance among all *k*-dimensional linear projections. Equivalently, these axes are the dominant eigenvectors of the covariance matrix, or of the correlation matrix if variables are properly standardized. If you are interested in linear covariance structure in your fUSI data, PCA is a useful place to start.
 
@@ -115,7 +115,7 @@ xarray.DataArray
             25576.12  , 23529.764 ]]]],
         shape=(751, 1, 114, 80), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -127,15 +127,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -203,7 +203,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -226,7 +226,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -255,7 +255,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -274,7 +274,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 114, 80))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -338,109 +338,109 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f2fc374b890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f2a7766df90>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
 ## Correct for brain motion
 
-This recording contains some brain motion, which we can mitigate by performing a rigid transform correction with `register_volumewise`. This is a common preprocessing step for fUSI data, and it can help avoid spurious components driven by brain motion.
+This recording contains some brain motion, which we can mitigate by performing a rigid transform correction with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). This is a common preprocessing step for fUSI data, and it can help avoid spurious components driven by brain motion.
 
 ```python
 # The `learning_rate` controls the step size of the optimization. A value of 1e-2 is
@@ -450,13 +450,13 @@ data = cf.registration.register_volumewise(data, learning_rate=1e-2)
 
 ## Temporal PCA (`mode="temporal"`)
 
-Before performing PCA, we standardize the recording by centering and scaling each voxel's time series to zero mean and unit variance. The `standardize` function can be used for this purpose. This ensures that PCA captures patterns of correlation rather than patterns of covariance; otherwise, PCA may be dominated by high-variance voxels, such as those near large blood vessels, which may not be of primary interest.
+Before performing PCA, we standardize the recording by centering and scaling each voxel's time series to zero mean and unit variance. The [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span>") function can be used for this purpose. This ensures that PCA captures patterns of correlation rather than patterns of covariance; otherwise, PCA may be dominated by high-variance voxels, such as those near large blood vessels, which may not be of primary interest.
 
 ```python
 data_std = cf.signal.standardize(data)
 ```
 
-In ConfUSIus, the `PCA` model wraps the familiar scikit-learn `PCA` model while preserving the VoxelData array metadata and coordinates. `PCA` expects the same arguments as the scikit-learn model, such as `n_components` for the number of principal components to compute, and `random_state` for reproducibility (see the API documentation for more details).
+In ConfUSIus, the [`PCA`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") model wraps the familiar scikit-learn [`PCA`](<https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html#sklearn.decomposition.PCA>) model while preserving the VoxelData array metadata and coordinates. [`PCA`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") expects the same arguments as the scikit-learn model, such as [`n_components`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") for the number of principal components to compute, and [`random_state`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") for reproducibility (see the API documentation for more details).
 
 By default, PCA uses `mode="temporal"` (fit on `(time, space)`). A `mode="spatial"` option is also available, analogous to spatial ICA.
 
@@ -493,7 +493,7 @@ xarray.DataArray
           -8.9845270e-01, -2.9696307e-01,  1.7107752e-05]],
         shape=(751, 751), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -505,15 +505,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -535,13 +535,13 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   PCA signals
 
 ## Explained variance
 
-`explained_variance_ratio_` gives the fraction of total variance captured along each selected principal axis. For centered data with shape `(time, space)`, the rank is at most `min(space, time - 1)`, so a final near-zero entry appears in the spectrum; we omit it here for clarity. The scree plot on the left highlights the rapid decay of successive components, while the cumulative curve on the right shows how quickly the total explained variance saturates. These plots can help guide the choice of how many components to retain for further analysis, for example by selecting the "elbow" of the screen plot or a threshold for cumulative variance.
+[`explained_variance_ratio_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") gives the fraction of total variance captured along each selected principal axis. For centered data with shape `(time, space)`, the rank is at most `min(space, time - 1)`, so a final near-zero entry appears in the spectrum; we omit it here for clarity. The scree plot on the left highlights the rapid decay of successive components, while the cumulative curve on the right shows how quickly the total explained variance saturates. These plots can help guide the choice of how many components to retain for further analysis, for example by selecting the "elbow" of the screen plot or a threshold for cumulative variance.
 
 ```python
 variance_ratio = pca_t.explained_variance_ratio_.isel(component=slice(None, -1))
@@ -564,9 +564,11 @@ axes[1].set_ylabel("Cumulative explained variance (%)")
 _ = axes[1].set_title("Cumulative variance")
 ```
 
+[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+
 ## Temporal PCA maps and corresponding time courses
 
-`maps_` stores principal axes in voxel space as a `(component, k, j, i)` DataArray. `transform` returned the associated temporal scores in `signals_t`, a `(time, component)` DataArray.
+[`maps_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>") stores principal axes in voxel space as a `(component, k, j, i)` DataArray. [`transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA.transform> "<span class=\"doc doc-object-name doc-function-name\">transform</span>") returned the associated temporal scores in `signals_t`, a `(time, component)` DataArray.
 
 Looking at both together is more informative than either alone. The maps show the dominant covariance structure in space, while the scores show how strongly each pattern is expressed over time.
 
@@ -604,6 +606,8 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
+
 ## Spatial PCA (`mode="spatial"`)
 
 Spatial PCA transposes the matrix to `(space, time)` before decomposition. In this orientation, variance maximization is performed across voxels, yielding orthogonal spatial maps as principal components.
@@ -621,25 +625,25 @@ xarray.DataArray
 
 - [ ]
 
-  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.22 39.7 15.21 0.0007041
+  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.22 39.7 15.21 -0.0002054
 
   ```
-  array([[-3.1866018e+04, -1.5477708e+03,  8.8362970e+02, ...,
-          -4.1422390e+01, -7.7635834e+01, -1.7511325e-04],
-         [-7.8375811e+03, -7.9947441e+03,  1.9465931e+03, ...,
-          -3.7357880e+01,  1.9214939e+01, -5.8000605e-04],
-         [-7.6417998e+03, -1.1311187e+04,  3.1012839e+03, ...,
-           7.6817799e+00,  5.1758451e+00, -2.5194747e-04],
+  array([[-3.1866018e+04, -1.5477708e+03,  8.8363214e+02, ...,
+          -4.1424507e+01, -7.7635727e+01, -1.7870289e-03],
+         [-7.8375801e+03, -7.9947446e+03,  1.9465958e+03, ...,
+          -3.7359180e+01,  1.9214447e+01, -1.9122931e-03],
+         [-7.6417998e+03, -1.1311187e+04,  3.1012859e+03, ...,
+           7.6807852e+00,  5.1755657e+00, -1.3932862e-03],
          ...,
-         [-3.3448461e+04,  1.1590634e+03,  5.9401001e+03, ...,
-          -5.0094185e+01, -3.7692327e+00, -5.7497656e-04],
-         [-3.1455812e+04,  6.7948394e+03,  4.7766562e+03, ...,
-           4.7841347e+01,  2.4876919e+01, -2.5275841e-04],
-         [-2.8597014e+04,  7.5429858e+03,  2.4295175e+02, ...,
-           3.9704731e+01,  1.5206790e+01,  7.0413668e-04]],
+         [-3.3448461e+04,  1.1590632e+03,  5.9401030e+03, ...,
+          -5.0095970e+01, -3.7689300e+00, -2.1253349e-03],
+         [-3.1455812e+04,  6.7948394e+03,  4.7766587e+03, ...,
+           4.7840229e+01,  2.4876234e+01, -1.9575502e-03],
+         [-2.8597014e+04,  7.5429863e+03,  2.4295357e+02, ...,
+           3.9703899e+01,  1.5206299e+01, -2.0537173e-04]],
         shape=(751, 751), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -651,15 +655,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -681,7 +685,7 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   PCA signals
 
@@ -724,13 +728,17 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
+[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 227.9 s
+**Total running time:** 221.4 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.ipynb>)
 
 ## API used in this example
 
-`fetch_nunez_elizalde_2022` `_BaseFUSIDecomposer.fit_transform` `PCA` `load` `plot_stat_map` `register_volumewise` `standardize`
+[`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`_BaseFUSIDecomposer.fit_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA.fit_transform> "<span class=\"doc doc-object-name doc-function-name\">fit_transform</span> (<code>confusius.decomposition._base._BaseFUSIDecomposer.fit_transform</code>)") [`PCA`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span> (<code>confusius.decomposition.pca.PCA</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span> (<code>confusius.registration.volumewise.register_volumewise</code>)") [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span> (<code>confusius.signal.standardization.standardize</code>)")
 
 [^/dev/examples/_built/decomposition/pca_single_recording/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.
 

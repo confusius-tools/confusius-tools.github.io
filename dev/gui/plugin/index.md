@@ -12,9 +12,11 @@ The ConfUSIus sidebar has five panels, each expanded or collapsed by clicking it
 
 The Data I/O Panel loads and saves fUSI files, and loads behavioral videos.
 
+[![ConfUSIus Data I/O panel](<https://confusius.tools/dev/images/gui/plugin-data-io.png>)](<https://confusius.tools/dev/images/gui/plugin-data-io.png>)
+
 ### Loading data
 
-**Load Data** opens both fUSI files and behavioral videos. Enable **Load lazily** before loading large fUSI files to keep them Dask-backed; the option is disabled for videos, which already decode frames on demand. Zarr stores holding several variables, such as atlases, open as one layer per variable, and [multi-pose recordings](<https://confusius.tools/dev/gui/overview/#multi-pose-recordings>) open as one layer per pose.
+**Load Data** opens both fUSI files and behavioral videos. Enable **Load lazily** before loading large fUSI files to keep them Dask-backed; the option is disabled for videos, which already decode frames on demand. Zarr stores holding several variables, such as atlases, open as one layer per variable, and [multi-pose recordings](<https://confusius.tools/dev/gui/overview/index.md#multi-pose-recordings>) open as one layer per pose.
 
 > [!NOTE]
 >
@@ -45,6 +47,8 @@ When multiple videos are loaded, the video viewer shows them side by side in its
 >
 > Synchronization assumes regularly sampled fUSI data and videos. Napari approximates irregular fUSI timestamps using the median sample interval; videos are timed from frame indices and the reported frame rate, not individual frame timestamps. Irregular sampling can therefore misalign the displayed frames, so don't rely on frame-accurate synchronization.
 
+[![ConfUSIus playing a video in sync with a fUSI recording](<https://confusius.tools/dev/images/gui/plugin-video.gif>)](<https://confusius.tools/dev/images/gui/plugin-video.gif>)
+
 Video layers are listed in a **video layer list** dock under napari's own layer list, and behave like any other napari layer. The dock's controls are:
 
 | Control | Description |
@@ -73,7 +77,7 @@ napari's **Home** button and <kbd class="key-control">Ctrl</kbd>\+<kbd class="ke
 >
 > **Multi-pose recordings**
 >
-> Each [pose layer](<https://confusius.tools/dev/gui/overview/#multi-pose-recordings>) is saved on its own, as a single-pose file. To write every pose to one file, use the Python API.
+> Each [pose layer](<https://confusius.tools/dev/gui/overview/index.md#multi-pose-recordings>) is saved on its own, as a single-pose file. To write every pose to one file, use the Python API.
 
 The panel picks one of three save modes:
 
@@ -95,13 +99,19 @@ Pick one of three source modes in the **Source** group:
 
 Hold <kbd class="key-shift">Shift</kbd> and move the mouse over the canvas. The plot updates live with the single-voxel signal at the cursor position.
 
+[![ConfUSIus Signals panel — hover mode](<https://confusius.tools/dev/images/gui/plugin-signals.png>)](<https://confusius.tools/dev/images/gui/plugin-signals.png>)
+
 ****Points****
 
 Select a Points layer from the dropdown (or click **\+** to create one). Each point is plotted as a separate line colored by its face color. Add or remove points in napari and the plot updates automatically.
 
+[![ConfUSIus Signals panel — points mode](<https://confusius.tools/dev/images/gui/plugin-signals-points.png>)](<https://confusius.tools/dev/images/gui/plugin-signals-points.png>)
+
 ****Labels****
 
 Select a Labels layer from the dropdown (or click **\+** to create one). The mean signal is extracted for each distinct non-zero label and plotted as a separate line, colored by the label's color in the napari colormap. Paint ROIs with napari's brush tool to compare their average signals.
+
+[![ConfUSIus Signals panel — labels mode](<https://confusius.tools/dev/images/gui/plugin-signals-labels.png>)](<https://confusius.tools/dev/images/gui/plugin-signals-labels.png>)
 
 In Points and Labels modes, the **Reference** dropdown selects which image layer to extract signals from. It defaults to **All image layers**, which plots each layer as a separate line (distinguished by line style).
 
@@ -148,6 +158,8 @@ Click the **Export** button in the plot toolbar to export all currently plotted 
 
 The Events Panel annotates *periods of time*, not individual frames, following the [BIDS events](<https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html>) convention (`onset`, `duration`, and an optional `trial_type`). Annotated events shade the [signal plot](<#signals-panel>) and are named in the time overlay while they are active.
 
+[![Creating events with the Start/End workflow](<https://confusius.tools/dev/images/gui/plugin-events-create.gif>)](<https://confusius.tools/dev/images/gui/plugin-events-create.gif>)
+
 ### Annotating events
 
 1. Type a name for the event in the **Event** field (defaults to `event`).
@@ -164,7 +176,7 @@ Use **Load** to import a BIDS events `.tsv` file (`onset` and `duration` are req
 >
 > **Straight into analysis**
 >
-> An events `.tsv` saved here is a standard BIDS events table, so it can be read back with `load_events` and passed to either `make_first_level_design_matrix` or the `fit` method of a `FirstLevelModel`:
+> An events `.tsv` saved here is a standard BIDS events table, so it can be read back with [`load_events`](<https://confusius.tools/dev/api/bids/index.md#confusius.bids.load_events> "<span class=\"doc doc-object-name doc-function-name\">load_events</span>") and passed to either [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span>") or the `fit` method of a [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>"):
 >
 > ```python
 > from confusius.bids import load_events
@@ -185,15 +197,17 @@ Use **Load** to import a BIDS events `.tsv` file (`onset` and `duration` are req
 
 The QC Panel computes quality control metrics for a selected image layer.
 
+[![ConfUSIus QC panel](<https://confusius.tools/dev/images/gui/plugin-qc.png>)](<https://confusius.tools/dev/images/gui/plugin-qc.png>)
+
 Select a layer from the **Layer** dropdown, check the metrics you want, and click **Compute**.
 
 ****DVARS****
 
-Adds the relative DVARS trace to the [signal plot](<#signals-panel>) as `DVARS (<layer>)`, where it behaves like any other signal. See [DVARS](<https://confusius.tools/dev/user-guide/quality-control/#dvars>) for interpretation.
+Adds the relative DVARS trace to the [signal plot](<#signals-panel>) as `DVARS (<layer>)`, where it behaves like any other signal. See [DVARS](<https://confusius.tools/dev/user-guide/quality-control/index.md#dvars>) for interpretation.
 
 ****Carpet plot****
 
-Displays the full voxel time series as a 2D raster (time × voxels) in the bottom dock. The plot is cached: closing and reopening the dock restores the last computed result. See [Carpet Plot](<https://confusius.tools/dev/user-guide/quality-control/#carpet-plot>) for interpretation.
+Displays the full voxel time series as a 2D raster (time × voxels) in the bottom dock. The plot is cached: closing and reopening the dock restores the last computed result. See [Carpet Plot](<https://confusius.tools/dev/user-guide/quality-control/index.md#carpet-plot>) for interpretation.
 
 > [!TIP]
 >
@@ -215,7 +229,7 @@ Temporal signal-to-noise ratio map.
 >
 > **Prefer CV over tSNR for fUSI power Doppler data**
 >
-> tSNR is misleading for power Doppler: low-signal regions such as gel layers and shadow zones behind the skull can appear bright. CV correctly highlights regions with high temporal variability. See the [Quality Control guide](<https://confusius.tools/dev/user-guide/quality-control/#temporal-snr>) for a full explanation.
+> tSNR is misleading for power Doppler: low-signal regions such as gel layers and shadow zones behind the skull can appear bright. CV correctly highlights regions with high temporal variability. See the [Quality Control guide](<https://confusius.tools/dev/user-guide/quality-control/index.md#temporal-snr>) for a full explanation.
 
 ## Registration Panel
 
@@ -225,7 +239,7 @@ The Registration Panel runs ConfUSIus registration from napari: **Align layers**
 >
 > **Multi-pose recordings**
 >
-> [Multi-pose recordings](<https://confusius.tools/dev/gui/overview/#multi-pose-recordings>) open as one layer per pose; register the pose layers individually.
+> [Multi-pose recordings](<https://confusius.tools/dev/gui/overview/index.md#multi-pose-recordings>) open as one layer per pose; register the pose layers individually.
 
 ### Align Layers
 
@@ -276,6 +290,8 @@ For `bspline`, a staged workflow usually works best: first run `rigid` or `affin
 
 The animation below uses between-session angiography volumes from the same animal across different days. The original layers stay untouched: preview layers show the run's progress, and the registered result is added as a new layer when the run completes.
 
+[![ConfUSIus Registration panel — rigid between-session angiography run](<https://confusius.tools/dev/images/gui/plugin-registration.gif>)](<https://confusius.tools/dev/images/gui/plugin-registration.gif>)
+
 ### Correct Motion
 
 Use **Correct motion** for motion correction inside a single time series.
@@ -315,6 +331,8 @@ Use **Correct motion** for motion correction inside a single time series.
 | **Parallel jobs** | Number of workers used for volume-wise registration. | Increase it to speed up long runs; reduce it if your machine is already busy. `-1` uses all available CPUs. |
 
 This workflow returns a `Motion corrected` layer and updates the progress bar as frames finish. The animation below uses a short open-field recording chunk and shows the result filling in progressively.
+
+[![ConfUSIus Registration panel — motion correction](<https://confusius.tools/dev/images/gui/plugin-registration-volumewise.gif>)](<https://confusius.tools/dev/images/gui/plugin-registration-volumewise.gif>)
 
 ### Transforms
 

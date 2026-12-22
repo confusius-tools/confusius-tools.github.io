@@ -7,12 +7,12 @@ Rather than convolving the speed regressor with a hemodynamic response function,
 1. **Fetch and load** one open-field recording and its motion track.
 2. **Build an animal speed regressor** from the animal's pose estimation.
 3. **Encode speed** as a per-volume parametric modulator and **extract CompCor** noise regressors.
-4. **Fit** a `FirstLevelModel` at a range of temporal lags between speed and signal.
+4. **Fit** a [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") at a range of temporal lags between speed and signal.
 5. **Threshold** the resulting maps and visualize the response at each lag.
 
 ## Fetch the recording
 
-`fetch_cybis_pereira_2026` downloads the fUSI-BIDS dataset. We take subject `rat75`, session `20220524`, acquisition `slice32` of the `openfield` task, which gives one power Doppler recording together with its motion track.
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span>") downloads the fUSI-BIDS dataset. We take subject `rat75`, session `20220524`, acquisition `slice32` of the `openfield` task, which gives one power Doppler recording together with its motion track.
 
 ```python
 from pathlib import Path
@@ -133,7 +133,7 @@ xarray.DataArray
               64.25058854,   65.21577368,   55.2309584 ]]]],
         shape=(1440, 1, 112, 128))
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -145,15 +145,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.5000249999999369
 
@@ -226,7 +226,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -249,7 +249,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -278,7 +278,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -297,7 +297,7 @@ xarray.DataArray
             [-6.98499966, -6.87499966, -6.76499966, ...,  6.76500027,
               6.87500027,  6.98500027]]], shape=(1, 112, 128))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -359,87 +359,87 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f613b96b890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f58d1e61f90>
     ```
 - [ ] Attributes: (20)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-7.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 7.0\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   400.0
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   3200.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
@@ -451,7 +451,7 @@ The rat moves freely, so a real analysis should first correct volume-to-volume b
 >
 > **Recommended in a real analysis**
 >
-> Register every volume to a reference frame with `register_volumewise` before building the regressors, then continue with the corrected `data`. Removing motion-driven variance sharpens the speed maps and their statistics. See the [Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>) example for the full workflow and diagnostics.
+> Register every volume to a reference frame with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") before building the regressors, then continue with the corrected `data`. Removing motion-driven variance sharpens the speed maps and their statistics. See the [Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>) example for the full workflow and diagnostics.
 >
 > ```python
 > data = cf.registration.register_volumewise(data, learning_rate=1)
@@ -485,6 +485,8 @@ ax.set_xlabel("Time (s)")
 _ = ax.set_ylabel("Animal speed (cm/s)")
 ```
 
+[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)
+
 ## Encode speed as a parametric modulator
 
 We build an `events` table with one entry per fUSI volume, each carrying the speed at that volume as its `modulation`, which turns speed into a single continuous regressor.
@@ -502,7 +504,7 @@ events = pd.DataFrame(
 
 ## Model physiological noise with CompCor
 
-`compute_compcor_confounds` extracts the three leading principal components of the highest-variance voxels (the top 5%) to add as nuisance regressors (temporal CompCor).
+[`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span>") extracts the three leading principal components of the highest-variance voxels (the top 5%) to add as nuisance regressors (temporal CompCor).
 
 ```python
 confounds = cf.signal.compute_compcor_confounds(
@@ -514,7 +516,7 @@ confounds = cf.signal.compute_compcor_confounds(
 
 ## Build the model and design matrix
 
-We instantiate the `FirstLevelModel` with a light 0.3 mm Gaussian spatial smoothing (the default AR(1) noise model handles temporal autocorrelation) and build the design matrix with `make_first_level_design_matrix`: the speed regressor, the CompCor confounds, a `"cosine"` drift basis that high-pass filters drifts below `0.01` Hz, and a constant.
+We instantiate the [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") with a light 0.3 mm Gaussian spatial smoothing (the default AR(1) noise model handles temporal autocorrelation) and build the design matrix with [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span>"): the speed regressor, the CompCor confounds, a `"cosine"` drift basis that high-pass filters drifts below `0.01` Hz, and a constant.
 
 ```python
 glm = cf.glm.FirstLevelModel(smoothing_fwhm=0.3)
@@ -568,7 +570,7 @@ z_score.lag.attrs["units"] = data.time.units
 
 ## Threshold and display the maps
 
-`apply_statistical_threshold` applies a Bonferroni correction at `alpha=0.001` followed by a 30-voxel cluster-extent threshold, zeroing the voxels that do not survive. We plot the thresholded z-map at each lag over the mean power Doppler image (in dB).
+[`apply_statistical_threshold`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.apply_statistical_threshold> "<span class=\"doc doc-object-name doc-function-name\">apply_statistical_threshold</span>") applies a Bonferroni correction at `alpha=0.001` followed by a 30-voxel cluster-extent threshold, zeroing the voxels that do not survive. We plot the thresholded z-map at each lag over the mean power Doppler image (in dB).
 
 ```python
 thresholded_zscore, threshold = cf.stats.apply_statistical_threshold(
@@ -588,12 +590,16 @@ _ = thresholded_zscore.fusi.plot.stat_map(
 )
 ```
 
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_17_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 21.8 s
+**Total running time:** 23.2 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/02_first_level_continuous.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `make_first_level_design_matrix` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `compute_compcor_confounds` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.plot`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span> (<code>confusius.glm._design.make_first_level_design_matrix</code>)") [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span> (<code>confusius.glm.first_level.FirstLevelModel</code>)") [`FirstLevelModel.compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span> (<code>confusius.glm.first_level.FirstLevelModel.compute_contrast</code>)") [`FirstLevelModel.fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.glm.first_level.FirstLevelModel.fit</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span> (<code>confusius.signal.confounds.compute_compcor_confounds</code>)") [`apply_statistical_threshold`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.apply_statistical_threshold> "<span class=\"doc doc-object-name doc-function-name\">apply_statistical_threshold</span> (<code>confusius.stats.thresholding.apply_statistical_threshold</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.plot> "<span class=\"doc doc-object-name doc-attribute-name\">plot</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.plot</code>)")
 
 [^/dev/examples/_built/glm/first_level_continuous/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

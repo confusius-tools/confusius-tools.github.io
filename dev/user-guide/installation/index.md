@@ -15,7 +15,7 @@ uv add confusius
 
 ## Development Installation
 
-Please find all development installation instructions on the [Community page](<https://confusius.tools/dev/contributing/#development-installation>).
+Please find all development installation instructions on the [Community page](<https://confusius.tools/dev/contributing/index.md#development-installation>).
 
 ## Verify Installation
 

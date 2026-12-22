@@ -1,8 +1,8 @@
 # Atlas-based region correlation matrix
 
-This example shows an end-to-end regional functional connectivity (FC) analysis: briefly register a single-slice fUSI recording to an Allen-space template, bring the Allen Mouse Brain Atlas into the recording's native space, extract region-averaged signals, and visualize their pairwise correlation with `plot_matrix`.
+This example shows an end-to-end regional functional connectivity (FC) analysis: briefly register a single-slice fUSI recording to an Allen-space template, bring the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas> "<span class=\"doc doc-object-name doc-module-name\">atlas</span>") into the recording's native space, extract region-averaged signals, and visualize their pairwise correlation with [`plot_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_matrix</span>").
 
-We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the Nunez-Elizalde 2022 dataset[^/dev/examples/_built/connectivity/atlas_correlation_matrix/#collection], and the Pepe, Mariani 2026 fUSI template, which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space. For the full registration workflow, including the diagnostic plots and saving the resampled atlas for reuse, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
+We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the [Nunez-Elizalde 2022 dataset](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>")[^/dev/examples/_built/connectivity/atlas_correlation_matrix/#collection], and the [Pepe, Mariani 2026 fUSI template](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>"), which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space. For the full registration workflow, including the diagnostic plots and saving the resampled atlas for reuse, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
 
 ## Fetch the recording and the template
 
@@ -65,7 +65,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_32335/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_32724/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -96,7 +96,7 @@ xarray.DataArray
           [-12.376516, -13.219033, -13.602533, ..., -13.36433 ,
            -13.333445, -13.279077]]], shape=(1, 125, 80), dtype=float32)
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -159,7 +159,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -188,7 +188,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -217,7 +217,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -236,7 +236,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 125, 80))
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -282,119 +282,119 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f19f4407ce0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fe85f1fd590>
     ```
 - [ ] Attributes: (26)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.991680000000001\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
-  **units :**
+  **units**
 
   dB
 
-  **scaling :**
+  **scaling**
 
   10\*log10(x/max)
 
 We don't describe the registration process here to keep the notebook focused on regional connectivity, but the key steps are:
 
 - Get an initial affine transform using napari's "Transform" tool.
-- Use `register_volume` to refine the alignment.
-- Resample the Allen atlas into the recording's native space with `resample_like`.
+- Use [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") to refine the alignment.
+- Resample the Allen atlas into the recording's native space with [`resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>").
 
 For the full walkthrough, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
 
@@ -439,9 +439,9 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 
 ## Extract region signals and compute their correlation matrix
 
-`get_masks` accepts parent acronyms from the Allen ontology (e.g. `"SSp-bfd"`) and automatically aggregates every descendant region, so we can request a handful of coarse regions per area of interest instead of individual cortical layers or thalamic nuclei. We pick three regions each from cortex, hippocampus, thalamus, and hypothalamus.
+[`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>") accepts parent acronyms from the Allen ontology (e.g. `"SSp-bfd"`) and automatically aggregates every descendant region, so we can request a handful of coarse regions per area of interest instead of individual cortical layers or thalamic nuclei. We pick three regions each from cortex, hippocampus, thalamus, and hypothalamus.
 
-We extract left and right hemispheres separately via `get_masks`'s `sides` argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. `get_masks` names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and `.vd.extract_with_labels` carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
+We extract left and right hemispheres separately via [`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>")'s [`sides`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks(sides)> "<b><code>sides</code></b>") argument: combining both sides into one mask would average left/right signals together and hide bilateral FC and interhemispheric differences. [`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>") names each layer's `mask` coordinate with the acronym suffixed by `_L`/`_R`, and [`.vd.extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_labels>) carries that name through to the output `region` coordinate, so the two hemispheres' masks can be stacked and extracted in a single call. Within each area the left hemisphere is ordered lateral-to-medial and the right medial-to-lateral, so each area block reads as one continuous sweep across the slice.
 
 ```python
 groups = {
@@ -496,7 +496,7 @@ xarray.DataArray
   dask.array\<chunksize=(755, 24), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 70.78 kiB </td>                         <td> 70.78 kiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (755, 24) </td>                         <td> (755, 24) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 1 chunks in 15 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float32 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -508,15 +508,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -541,105 +541,105 @@ xarray.DataArray
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.991680000000001\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
 ## Clean the region signals
 
-Before correlating regions we remove nuisance variance that would otherwise inflate their apparent FC: a 0.01 Hz high-pass cosine filter for slow drift, and one aCompCor component regressed out. aCompCor components are extracted from white matter voxels—the Allen ontology's `"fiber tracts"` division—so they must be computed from the voxelwise recording rather than the already-averaged regions.
+Before correlating regions we remove nuisance variance that would otherwise inflate their apparent FC: a 0.01 Hz high-pass cosine filter for slow drift, and one [aCompCor](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span>") component regressed out. aCompCor components are extracted from white matter voxels—the Allen ontology's `"fiber tracts"` division—so they must be computed from the voxelwise recording rather than the already-averaged regions.
 
 ```python
 white_matter = atlas_native.atlas.get_masks("fiber tracts").isel(mask=0)
@@ -653,7 +653,7 @@ signals = cf.signal.clean(
 
 ## Compute and plot the correlation matrix
 
-`ConnectivityMatrix` computes the Pearson correlation matrix between all region pairs from the `(time, region)` signals.
+[`ConnectivityMatrix`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.ConnectivityMatrix> "<span class=\"doc doc-object-name doc-class-name\">ConnectivityMatrix</span>") computes the Pearson correlation matrix between all region pairs from the `(time, region)` signals.
 
 ```python
 connectivity = cf.connectivity.ConnectivityMatrix(kind="correlation").fit_transform(
@@ -661,7 +661,7 @@ connectivity = cf.connectivity.ConnectivityMatrix(kind="correlation").fit_transf
 )[0]
 ```
 
-`plot_matrix`'s `groups` parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. `group_colors` lets us reuse the atlas's own official colors for each area, computed above from `lookup`, instead of arbitrary ones. The default diverging colormap follows `bg_color`: `"coolwarm"` on a light background, `"berlin"` on a dark one.
+[`plot_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_matrix</span>")'s [`groups`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix(groups)> "<b><code>groups</code></b>") parameter annotates contiguous blocks of regions with colored strips—handy here to keep track of which brain area each region belongs to without cluttering the plot with per-region colors. [`group_colors`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix(group_colors)> "<b><code>group_colors</code></b>") lets us reuse the atlas's own official colors for each area, computed above from [`lookup`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.lookup> "<span class=\"doc doc-object-name doc-attribute-name\">lookup</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>"), instead of arbitrary ones. The default diverging colormap follows [`bg_color`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix(bg_color)> "<b><code>bg_color</code></b>"): `"coolwarm"` on a light background, `"berlin"` on a dark one.
 
 ```python
 fig, ax = cf.plotting.plot_matrix(
@@ -676,12 +676,16 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 11.7 s
+**Total running time:** 11.9 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.get_masks` `AtlasAccessor.lookup` `AtlasAccessor.resample_like` `ConnectivityMatrix` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `load` `plot_matrix` `RegistrationDiagnostics` `register_volume` `compute_compcor_confounds` `clean` `resample_to_uniform_time`
+[`AtlasAccessor`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span> (<code>confusius.atlas._accessor.AtlasAccessor</code>)") [`AtlasAccessor.get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span> (<code>confusius.atlas._accessor.AtlasAccessor.get_masks</code>)") [`AtlasAccessor.lookup`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.lookup> "<span class=\"doc doc-object-name doc-attribute-name\">lookup</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.atlas._accessor.AtlasAccessor.lookup</code>)") [`AtlasAccessor.resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span> (<code>confusius.atlas._accessor.AtlasAccessor.resample_like</code>)") [`ConnectivityMatrix`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.ConnectivityMatrix> "<span class=\"doc doc-object-name doc-class-name\">ConnectivityMatrix</span> (<code>confusius.connectivity.matrix.ConnectivityMatrix</code>)") [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span> (<code>confusius.datasets._brainglobe.fetch_brainglobe_atlas</code>)") [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026.fetch_template_pepe_mariani_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`plot_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_matrix</span> (<code>confusius.plotting.matrix.plot_matrix</code>)") [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span> (<code>confusius.registration.diagnostics.RegistrationDiagnostics</code>)") [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span> (<code>confusius.registration.volume.register_volume</code>)") [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span> (<code>confusius.signal.confounds.compute_compcor_confounds</code>)") [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span> (<code>confusius.signal.core.clean</code>)") [`resample_to_uniform_time`](<https://confusius.tools/dev/api/timing/index.md#confusius.timing.resample_to_uniform_time> "<span class=\"doc doc-object-name doc-function-name\">resample_to_uniform_time</span> (<code>confusius.timing.resample_to_uniform_time</code>)")
 
 [^/dev/examples/_built/connectivity/atlas_correlation_matrix/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

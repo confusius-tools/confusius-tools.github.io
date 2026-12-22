@@ -6,15 +6,15 @@ ConfUSIus provides three QC metrics, divided into two categories:
 
 | Metric | Function | Type | Best for |
 | --- | --- | --- | --- |
-| DVARS | `compute_dvars` | Temporal | Identifying outlier volumes |
-| Coefficient of variation | `compute_cv` | Spatial | Mapping temporal variability |
-| Temporal SNR | `compute_tsnr` | Spatial | — see note below |
+| DVARS | [`compute_dvars`](<https://confusius.tools/dev/api/qc/index.md#confusius.qc.compute_dvars> "<span class=\"doc doc-object-name doc-function-name\">compute_dvars</span>") | Temporal | Identifying outlier volumes |
+| Coefficient of variation | [`compute_cv`](<https://confusius.tools/dev/api/qc/index.md#confusius.qc.compute_cv> "<span class=\"doc doc-object-name doc-function-name\">compute_cv</span>") | Spatial | Mapping temporal variability |
+| Temporal SNR | [`compute_tsnr`](<https://confusius.tools/dev/api/qc/index.md#confusius.qc.compute_tsnr> "<span class=\"doc doc-object-name doc-function-name\">compute_tsnr</span>") | Spatial | — see note below |
 
 > [!NOTE]
 >
 > **Example dataset setup (Landemard *et al.*, 2026)**
 >
-> The figures on this page are generated using the Landemard *et al.* (2026) dataset[^/dev/user-guide/quality-control/#landemard2026] obtained with `fetch_landemard_2026`. The code below loads the power Doppler and the per-session Allen region map for subject `ALD001`, acquisition `ref20`. The scans table maps the acquisition to the anatomy session key used by the region-map derivative. You can run this code in a Jupyter notebook to follow along and generate the same figures as you read through the guide.
+> The figures on this page are generated using the Landemard *et al.* (2026) dataset[^/dev/user-guide/quality-control/#landemard2026] obtained with [`fetch_landemard_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_landemard_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_landemard_2026</span>"). The code below loads the power Doppler and the per-session Allen region map for subject `ALD001`, acquisition `ref20`. The scans table maps the acquisition to the anatomy session key used by the region-map derivative. You can run this code in a Jupyter notebook to follow along and generate the same figures as you read through the guide.
 >
 > ```python
 > import csv
@@ -148,6 +148,8 @@ ax.axhline(threshold, color="red", linestyle="--", label=f"Threshold ({threshold
 ax.legend()
 ```
 
+[![DVARS time series with threshold](<https://confusius.tools/dev/images/qc/qc-dvars-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-dvars-light.png#only-light>) [![DVARS time series with threshold](<https://confusius.tools/dev/images/qc/qc-dvars-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-dvars-dark.png#only-dark>)
+
 ```python
 print(f"{flagged.sum().item()} outlier frames detected out of {len(dvars)} total.")
 ```
@@ -163,6 +165,8 @@ from confusius.plotting import plot_carpet
 
 fig, ax = plot_carpet(pwd, mask=brain_mask)
 ```
+
+[![Carpet plot](<https://confusius.tools/dev/images/qc/qc-carpet-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-carpet-light.png#only-light>) [![Carpet plot](<https://confusius.tools/dev/images/qc/qc-carpet-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-carpet-dark.png#only-dark>)
 
 Vertical streaks across voxels correspond to time points where many voxels change simultaneously. Horizontal banding can reveal spatially structured noise such as pulsatility or drift confined to specific voxel groups.
 
@@ -204,6 +208,10 @@ plotter = mean_pwd.fusi.plot.volume(slice_mode="z", vmin=-20, vmax=0)
 plotter = cv.fusi.plot.volume(slice_mode="z", vmin=0, vmax=1)
 ```
 
+[![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)
+
+[![Coefficient of variation spatial map](<https://confusius.tools/dev/images/qc/qc-cv-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-cv-light.png#only-light>) [![Coefficient of variation spatial map](<https://confusius.tools/dev/images/qc/qc-cv-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-cv-dark.png#only-dark>)
+
 ## Temporal SNR
 
 > [!WARNING]
@@ -214,7 +222,7 @@ plotter = cv.fusi.plot.volume(slice_mode="z", vmin=0, vmax=1)
 >
 > Power Doppler signals are non-negative and scale with cerebral blood volume. As a consequence, the temporal mean and temporal standard deviation are intrinsically positively correlated across voxels: regions with more blood have both a higher mean *and* a higher standard deviation. The ratio mean/std is therefore roughly constant across the vasculature. Paradoxically, regions with **very low vascular signal**—noise regions, gel layers, shadow zones behind the skull—can exhibit disproportionately high tSNR, because their mean remains relatively large compared to their near-zero temporal standard deviation. This behavior is the opposite of what a signal-quality metric should indicate[^/dev/user-guide/quality-control/#lemeurdiebolt2025].
 >
-> **Recommendation:** use [CV](<https://confusius.tools/dev/user-guide/quality-control/#coefficient-of-variation>) and average power Doppler images instead of tSNR for assessing spatial signal quality in fUSI data. CV is the mathematical inverse of tSNR but correctly highlights regions with high temporal variability, regardless of their absolute signal level.
+> **Recommendation:** use [CV](<https://confusius.tools/dev/user-guide/quality-control/index.md#coefficient-of-variation>) and average power Doppler images instead of tSNR for assessing spatial signal quality in fUSI data. CV is the mathematical inverse of tSNR but correctly highlights regions with high temporal variability, regardless of their absolute signal level.
 
 The tSNR function is provided for completeness and for compatibility with workflows that report it:
 
@@ -228,6 +236,10 @@ tsnr = compute_tsnr(pwd)
 
 Comparing tSNR to the mean power Doppler image makes the paradox concrete: low-signal regions—gel layers, shadow zones—appear bright in tSNR because their mean signal, though small in absolute terms, remains large relative to their near-zero temporal variability.
 
+[![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)
+
+[![tSNR spatial map](<https://confusius.tools/dev/images/qc/qc-tsnr-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-tsnr-light.png#only-light>) [![tSNR spatial map](<https://confusius.tools/dev/images/qc/qc-tsnr-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-tsnr-dark.png#only-dark>)
+
 ## API Reference
 
 For full parameter documentation, see the [QC API reference](<https://confusius.tools/dev/api/qc/index.md>).
@@ -240,4 +252,4 @@ For full parameter documentation, see the [QC API reference](<https://confusius.
 
 [^/dev/user-guide/quality-control/#lemeurdiebolt2025]: Le Meur-Diebolt, Samuel, et al. "Robust Functional Ultrasound Imaging in the Awake and Behaving Brain: A Systematic Framework for Motion Artifact Removal." bioRxiv, 17 June 2025. DOI.org (Crossref), [https://doi.org/10.1101/2025.06.16.659882](<https://doi.org/10.1101/2025.06.16.659882>).
 
-[^/dev/user-guide/quality-control/#landemard2026]: Landemard, A., Krumin, M., Harris, K. D., &amp; Carandini, M. "Brainwide blood volume reflects opposing neural populations." *Nature*, 2026. DOI.org (Crossref), [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>); the fUSI-BIDS re-export is hosted in the [ConfUSIus dataset collection](<https://github.com/confusius-tools/confusius-datasets>).
+[^/dev/user-guide/quality-control/#landemard2026]: Landemard, A., Krumin, M., Harris, K. D., & Carandini, M. "Brainwide blood volume reflects opposing neural populations." *Nature*, 2026. DOI.org (Crossref), [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>); the fUSI-BIDS re-export is hosted in the [ConfUSIus dataset collection](<https://github.com/confusius-tools/confusius-datasets>).

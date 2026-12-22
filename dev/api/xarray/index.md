@@ -4,7 +4,7 @@
 
 Xarray extensions for fUSI data analysis.
 
-Geometry (affines, space transforms, world units) lives on VoxelData's `.vd` accessor; `.fusi` adds fUSI analysis.
+Geometry (affines, space transforms, world units) lives on VoxelData's [`.vd`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor>) accessor; `.fusi` adds fUSI analysis.
 
 Modules:
 
@@ -432,10 +432,10 @@ Save the DataArray to file, dispatching by extension.
 
 Supported formats:
 
-- **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
+- **NIfTI** (`.nii`, `.nii.gz`): saved via [`save_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_nifti> "<span class=\"doc doc-object-name doc-function-name\">save_nifti</span>").
+- **Zarr** (`.zarr`): saved via [`voxeldata.io.save`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save>).
 
-This is a convenience wrapper around `save`.
+This is a convenience wrapper around [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>").
 
 Parameters:
 
@@ -486,7 +486,7 @@ to_nifti(
 
 Convert the VoxelData array to a NIfTI image and fUSI-BIDS metadata.
 
-Builds the same image and metadata as `save_nifti` without writing files. Pass the metadata as `sidecar` to `convert_from_nifti` to preserve timing and named extra dimensions. This is a convenience wrapper around `convert_to_nifti`.
+Builds the same image and metadata as [`save_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_nifti> "<span class=\"doc doc-object-name doc-function-name\">save_nifti</span>") without writing files. Pass the metadata as `sidecar` to [`convert_from_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_from_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_from_nifti</span>") to preserve timing and named extra dimensions. This is a convenience wrapper around [`convert_to_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_to_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_to_nifti</span>").
 
 Parameters:
 
@@ -657,7 +657,7 @@ seed_map(
 
 Fit a seed-based correlation map.
 
-Convenience wrapper around `SeedBasedMaps` that constructs the estimator, calls `SeedBasedMaps.fit` on the wrapped DataArray, and returns the fitted estimator.
+Convenience wrapper around [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>") that constructs the estimator, calls [`SeedBasedMaps.fit`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>") on the wrapped DataArray, and returns the fitted estimator.
 
 Parameters:
 
@@ -665,7 +665,7 @@ Parameters:
 
   (`DataArray`, default: `None` ) –
 
-  Integer label map defining the seed region(s). See `SeedBasedMaps` for accepted formats. Mutually exclusive with `seed_signals`.
+  Integer label map defining the seed region(s). See [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>") for accepted formats. Mutually exclusive with `seed_signals`.
 - ##### **`seed_signals`**
 
   (`DataArray`, default: `None` ) –
@@ -673,14 +673,14 @@ Parameters:
   Pre-computed `(time, ...)` seed signals used directly for correlation. When provided, seed extraction from the data is skipped. Mutually exclusive with `seed_masks`.
 - ##### **`labels_reduction`**
 
-  (`(mean, sum, median, min, max, var, std)`, default: `"mean"` ) –
+  (`('mean', 'sum', 'median', 'min', 'max', 'var', 'std')`, default: `"mean"` ) –
 
   Aggregation function applied across voxels within each seed region. Ignored when `seed_signals` is provided.
 - ##### **`clean_kwargs`**
 
   (`dict`, default: `None` ) –
 
-  Keyword arguments forwarded to `clean`. If not provided, no cleaning is applied.
+  Keyword arguments forwarded to [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span>"). If not provided, no cleaning is applied.
 
 Returns:
 
@@ -779,7 +779,7 @@ Parameters:
   Stride of the sliding temporal window for clutter filtering, in volumes. If not provided, equals `clutter_window_width`.
 - ##### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before velocity computation.
 
@@ -809,7 +809,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - ##### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - ##### **`butterworth_padlen`**
@@ -938,7 +938,7 @@ Parameters:
   Stride of the sliding temporal window for clutter filtering, in volumes. If not provided, equals `clutter_window_width`.
 - ##### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before power Doppler computation.
 
@@ -968,7 +968,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - ##### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - ##### **`butterworth_padlen`**
@@ -1231,7 +1231,7 @@ composite(
 
 Plot a red/cyan composite of this volume against `other`.
 
-Self drives the red channel; `other` drives the cyan channel. See `confusius.plotting.plot_composite` for full details.
+Self drives the red channel; `other` drives the cyan channel. See [`confusius.plotting.plot_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_composite> "<span class=\"doc doc-object-name doc-function-name\">plot_composite</span>") for full details.
 
 Parameters:
 
@@ -1249,7 +1249,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Extra keyword arguments forwarded to `resample_like` when `resample=True`. Ignored when `resample=False`.
+  Extra keyword arguments forwarded to [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") when `resample=True`. Ignored when `resample=False`.
 - ##### **`rtol`**
 
   (`float`, default: `1e-5` ) –
@@ -1262,7 +1262,7 @@ Parameters:
   Absolute tolerance used to validate that this DataArray and `other` share coordinates when `resample=False`. Ignored when `resample=True`.
 - ##### **`normalize_strategy`**
 
-  (`(per_volume, per_slice, shared)`, default: `"per_volume"` ) –
+  (`('per_volume', 'per_slice', 'shared')`, default: `"per_volume"` ) –
 
   Intensity normalisation strategy.
 
@@ -1361,7 +1361,7 @@ Parameters:
   Figure resolution in dots per inch. Ignored when `figure` is provided.
 - ##### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world data onto an axis-aligned world grid for display. Distinct from `resample_kwargs`, which controls resampling `other` onto this DataArray's grid for compositing.
 - ##### **`resample_fill_value`**
@@ -1415,7 +1415,7 @@ contours(
 
 Plot mask contours as a grid of 2D slice panels.
 
-Displays contour lines for each labeled region across a grid of subplots. See `confusius.plotting.plot_contours` for full details.
+Displays contour lines for each labeled region across a grid of subplots. See [`confusius.plotting.plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>") for full details.
 
 Parameters:
 
@@ -1483,12 +1483,12 @@ Parameters:
 
   (`ndarray`, default: `None` ) –
 
-  Existing 2D array of `matplotlib.axes.Axes` to draw into. If not provided, new axes are created inside `figure`.
+  Existing 2D array of [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) to draw into. If not provided, new axes are created inside `figure`.
 - ##### **`**kwargs`**
 
   –
 
-  Additional keyword arguments passed to `matplotlib.axes.Axes.plot`.
+  Additional keyword arguments passed to [`matplotlib.axes.Axes.plot`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot>).
 
 Returns:
 
@@ -1523,7 +1523,7 @@ draw_napari_labels(
 
 Open napari to interactively paint integer labels over fUSI data.
 
-Displays the data as an image layer and adds an empty Labels layer on top. The user paints integer labels directly on the image using napari's brush tool. After painting, pass the returned Labels layer to `extract_labels_from_layer` to obtain an integer label map on the same voxel grid as the data. Oblique or sheared input requires interpolation for display and nearest-neighbor interpolation back to the original grid; boundaries and thin regions can change. Prefer an existing axis-aligned scanner frame when available.
+Displays the data as an image layer and adds an empty Labels layer on top. The user paints integer labels directly on the image using napari's brush tool. After painting, pass the returned Labels layer to [`extract_labels_from_layer`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIPlotAccessor.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") to obtain an integer label map on the same voxel grid as the data. Oblique or sheared input requires interpolation for display and nearest-neighbor interpolation back to the original grid; boundaries and thin regions can change. Prefer an existing axis-aligned scanner frame when available.
 
 Parameters:
 
@@ -1541,7 +1541,7 @@ Parameters:
 
   –
 
-  Additional keyword arguments forwarded to `plot_napari` for the image layer (e.g. `colormap`, `contrast_limits`).
+  Additional keyword arguments forwarded to [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") for the image layer (e.g. `colormap`, `contrast_limits`).
 
 Returns:
 
@@ -1550,7 +1550,7 @@ Returns:
   The napari viewer instance with the image and Labels layers.
 - **`labels_layer`** ( `Labels` ) –
 
-  The empty Labels layer initialised to zeros. After painting labels in the viewer, pass it to `extract_labels_from_layer` to convert the paintings to an integer label map.
+  The empty Labels layer initialised to zeros. After painting labels in the viewer, pass it to [`extract_labels_from_layer`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIPlotAccessor.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") to convert the paintings to an integer label map.
 
 Examples:
 
@@ -1582,7 +1582,7 @@ Parameters:
 
   (`Labels`) –
 
-  A Labels layer populated by the user (e.g. via `draw_napari_labels`). Integer values identify distinct regions; zero is the background.
+  A Labels layer populated by the user (e.g. via [`draw_napari_labels`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIPlotAccessor.draw_napari_labels> "<span class=\"doc doc-object-name doc-function-name\">draw_napari_labels</span>")). Integer values identify distinct regions; zero is the background.
 
 Returns:
 
@@ -1647,12 +1647,12 @@ Parameters:
   Existing napari viewer to add the layer to. If not provided, a new viewer is created.
 - ##### **`layer_type`**
 
-  (`(image, labels, auto)`, default: `"image"` ) –
+  (`('image', 'labels', 'auto')`, default: `"image"` ) –
 
   Type of layer to create. Use "image" for fUSI data and "labels" for ROI masks, segmentations, or other label data. "auto" picks "labels" for integer or boolean data and "image" otherwise.
 - ##### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world data onto an axis-aligned world grid for display. If not provided, defaults to `"nearest"` for labels layers (including those inferred with `layer_type="auto"`) and `"linear"` for image layers.
 - ##### **`resample_fill_value`**
@@ -1679,7 +1679,7 @@ Returns:
 >
 > **Notes**
 >
-> The layer's `scale` and `translate` come from the array's voxel-to-world geometry (`.vd.spacing` and `.vd.origin`), and its `units` from `.vd.world_units`. See `plot_napari`.
+> The layer's `scale` and `translate` come from the array's voxel-to-world geometry (`.vd.spacing` and `.vd.origin`), and its `units` from `.vd.world_units`. See [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>").
 
 Examples:
 
@@ -1760,7 +1760,7 @@ stat_map(
 
 Plot this statistical map, optionally over `bg_volume`.
 
-Self is the statistical map. See `confusius.plotting.plot_stat_map` for full details.
+Self is the statistical map. See [`confusius.plotting.plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span>") for full details.
 
 Parameters:
 
@@ -1788,7 +1788,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `plot_volume` for the background layer (e.g. `cmap`, `vmin`, `vmax`, `norm`, `alpha`, `roi_labels`). Ignored when `bg_volume` is not provided. Layout and text styling (`slice_coords`, `slice_mode`, `show_titles`, `fontsize`, etc.) are controlled by this method's own parameters instead, so that both layers share consistent styling.
+  Additional keyword arguments forwarded to [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") for the background layer (e.g. `cmap`, `vmin`, `vmax`, `norm`, `alpha`, `roi_labels`). Ignored when `bg_volume` is not provided. Layout and text styling (`slice_coords`, `slice_mode`, `show_titles`, `fontsize`, etc.) are controlled by this method's own parameters instead, so that both layers share consistent styling.
 - ##### **`cmap`**
 
   (`str or Colormap`, default: `None` ) –
@@ -1832,7 +1832,7 @@ Parameters:
   Threshold applied to the absolute value of this DataArray. See `threshold_mode` for the masking direction. If not provided, no thresholding is applied.
 - ##### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Controls how `threshold` is applied:
 
@@ -1852,7 +1852,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - ##### **`show_titles`**
 
   (`bool`, default: `True` ) –
@@ -1907,7 +1907,7 @@ Parameters:
 
   (`ndarray or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
 - ##### **`nrows`**
 
   (`int`, default: `None` ) –
@@ -1925,7 +1925,7 @@ Parameters:
   Figure resolution in dots per inch. Ignored when `figure` is provided.
 - ##### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world data/`bg_volume` onto an axis-aligned world grid for display. Applied to both, since they share one `VolumePlotter`.
 - ##### **`resample_fill_value`**
@@ -2001,7 +2001,7 @@ volume(
 
 Plot 2D slices of a volume as a matplotlib subplot grid.
 
-See `confusius.plotting.plot_volume` for full details.
+See [`confusius.plotting.plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") for full details.
 
 Parameters:
 
@@ -2037,7 +2037,7 @@ Parameters:
   Threshold applied to `|data|`. See `threshold_mode` for the masking direction. If not provided, no thresholding is applied.
 - ##### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Controls how `threshold` is applied:
 
@@ -2082,7 +2082,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - ##### **`show_titles`**
 
   (`bool`, default: `True` ) –
@@ -2145,7 +2145,7 @@ Parameters:
   Figure resolution in dots per inch. Ignored when `figure` is provided.
 - ##### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world data onto an axis-aligned world grid for display.
 - ##### **`resample_fill_value`**
@@ -2291,12 +2291,12 @@ Parameters:
   Boolean mask for this moving volume.
 - ##### **`transform`**
 
-  (`(translation, rigid, affine, bspline)`, default: `"translation"` ) –
+  (`('translation', 'rigid', 'affine', 'bspline')`, default: `"translation"` ) –
 
   Type of transform to use for registration.
 - ##### **`metric`**
 
-  (`(correlation, mattes_mi)`, default: `"correlation"` ) –
+  (`('correlation', 'mattes_mi')`, default: `"correlation"` ) –
 
   Similarity metric for registration.
 - ##### **`number_of_histogram_bins`**
@@ -2316,7 +2316,7 @@ Parameters:
   Seed for random metric sampling. Only used when `metric_sampling_percentage < 1`. If not provided, SimpleITK's default `sitkWallClock` seed is used.
 - ##### **`learning_rate`**
 
-  (`float or auto`, default: `"auto"` ) –
+  (`float or 'auto'`, default: `"auto"` ) –
 
   Optimizer step size in normalised units (after `SetOptimizerScalesFromPhysicalShift`). `"auto"` re-estimates the rate at every iteration. A float uses that value directly; if registration diverges or fails to converge, reduce it.
 - ##### **`number_of_iterations`**
@@ -2336,7 +2336,7 @@ Parameters:
   Window size for convergence check.
 - ##### **`initialization`**
 
-  (`(center_geometry, center_moments)`, default: `"center_geometry"` ) –
+  (`('center_geometry', 'center_moments')`, default: `"center_geometry"` ) –
 
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
@@ -2378,14 +2378,14 @@ Parameters:
   Whether to resample the moving volume into the fixed volume's space. When `False` (the default), only the transform is estimated and the moving volume is returned unchanged.
 - ##### **`resample_interpolation`**
 
-  (`(linear, bspline)`, default: `"linear"` ) –
+  (`('linear', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used for the final resample step.
 - ##### **`fill_value`**
 
   (`float`, default: `None` ) –
 
-  Fill value for voxels outside the moving image's field of view after resampling. If not provided, defaults to the minimum of the moving image. See `register_volume`.
+  Fill value for voxels outside the moving image's field of view after resampling. If not provided, defaults to the minimum of the moving image. See [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 - ##### **`sitk_threads`**
 
   (`int`, default: `-1` ) –
@@ -2410,7 +2410,7 @@ Parameters:
 
   (`callable`, default: `None` ) –
 
-  Custom progress reporter factory. If not provided, the default `MatplotlibRegistrationProgressPlotter` is used. See `register_volume`.
+  Custom progress reporter factory. If not provided, the default [`MatplotlibRegistrationProgressPlotter`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.MatplotlibRegistrationProgressPlotter> "<span class=\"doc doc-object-name doc-class-name\">MatplotlibRegistrationProgressPlotter</span>") is used. See [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 - ##### **`abort_event`**
 
   (`Event`, default: `None` ) –
@@ -2427,7 +2427,7 @@ Returns:
   Estimated registration transform. For linear transforms, a homogeneous affine matrix. For `transform="bspline"`, a DataArray encoding the B-spline control-point grid.
 - **`diagnostics`** ( `RegistrationDiagnostics` ) –
 
-  Per-iteration metric values and optimizer stop condition. See `register_volume`.
+  Per-iteration metric values and optimizer stop condition. See [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 
 Examples:
 
@@ -2502,22 +2502,22 @@ Parameters:
   Number of parallel jobs. -1 uses all available CPUs. Use 1 for serial processing.
 - ##### **`transform`**
 
-  (`(translation, rigid, affine)`, default: `"translation"` ) –
+  (`('translation', 'rigid', 'affine')`, default: `"translation"` ) –
 
   Type of transform to use for registration.
 - ##### **`metric`**
 
-  (`(correlation, mattes_mi)`, default: `"correlation"` ) –
+  (`('correlation', 'mattes_mi')`, default: `"correlation"` ) –
 
   Similarity metric for registration.
 - ##### **`fixed_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to `fixed`, only for the registration optimizer. Only allowed together with `fixed`; the reference frame selected by `reference_time` always uses `moving_intensity_scaling`. If not provided, `fixed` is scaled with `moving_intensity_scaling` too.
 - ##### **`moving_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to every frame, only for the registration optimizer. Floats apply power scaling with that exponent; `"sqrt"` is an alias for `0.5`. Returned/resampled data keeps the original input intensities.
 - ##### **`number_of_histogram_bins`**
@@ -2527,7 +2527,7 @@ Parameters:
   Number of histogram bins (only used when `metric="mattes_mi"`).
 - ##### **`learning_rate`**
 
-  (`float or auto`, default: `0.01` ) –
+  (`float or 'auto'`, default: `0.01` ) –
 
   Optimizer step size in normalised units (after `SetOptimizerScalesFromPhysicalShift`). `"auto"` re-estimates the rate at every iteration. A float uses that value directly; if registration diverges or fails to converge, reduce it.
 - ##### **`number_of_iterations`**
@@ -2547,7 +2547,7 @@ Parameters:
   Window size for convergence check.
 - ##### **`initialization`**
 
-  (`(center_geometry, center_moments)`, default: `"center_geometry"` ) –
+  (`('center_geometry', 'center_moments')`, default: `"center_geometry"` ) –
 
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
@@ -2576,7 +2576,7 @@ Parameters:
   Gaussian smoothing sigma (in voxels) at each pyramid level, from coarsest to finest. Only used when `use_multi_resolution=True`.
 - ##### **`resample_interpolation`**
 
-  (`(linear, bspline)`, default: `"linear"` ) –
+  (`('linear', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used for the final resample step.
 - ##### **`fill_value`**
@@ -2603,13 +2603,13 @@ Parameters:
 
   (`bool`, default: `False` ) –
 
-  Whether to keep per-frame registration diagnostics on the result. See `register_volumewise` for the full description.
+  Whether to keep per-frame registration diagnostics on the result. See [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") for the full description.
 
 Returns:
 
 - `DataArray` –
 
-  Registered data with the same coordinates as the input, its attributes, and motion metadata added in `attrs["reference_time"]` and `attrs["motion_params"]`. See `register_volumewise`.
+  Registered data with the same coordinates as the input, its attributes, and motion metadata added in `attrs["reference_time"]` and `attrs["motion_params"]`. See [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>").
 
 Examples:
 

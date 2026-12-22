@@ -45,11 +45,11 @@ consolidate_poses(
 
 Merge the `pose` dimension into the swept voxel dimension, ordered by position.
 
-Per-`(pose, sweep_dim)` world positions are read directly from `da`'s own world coordinates, which requires `da`'s primary voxel-to-world geometry to itself be pose-dependent (a `(npose, 4, 4)` affine stack, one affine per pose). This is the case for SCAN data, where lab space (a fixed scanner frame shared by every pose) is the canonical world space — see `load_scan` — and for `stack_poses` output. If the per-pose affines are identical and the probe positions are instead held by a space transform in `da.vd.transforms` (e.g. a stack of NIfTI DataArrays whose `qform` frames differ across poses), rebase onto that frame first with `.vd.set_world_space`. Transforms to the other spaces then differ across poses, so remove them with `.vd.drop_transforms`, e.g. `da.vd.set_world_space("qform").vd.drop_transforms("sform")`.
+Per-`(pose, sweep_dim)` world positions are read directly from `da`'s own world coordinates, which requires `da`'s primary voxel-to-world geometry to itself be pose-dependent (a `(npose, 4, 4)` affine stack, one affine per pose). This is the case for SCAN data, where lab space (a fixed scanner frame shared by every pose) is the canonical world space — see [`load_scan`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan> "<span class=\"doc doc-object-name doc-function-name\">load_scan</span>") — and for [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>") output. If the per-pose affines are identical and the probe positions are instead held by a space transform in `da.vd.transforms` (e.g. a stack of NIfTI DataArrays whose `qform` frames differ across poses), rebase onto that frame first with [`.vd.set_world_space`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space>). Transforms to the other spaces then differ across poses, so remove them with [`.vd.drop_transforms`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms>), e.g. `da.vd.set_world_space("qform").vd.drop_transforms("sform")`.
 
 The swept voxel dimension is detected from `da`'s own geometry: the per-pose translation's dominant direction (via SVD) is matched against each voxel dimension's world-space direction, and the best-aligned dimension is used. The primary sweep direction is then found via singular value decomposition of all positions along that dimension. Each voxel is projected onto that axis, the positions are checked for regularity, then the data is reindexed in ascending order along the consolidated sweep axis.
 
-This function is primarily intended for consolidating multi-pose fUSI volumes acquired with an Iconeus system using a purely translational probe sweep. In that workflow, each pose corresponds to one probe position along the elevation axis (`k`/world `z`), and the VoxelData array is produced by `load_scan`:
+This function is primarily intended for consolidating multi-pose fUSI volumes acquired with an Iconeus system using a purely translational probe sweep. In that workflow, each pose corresponds to one probe position along the elevation axis (`k`/world `z`), and the VoxelData array is produced by [`load_scan`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan> "<span class=\"doc doc-object-name doc-function-name\">load_scan</span>"):
 
 ```python
 scan_3d = load_scan("recording.scan")       # dims: (pose, k, j, i)
@@ -65,7 +65,7 @@ Parameters:
 
   (`DataArray`) –
 
-  VoxelData array with a `pose` dimension and pose-dependent primary voxel-to-world geometry. Typically produced by `load_scan` for `3Dscan` or `4Dscan` files, or by `stack_poses`.
+  VoxelData array with a `pose` dimension and pose-dependent primary voxel-to-world geometry. Typically produced by [`load_scan`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan> "<span class=\"doc doc-object-name doc-function-name\">load_scan</span>") for `3Dscan` or `4Dscan` files, or by [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>").
 - #### **`rtol`**
 
   (`float`, default: `0.01` ) –
@@ -81,7 +81,7 @@ Returns:
 
 - `DataArray` –
 
-  VoxelData array with `pose` merged into the swept voxel dimension, sorted by world position. The output voxel-to-world affine carries over the input's non-swept columns (including any rotation), uses one regular step along the detected sweep axis for the swept column, and is anchored at the first sorted voxel, so voxels keep their world position. The non-swept voxel dimensions keep their labels. For inputs whose `time` coordinate is itself pose-dependent (`(time, pose)`-shaped -- see stack\_poses), a consolidated `slice_time` with dims `("time", <sweep_dim>)` is included: each slice inherits the timestamp of the pose it came from.
+  VoxelData array with `pose` merged into the swept voxel dimension, sorted by world position. The output voxel-to-world affine carries over the input's non-swept columns (including any rotation), uses one regular step along the detected sweep axis for the swept column, and is anchored at the first sorted voxel, so voxels keep their world position. The non-swept voxel dimensions keep their labels. For inputs whose `time` coordinate is itself pose-dependent (`(time, pose)`-shaped -- see [stack\_poses](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>")), a consolidated `slice_time` with dims `("time", <sweep_dim>)` is included: each slice inherits the timestamp of the pose it came from.
 
 Raises:
 
@@ -123,8 +123,8 @@ In multi-pose fUSI acquisitions, each sweep position is acquired at a different 
 
 This function works on both:
 
-- Consolidated data: dims `(time, <sweep_dim>, ...)` with a `slice_time` coordinate with dims `(time, <sweep_dim>)`, typically produced by `consolidate_poses`.
-- Unconsolidated data: dims `(time, pose, ...)` with a pose-dependent `(time, pose)`-shaped `time` coordinate (see stack\_poses), holding each pose's own real timestamp directly. The result's `time` becomes a genuine 1D coordinate, computed the same way `consolidate_poses` derives its whole-array `time` from per-pose timestamps -- after correction, every pose really is simultaneous, so there is no more reason for `time` to stay pose-dependent.
+- Consolidated data: dims `(time, <sweep_dim>, ...)` with a `slice_time` coordinate with dims `(time, <sweep_dim>)`, typically produced by [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>").
+- Unconsolidated data: dims `(time, pose, ...)` with a pose-dependent `(time, pose)`-shaped `time` coordinate (see [stack\_poses](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>")), holding each pose's own real timestamp directly. The result's `time` becomes a genuine 1D coordinate, computed the same way [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") derives its whole-array `time` from per-pose timestamps -- after correction, every pose really is simultaneous, so there is no more reason for `time` to stay pose-dependent.
 
 The sweep dimension is inferred from the second dim of whichever timing coordinate is present.
 
@@ -139,7 +139,7 @@ Parameters:
   VoxelData array with a `slice_time` coordinate, or a pose-dependent `(time, pose)`-shaped `time` coordinate, with dims `(time, <sweep_dim>)`.
 - #### **`method`**
 
-  (`(linear, nearest, nearest - up, zero, slinear, quadratic, cubic, previous, next)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'nearest-up', 'zero', 'slinear', 'quadratic', 'cubic', 'previous', 'next')`, default: `"linear"` ) –
 
   Interpolation method passed to `scipy.interpolate.interp1d`:
 
@@ -154,7 +154,7 @@ Parameters:
   - `"next"`: use next point's value.
 - #### **`fill_value`**
 
-  (`float or tuple[float, float] or {extrapolate, nan}`, default: `"extrapolate"` ) –
+  (`float or tuple[float, float] or {'extrapolate', 'nan'}`, default: `"extrapolate"` ) –
 
   How to handle target times that fall outside the range of a position's acquisition times. `"extrapolate"` allows linear extrapolation. `"nan"` inserts NaNs out of bounds. Use a float for a constant fill value, or a tuple `(left, right)` for different values on each side.
 
@@ -162,7 +162,7 @@ Returns:
 
 - `DataArray` –
 
-  New VoxelData array with the same dims as the input, resampled so every sweep position appears simultaneous. For already-consolidated input, `time` is unchanged and `slice_time` is dropped (avoiding accidental double-correction). For pose-dependent input, `time` becomes a genuine 1D coordinate (see stack\_poses for what it was before correction).
+  New VoxelData array with the same dims as the input, resampled so every sweep position appears simultaneous. For already-consolidated input, `time` is unchanged and `slice_time` is dropped (avoiding accidental double-correction). For pose-dependent input, `time` becomes a genuine 1D coordinate (see [stack\_poses](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>") for what it was before correction).
 
 Raises:
 
@@ -187,7 +187,7 @@ stack_poses(
 
 Stack independently loaded single-pose VoxelData arrays into one pose-dependent array.
 
-Unlike a direct `xr.concat(..., dim="pose")` call on single-pose inputs, this function preserves each input's voxel-to-world affine in a pose-dependent `VoxelToWorldIndex`. The output's world coordinates (`z`/`y`/`x`) therefore reflect each probe position, with pose labels and affines kept in input order.
+Unlike a direct [`xr.concat(..., dim="pose")`](<https://docs.xarray.dev/en/stable/generated/xarray.concat.html#xarray.concat>) call on single-pose inputs, this function preserves each input's voxel-to-world affine in a pose-dependent `VoxelToWorldIndex`. The output's world coordinates (`z`/`y`/`x`) therefore reflect each probe position, with pose labels and affines kept in input order.
 
 Parameters:
 
@@ -195,7 +195,7 @@ Parameters:
 
   (`sequence[DataArray]`) –
 
-  VoxelData arrays to stack, one per pose, in pose order. Each must have no existing `pose` dimension (see the `allow_pose` parameter of validate\_voxeldata). Voxel dimensions, shape, voxel-space (`k`/`j`/`i`) coordinate values, and any non-core dimensions must otherwise agree across poses, exactly as required to merge non-concatenated variables in any `xr.concat` call. All poses must use the same world units and carry the same space transforms.
+  VoxelData arrays to stack, one per pose, in pose order. Each must have no existing `pose` dimension (see the `allow_pose` parameter of [validate\_voxeldata](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>")). Voxel dimensions, shape, voxel-space (`k`/`j`/`i`) coordinate values, and any non-core dimensions must otherwise agree across poses, exactly as required to merge non-concatenated variables in any `xr.concat` call. All poses must use the same world units and carry the same space transforms.
 - #### **`pose`**
 
   (`sequence[hashable]`, default: `None` ) –

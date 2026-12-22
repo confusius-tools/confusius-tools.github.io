@@ -7,7 +7,7 @@ In this example we run a complete first-level (single-subject) GLM on stimulus-e
 1. **Fetch and load** the five fUSI recordings.
 2. **Register** the recording to a reference template aligned with an anatomical atlas, so we can define masks and draw region boundaries in a common space.
 3. **Choose a fUSI-specific HRF** and **extract CompCor noise regressors** from a non-task region.
-4. **Fit** a `FirstLevelModel` across all runs and **compute a contrast** for the stimulation condition.
+4. **Fit** a [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") across all runs and **compute a contrast** for the stimulation condition.
 5. **Threshold** the resulting map for statistical significance and visualize it.
 
 > [!WARNING]
@@ -18,7 +18,7 @@ In this example we run a complete first-level (single-subject) GLM on stimulus-e
 
 ## Fetch the olfactory-stimulation recordings
 
-Using `fetch_khallaf_2026`, we take subject `5622`, session `IPM`, and the `resampled` reconstruction (the runs already aligned to a common within-session space), which yields five task runs.
+Using [`fetch_khallaf_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_khallaf_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_khallaf_2026</span>"), we take subject `5622`, session `IPM`, and the `resampled` reconstruction (the runs already aligned to a common within-session space), which yields five task runs.
 
 ```python
 import warnings
@@ -95,7 +95,7 @@ events
 
 ## Load the recordings and fix their spatial convention
 
-This dataset doesn't follow the [spatial convention that ConfUSIus assumes](<https://confusius.tools/dev/user-guide/voxeldata/#spatial-conventions>): its axes come in a different order, depth points the other way, and its world-space affine isn't metric. The collapsed `_load_and_prepare_fusi` helper converts each recording; expand it to see how, or skip to the next cell.
+This dataset doesn't follow the [spatial convention that ConfUSIus assumes](<https://confusius.tools/dev/user-guide/voxeldata/index.md#spatial-conventions>): its axes come in a different order, depth points the other way, and its world-space affine isn't metric. The collapsed `_load_and_prepare_fusi` helper converts each recording; expand it to see how, or skip to the next cell.
 
 > [!NOTE]
 >
@@ -148,15 +148,15 @@ average_fusi = xr.concat([fusi.mean("time") for fusi in fusi_list], dim="extra")
 
 ## Bring the data into a common anatomical space
 
-To interpret the activation map anatomically (and to define the masks the analysis needs) we register the averaged recording to the Pepe, Mariani et al. 2026 mouse fUSI template, which is itself registered to the Allen Mouse Brain atlas. This gives us a common space in which we can draw region boundaries and pull out anatomically defined masks.
+To interpret the activation map anatomically (and to define the masks the analysis needs) we register the averaged recording to the [Pepe, Mariani et al. 2026 mouse fUSI template](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>"), which is itself registered to the Allen Mouse Brain atlas. This gives us a common space in which we can draw region boundaries and pull out anatomically defined masks.
 
-`fetch_brainglobe_atlas` gives us the Allen atlas as an `xarray.Dataset`, holding the `template`, `annotation` and `hemispheres` volumes on a common grid plus an `.atlas` accessor for structure queries. The template carries its scanner-to-Allen transform in `sform`. Composing its inverse with the estimated registration transform maps atlas coordinates back to the recording's world space.
+[`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") gives us the Allen atlas as an `xarray.Dataset`, holding the `template`, `annotation` and `hemispheres` volumes on a common grid plus an `.atlas` accessor for structure queries. The template carries its scanner-to-Allen transform in `sform`. Composing its inverse with the estimated registration transform maps atlas coordinates back to the recording's world space.
 
 The registration itself gives us the transform between template and average fUSI image. We initialize the registration from a coarse manual alignment (`napari_transform`) that we previously obtained using [napari's manual transform tool](<https://napari.org/stable/howtos/layers/image.html#buttons>). The call returns the resampled moving image, the estimated transform, and a diagnostics object; here we only keep the transform.
 
 > [!NOTE]
 >
-> Registration results are sensitive to their arguments. See the [registration examples](<https://confusius.tools/dev/examples/#registration>) for guidance on inspecting convergence and tuning the optimizer.
+> Registration results are sensitive to their arguments. See the [registration examples](<https://confusius.tools/dev/examples/index.md#registration>) for guidance on inspecting convergence and tuning the optimizer.
 
 ```python
 # Copied and pasted transform after manual transformation in napari.
@@ -178,7 +178,7 @@ _, template_to_fusi_transform, _ = cf.registration.register_volume(
 )
 ```
 
-The estimated transform maps template scanner coordinates back onto the recording's world space. Compose it with the inverse scanner-to-Allen transform to obtain the atlas-to-recording mapping. With that affine in hand, `resample_like` reslices each volume onto the atlas grid. We resample the averaged image (for display) and every individual run (the GLM input).
+The estimated transform maps template scanner coordinates back onto the recording's world space. Compose it with the inverse scanner-to-Allen transform to obtain the atlas-to-recording mapping. With that affine in hand, [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") reslices each volume onto the atlas grid. We resample the averaged image (for display) and every individual run (the GLM input).
 
 ```python
 atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um")
@@ -200,7 +200,7 @@ for fusi in fusi_list:
 
 ## Choose a hemodynamic response function
 
-A stimulus does not produce an instantaneous change in the power Doppler signal: the vascular response is usually delayed through the neurovascular coupling. The GLM accounts for this by convolving the stimulation boxcar with a **hemodynamic response function (HRF)**. ConfUSIus offers different types of HRFs, some of them originally proposed for fMRI analysis. Here we use `claron2021_hrf`, an inverse-gamma HRF proposed for functional ultrasound, rather than a canonical BOLD HRF. We tune its `beta` scale parameter to `6.7` to obtain a faster peak response (around 2–3 seconds).
+A stimulus does not produce an instantaneous change in the power Doppler signal: the vascular response is usually delayed through the neurovascular coupling. The GLM accounts for this by convolving the stimulation boxcar with a **hemodynamic response function (HRF)**. ConfUSIus offers different types of [HRFs](<https://confusius.tools/dev/api/glm/index.md#confusius.glm> "<span class=\"doc doc-object-name doc-module-name\">glm</span>"), some of them originally proposed for fMRI analysis. Here we use [`claron2021_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.claron2021_hrf> "<span class=\"doc doc-object-name doc-function-name\">claron2021_hrf</span>"), an inverse-gamma HRF proposed for functional ultrasound, rather than a canonical BOLD HRF. We tune its `beta` scale parameter to `6.7` to obtain a faster peak response (around 2–3 seconds).
 
 ```python
 modified_claron2021 = partial(cf.glm.claron2021_hrf, beta=6.7)
@@ -216,9 +216,11 @@ ax.set_ylabel("Response (a.u.)")
 _ = ax.set_title("Claron et al. 2021 fUSI HRF (beta=6.7)")
 ```
 
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)
+
 ## Model physiological noise with CompCor
 
-Beyond the stimulus response, the signal contains structured nuisance fluctuations. `compute_compcor_confounds` extracts the leading principal components from a noise region—here the atlas `"fiber tracts"`, that ideally carries little task signal and global vascular fluctuations—and we add them to the design as nuisance regressors (anatomical CompCor). We take three components per run.
+Beyond the stimulus response, the signal contains structured nuisance fluctuations. [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span>") extracts the leading principal components from a noise region—here the atlas `"fiber tracts"`, that ideally carries little task signal and global vascular fluctuations—and we add them to the design as nuisance regressors (anatomical CompCor). We take three components per run.
 
 ```python
 confounds = [
@@ -233,7 +235,7 @@ confounds = [
 
 ## Fit the first-level GLM
 
-We hand the model specification to `FirstLevelModel` up front: the HRF, the `"cosine"` drift model that high-pass filters slow scanner/physiological drifts below `0.01` Hz, and the AR(1) noise model that accounts for temporal autocorrelation in the residuals. `fit` then takes the runs together with the `events` table and the per-run CompCor `confounds`, assembles a design matrix for each run internally, and fits it to the data voxel by voxel. We apply a light Gaussian spatial smoothing (0.3 mm FWHM per axis) to boost SNR and fit every voxel, leaving the anatomical masking to the thresholding step below. Passing the list of runs together combines them with a fixed-effects model.
+We hand the model specification to [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") up front: the HRF, the `"cosine"` drift model that high-pass filters slow scanner/physiological drifts below `0.01` Hz, and the AR(1) noise model that accounts for temporal autocorrelation in the residuals. [`fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>") then takes the runs together with the `events` table and the per-run CompCor `confounds`, assembles a design matrix for each run internally, and fits it to the data voxel by voxel. We apply a light Gaussian spatial smoothing (0.3 mm FWHM per axis) to boost SNR and fit every voxel, leaving the anatomical masking to the thresholding step below. Passing the list of runs together combines them with a fixed-effects model.
 
 ```python
 glm = cf.glm.FirstLevelModel(
@@ -248,22 +250,20 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f11df04e980>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f4a5cf46770>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
 **In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook.  
 On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.**
 
-☑ FirstLevelModel
-
-iFitted
+**FirstLevelModeliFitted**
 
 **Parameters**
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...80\>, beta=6.7) |
+|  | hrf\_model | functools.par...70\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -282,11 +282,11 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f11b4848a50\>, \<confusius.gl...x7f11b4863e10\>, \<confusius.gl...x7f11d6720cb0\>, \<confusius.gl...x7f11b457c380\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f4a34e0d810\>, \<confusius.gl...x7f4a34e7d220\>, \<confusius.gl...x7f4a34d34830\>, \<confusius.gl...x7f4a34d1caf0\>, ...\] |
 
 ## Inspect the design matrix
 
-The fit assembled one design matrix per run (through `make_first_level_design_matrix`) and stored them on the fitted model as `design_matrices_`. Each run gets its own matrix because its CompCor regressors are estimated from its own data. Pulling the first run's matrix back out lets us see exactly what the model fit.
+The fit assembled one design matrix per run (through [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span>")) and stored them on the fitted model as `design_matrices_`. Each run gets its own matrix because its CompCor regressors are estimated from its own data. Pulling the first run's matrix back out lets us see exactly what the model fit.
 
 Visualizing that matrix makes the model concrete. Each column is a regressor and each row a volume (time runs top to bottom). The leftmost `active` column shows the HRF-convolved stimulation blocks; the CompCor and drift columns follow, and the constant column models the baseline.
 
@@ -301,15 +301,19 @@ _ = cf.plotting.plot_design_matrix(
 )
 ```
 
+[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)
+
 ## Compute and display the activation map
 
-`compute_contrast` turns the fitted model into a statistical map from a *contrast*: a weight vector over the design-matrix columns. Before computing it, we can look at the contrast itself with `plot_contrast_matrix`, which lays the weights over the design regressors and makes explicit that the `"active"` contrast simply selects the stimulation regressor while ignoring the CompCor, drift, and constant nuisance columns.
+[`compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span>") turns the fitted model into a statistical map from a *contrast*: a weight vector over the design-matrix columns. Before computing it, we can look at the contrast itself with [`plot_contrast_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contrast_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_contrast_matrix</span>"), which lays the weights over the design regressors and makes explicit that the `"active"` contrast simply selects the stimulation regressor while ignoring the CompCor, drift, and constant nuisance columns.
 
 ```python
 _ = cf.plotting.plot_contrast_matrix(
     "active", design_matrix, cmap="coolwarm", bg_color=bg_color
 )
 ```
+
+[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)
 
 The `"active"` contrast then tests, at every voxel, whether that stimulation regressor has a non-zero effect, and returns a z-score map. We display it over a range of atlas slices with the region boundaries drawn on top for anatomical context.
 
@@ -335,11 +339,13 @@ _ = plotter.add_contours(
 )
 ```
 
+[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)
+
 ## Threshold for statistical significance
 
-The raw z-map shows the effect at every voxel; we might want to keep only those that are statistically significant while controlling for the many thousands of simultaneous tests. `apply_statistical_threshold` applies a multiple-comparison correction (here Holm family-wise-error control at `alpha=0.01`, restricted to the whole-brain `"root"` mask from the atlas), followed by a cluster-extent threshold that drops surviving clusters smaller than 30 voxels. It returns the map with the non-surviving voxels zeroed out, along with the z-value at which the correction cut.
+The raw z-map shows the effect at every voxel; we might want to keep only those that are statistically significant while controlling for the many thousands of simultaneous tests. [`apply_statistical_threshold`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.apply_statistical_threshold> "<span class=\"doc doc-object-name doc-function-name\">apply_statistical_threshold</span>") applies a multiple-comparison correction (here Holm family-wise-error control at `alpha=0.01`, restricted to the whole-brain `"root"` mask from the atlas), followed by a cluster-extent threshold that drops surviving clusters smaller than 30 voxels. It returns the map with the non-surviving voxels zeroed out, along with the z-value at which the correction cut.
 
-A hard threshold is not the only way to show significance. Rather than hiding the sub-threshold voxels outright, we can let significance drive the *opacity* of the overlay, which keeps the sub-threshold structure visible while still making the significant clusters stand out. For that we convert the z-scores into two-sided p-values and correct them with the same Holm procedure via `adjust_pvalues`, which sets untested voxels (those outside the mask) to `1.0`. `1 - adjusted_p_values` then gives an opacity scale that we can hand to the plot as an alpha map.
+A hard threshold is not the only way to show significance. Rather than hiding the sub-threshold voxels outright, we can let significance drive the *opacity* of the overlay, which keeps the sub-threshold structure visible while still making the significant clusters stand out. For that we convert the z-scores into two-sided p-values and correct them with the same Holm procedure via [`adjust_pvalues`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.adjust_pvalues> "<span class=\"doc doc-object-name doc-function-name\">adjust_pvalues</span>"), which sets untested voxels (those outside the mask) to `1.0`. `1 - adjusted_p_values` then gives an opacity scale that we can hand to the plot as an alpha map.
 
 ```python
 thresholded_zscore, threshold = cf.stats.apply_statistical_threshold(
@@ -392,12 +398,16 @@ _ = plotter.add_contours(
 )
 ```
 
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 110.2 s
+**Total running time:** 110.3 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.ipynb>)
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.get_masks` `fetch_brainglobe_atlas` `fetch_khallaf_2026` `fetch_template_pepe_mariani_2026` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `plot_contrast_matrix` `plot_design_matrix` `RegistrationDiagnostics` `resample_like` `register_volume` `compute_compcor_confounds` `adjust_pvalues` `apply_statistical_threshold` `FUSIAccessor` `FUSIAccessor.scale`
+[`AtlasAccessor`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span> (<code>confusius.atlas._accessor.AtlasAccessor</code>)") [`AtlasAccessor.get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span> (<code>confusius.atlas._accessor.AtlasAccessor.get_masks</code>)") [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span> (<code>confusius.datasets._brainglobe.fetch_brainglobe_atlas</code>)") [`fetch_khallaf_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_khallaf_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_khallaf_2026</span> (<code>confusius.datasets._khallaf_2026.fetch_khallaf_2026</code>)") [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026.fetch_template_pepe_mariani_2026</code>)") [`claron2021_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.claron2021_hrf> "<span class=\"doc doc-object-name doc-function-name\">claron2021_hrf</span> (<code>confusius.glm._hrf_models.claron2021_hrf</code>)") [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span> (<code>confusius.glm.first_level.FirstLevelModel</code>)") [`FirstLevelModel.compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span> (<code>confusius.glm.first_level.FirstLevelModel.compute_contrast</code>)") [`FirstLevelModel.fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.glm.first_level.FirstLevelModel.fit</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span> (<code>confusius.plotting.image.VolumePlotter.add_contours</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`plot_contrast_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contrast_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_contrast_matrix</span> (<code>confusius.plotting.matrix.plot_contrast_matrix</code>)") [`plot_design_matrix`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">plot_design_matrix</span> (<code>confusius.plotting.matrix.plot_design_matrix</code>)") [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span> (<code>confusius.registration.diagnostics.RegistrationDiagnostics</code>)") [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span> (<code>confusius.registration.resampling.resample_like</code>)") [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span> (<code>confusius.registration.volume.register_volume</code>)") [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span> (<code>confusius.signal.confounds.compute_compcor_confounds</code>)") [`adjust_pvalues`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.adjust_pvalues> "<span class=\"doc doc-object-name doc-function-name\">adjust_pvalues</span> (<code>confusius.stats.thresholding.adjust_pvalues</code>)") [`apply_statistical_threshold`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.apply_statistical_threshold> "<span class=\"doc doc-object-name doc-function-name\">apply_statistical_threshold</span> (<code>confusius.stats.thresholding.apply_statistical_threshold</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.scale`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.scale> "<span class=\"doc doc-object-name doc-attribute-name\">scale</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.scale</code>)")
 
 [^/dev/examples/_built/glm/first_level/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

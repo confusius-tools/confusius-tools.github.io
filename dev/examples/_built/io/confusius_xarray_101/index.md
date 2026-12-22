@@ -1,10 +1,10 @@
 # ConfUSIus and Xarray 101
 
-This example demonstrates how to use ConfUSIus to load and handle fUSI data as DataArray instances. We will use a small subset of the Nunez-Elizalde 2022 dataset[^/dev/examples/_built/io/confusius_xarray_101/#collection] and use a few basic Xarray operations to inspect, subset, and summarize the data.
+This example demonstrates how to use ConfUSIus to load and handle fUSI data as [DataArray](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray>) instances. We will use a small subset of the Nunez-Elizalde 2022 dataset[^/dev/examples/_built/io/confusius_xarray_101/#collection] and use a few basic Xarray operations to inspect, subset, and summarize the data.
 
 ## Fetch one recording from the Nunez-Elizalde 2022 dataset
 
-ConfUSIus provides convenient functions to download public datasets. The data is cached after the first download, so subsequent runs will be faster. The `fetch_nunez_elizalde_2022` function allows you to specify which subjects, sessions, tasks, and acquisitions to download. Here we select one recording from subject `CR022`, session `20201011`, task `spontaneous`, and acquisition `slice03`.
+ConfUSIus provides convenient functions to download public datasets. The data is cached after the first download, so subsequent runs will be faster. The [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>") function allows you to specify which subjects, sessions, tasks, and acquisitions to download. Here we select one recording from subject `CR022`, session `20201011`, task `spontaneous`, and acquisition `slice03`.
 
 ```python
 from pathlib import Path
@@ -39,7 +39,7 @@ https://doi.org/10.1016/j.neuron.2022.02.012
 
 ## Load the recording as a DataArray
 
-The downloaded dataset is stored following the [Brain Imaging Data Structure (BIDS)](<https://bids.neuroimaging.io/>), so we can use the `bids_root` path to construct the path to the desired recording. The `confusius.load` function reads any compatible fUSI file (NIfTI, Iconeus SCAN, Zarr, etc.) and returns a DataArray with the data values, coordinates, and metadata all in one instance. In the recording representation below, note the named dimensions, world coordinates, and representative acquisition attributes attached to the array.
+The downloaded dataset is stored following the [Brain Imaging Data Structure (BIDS)](<https://bids.neuroimaging.io/>), so we can use the `bids_root` path to construct the path to the desired recording. The [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") function reads any compatible fUSI file (NIfTI, Iconeus SCAN, Zarr, etc.) and returns a [DataArray](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray>) with the data values, coordinates, and metadata all in one instance. In the recording representation below, note the named dimensions, world coordinates, and representative acquisition attributes attached to the array.
 
 ```python
 pwd_path = (
@@ -67,7 +67,7 @@ xarray.DataArray
   dask.array\<chunksize=(751, 1, 114, 80), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 26.13 MiB </td>                         <td> 26.13 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (751, 1, 114, 80) </td>                         <td> (751, 1, 114, 80) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 1 chunks in 3 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float32 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -79,15 +79,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -155,7 +155,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -172,7 +172,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -189,14 +189,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [9120 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -260,107 +260,107 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fa2a47182f0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3c16ca900>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
-Two accessors are available on every DataArray. Geometry lives on the `.vd` accessor, while ConfUSIus's `.fusi` accessor exposes fUSI-specific helpers such as scaling and plotting. For example, `.vd.spacing` gives the physical voxel spacing along `k`, `j`, and `i`, and `.vd.dt` the time step. Note that for this recording, `.vd.dt` is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/dev/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
+Two accessors are available on every DataArray. Geometry lives on the [`.vd`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor>) accessor, while ConfUSIus's [`.fusi`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span>") accessor exposes fUSI-specific helpers such as scaling and plotting. For example, [`.vd.spacing`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing>) gives the physical voxel spacing along `k`, `j`, and `i`, and [`.vd.dt`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt>) the time step. Note that for this recording, [`.vd.dt`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt>) is `None` because the time coordinate isn't regularly sampled. See the [Working with Xarray](<https://confusius.tools/dev/user-guide/xarray/index.md>) guide for a broader overview of the accessors.
 
 ```python
 data.vd.spacing, data.vd.dt
@@ -373,7 +373,7 @@ data.vd.spacing, data.vd.dt
 
 ## Lazy loading and when to compute
 
-ConfUSIus loads recordings lazily, so the underlying array starts out as a Dask array. This is convenient for working with large datasets that don't fit in memory, such as large beamformed IQ data. However, lazily loaded arrays may be chunked in ways that are not ideal for all operations. For example, chunking across the time dimension is ideal for processing volume-by-volume (such as when visualizing a recording in napari), but it will make temporal operations (e.g., averaging over time, frequency filtering, etc.) less efficient. Thus, when working with smaller recordings that do fit in memory, it is often simpler to call `.compute` right after loading to get a regular in-memory array. This is not required, but it is recommended to make subsequent operations more straightforward.
+ConfUSIus loads recordings lazily, so the underlying array starts out as a Dask array. This is convenient for working with large datasets that don't fit in memory, such as large beamformed IQ data. However, lazily loaded arrays may be chunked in ways that are not ideal for all operations. For example, chunking across the time dimension is ideal for processing volume-by-volume (such as when visualizing a recording in napari), but it will make temporal operations (e.g., averaging over time, frequency filtering, etc.) less efficient. Thus, when working with smaller recordings that do fit in memory, it is often simpler to call [`.compute`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>) right after loading to get a regular in-memory array. This is not required, but it is recommended to make subsequent operations more straightforward.
 
 ```python
 data = data.compute()
@@ -381,7 +381,7 @@ data = data.compute()
 
 ## Positional and coordinate-based indexing
 
-Once the recording is in memory, we can keep using normal Xarray operations. A useful distinction is between `.isel`, which indexes by integer position, and `.sel`, which indexes by coordinate values.
+Once the recording is in memory, we can keep using normal Xarray operations. A useful distinction is between [`.isel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel>), which indexes by integer position, and [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>), which indexes by coordinate values.
 
 ```python
 first_50_volumes = data.isel(time=slice(0, 50))
@@ -444,7 +444,7 @@ xarray.DataArray
             26725.537 , 25321.049 ]]]],
         shape=(50, 1, 114, 80), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -456,15 +456,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -537,7 +537,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -560,7 +560,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -589,7 +589,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -608,7 +608,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 114, 80))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -680,103 +680,103 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fa308152490>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3eb42e990>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
@@ -786,7 +786,7 @@ Here we define a region of interest (ROI) in world coordinates. This is often mo
 >
 > **World-coordinate ranges require an axis-aligned recording**
 >
-> `.sel` works because this recording's voxel-to-world affine is axis-aligned (no rotation or shear), so a range of `y`/`x` values maps onto a rectangular block of `j`/`i` indices. When the affine is oblique, a range of world coordinates no longer picks out a block of voxels, so `.sel` cannot select a range: only point lookups giving `z`, `y`, and `x` together work. To select a block, index into `k`/`j`/`i` directly or resample the recording.
+> [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>) works because this recording's voxel-to-world affine is axis-aligned (no rotation or shear), so a range of `y`/`x` values maps onto a rectangular block of `j`/`i` indices. When the affine is oblique, a range of world coordinates no longer picks out a block of voxels, so [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>) cannot select a range: only point lookups giving `z`, `y`, and `x` together work. To select a block, index into `k`/`j`/`i` directly or resample the recording.
 
 ```python
 roi = data.sel(y=slice(3.5, 7.5), x=slice(-2.0, 2.0))
@@ -849,7 +849,7 @@ xarray.DataArray
              29339.736,  28245.74 ]]]],
         shape=(751, 1, 83, 40), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -861,15 +861,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -931,7 +931,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -948,7 +948,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -965,14 +965,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [3320 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -1036,109 +1036,109 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fa2a4020b90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff3bee90910>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
 ## Plot a regional time course
 
-To summarize the ROI over time, we average over the spatial dimensions. With Xarray, reductions such as `.mean` take dimension names like `("k", "j", "i")` rather than integer axis indices, which makes the intent much clearer than the NumPy-style `axis=(...)` equivalent. Note that the underlying array dimensions are the voxel-space `k`/`j`/`i` axes; the world `z`/`y`/`x` coordinates attached to them are what makes coordinate-based `.sel` calls like the ROI selection above possible.
+To summarize the ROI over time, we average over the spatial dimensions. With Xarray, reductions such as [`.mean`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.mean.html#xarray.DataArray.mean>) take dimension names like `("k", "j", "i")` rather than integer axis indices, which makes the intent much clearer than the NumPy-style `axis=(...)` equivalent. Note that the underlying array dimensions are the voxel-space `k`/`j`/`i` axes; the world `z`/`y`/`x` coordinates attached to them are what makes coordinate-based [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>) calls like the ROI selection above possible.
 
 ```python
 roi_trace = roi.mean(("k", "j", "i"))
@@ -1198,7 +1198,7 @@ xarray.DataArray
          62723.195, 63534.07 , 65492.758, 67111.61 , 66533.625, 67830.9  ,
          65706.05 ], dtype=float32)
   ```
-- [x] Coordinates: (1)
+- [x] Coordinates: (1)☐ ☐
 
   - time
 
@@ -1210,15 +1210,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -1227,99 +1227,99 @@ xarray.DataArray
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
@@ -1339,9 +1339,11 @@ ax.set_ylabel("Power Doppler intensity (a.u.)")
 _ = ax.legend(loc="upper right")
 ```
 
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)
+
 ## Compute and plot the mean power Doppler volume
 
-This recording has a single brain slice, so averaging over time leaves a 2D image. We convert it to decibel-scale with the `.fusi.scale` accessor and display it with `plot_volume`.
+This recording has a single brain slice, so averaging over time leaves a 2D image. We convert it to decibel-scale with the [`.fusi.scale`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIScaleAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIScaleAccessor</span>") accessor and display it with [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>").
 
 ```python
 mean_db = data.mean("time").fusi.scale.db()
@@ -1354,9 +1356,11 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)
+
 ## Mask low-intensity pixels with `where`
 
-Xarray's `.where` keeps the same coordinates and dimensions while masking values that do not satisfy a condition. Here we suppress low-intensity pixels in the mean image before plotting it again.
+Xarray's [`.where`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.where.html#xarray.DataArray.where>) keeps the same coordinates and dimensions while masking values that do not satisfy a condition. Here we suppress low-intensity pixels in the mean image before plotting it again.
 
 ```python
 mean_db_masked = mean_db.where(mean_db > -20)
@@ -1366,9 +1370,11 @@ plotter = mean_db_masked.fusi.plot.volume(
 )
 ```
 
+[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)
+
 ## Save a processed result
 
-`confusius.save` writes DataArrays back to disk. For example, we can save the masked mean image as a NIfTI file.
+[`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") writes DataArrays back to disk. For example, we can save the masked mean image as a NIfTI file.
 
 ```python
 cf.save(
@@ -1379,10 +1385,12 @@ cf.save(
 
 ---
 
-**Total running time:** 8.4 s
+**Total running time:** 7.6 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.ipynb>)
 
 ## API used in this example
 
-`fetch_nunez_elizalde_2022` `load` `save` `VolumePlotter` `plot_volume` `FUSIAccessor` `FUSIAccessor.plot`
+[`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span> (<code>confusius.io.loadsave.save</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span> (<code>confusius.plotting.image.plot_volume</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.plot> "<span class=\"doc doc-object-name doc-attribute-name\">plot</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.plot</code>)")
 
 [^/dev/examples/_built/io/confusius_xarray_101/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

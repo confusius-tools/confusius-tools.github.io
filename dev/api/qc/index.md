@@ -63,7 +63,7 @@ Raises:
 >
 > \\\[\\text{CV} = \\frac{\\sigma\_x}{\\bar{x}}\\\]
 >
-> where \\(\\sigma\_x\\) is the temporal standard deviation (computed with `ddof=0`) and \\(\\bar{x}\\) is the temporal mean. This is the inverse of the temporal signal-to-noise ratio (see `compute_tsnr`).
+> where \\(\\sigma\_x\\) is the temporal standard deviation (computed with `ddof=0`) and \\(\\bar{x}\\) is the temporal mean. This is the inverse of the temporal signal-to-noise ratio (see [`compute_tsnr`](<https://confusius.tools/dev/api/qc/index.md#confusius.qc.compute_tsnr> "<span class=\"doc doc-object-name doc-function-name\">compute_tsnr</span>")).
 
 Examples:
 
@@ -238,7 +238,7 @@ Raises:
 >
 > \\\[\\text{tSNR} = \\frac{\\bar{x}}{\\sigma\_x}\\\]
 >
-> where \\(\\bar{x}\\) is the temporal mean and \\(\\sigma\_x\\) is the temporal standard deviation (computed with `ddof=0`). This is the inverse of the coefficient of variation (see `compute_cv`).
+> where \\(\\bar{x}\\) is the temporal mean and \\(\\sigma\_x\\) is the temporal standard deviation (computed with `ddof=0`). This is the inverse of the coefficient of variation (see [`compute_cv`](<https://confusius.tools/dev/api/qc/index.md#confusius.qc.compute_cv> "<span class=\"doc doc-object-name doc-function-name\">compute_cv</span>")).
 
 **References**
 

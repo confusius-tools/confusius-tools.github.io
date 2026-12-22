@@ -14,7 +14,7 @@ Beamformed IQ data, the complex-valued output of beamforming, takes tens of giga
 
 ## Loading Data
 
-`confusius.load` loads VoxelData arrays from NIfTI, Zarr, EchoFrame DAT, Iconeus SCAN, and other formats. It detects the file format and dispatches to the matching loader (`load_nifti`, `load_echoframe_dat`, `load_scan`, etc.).
+[`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") loads VoxelData arrays from NIfTI, Zarr, EchoFrame DAT, Iconeus SCAN, and other formats. It detects the file format and dispatches to the matching loader ([`load_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_nifti> "<span class=\"doc doc-object-name doc-function-name\">load_nifti</span>"), [`load_echoframe_dat`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_echoframe_dat> "<span class=\"doc doc-object-name doc-function-name\">load_echoframe_dat</span>"), [`load_scan`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan> "<span class=\"doc doc-object-name doc-function-name\">load_scan</span>"), etc.).
 
 All ConfUSIus loaders return **lazy** DataArrays backed by Dask: data stays on disk until an operation needs it.
 
@@ -22,7 +22,7 @@ All ConfUSIus loaders return **lazy** DataArrays backed by Dask: data stays on d
 >
 > **Load into memory when it fits**
 >
-> Lazy loading lets you work with datasets larger than your RAM, but every operation pays Dask's scheduling overhead, and operations that don't suit the chunk layout can be slow or awkward. If your data fits comfortably in memory (leaving enough headroom for intermediate results), load it eagerly with `.compute()` for better performance:
+> Lazy loading lets you work with datasets larger than your RAM, but every operation pays Dask's scheduling overhead, and operations that don't suit the chunk layout can be slow or awkward. If your data fits comfortably in memory (leaving enough headroom for intermediate results), load it eagerly with [`.compute()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>) for better performance:
 >
 > ```python
 > pwd = cf.load("sub-01_task-awake_pwd.nii.gz").compute()
@@ -32,7 +32,7 @@ All ConfUSIus loaders return **lazy** DataArrays backed by Dask: data stays on d
 
 ### Loading Zarr Files
 
-`load` opens a Zarr store written by `save` as a lazy DataArray, keeping the store's chunks unless you pass `chunks`:
+[`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") opens a Zarr store written by [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") as a lazy DataArray, keeping the store's chunks unless you pass `chunks`:
 
 ```pycon
 >>> import confusius as cf
@@ -68,7 +68,7 @@ Attributes:
 >
 > **Loading a full Dataset**
 >
-> `confusius.load` always returns a single DataArray; from a store with several variables, pick one with `variable`. To load them all as a VoxelData dataset, use `voxeldata.load_dataset`:
+> [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") always returns a single DataArray; from a store with several variables, pick one with `variable`. To load them all as a VoxelData dataset, use [`voxeldata.load_dataset`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset>):
 >
 > ```python
 > import voxeldata as vd
@@ -90,7 +90,7 @@ Attributes:
 
 ### Loading EchoFrame DAT Files
 
-For one-time processing, load EchoFrame DAT files directly with `confusius.load`:
+For one-time processing, load EchoFrame DAT files directly with [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>"):
 
 ```python
 import confusius as cf
@@ -108,7 +108,7 @@ When you expect to process the same recording repeatedly, [save it to Zarr](<#co
 
 #### RAW Files
 
-Iconeus beamformed IQ data is stored as a binary `.raw` payload paired with an HDF5 `.hraw` metadata sidecar. Load it with `confusius.load`, which finds the matching `.hraw` file next to the payload:
+Iconeus beamformed IQ data is stored as a binary `.raw` payload paired with an HDF5 `.hraw` metadata sidecar. Load it with [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>"), which finds the matching `.hraw` file next to the payload:
 
 ```python
 import confusius as cf
@@ -128,7 +128,7 @@ When you expect to process the same recording repeatedly, [save it to Zarr](<#co
 
 #### SCAN Files
 
-Iconeus SCAN files use two formats depending on the IcoScan version: **SCAN v1** (HDF5, before IcoScan 2.0) and **SCAN v2** (binary, IcoScan 2.0 and later). `confusius.load` automatically detects the format:
+Iconeus SCAN files use two formats depending on the IcoScan version: **SCAN v1** (HDF5, before IcoScan 2.0) and **SCAN v2** (binary, IcoScan 2.0 and later). [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") automatically detects the format:
 
 ```pycon
 >>> import confusius as cf
@@ -169,7 +169,7 @@ Both formats load lazily, with acquisition timing, geometry, and provenance meta
 >
 > **Parallel processing with SCAN v1**
 >
-> SCAN v1 files are HDF5-backed, and h5py datasets **cannot be pickled**. Operations using separate worker processes, such as `register_volumewise` with `n_jobs > 1`, therefore require loading the data into memory first:
+> SCAN v1 files are HDF5-backed, and h5py datasets **cannot be pickled**. Operations using separate worker processes, such as [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") with `n_jobs > 1`, therefore require loading the data into memory first:
 >
 > ```python
 > pwd = cf.load("recording.scan").compute()
@@ -191,7 +191,7 @@ For multi-pose recordings, ConfUSIus preserves the acquisition timing and spatia
 
 Iconeus' BPS files are HDF5 containers produced by Iconeus' Brain Positioning System. They contain an affine matrix that maps Iconeus "brain space" coordinates `(x_brain, y_brain, z_brain, 1)` to Iconeus laboratory space coordinates `(x_lab, y_lab, z_lab, 1)` in meters. ConfUSIus transforms the laboratory space by reordering it to `(z_lab, y_lab, x_lab)` (in millimeters), and rotating it by 90 degrees about the axial axis (see [Why the 90° rotation?](<#scan-files>)).
 
-Load the affine with `confusius.io.load_bps` and store it as a space transform, in `data.vd.transforms`:
+Load the affine with [`confusius.io.load_bps`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_bps> "<span class=\"doc doc-object-name doc-function-name\">load_bps</span>") and store it as a space transform, in `data.vd.transforms`:
 
 ```python
 import confusius as cf
@@ -204,7 +204,7 @@ brain_to_world = cf.io.load_bps("sub-01_task-awake_pwd.bps")
 pwd = pwd.vd.assign_transforms(brain=np.linalg.inv(brain_to_world))
 ```
 
-Or pass the BPS file to `bps_path` when loading the SCAN file:
+Or pass the BPS file to [`bps_path`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan(bps_path)> "<b><code>bps_path</code></b>") when loading the SCAN file:
 
 ```python
 import confusius as cf
@@ -260,7 +260,7 @@ Attributes: (12/24)
     transmit_voltage:                    25.0
 ```
 
-World coordinates come from the header's `sform` when it is valid, and from its `qform` otherwise; pass `coordinate_affine="qform"` or `"sform"` to choose. The other valid header affine is kept as a space transform, `qform` or `sform`, in `.vd.transforms`. See [World Space](<https://confusius.tools/dev/user-guide/voxeldata/#world-space>) for details.
+World coordinates come from the header's `sform` when it is valid, and from its `qform` otherwise; pass `coordinate_affine="qform"` or `"sform"` to choose. The other valid header affine is kept as a space transform, `qform` or `sform`, in `.vd.transforms`. See [World Space](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-space>) for details.
 
 To load multiple probe poses that were split into multiple NIfTI files using the fUSI-BIDS `chunk` entity, put `{chunk}` in the filename:
 
@@ -270,17 +270,17 @@ import confusius as cf
 pwd = cf.load("sub-01_ses-01_chunk-{chunk}_pwd.nii")
 ```
 
-The chunks are sorted by index and stacked lazily with `stack_poses`, so they need equal time lengths and compatible voxel grids. [Saving to NIfTI](<#saving-to-nifti>) writes such files with the same pattern.
+The chunks are sorted by index and stacked lazily with [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>"), so they need equal time lengths and compatible voxel grids. [Saving to NIfTI](<#saving-to-nifti>) writes such files with the same pattern.
 
 > [!NOTE]
 >
 > **Headers without orientation**
 >
-> A NIfTI header with both `sform_code` and `qform_code` set to 0 has no orientation. For such files, and for such NiBabel images passed to `convert_from_nifti`, ConfUSIus warns and follows the [NIfTI-1 standard](<https://github.com/NIFTI-Imaging/nifti_clib/blob/master/niftilib/nifti1.h>): the affine only scales by the voxel sizes, with the first voxel at the origin. NiBabel-based tools such as nilearn use NiBabel's `img.affine` instead, which follows SPM: it puts the central voxel at the origin and flips the x axis (see [NiBabel's fall-back affine](<https://nipy.org/nibabel/nifti_images.html#the-fall-back-header-affine>)). World coordinates from ConfUSIus and from those tools therefore differ for these files.
+> A NIfTI header with both `sform_code` and `qform_code` set to 0 has no orientation. For such files, and for such NiBabel images passed to [`convert_from_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_from_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_from_nifti</span>"), ConfUSIus warns and follows the [NIfTI-1 standard](<https://github.com/NIFTI-Imaging/nifti_clib/blob/master/niftilib/nifti1.h>): the affine only scales by the voxel sizes, with the first voxel at the origin. NiBabel-based tools such as nilearn use NiBabel's `img.affine` instead, which follows SPM: it puts the central voxel at the origin and flips the x axis (see [NiBabel's fall-back affine](<https://nipy.org/nibabel/nifti_images.html#the-fall-back-header-affine>)). World coordinates from ConfUSIus and from those tools therefore differ for these files.
 
 ### Loading Other Formats
 
-For unsupported formats, such as lab-specific MAT-files, load the array with the appropriate Python tool and use `create_voxeldata` to attach dimensions, coordinates, and metadata:
+For unsupported formats, such as lab-specific MAT-files, load the array with the appropriate Python tool and use [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>") to attach dimensions, coordinates, and metadata:
 
 ```python
 import confusius as cf
@@ -301,11 +301,11 @@ See the [Create a VoxelData array from a MAT file](<https://confusius.tools/dev/
 
 ## Converting Beamformed IQ Data to Zarr
 
-When you expect to process the same beamformed IQ recording repeatedly, convert it to Zarr for better performance. For EchoFrame DAT and Iconeus RAW files, call `confusius.load` then `confusius.save`, which streams the data chunk by chunk. AUTC DAT folders need the dedicated `convert_autc_dats_to_zarr` converter.
+When you expect to process the same beamformed IQ recording repeatedly, convert it to Zarr for better performance. For EchoFrame DAT and Iconeus RAW files, call [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") then [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>"), which streams the data chunk by chunk. AUTC DAT folders need the dedicated [`convert_autc_dats_to_zarr`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_autc_dats_to_zarr> "<span class=\"doc doc-object-name doc-function-name\">convert_autc_dats_to_zarr</span>") converter.
 
 This format consists of a series of binary `.dat` files (often split into parts), where each file contains multiple acquisition blocks.
 
-Convert a folder of AUTC DAT files to Zarr with `convert_autc_dats_to_zarr`. ConfUSIus can't load them lazily, because the split across many binary files makes parallel Dask processing impractical.
+Convert a folder of AUTC DAT files to Zarr with [`convert_autc_dats_to_zarr`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_autc_dats_to_zarr> "<span class=\"doc doc-object-name doc-function-name\">convert_autc_dats_to_zarr</span>"). ConfUSIus can't load them lazily, because the split across many binary files makes parallel Dask processing impractical.
 
 ```python
 from confusius.io import convert_autc_dats_to_zarr
@@ -324,7 +324,7 @@ convert_autc_dats_to_zarr(
 )
 ```
 
-Load the result with `confusius.load`, like any other Zarr store.
+Load the result with [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>"), like any other Zarr store.
 
 This format consists of a binary `.dat` file containing the beamformed data and a `.mat` file containing metadata (sequence parameters).
 
@@ -404,7 +404,7 @@ Sharding increases the amount of data held by each write task to one shard. To k
 
 ### Other Systems
 
-For beamformed IQ data from a system other than AUTC, EchoFrame, or Iconeus, load the complex array with the tool appropriate for your file format, then wrap it as a VoxelData array with `create_voxeldata`. Put IQ-specific metadata such as `transmit_frequency` and `beamforming_sound_velocity` in `attrs`:
+For beamformed IQ data from a system other than AUTC, EchoFrame, or Iconeus, load the complex array with the tool appropriate for your file format, then wrap it as a VoxelData array with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>"). Put IQ-specific metadata such as `transmit_frequency` and `beamforming_sound_velocity` in `attrs`:
 
 ```python
 import confusius as cf
@@ -426,40 +426,40 @@ iq = cf.create_voxeldata(
 validate_voxeldata(iq, require_velocity_attrs=True)
 ```
 
-See [Processing Beamformed IQ Data](<https://confusius.tools/dev/user-guide/beamformed-iq/#data-format-and-metadata>) for the required dimensions, metadata fields, and processing assumptions.
+See [Processing Beamformed IQ Data](<https://confusius.tools/dev/user-guide/beamformed-iq/index.md#data-format-and-metadata>) for the required dimensions, metadata fields, and processing assumptions.
 
 ## Saving Data
 
-Save VoxelData arrays with `confusius.save`. The file extension picks the format:
+Save VoxelData arrays with [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>"). The file extension picks the format:
 
 ```python
 cf.save(pwd, "sub-01_task-awake_pwd.nii.gz")
 cf.save(pwd, "sub-01_task-awake_pwd.zarr")
 ```
 
-The `.fusi.save` accessor method does the same, as in `pwd.fusi.save(path)`.
+The [`.fusi.save`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") accessor method does the same, as in `pwd.fusi.save(path)`.
 
-Both formats keep the voxel-to-world geometry, the world units, and the space transforms of `.vd.transforms`. Arrays without VoxelData geometry are rejected: build them with `create_voxeldata` first.
+Both formats keep the voxel-to-world geometry, the world units, and the space transforms of `.vd.transforms`. Arrays without VoxelData geometry are rejected: build them with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>") first.
 
 > [!WARNING]
 >
 > **Save and load with ConfUSIus, not Xarray**
 >
-> Xarray's own writers and readers don't handle VoxelData geometry. `DataArray.to_zarr` and `DataArray.to_netcdf` lose it, and `cf.load` rejects the result. `xarray.open_zarr` opens a store written by `cf.save` without world coordinates.
+> Xarray's own writers and readers don't handle VoxelData geometry. [`DataArray.to_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_zarr.html#xarray.DataArray.to_zarr>) and [`DataArray.to_netcdf`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.to_netcdf.html#xarray.DataArray.to_netcdf>) lose it, and [`cf.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") rejects the result. [`xarray.open_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr>) opens a store written by [`cf.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") without world coordinates.
 
 ### Saving to NIfTI
 
 Saving to NIfTI also writes a [fUSI-BIDS](<https://bids-specification.readthedocs.io/en/stable/>) JSON sidecar with the timing and other metadata; the header holds the geometry and units.
 
-A NIfTI header holds a single voxel-to-world geometry, in meters, millimeters, or micrometers. Convert other world units with `.vd.convert_world_units("mm")` before saving (see [World units](<https://confusius.tools/dev/user-guide/voxeldata/#world-units>)).
+A NIfTI header holds a single voxel-to-world geometry, in meters, millimeters, or micrometers. Convert other world units with `.vd.convert_world_units("mm")` before saving (see [World units](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-units>)).
 
-Multi-pose data has one geometry per pose, so it doesn't fit in one file. Either merge the poses into one volume with `consolidate_poses` (see [Multi-Pose Data](<https://confusius.tools/dev/user-guide/multipose/index.md>)), or write one file per pose by putting the fUSI-BIDS `{chunk}` entity in the filename:
+Multi-pose data has one geometry per pose, so it doesn't fit in one file. Either merge the poses into one volume with [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") (see [Multi-Pose Data](<https://confusius.tools/dev/user-guide/multipose/index.md>)), or write one file per pose by putting the fUSI-BIDS `{chunk}` entity in the filename:
 
 ```python
 cf.save(pwd, "sub-01_ses-01_chunk-{chunk}_pwd.nii")
 ```
 
-Each pose gets its own NIfTI file and JSON sidecar, with its geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers; relabel other poses with `.vd.assign_geometry_coords(pose=[...])` first. `{chunk}` must appear exactly once, in the filename and not in a directory name.
+Each pose gets its own NIfTI file and JSON sidecar, with its geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers; relabel other poses with [`.vd.assign_geometry_coords(pose=[...])`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords>) first. `{chunk}` must appear exactly once, in the filename and not in a directory name.
 
 To write space transforms from `.vd.transforms` into the header, name them:
 
@@ -467,23 +467,23 @@ To write space transforms from `.vd.transforms` into the header, name them:
 cf.save(pwd, "sub-01_task-awake_pwd.nii.gz", qform="scanner", sform="template")
 ```
 
-By default, `save` uses the transforms named `qform` and `sform`, if present, and otherwise the array's own voxel-to-world affine. After reloading, the header affines come back as `qform` and `sform`, whatever they were called when saving; the other space transforms keep their names.
+By default, [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") uses the transforms named `qform` and `sform`, if present, and otherwise the array's own voxel-to-world affine. After reloading, the header affines come back as `qform` and `sform`, whatever they were called when saving; the other space transforms keep their names.
 
 ### Saving to Zarr
 
-Zarr stores are written by VoxelData, so its [saving rules](<https://confusius.tools/voxeldata/latest/user-guide/io/>) apply: saving onto an existing store raises unless you pass `mode="w"`, appending isn't supported, and attributes JSON can't encode are dropped with a warning. Save atlases with `save_atlas`, and VoxelData datasets with and trees with `voxeldata.save`.
+Zarr stores are written by VoxelData, so its [saving rules](<https://confusius.tools/voxeldata/latest/user-guide/io/>) apply: saving onto an existing store raises unless you pass `mode="w"`, appending isn't supported, and attributes JSON can't encode are dropped with a warning. Save atlases with [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span>"), and VoxelData datasets with and trees with [`voxeldata.save`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save>).
 
 ## Format Conversion Reference
 
 | From | To | Function |
 | --- | --- | --- |
-| AUTC DATs | Zarr | `confusius.io.convert_autc_dats_to_zarr` |
-| EchoFrame DAT | VoxelData array | `confusius.load` |
-| EchoFrame DAT | Zarr | `confusius.load` then `confusius.save` |
-| Iconeus RAW | VoxelData array | `confusius.load` |
-| Iconeus RAW | Zarr | `confusius.load` then `confusius.save` |
-| Iconeus SCAN | VoxelData array | `confusius.load` |
-| NIfTI | VoxelData array | `confusius.load` |
-| Zarr | VoxelData array or Dataset | `confusius.load` / `voxeldata.load_dataset` (Dataset) |
-| VoxelData array | NIfTI | `confusius.save` / `.fusi.save` |
-| VoxelData array | Zarr | `confusius.save` / `.fusi.save` |
+| AUTC DATs | Zarr | [`confusius.io.convert_autc_dats_to_zarr`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_autc_dats_to_zarr> "<span class=\"doc doc-object-name doc-function-name\">convert_autc_dats_to_zarr</span>") |
+| EchoFrame DAT | VoxelData array | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") |
+| EchoFrame DAT | Zarr | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") then [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") |
+| Iconeus RAW | VoxelData array | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") |
+| Iconeus RAW | Zarr | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") then [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") |
+| Iconeus SCAN | VoxelData array | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") |
+| NIfTI | VoxelData array | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") |
+| Zarr | VoxelData array or Dataset | [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") / [`voxeldata.load_dataset`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset>) (Dataset) |
+| VoxelData array | NIfTI | [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") / [`.fusi.save`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") |
+| VoxelData array | Zarr | [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") / [`.fusi.save`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") |

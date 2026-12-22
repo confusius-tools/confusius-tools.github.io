@@ -36,7 +36,7 @@ Fast independent component analysis (ICA) for VoxelData arrays.
 
 The FastICA algorithm is based on Hyvarinen *et al.* (2000).
 
-This estimator wraps `sklearn.decomposition.FastICA` while keeping xarray metadata through `transform` and `inverse_transform`:
+This estimator wraps [`sklearn.decomposition.FastICA`](<https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FastICA.html#sklearn.decomposition.FastICA>) while keeping xarray metadata through [`transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA.transform> "<span class=\"doc doc-object-name doc-function-name\">transform</span>") and [`inverse_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA.inverse_transform> "<span class=\"doc doc-object-name doc-function-name\">inverse_transform</span>"):
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray of IC time courses.
@@ -57,7 +57,7 @@ Parameters:
   Number of components to use. If not provided, all are used.
 - #### **`mode`**
 
-  (`(spatial, temporal)`, default: `"spatial"` ) –
+  (`('spatial', 'temporal')`, default: `"spatial"` ) –
 
   Whether to find spatially or temporally independent components:
 
@@ -65,12 +65,12 @@ Parameters:
   - `"temporal"`: fit on `(time, space)`. The independent components are time courses; the spatial maps are their voxel-wise mixing weights.
 - #### **`algorithm`**
 
-  (`(parallel, deflation)`, default: `"parallel"` ) –
+  (`('parallel', 'deflation')`, default: `"parallel"` ) –
 
   Specify which algorithm to use for FastICA.
 - #### **`whiten`**
 
-  (`(unit - variance, arbitrary - variance)`, default: `"unit-variance"` ) –
+  (`('unit-variance', 'arbitrary-variance')`, default: `"unit-variance"` ) –
 
   Specify the whitening strategy to use.
 
@@ -79,7 +79,7 @@ Parameters:
   - If `False`, the data are already considered whitened, and no whitening is performed.
 - #### **`fun`**
 
-  (`(logcosh, exp, cube)`, default: `"logcosh"` ) –
+  (`('logcosh', 'exp', 'cube')`, default: `"logcosh"` ) –
 
   The functional form of the `G` function used in the approximation to neg-entropy. Can be either `"logcosh"`, `"exp"`, or `"cube"`.
 
@@ -108,7 +108,7 @@ Parameters:
   Initial un-mixing array. If not provided, values drawn from a normal distribution are used.
 - #### **`whiten_solver`**
 
-  (`(svd, eigh)`, default: `"svd"` ) –
+  (`('svd', 'eigh')`, default: `"svd"` ) –
 
   The solver to use for whitening.
 
@@ -367,7 +367,7 @@ Parameters:
 
 - ##### **`transform`**
 
-  (`(default, pandas, polars)`, default: `"default"` ) –
+  (`('default', 'pandas', 'polars')`, default: `"default"` ) –
 
   Configure output of `transform` and `fit_transform`.
 
@@ -440,13 +440,13 @@ Find two non-negative matrices, i.e. matrices with all non-negative elements, (`
 
 The objective function is:
 
-\\\[ \\begin{aligned} L(W, H) &amp;= 0.5 \* ||X - WH||\_{\\text{loss}}^2 \\\\ &amp;+ \\alpha\_W \\, l\_{1,\\text{ratio}} \\, n\_{\\text{features}} \\, ||\\mathrm{vec}(W)||\_1 \\\\ &amp;+ \\alpha\_H \\, l\_{1,\\text{ratio}} \\, n\_{\\text{samples}} \\, ||\\mathrm{vec}(H)||\_1 \\\\ &amp;+ 0.5 \\, \\alpha\_W \\, (1 - l\_{1,\\text{ratio}}) \\, n\_{\\text{features}} \\, ||W||\_{F}^2 \\\\ &amp;+ 0.5 \\, \\alpha\_H \\, (1 - l\_{1,\\text{ratio}}) \\, n\_{\\text{samples}} \\, ||H||\_{F}^2, \\end{aligned} \\\]
+\\\[ \\begin{aligned} L(W, H) &= 0.5 \* ||X - WH||\_{\\text{loss}}^2 \\\\ &+ \\alpha\_W \\, l\_{1,\\text{ratio}} \\, n\_{\\text{features}} \\, ||\\mathrm{vec}(W)||\_1 \\\\ &+ \\alpha\_H \\, l\_{1,\\text{ratio}} \\, n\_{\\text{samples}} \\, ||\\mathrm{vec}(H)||\_1 \\\\ &+ 0.5 \\, \\alpha\_W \\, (1 - l\_{1,\\text{ratio}}) \\, n\_{\\text{features}} \\, ||W||\_{F}^2 \\\\ &+ 0.5 \\, \\alpha\_H \\, (1 - l\_{1,\\text{ratio}}) \\, n\_{\\text{samples}} \\, ||H||\_{F}^2, \\end{aligned} \\\]
 
 where \\(||A||\_{F}^2 = \\sum\_{i,j} A\_{ij}^2\\) is the Frobenius norm and \\(||vec(A)||\_1 = \\sum\_{i,j} abs(A\_{ij})\\) is the elementwise L1 norm.
 
 The generic norm `||X - WH||_{\text{loss}}` may represent the Frobenius norm or another supported beta-divergence loss. The regularization terms are scaled by `n_features` for `W` and by `n_samples` for `H` to keep their impact balanced with respect to one another and to the data fit term.
 
-This estimator wraps `sklearn.decomposition.NMF` while keeping xarray metadata through `transform` and `inverse_transform`:
+This estimator wraps [`sklearn.decomposition.NMF`](<https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.NMF.html#sklearn.decomposition.NMF>) while keeping xarray metadata through [`transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF.transform> "<span class=\"doc doc-object-name doc-function-name\">transform</span>") and [`inverse_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF.inverse_transform> "<span class=\"doc doc-object-name doc-function-name\">inverse_transform</span>"):
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray.
@@ -456,12 +456,12 @@ Parameters:
 
 - #### **`n_components`**
 
-  (`int or {auto} or None`, default: `"auto"` ) –
+  (`int or {'auto'} or None`, default: `"auto"` ) –
 
   Number of components. If `None`, all features are kept. If `n_components="auto"`, the number of components is automatically inferred from `W` or `H` shapes.
 - #### **`init`**
 
-  (`(random, nndsvd, nndsvda, nndsvdar)`, default: `"random"` ) –
+  (`('random', 'nndsvd', 'nndsvda', 'nndsvdar')`, default: `"random"` ) –
 
   Method used to initialize the procedure.
 
@@ -472,7 +472,7 @@ Parameters:
   - `"nndsvdar"`: NNDSVD with zeros filled with small random values, generally faster but less accurate than `"nndsvda"` when sparsity is not desired.
 - #### **`solver`**
 
-  (`(cd, mu)`, default: `"cd"` ) –
+  (`('cd', 'mu')`, default: `"cd"` ) –
 
   Numerical solver to use:
 
@@ -509,7 +509,7 @@ Parameters:
   Constant that multiplies the regularization terms of `W`. Set it to zero to have no regularization on `W`.
 - #### **`alpha_H`**
 
-  (`float or same`, default: `"same"` ) –
+  (`float or 'same'`, default: `"same"` ) –
 
   Constant that multiplies the regularization terms of `H`. Set it to zero to have no regularization on `H`. If `"same"`, it takes the same value as `alpha_W`.
 - #### **`l1_ratio`**
@@ -533,7 +533,7 @@ Parameters:
   Whether to randomize the order of coordinates in the coordinate descent solver.
 - #### **`mode`**
 
-  (`(temporal, spatial)`, default: `"temporal"` ) –
+  (`('temporal', 'spatial')`, default: `"temporal"` ) –
 
   Whether to fit NMF along temporal or spatial orientation:
 
@@ -792,7 +792,7 @@ Parameters:
 
 - ##### **`transform`**
 
-  (`(default, pandas, polars)`, default: `"default"` ) –
+  (`('default', 'pandas', 'polars')`, default: `"default"` ) –
 
   Configure output of `transform` and `fit_transform`.
 
@@ -865,7 +865,7 @@ Linear dimensionality reduction using singular value decomposition (SVD) of the 
 
 It uses the LAPACK implementation of the full SVD or a randomized truncated SVD by the method of Halko *et al.* (2009), depending on the shape of the input data and the number of components to extract.
 
-This estimator wraps `sklearn.decomposition.PCA` while keeping xarray metadata through `transform` and `inverse_transform`:
+This estimator wraps [`sklearn.decomposition.PCA`](<https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html#sklearn.decomposition.PCA>) while keeping xarray metadata through [`transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA.transform> "<span class=\"doc doc-object-name doc-function-name\">transform</span>") and [`inverse_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA.inverse_transform> "<span class=\"doc doc-object-name doc-function-name\">inverse_transform</span>"):
 
 - Input data are expected as `(time, ...)` where `...` are spatial dimensions.
 - `transform` returns a `(time, component)` DataArray.
@@ -875,7 +875,7 @@ Parameters:
 
 - #### **`n_components`**
 
-  (`(int, float or mle)`, default: `None` ) –
+  (`(int, float or 'mle')`, default: `None` ) –
 
   Number of components to keep:
 
@@ -892,12 +892,12 @@ Parameters:
   Whitening will remove some information from the transformed signal (the relative variance scales of the components) but can sometimes improve the predictive accuracy of the downstream estimators by making their data respect some hard-wired assumptions.
 - #### **`svd_solver`**
 
-  (`(auto, full, covariance_eigh, arpack, randomized)`, default: `"auto"` ) –
+  (`('auto', 'full', 'covariance_eigh', 'arpack', 'randomized')`, default: `"auto"` ) –
 
   - `"auto"`: The solver is selected by a default policy based on data shape and `n_components`: if the input data has fewer than 1000 features and more than 10 times as many samples, then the "covariance\_eigh" solver is used. Otherwise, if the input data is larger than 500x500 and the number of components to extract is lower than 80% of the smallest dimension of the data, then the more efficient "randomized" method is selected. Otherwise the exact "full" SVD is computed and optionally truncated afterwards.
-  - `"full"`: Run an exact full SVD calling the standard LAPACK solver via `scipy.linalg.svd` and select the components by postprocessing.
+  - `"full"`: Run an exact full SVD calling the standard LAPACK solver via [`scipy.linalg.svd`](<https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.svd.html#scipy.linalg.svd>) and select the components by postprocessing.
   - `"covariance_eigh"`: Precompute the covariance matrix (on centered data), run a classical eigenvalue decomposition on the covariance matrix typically using LAPACK and select the components by postprocessing. This solver is very efficient for `n_samples >> n_features` and small `n_features`. It is, however, not tractable otherwise for large `n_features` (large memory footprint required to materialize the covariance matrix). Also note that compared to the "full" solver, this solver effectively doubles the condition number and is therefore less numerically stable (e.g. on input data with a large range of singular values).
-  - `"arpack"`: Run SVD truncated to `n_components` calling ARPACK solver via `scipy.sparse.linalg.svds`. It requires strictly `0 < n_components < min(X.shape)`.
+  - `"arpack"`: Run SVD truncated to `n_components` calling ARPACK solver via [`scipy.sparse.linalg.svds`](<https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.svds.html#scipy.sparse.linalg.svds>). It requires strictly `0 < n_components < min(X.shape)`.
   - `"randomized"`: Run randomized SVD by the method of Halko et al.
 - #### **`tol`**
 
@@ -906,19 +906,19 @@ Parameters:
   Tolerance for singular values computed by `svd_solver == "arpack"`. Must be of range `[0.0, infinity)`.
 - #### **`iterated_power`**
 
-  (`int or auto`, default: `"auto"` ) –
+  (`int or 'auto'`, default: `"auto"` ) –
 
   Number of iterations for the power method computed by `svd_solver == "randomized"`. Must be of range `[0, infinity)`.
 - #### **`n_oversamples`**
 
   (`int`, default: `10` ) –
 
-  This parameter is only relevant when `svd_solver="randomized"`. It corresponds to the additional number of random vectors to sample the range of `X` so as to ensure proper conditioning. See `randomized_svd` for more details.
+  This parameter is only relevant when `svd_solver="randomized"`. It corresponds to the additional number of random vectors to sample the range of `X` so as to ensure proper conditioning. See [`randomized_svd`](<https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html#sklearn.utils.extmath.randomized_svd>) for more details.
 - #### **`power_iteration_normalizer`**
 
-  (`(auto, QR, LU, none)`, default: `"auto"` ) –
+  (`('auto', 'QR', 'LU', 'none')`, default: `"auto"` ) –
 
-  Power iteration normalizer for randomized SVD solver. Not used by ARPACK. See `randomized_svd` for more details.
+  Power iteration normalizer for randomized SVD solver. Not used by ARPACK. See [`randomized_svd`](<https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html#sklearn.utils.extmath.randomized_svd>) for more details.
 - #### **`random_state`**
 
   (`int`, default: `None` ) –
@@ -926,7 +926,7 @@ Parameters:
   Used when the `"arpack"` or `"randomized"` solvers are used. Pass an int for reproducible results across multiple function calls.
 - #### **`mode`**
 
-  (`(temporal, spatial)`, default: `"temporal"` ) –
+  (`('temporal', 'spatial')`, default: `"temporal"` ) –
 
   Whether to fit PCA along temporal or spatial orientation:
 
@@ -1184,7 +1184,7 @@ Parameters:
 
 - ##### **`transform`**
 
-  (`(default, pandas, polars)`, default: `"default"` ) –
+  (`('default', 'pandas', 'polars')`, default: `"default"` ) –
 
   Configure output of `transform` and `fit_transform`.
 

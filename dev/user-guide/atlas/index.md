@@ -1,10 +1,10 @@
 # Atlases
 
-A brain atlas ties every voxel of a template volume to a named region. In ConfUSIus an atlas is a plain `xarray.Dataset` on a common [VoxelData grid](<https://confusius.tools/dev/user-guide/voxeldata/#the-voxeldata-model>) (`k`/`j`/`i` voxel dims, derived world `z`/`y`/`x` coordinates), with three data variables (`template`, the anatomical template volume; `annotation`, integer region labels; and `hemispheres`, 1 = left, 2 = right), plus an `.atlas` accessor that carries all atlas-aware operations. The structure hierarchy rides along in `Dataset.attrs["structures"]`, so a single object fully describes the atlas and its region tree.
+A brain atlas ties every voxel of a template volume to a named region. In ConfUSIus an atlas is a plain [`xarray.Dataset`](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset>) on a common [VoxelData grid](<https://confusius.tools/dev/user-guide/voxeldata/index.md#the-voxeldata-model>) (`k`/`j`/`i` voxel dims, derived world `z`/`y`/`x` coordinates), with three data variables ([`template`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.template> "<span class=\"doc doc-object-name doc-attribute-name\">template</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>"), the anatomical template volume; [`annotation`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.annotation> "<span class=\"doc doc-object-name doc-attribute-name\">annotation</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>"), integer region labels; and [`hemispheres`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.hemispheres> "<span class=\"doc doc-object-name doc-attribute-name\">hemispheres</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>"), 1 = left, 2 = right), plus an [`.atlas`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span>") accessor that carries all atlas-aware operations. The structure hierarchy rides along in `Dataset.attrs["structures"]`, so a single object fully describes the atlas and its region tree.
 
 ## BrainGlobe Atlases
 
-ConfUSIus does not ship its own atlases. It builds on the [BrainGlobe Atlas API](<https://brainglobe.info/documentation/brainglobe-atlasapi/index.html>), which packages dozens of community atlases behind one interface, and `fetch_brainglobe_atlas` fetches any of them by name:
+ConfUSIus does not ship its own atlases. It builds on the [BrainGlobe Atlas API](<https://brainglobe.info/documentation/brainglobe-atlasapi/index.html>), which packages dozens of community atlases behind one interface, and [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") fetches any of them by name:
 
 ```python
 import confusius as cf
@@ -56,7 +56,7 @@ Coordinates are in millimeters, so an atlas plots and registers against fUSI rec
 
 ## Exploring the Structure Hierarchy
 
-Regions form a tree: `root` contains gray and white matter, which contain areas, which contain layers. `show_tree` prints the whole hierarchy, and its `nid` argument restricts the printout to one branch, which is handy since the full Allen tree has well over a thousand nodes:
+Regions form a tree: `root` contains gray and white matter, which contain areas, which contain layers. [`show_tree`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.show_tree> "<span class=\"doc doc-object-name doc-function-name\">show_tree</span>") prints the whole hierarchy, and its `nid` argument restricts the printout to one branch, which is handy since the full Allen tree has well over a thousand nodes:
 
 ```pycon
 >>> # Print just the hippocampus (HIP, id 1080) subtree.
@@ -87,7 +87,7 @@ Indexing `structures` by acronym (or integer id) returns the BrainGlobe record f
  'mesh': None}
 ```
 
-`ancestors` returns the same path as tree nodes, from the root down to (but excluding) the region:
+[`ancestors`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.ancestors> "<span class=\"doc doc-object-name doc-function-name\">ancestors</span>") returns the same path as tree nodes, from the root down to (but excluding) the region:
 
 ```pycon
 >>> [node.tag for node in atlas.atlas.ancestors("HIP")]
@@ -96,7 +96,7 @@ Indexing `structures` by acronym (or integer id) returns the BrainGlobe record f
 
 ## Looking Up and Searching Regions
 
-`lookup` flattens the hierarchy into a `pandas.DataFrame` indexed by region id, with the acronym, full name, and RGB color of every structure:
+[`lookup`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.lookup> "<span class=\"doc doc-object-name doc-attribute-name\">lookup</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>") flattens the hierarchy into a [`pandas.DataFrame`](<https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame>) indexed by region id, with the acronym, full name, and RGB color of every structure:
 
 ```pycon
 >>> atlas.atlas.lookup.head()
@@ -109,7 +109,7 @@ id
 695      CTXpl                 Cortical plate  [112, 255, 112]
 ```
 
-Region acronyms are terse, so `search` finds structures by substring or regex. By default it matches both the acronym and the name (case-insensitive):
+Region acronyms are terse, so [`search`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.search> "<span class=\"doc doc-object-name doc-function-name\">search</span>") finds structures by substring or regex. By default it matches both the acronym and the name (case-insensitive):
 
 ```pycon
 >>> atlas.atlas.search("visual").head()
@@ -131,11 +131,11 @@ id
 385    VISp  Primary visual area  [8, 133, 140]
 ```
 
-`search`, `get_masks`, and `get_meshes` are also exposed as free functions in `confusius.atlas` that take the Dataset as their first argument, so `cf.atlas.search_atlas(atlas, "visual")` is equivalent to `atlas.atlas.search("visual")`. Both forms validate the Dataset as an atlas before running.
+[`search`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.search> "<span class=\"doc doc-object-name doc-function-name\">search</span>"), [`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>"), and [`get_meshes`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_meshes> "<span class=\"doc doc-object-name doc-function-name\">get_meshes</span>") are also exposed as free functions in `confusius.atlas` that take the Dataset as their first argument, so `cf.atlas.search_atlas(atlas, "visual")` is equivalent to `atlas.atlas.search("visual")`. Both forms validate the Dataset as an atlas before running.
 
 ## Plotting Annotations over the Template
 
-The template and annotation volumes plot with the ordinary `plot_volume` tools. Overlaying the region boundaries on a template slice with `add_contours` gives the familiar atlas view; contour colors come from each region's atlas color automatically:
+The template and annotation volumes plot with the ordinary [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") tools. Overlaying the region boundaries on a template slice with [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>") gives the familiar atlas view; contour colors come from each region's atlas color automatically:
 
 ```python
 plotter = cf.plotting.plot_volume(
@@ -144,9 +144,11 @@ plotter = cf.plotting.plot_volume(
 plotter.add_contours(atlas.atlas.annotation.sel(z=slice(6, 6)))
 ```
 
+[![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>) [![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)
+
 ## Region Surface Meshes
 
-Many BrainGlobe atlases bundle a triangular surface mesh per region. `get_meshes` takes one or more regions and returns a `(vertices, faces)` pair per region, keyed by acronym, in the atlas's world space (millimeters) and ready to hand to any 3D viewer:
+Many BrainGlobe atlases bundle a triangular surface mesh per region. [`get_meshes`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_meshes> "<span class=\"doc doc-object-name doc-function-name\">get_meshes</span>") takes one or more regions and returns a `(vertices, faces)` pair per region, keyed by acronym, in the atlas's world space (millimeters) and ready to hand to any 3D viewer:
 
 ```pycon
 >>> atlas.atlas.get_meshes(["VISp", "AUDp"]).keys()
@@ -162,11 +164,13 @@ import napari
 napari.Viewer(ndisplay=3).add_surface(atlas.atlas.get_meshes("root")["root"])
 ```
 
+[![Whole-brain surface mesh of the Allen mouse atlas in napari](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)
+
 Pass `sides="left"` or `sides="right"` to clip to one hemisphere, or a list of sides to choose one per region; single-hemisphere meshes come back under `_L`/`_R`-suffixed keys. Because meshes come back in the atlas's current world space, they stay aligned with the volumes after a resample (see below). All region meshes are downloaded together the first time an atlas is fetched, so they are available offline afterwards.
 
 ## Masks for Regional Analysis
 
-`get_masks` turns regions into integer voxel masks stacked along a `mask` dimension, automatically including every descendant in the hierarchy. Pass one region or many, and optionally restrict each to a hemisphere:
+[`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>") turns regions into integer voxel masks stacked along a `mask` dimension, automatically including every descendant in the hierarchy. Pass one region or many, and optionally restrict each to a hemisphere:
 
 ```pycon
 >>> atlas.atlas.get_masks(["VISp", "AUDp", "MOp"])
@@ -202,13 +206,13 @@ These masks feed directly into signal extraction and connectivity; see the examp
 
 ## Aligning an Atlas to a Recording
 
-An atlas is only useful once it shares a grid with your data. After registering a recording to the atlas template (see [Registration](<https://confusius.tools/dev/user-guide/registration/index.md>)), `resample_like` warps the template, annotation, hemisphere map, and region meshes onto the recording's grid in one call, using an affine, B-spline, or displacement-field transform from `register_volume`:
+An atlas is only useful once it shares a grid with your data. After registering a recording to the atlas template (see [Registration](<https://confusius.tools/dev/user-guide/registration/index.md>)), [`resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") warps the template, annotation, hemisphere map, and region meshes onto the recording's grid in one call, using an affine, B-spline, or displacement-field transform from [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>"):
 
 ```python
 resampled = atlas.atlas.resample_like(recording, transform)
 ```
 
-Resampling can be costly, so it is worth doing once and caching the result. `save_atlas` / `load_atlas` write the whole atlas (arrays, structure hierarchy, and region meshes) to a Zarr store and read it back ready to use. The store is an ordinary VoxelData Dataset store, so `voxeldata.load_dataset` also reads its arrays with their geometry. The [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>) example walks through the full register → resample → save → reload workflow.
+Resampling can be costly, so it is worth doing once and caching the result. [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span>") / [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>") write the whole atlas (arrays, structure hierarchy, and region meshes) to a Zarr store and read it back ready to use. The store is an ordinary VoxelData Dataset store, so `voxeldata.load_dataset` also reads its arrays with their geometry. The [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>) example walks through the full register → resample → save → reload workflow.
 
 ## API Reference
 

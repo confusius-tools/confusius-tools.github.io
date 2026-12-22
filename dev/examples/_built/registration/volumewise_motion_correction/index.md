@@ -1,8 +1,8 @@
 # Motion correction of a single recording
 
-This example shows how to correct volume-to-volume brain motion in one fUSI recording with `register_volumewise`. For this example, we use a short subset of an open-field 2D+t recording from the [Cybis Pereira 2026 dataset](<https://doi.org/10.1016/j.celrep.2025.116791>)[^/dev/examples/_built/registration/volumewise_motion_correction/#collection]. After volumewise registration, we inspect three things that are useful in practice:
+This example shows how to correct volume-to-volume brain motion in one fUSI recording with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). For this example, we use a short subset of an open-field 2D+t recording from the [Cybis Pereira 2026 dataset](<https://doi.org/10.1016/j.celrep.2025.116791>)[^/dev/examples/_built/registration/volumewise_motion_correction/#collection]. After volumewise registration, we inspect three things that are useful in practice:
 
-- the motion diagnostics returned by `create_motion_dataframe`;
+- the motion diagnostics returned by [`create_motion_dataframe`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.create_motion_dataframe> "<span class=\"doc doc-object-name doc-function-name\">create_motion_dataframe</span>");
 - a representative voxel trace before and after registration;
 - a compact raster view showing how volumewise registration stabilized the recording.
 
@@ -114,7 +114,7 @@ xarray.DataArray
               27.71583093,   32.78066543,   35.08132628]]]],
         shape=(120, 1, 112, 128))
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -126,15 +126,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.4000000000000057
 
@@ -225,7 +225,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -248,7 +248,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -277,7 +277,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -296,7 +296,7 @@ xarray.DataArray
             [-6.98499966, -6.87499966, -6.76499966, ...,  6.76500027,
               6.87500027,  6.98500027]]], shape=(1, 112, 128))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -358,93 +358,93 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f57bdcffc50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fafa814e210>
     ```
 - [ ] Attributes: (20)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-3.0, -1.0, 1.0, 3.0\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   500.0
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   2000.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
 ## Register every frame to the first frame
 
-Volumewise registration can be applied using `register_volumewise`. By default, each volume (or frame in this case) is registered to the first acquired volume. You may choose any other reference timepoint using the `reference_time`. Alternatively, pass any spatial-only volume on the same grid as `fixed`, for example the mean of a few low-motion frames. Here, we're trying to correct for rigid motion, that is, translation and rotations. The default learning rate is conservative; for this recording, `1.0` recovers the inter-frame shifts better. Depending on the recording, the dynamic range of the data can be quite large, here we use decibel scaling to help the optimizer find the correct alignment.
+Volumewise registration can be applied using [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). By default, each volume (or frame in this case) is registered to the first acquired volume. You may choose any other reference timepoint using the `reference_time`. Alternatively, pass any spatial-only volume on the same grid as `fixed`, for example the mean of a few low-motion frames. Here, we're trying to correct for rigid motion, that is, translation and rotations. The default learning rate is conservative; for this recording, `1.0` recovers the inter-frame shifts better. Depending on the recording, the dynamic range of the data can be quite large, here we use decibel scaling to help the optimizer find the correct alignment.
 
 ```python
 registered = cf.registration.register_volumewise(
@@ -456,7 +456,7 @@ registered = cf.registration.register_volumewise(
 )
 ```
 
-`register_volumewise` adds a `motion_params` attribute to the motion-corrected DataArray. `motion_params` is a DataFrame created using `create_motion_dataframe` and containing the motion parameters and registration diagnostics: rotations (`rot_x`, `rot_y`, `rot_z`), translations (`trans_x`, `trans_y`, `trans_z`), the framewise displacement (FD)[^/dev/examples/_built/registration/volumewise_motion_correction/#1] summaries (`mean_fd`, `max_fd`, `rms_fd`), and the optimizer summaries (`final_metric_value`, `n_iterations`) added by `register_volumewise`. Since we registered a 2D+t recording, only the rotation along the z-axis and the translations along the x- and y-axes are non-zero.
+[`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") adds a `motion_params` attribute to the motion-corrected DataArray. `motion_params` is a DataFrame created using [`create_motion_dataframe`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.create_motion_dataframe> "<span class=\"doc doc-object-name doc-function-name\">create_motion_dataframe</span>") and containing the motion parameters and registration diagnostics: rotations (`rot_x`, `rot_y`, `rot_z`), translations (`trans_x`, `trans_y`, `trans_z`), the framewise displacement (FD)[^/dev/examples/_built/registration/volumewise_motion_correction/#1] summaries (`mean_fd`, `max_fd`, `rms_fd`), and the optimizer summaries (`final_metric_value`, `n_iterations`) added by [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). Since we registered a 2D+t recording, only the rotation along the z-axis and the translations along the x- and y-axes are non-zero.
 
 ```python
 motion_df = registered.attrs["motion_params"]
@@ -474,15 +474,17 @@ motion_df.head()
 
 ## Plot the motion diagnostics
 
-ConfUSIus provides the function `plot_motion_diagnostics` to plot `motion_params` using four panels:
+ConfUSIus provides the function [`plot_motion_diagnostics`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_motion_diagnostics> "<span class=\"doc doc-object-name doc-function-name\">plot_motion_diagnostics</span>") to plot `motion_params` using four panels:
 
 - The first two panels show the rotations and translations found at each frame.
 - The third panel shows the mean, maximum, and RMS of the framewise displacement (FD). The FD is a metric used to quantify brain motion between consecutive volumes by summing the absolute temporal derivatives of the realignment parameters (translations and rotations)[^/dev/examples/_built/registration/volumewise_motion_correction/#1].
-- The fourth panel shows the final registration metric and iteration count for each volume. Volumes showing outlier metric values or reaching the maximum number of iterations configured in `register_volumewise` are likely to not be registered correctly. In that case, you might want to tweak the registration parameters, or remove the corresponding volumes from further analysis.
+- The fourth panel shows the final registration metric and iteration count for each volume. Volumes showing outlier metric values or reaching the maximum number of iterations configured in [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") are likely to not be registered correctly. In that case, you might want to tweak the registration parameters, or remove the corresponding volumes from further analysis.
 
 ```python
 fig, axes = cf.plotting.plot_motion_diagnostics(motion_df)
 ```
+
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Compare a representative time series before and after registration
 
@@ -519,6 +521,8 @@ axs[1].set_ylabel("Power Doppler intensity")
 axs[1].set_title(f"Voxel at {xy_position}")
 _ = axs[1].legend(frameon=False, ncols=2)
 ```
+
+[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)
 
 ## Check the alignment over time
 
@@ -557,16 +561,20 @@ for ax, raster, title in [
 _ = axes[0].set_ylabel("y (mm)")
 ```
 
-For a full visual check of the corrected movie, open the result in napari with `plot_napari` or inspect it in the ConfUSIus plugin. We intentionally do not embed a full before/after GIF here because it would make the rendered notebook unnecessarily heavy. For a full preprocessing workflow, you would usually run the same correction on the complete recording before downstream QC, decomposition, or connectivity analysis.
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)
+
+For a full visual check of the corrected movie, open the result in napari with [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") or inspect it in the ConfUSIus plugin. We intentionally do not embed a full before/after GIF here because it would make the rendered notebook unnecessarily heavy. For a full preprocessing workflow, you would usually run the same correction on the complete recording before downstream QC, decomposition, or connectivity analysis.
 
 ---
 
-**Total running time:** 35.3 s
+**Total running time:** 33.0 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `load` `VolumePlotter` `plot_motion_diagnostics` `register_volumewise` `FUSIAccessor` `FUSIAccessor.scale`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`plot_motion_diagnostics`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_motion_diagnostics> "<span class=\"doc doc-object-name doc-function-name\">plot_motion_diagnostics</span> (<code>confusius.plotting.motion.plot_motion_diagnostics</code>)") [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span> (<code>confusius.registration.volumewise.register_volumewise</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.scale`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.scale> "<span class=\"doc doc-object-name doc-attribute-name\">scale</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.scale</code>)")
 
 [^/dev/examples/_built/registration/volumewise_motion_correction/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.
 
-[^/dev/examples/_built/registration/volumewise_motion_correction/#1]: Power, J. D., Barnes, K. A., Snyder, A. Z., Schlaggar, B. L. &amp; Petersen, S. E. Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion. Neuroimage 59, 2142-2154
+[^/dev/examples/_built/registration/volumewise_motion_correction/#1]: Power, J. D., Barnes, K. A., Snyder, A. Z., Schlaggar, B. L. & Petersen, S. E. Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion. Neuroimage 59, 2142-2154

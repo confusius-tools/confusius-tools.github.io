@@ -8,7 +8,7 @@ Beamformed IQ signals contain very rich information about tissue and blood. Conf
 
 You can also apply your own processing functions to compute other measures. Blood-related measures usually require **clutter filtering** to suppress the much stronger tissue echoes before calculating the output.
 
-This guide covers IQ data requirements, built-in measures, clutter filtering, processing windows, and custom workflows. To learn how to load beamformed IQ data into ConfUSIus, see [Loading data](<https://confusius.tools/dev/user-guide/io/#loading-data>).
+This guide covers IQ data requirements, built-in measures, clutter filtering, processing windows, and custom workflows. To learn how to load beamformed IQ data into ConfUSIus, see [Loading data](<https://confusius.tools/dev/user-guide/io/index.md#loading-data>).
 
 ## Understanding Beamformed IQ Data
 
@@ -30,7 +30,7 @@ where \\(A\\) is the echo amplitude, \\(\\phi\\) its phase, \\((i,j,k)\\) the vo
 
 ### Data Format and Metadata
 
-ConfUSIus represents IQ recordings as complex-valued [VoxelData](<https://confusius.tools/dev/user-guide/voxeldata/#the-voxeldata-model>) arrays. For axial velocity computation, the VoxelData array must also have `transmit_frequency` and `beamforming_sound_velocity` attributes. Some formats contain these attributes, but others do not. You may supply them manually after loading, or when creating an array with `create_voxeldata`.
+ConfUSIus represents IQ recordings as complex-valued [VoxelData](<https://confusius.tools/dev/user-guide/voxeldata/index.md#the-voxeldata-model>) arrays. For axial velocity computation, the VoxelData array must also have `transmit_frequency` and `beamforming_sound_velocity` attributes. Some formats contain these attributes, but others do not. You may supply them manually after loading, or when creating an array with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>").
 
 For example:
 
@@ -59,7 +59,7 @@ Attributes:
     beamforming_sound_velocity:   1540.0
 ```
 
-ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/dev/user-guide/io/index.md>) for supported formats, or [Other systems](<https://confusius.tools/dev/user-guide/io/#other-systems>) to convert your own complex-valued arrays.
+ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus RAW recordings. See the [I/O guide](<https://confusius.tools/dev/user-guide/io/index.md>) for supported formats, or [Other systems](<https://confusius.tools/dev/user-guide/io/index.md#other-systems>) to convert your own complex-valued arrays.
 
 > [!TIP]
 >
@@ -71,13 +71,13 @@ ConfUSIus can load beamformed IQ files from AUTC DAT, EchoFrame DAT, and Iconeus
 
 ## Computing B-Mode, Power Doppler, and Velocity
 
-ConfUSIus provides built-in functions to process beamformed IQ data using sliding temporal windows. All IQ processing functions return Dask-backed VoxelData arrays. Call `.compute()` to load the result into memory, or use `confusius.save` to write it in chunks. See the [Processing beamformed IQ recordings](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/index.md>) for a practical example.
+ConfUSIus provides built-in functions to process beamformed IQ data using sliding temporal windows. All IQ processing functions return Dask-backed VoxelData arrays. Call [`.compute()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>) to load the result into memory, or use [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") to write it in chunks. See the [Processing beamformed IQ recordings](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq/index.md>) for a practical example.
 
 ### Power Doppler
 
 **Power Doppler** is the most common fUSI measure of relative cerebral blood volume changes. After removing tissue echoes with a clutter filter, ConfUSIus averages the squared IQ magnitude over each Doppler window.
 
-`process_iq_to_power_doppler` uses `clutter_window_width` to determine the clutter filter window size and `doppler_window_width` for power Doppler averaging. Its output is **signal power in arbitrary units**, not an absolute measure of blood volume.
+[`process_iq_to_power_doppler`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_power_doppler> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_power_doppler</span>") uses `clutter_window_width` to determine the clutter filter window size and `doppler_window_width` for power Doppler averaging. Its output is **signal power in arbitrary units**, not an absolute measure of blood volume.
 
 ```python
 pwd = cf.iq.process_iq_to_power_doppler(
@@ -87,7 +87,7 @@ pwd = cf.iq.process_iq_to_power_doppler(
 
 ### Axial Velocity
 
-**Axial velocity** describes motion along the ultrasound beam. `process_iq_to_axial_velocity` estimates it from phase changes between beamformed IQ samples, averaged over `velocity_window_width` frames[^/dev/user-guide/beamformed-iq/#kasai1985]. The `lag` parameter determines the separation between samples (`lag=1` compares consecutive frames).
+**Axial velocity** describes motion along the ultrasound beam. [`process_iq_to_axial_velocity`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_axial_velocity> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_axial_velocity</span>") estimates it from phase changes between beamformed IQ samples, averaged over `velocity_window_width` frames[^/dev/user-guide/beamformed-iq/#kasai1985]. The `lag` parameter determines the separation between samples (`lag=1` compares consecutive frames).
 
 Clutter filtering controls which motion dominates the estimate:
 
@@ -112,7 +112,7 @@ Values are in **m/s** and represent only the velocity component along the beam. 
 
 ### B-Mode
 
-**B-mode** visualizes tissue anatomy from echo strength. `process_iq_to_bmode` averages the IQ magnitude over `bmode_window_width` frames. It does not apply clutter filtering. Longer windows give smoother images but may blur moving structures.
+**B-mode** visualizes tissue anatomy from echo strength. [`process_iq_to_bmode`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_bmode> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_bmode</span>") averages the IQ magnitude over `bmode_window_width` frames. It does not apply clutter filtering. Longer windows give smoother images but may blur moving structures.
 
 ```python
 bmode = cf.iq.process_iq_to_bmode(iq).compute()
@@ -167,7 +167,7 @@ pwd = iq.fusi.iq.process_to_power_doppler(
 
 ### Choosing a cumulative-energy cutoff
 
-Because the energy distribution varies across time windows, choosing `high_cutoff` for `svd_cumulative_energy` can be difficult. `compute_svd_cumulative_energy_threshold` examines each window and finds the **minimum cumulative energy** corresponding to a chosen singular-value index (accumulated from low-energy to high-energy components). Using this minimum helps prevent excessive filtering in any window[^/dev/user-guide/beamformed-iq/#lemeurdiebolt2025].
+Because the energy distribution varies across time windows, choosing `high_cutoff` for `svd_cumulative_energy` can be difficult. [`compute_svd_cumulative_energy_threshold`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.compute_svd_cumulative_energy_threshold> "<span class=\"doc doc-object-name doc-function-name\">compute_svd_cumulative_energy_threshold</span>") examines each window and finds the **minimum cumulative energy** corresponding to a chosen singular-value index (accumulated from low-energy to high-energy components). Using this minimum helps prevent excessive filtering in any window[^/dev/user-guide/beamformed-iq/#lemeurdiebolt2025].
 
 ```python
 import confusius as cf
@@ -239,13 +239,13 @@ flowchart LR
 
 ### Custom processing
 
-The underlying `process_iq_blocks` function applies **any user-defined function** to successive time windows. The built-in processing methods use it internally, but you can call it directly to implement your own measures or filters.
+The underlying [`process_iq_blocks`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_blocks> "<span class=\"doc doc-object-name doc-function-name\">process_iq_blocks</span>") function applies **any user-defined function** to successive time windows. The built-in processing methods use it internally, but you can call it directly to implement your own measures or filters.
 
 > [!NOTE]
 >
 > **Low-level interface**
 >
-> Unlike most ConfUSIus functions, `process_iq_blocks` takes a **Dask array**, not a VoxelData array. It returns processed data without managing coordinates or metadata. The built-in power Doppler, velocity, and B-mode functions handle those details for you.
+> Unlike most ConfUSIus functions, [`process_iq_blocks`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_blocks> "<span class=\"doc doc-object-name doc-function-name\">process_iq_blocks</span>") takes a **Dask array**, not a VoxelData array. It returns processed data without managing coordinates or metadata. The built-in power Doppler, velocity, and B-mode functions handle those details for you.
 
 ```
 ---
@@ -270,7 +270,7 @@ Custom callbacks must declare `output_shape` and `output_dtype`. The shape descr
 
 For example, `output_shape=(2, *iq.shape[1:])` means **two output time points** per window. In contrast, `output_shape=(1, 2, *iq.shape[1:])` means **one time point with two component maps**. Non-temporal axis mapping is automatic, including spatially reduced outputs such as `(1,)` for a scalar measurement. Built-in wrappers supply these declarations internally.
 
-The callback receives just the NumPy IQ window. Bind its settings with `functools.partial` rather than forwarding them through `process_iq_blocks`. For complex64 or complex128 IQ, this example emits two 50-volume power measurements from each 100-volume SVD window:
+The callback receives just the NumPy IQ window. Bind its settings with [`functools.partial`](<https://docs.python.org/3/library/functools.html#functools.partial>) rather than forwarding them through [`process_iq_blocks`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_blocks> "<span class=\"doc doc-object-name doc-function-name\">process_iq_blocks</span>"). For complex64 or complex128 IQ, this example emits two 50-volume power measurements from each 100-volume SVD window:
 
 ```python
 from functools import partial
@@ -355,13 +355,13 @@ The distributed scheduler is not necessarily faster, even for large recordings. 
 
 ### Processing remote recordings
 
-IQ processing graphs are built without reading or filtering IQ samples. For remote Zarr recordings, IQ data are downloaded when `.compute()` or `confusius.save` executes the graph. Separate computations can still download the same chunks again; compute multiple measures together as shown below.
+IQ processing graphs are built without reading or filtering IQ samples. For remote Zarr recordings, IQ data are downloaded when [`.compute()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>) or [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") executes the graph. Separate computations can still download the same chunks again; compute multiple measures together as shown below.
 
-For repeated analyses, consider a local Zarr copy. You can also load a small subset into memory with `.compute()`, but this is not required to build processing graphs. In memory, the default window width follows the stored time chunk size when available. If you rechunked the recording in Dask and want that time window after loading, pass its width explicitly.
+For repeated analyses, consider a local Zarr copy. You can also load a small subset into memory with [`.compute()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>), but this is not required to build processing graphs. In memory, the default window width follows the stored time chunk size when available. If you rechunked the recording in Dask and want that time window after loading, pass its width explicitly.
 
 ### Computing multiple measures together
 
-When processing several measures from the same recording, use `dask.compute` to share common input reads:
+When processing several measures from the same recording, use [`dask.compute`](<https://docs.dask.org/en/stable/api.html#dask.compute>) to share common input reads:
 
 ```python
 import dask
@@ -399,4 +399,4 @@ For a complete example, see [Processing beamformed IQ recordings](<https://confu
 
 [^/dev/user-guide/beamformed-iq/#nunez-elizalde2022]: Nunez-Elizalde, Anwar O., et al. “Neural Correlates of Blood Flow Measured by Ultrasound.” Neuron, vol. 110, no. 10, May 2022, pp. 1631-1640.e4. DOI.org (Crossref), [https://doi.org/10.1016/j.neuron.2022.02.012](<https://doi.org/10.1016/j.neuron.2022.02.012>).
 
-[^/dev/user-guide/beamformed-iq/#kasai1985]: Kasai, C., Namekawa, K., Koyano, A., &amp; Omoto, R. (1985). Real-time two-dimensional blood flow imaging using an autocorrelation technique. IEEE Transactions on Sonics and Ultrasonics, 32(3), 458–464. https://doi.org/10.1109/T-SU.1985.31615
+[^/dev/user-guide/beamformed-iq/#kasai1985]: Kasai, C., Namekawa, K., Koyano, A., & Omoto, R. (1985). Real-time two-dimensional blood flow imaging using an autocorrelation technique. IEEE Transactions on Sonics and Ultrasonics, 32(3), 458–464. https://doi.org/10.1109/T-SU.1985.31615

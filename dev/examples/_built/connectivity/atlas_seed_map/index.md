@@ -1,8 +1,8 @@
 # Atlas-based seed connectivity maps
 
-This example computes voxel-wise seed-based functional connectivity maps: register a single-slice fUSI recording to an Allen-space template, bring an Allen Mouse Brain Atlas into the recording's native space, pick four atlas regions of interest as seeds, and correlate each seed's signal against every voxel with `SeedBasedMaps`. Each resulting map is displayed with `plot_stat_map`, using the resampled Allen template volume as background.
+This example computes voxel-wise seed-based functional connectivity maps: register a single-slice fUSI recording to an Allen-space template, bring an [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas> "<span class=\"doc doc-object-name doc-module-name\">atlas</span>") into the recording's native space, pick four atlas regions of interest as seeds, and correlate each seed's signal against every voxel with [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>"). Each resulting map is displayed with [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span>"), using the resampled Allen template volume as background.
 
-We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the Nunez-Elizalde 2022 dataset[^/dev/examples/_built/connectivity/atlas_seed_map/#collection], and the Pepe, Mariani 2026 fUSI template, which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space. For the full registration workflow, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
+We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the [Nunez-Elizalde 2022 dataset](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>")[^/dev/examples/_built/connectivity/atlas_seed_map/#collection], and the [Pepe, Mariani 2026 fUSI template](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>"), which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space. For the full registration workflow, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
 
 ## Fetch the recording and register to the Allen atlas
 
@@ -61,15 +61,15 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_33859/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_34250/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
 We don't describe the registration process here to keep the notebook focused on seed-based connectivity, but the key steps are:
 
 - Get an initial affine transform using napari's "Transform" tool.
-- Use `register_volume` to refine the alignment.
-- Resample the Allen atlas into the recording's native space with `resample_like`.
+- Use [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") to refine the alignment.
+- Resample the Allen atlas into the recording's native space with [`resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>").
 
 For the full walkthrough, see [Register a recording to an Allen fUSI template](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>).
 
@@ -116,7 +116,7 @@ For the full walkthrough, see [Register a recording to an Allen fUSI template](<
 
 We pick one seed from each of four functional systems, to contrast their connectivity patterns: the primary somatosensory barrel field cortex (`"SSp-bfd"`), a classic resting-state seed with a strong, well-documented bilateral (interhemispheric) correlation signature; the retrosplenial cortex (`"RSP"`), a default-mode-like hub expected to correlate broadly across much of cortex; the hippocampus (`"HIP"`), which should instead correlate with a more localized, hippocampal-formation-restricted network; and the ventral posteromedial thalamic nucleus (`"VPM"`), a somatosensory relay nucleus expected to correlate with `"SSp-bfd"` through the thalamocortical pathway. All seeds are taken from the right hemisphere only, so that any left-hemisphere correlation in the resulting maps reflects genuine interhemispheric connectivity rather than the seed leaking into its own mask.
 
-`get_masks` returns a stacked `(mask, k, j, i)` integer DataArray—one layer per requested region—which `SeedBasedMaps` accepts directly as `seed_masks`.
+[`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>") returns a stacked `(mask, k, j, i)` integer DataArray—one layer per requested region—which [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>") accepts directly as `seed_masks`.
 
 ```python
 seed_masks = atlas_native.atlas.get_masks(
@@ -126,9 +126,9 @@ seed_masks = atlas_native.atlas.get_masks(
 
 ## Smooth and compute nuisance regressors
 
-We lightly smooth the recording spatially with `smooth_volume` (0.1 mm FWHM) to improve the voxel-wise SNR before extracting confound signals and fitting the seed-based maps.
+We lightly smooth the recording spatially with [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span>") (0.1 mm FWHM) to improve the voxel-wise SNR before extracting confound signals and fitting the seed-based maps.
 
-As in the correlation-matrix example, we regress out an aCompCor component extracted from white-matter voxels (the Allen ontology's `"fiber tracts"` division) together with a `low_cutoff` high-pass cosine filter for slow drift. Both are passed to `SeedBasedMaps` via `clean_kwargs`, which cleans the full voxel-wise recording *before* extracting the seed signals, so seeds and voxels are preprocessed consistently.
+As in the correlation-matrix example, we regress out an [aCompCor](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span>") component extracted from white-matter voxels (the Allen ontology's `"fiber tracts"` division) together with a `low_cutoff` high-pass cosine filter for slow drift. Both are passed to `SeedBasedMaps` via `clean_kwargs`, which cleans the full voxel-wise recording *before* extracting the seed signals, so seeds and voxels are preprocessed consistently.
 
 ```python
 data = cf.spatial.smooth_volume(data, fwhm=0.1)
@@ -141,7 +141,7 @@ acompcor = cf.signal.compute_compcor_confounds(
 
 ## Compute the seed-based correlation maps
 
-`SeedBasedMaps` extracts each seed's average signal, correlates it against every voxel in the recording, and returns one Pearson r map per seed, stacked along a `region` dimension.
+[`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>") extracts each seed's average signal, correlates it against every voxel in the recording, and returns one Pearson r map per seed, stacked along a `region` dimension.
 
 ```python
 mapper = cf.connectivity.SeedBasedMaps(
@@ -166,7 +166,7 @@ xarray.DataArray
   dask.array\<chunksize=(4, 1, 125, 80), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 156.25 kiB </td>                         <td> 156.25 kiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (4, 1, 125, 80) </td>                         <td> (4, 1, 125, 80) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 1 chunks in 54 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float32 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - region
 
@@ -242,7 +242,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -259,7 +259,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -276,14 +276,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [10000 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - k
 
@@ -329,7 +329,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f6cd8ec2e40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6281c6fc40>
     ```
   - region
 
@@ -342,117 +342,117 @@ xarray.DataArray
     ```
 - [ ] Attributes: (27)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.991680000000001\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
-  **long\_name :**
+  **long\_name**
 
   Pearson r
 
-  **cmap :**
+  **cmap**
 
   berlin
 
-  **norm :**
+  **norm**
 
-  \<matplotlib.colors.Normalize object at 0x7f6cec123cb0\>
+  \<matplotlib.colors.Normalize object at 0x7f6281068590\>
 
 ## Plot the seed maps
 
-Each seed's map is plotted with `plot_stat_map` over the resampled Allen template volume, with `vmax=0.8` fixing the colormap to a shared range so the four seeds are directly comparable. `mapper.maps_` stacks all four seed maps along a `region` dimension, so a single `plot_stat_map` call with `slice_mode="region"` plots one panel per seed as long as the background is broadcast to the same `region` dimension first. We outline each seed's own ROI with `VolumePlotter.add_contours`, leaving `colors` unset so each region is drawn in its canonical Allen color (read from the atlas mask's `attrs["cmap"]`/`attrs["norm"]`, the same convention used by `get_masks` elsewhere).
+Each seed's map is plotted with [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span>") over the resampled Allen template volume, with `vmax=0.8` fixing the colormap to a shared range so the four seeds are directly comparable. `mapper.maps_` stacks all four seed maps along a `region` dimension, so a single `plot_stat_map` call with `slice_mode="region"` plots one panel per seed as long as the background is broadcast to the same `region` dimension first. We outline each seed's own ROI with [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"), leaving `colors` unset so each region is drawn in its canonical Allen color (read from the atlas mask's `attrs["cmap"]`/`attrs["norm"]`, the same convention used by [`get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span>") elsewhere).
 
 ```python
 # The default diverging colormap follows `bg_color`: coolwarm on a light background,
@@ -482,12 +482,16 @@ plotter.add_contours(seed_masks.rename(mask="region"), linewidths=1.5)
 _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 12.3 s
+**Total running time:** 12.4 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.ipynb>)
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.get_masks` `AtlasAccessor.resample_like` `SeedBasedMaps` `SeedBasedMaps.fit` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `RegistrationDiagnostics` `register_volume` `compute_compcor_confounds` `smooth_volume` `resample_to_uniform_time`
+[`AtlasAccessor`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span> (<code>confusius.atlas._accessor.AtlasAccessor</code>)") [`AtlasAccessor.get_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_masks> "<span class=\"doc doc-object-name doc-function-name\">get_masks</span> (<code>confusius.atlas._accessor.AtlasAccessor.get_masks</code>)") [`AtlasAccessor.resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span> (<code>confusius.atlas._accessor.AtlasAccessor.resample_like</code>)") [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span> (<code>confusius.connectivity.seed.SeedBasedMaps</code>)") [`SeedBasedMaps.fit`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.connectivity.seed.SeedBasedMaps.fit</code>)") [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span> (<code>confusius.datasets._brainglobe.fetch_brainglobe_atlas</code>)") [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026.fetch_template_pepe_mariani_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span> (<code>confusius.plotting.image.VolumePlotter.add_contours</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span> (<code>confusius.registration.diagnostics.RegistrationDiagnostics</code>)") [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span> (<code>confusius.registration.volume.register_volume</code>)") [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span> (<code>confusius.signal.confounds.compute_compcor_confounds</code>)") [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span> (<code>confusius.spatial.smooth.smooth_volume</code>)") [`resample_to_uniform_time`](<https://confusius.tools/dev/api/timing/index.md#confusius.timing.resample_to_uniform_time> "<span class=\"doc doc-object-name doc-function-name\">resample_to_uniform_time</span> (<code>confusius.timing.resample_to_uniform_time</code>)")
 
 [^/dev/examples/_built/connectivity/atlas_seed_map/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

@@ -109,7 +109,7 @@ xarray.DataArray
             25576.12  , 23529.764 ]]]],
         shape=(751, 1, 114, 80), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -121,15 +121,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -197,7 +197,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -220,7 +220,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -249,7 +249,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -268,7 +268,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 114, 80))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -332,109 +332,109 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd590e3f890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5260a69f90>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
 ## Correct for brain motion
 
-As in the [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/#correct-for-brain-motion>) and [FastICA](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/#correct-for-brain-motion>) examples, we first perform a rigid transformation correction with `register_volumewise` to mitigate brain motion.
+As in the [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md#correct-for-brain-motion>) and [FastICA](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md#correct-for-brain-motion>) examples, we first perform a rigid transformation correction with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") to mitigate brain motion.
 
 ```python
 data = cf.registration.register_volumewise(data, learning_rate=1e-2)
@@ -444,7 +444,7 @@ data = cf.registration.register_volumewise(data, learning_rate=1e-2)
 
 NMF requires non-negative inputs, but raw Power Doppler is dominated by each voxel's baseline intensity rather than the temporal fluctuations we want to group. We therefore:
 
-1. Z-score each voxel's time series with `standardize` to remove its mean and put voxels on a comparable scale.
+1. Z-score each voxel's time series with [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span>") to remove its mean and put voxels on a comparable scale.
 2. Split the standardized signal into separate positive and negative parts.
 
 This keeps the sign information— above-baseline versus below-baseline fluctuations—while still presenting a non-negative matrix to NMF.
@@ -459,10 +459,10 @@ data_nmf = xr.concat(
 
 ## Fit temporal NMF
 
-`NMF` wraps the familiar scikit-learn `NMF` estimator while preserving VoxelData array metadata and coordinates. With `mode="temporal"` (the default), it fits on `(time, space)` and returns:
+[`NMF`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span>") wraps the familiar scikit-learn [`NMF`](<https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.NMF.html#sklearn.decomposition.NMF>) estimator while preserving VoxelData array metadata and coordinates. With `mode="temporal"` (the default), it fits on `(time, space)` and returns:
 
-- `maps_`: non-negative spatial maps. Because we split the input into positive and negative channels, the maps here have shape `(component, sign, k, j, i)`.
-- `fit_transform`: non-negative time courses of shape `(time, component)`.
+- [`maps_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span>"): non-negative spatial maps. Because we split the input into positive and negative channels, the maps here have shape `(component, sign, k, j, i)`.
+- [`fit_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF.fit_transform> "<span class=\"doc doc-object-name doc-function-name\">fit_transform</span>"): non-negative time courses of shape `(time, component)`.
 
 ```python
 nmf_t = cf.decomposition.NMF(n_components=10, random_state=0, max_iter=1000)
@@ -494,7 +494,7 @@ xarray.DataArray
          [0.18283577, 0.01475037, 0.        , ..., 0.35445145, 0.        ,
           0.06981277]], shape=(751, 10), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -506,15 +506,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -536,13 +536,13 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   NMF signals
 
 ## Reconstruction error
 
-`reconstruction_err_` is the Frobenius norm of `X - WH`, where `W` are the spatial maps and `H` the time courses. It gives a sense of how well the chosen number of components explains the standardized data. A quantitative model-selection procedure is out of scope here, but the trace is useful when sweeping `n_components` and looking for diminishing returns.
+[`reconstruction_err_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span>") is the Frobenius norm of `X - WH`, where `W` are the spatial maps and `H` the time courses. It gives a sense of how well the chosen number of components explains the standardized data. A quantitative model-selection procedure is out of scope here, but the trace is useful when sweeping `n_components` and looking for diminishing returns.
 
 ```python
 print(f"reconstruction_err_: {nmf_t.reconstruction_err_:.3f}")
@@ -598,9 +598,11 @@ _ = fig.suptitle(
 )
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
+
 ## Spatial NMF
 
-`NMF` also accepts `mode="spatial"`, which transposes the data to `(space, time)` before fitting. The output convention is identical to temporal mode — `maps_` still holds the non-negative spatial maps (here with `pos`/`neg` channels) and `fit_transform` returns their non-negative time courses — so the choice between the two modes mirrors the temporal/spatial choice offered by [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>) and [FastICA](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md>).
+[`NMF`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span>") also accepts `mode="spatial"`, which transposes the data to `(space, time)` before fitting. The output convention is identical to temporal mode — [`maps_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span>") still holds the non-negative spatial maps (here with `pos`/`neg` channels) and [`fit_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF.fit_transform> "<span class=\"doc doc-object-name doc-function-name\">fit_transform</span>") returns their non-negative time courses — so the choice between the two modes mirrors the temporal/spatial choice offered by [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>) and [FastICA](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording/index.md>).
 
 ```python
 nmf_s = cf.decomposition.NMF(
@@ -634,7 +636,7 @@ xarray.DataArray
          [ -40.809776 , -106.204285 ,  -33.665638 , ...,  839.35266  ,
            361.19443  ,  -68.61046  ]], shape=(751, 10), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -646,15 +648,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -676,7 +678,7 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   NMF signals
 
@@ -724,13 +726,17 @@ _ = fig.suptitle(
 )
 ```
 
+[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_18_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_18_0_light.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_18_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_18_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 245.6 s
+**Total running time:** 239.7 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/03_nmf_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording.ipynb>)
 
 ## API used in this example
 
-`fetch_nunez_elizalde_2022` `_BaseFUSIDecomposer.fit_transform` `NMF` `load` `plot_stat_map` `register_volumewise` `standardize`
+[`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`_BaseFUSIDecomposer.fit_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA.fit_transform> "<span class=\"doc doc-object-name doc-function-name\">fit_transform</span> (<code>confusius.decomposition._base._BaseFUSIDecomposer.fit_transform</code>)") [`NMF`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.NMF> "<span class=\"doc doc-object-name doc-class-name\">NMF</span> (<code>confusius.decomposition.nmf.NMF</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span> (<code>confusius.registration.volumewise.register_volumewise</code>)") [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span> (<code>confusius.signal.standardization.standardize</code>)")
 
 [^/dev/examples/_built/decomposition/nmf_single_recording/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.
 

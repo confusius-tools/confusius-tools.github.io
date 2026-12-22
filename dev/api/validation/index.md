@@ -4,7 +4,7 @@
 
 Data validation utilities for ConfUSIus.
 
-These validators add fUSI acquisition checks, such as time metadata and one affine per `pose`, on top of VoxelData's `validate_voxeldata`.
+These validators add fUSI acquisition checks, such as time metadata and one affine per `pose`, on top of VoxelData's [`validate_voxeldata`](<https://confusius.tools/voxeldata/latest/api/validation/#voxeldata.validation.validate_voxeldata>).
 
 Modules:
 
@@ -84,7 +84,7 @@ canonicalize_labels(
 
 Canonicalize a label map and validate it against `data` and ConfUSIus's rules.
 
-Runs `canonicalize_voxeldata` on `labels` and `data`, then `voxeldata.masks.canonicalize_labels`.
+Runs [`canonicalize_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.canonicalize_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">canonicalize_voxeldata</span>") on `labels` and `data`, then [`voxeldata.masks.canonicalize_labels`](<https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.canonicalize_labels>).
 
 Parameters:
 
@@ -133,7 +133,7 @@ canonicalize_mask(
 
 Canonicalize a mask and validate it against `data` and ConfUSIus's rules.
 
-Runs `canonicalize_voxeldata` on `mask` and `data`, then `voxeldata.masks.canonicalize_mask`.
+Runs [`canonicalize_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.canonicalize_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">canonicalize_voxeldata</span>") on `mask` and `data`, then [`voxeldata.masks.canonicalize_mask`](<https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.canonicalize_mask>).
 
 Parameters:
 
@@ -188,7 +188,7 @@ canonicalize_voxeldata(
 
 Canonicalize a VoxelData array and validate it against ConfUSIus's rules.
 
-Runs `voxeldata.validation.canonicalize_voxeldata`, which restores voxel dimensions removed by scalar indexing such as `data.isel(j=0)` and places `(k, j, i)` last. ConfUSIus then fills in missing `time` and `slice_time` acquisition metadata where possible, and checks the result with `validate_voxeldata`, passing `validate_kwargs`.
+Runs [`voxeldata.validation.canonicalize_voxeldata`](<https://confusius.tools/voxeldata/latest/api/validation/#voxeldata.validation.canonicalize_voxeldata>), which restores voxel dimensions removed by scalar indexing such as `data.isel(j=0)` and places `(k, j, i)` last. ConfUSIus then fills in missing `time` and `slice_time` acquisition metadata where possible, and checks the result with [`validate_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>"), passing `validate_kwargs`.
 
 Parameters:
 
@@ -201,7 +201,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Keyword arguments forwarded to validate\_voxeldata.
+  Keyword arguments forwarded to [validate\_voxeldata](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>").
 
 Returns:
 
@@ -247,7 +247,7 @@ Return `value` as a `(time, ...)` DataArray aligned with `signals`.
 
 `value` must have as many timepoints as `signals`. When both carry `time` coordinates these must match within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`). When only `signals` does, `value` is assumed to be ordered like `signals` along `time` and takes its `time` coordinates, with a warning since alignment cannot be verified.
 
-`signals` with a pose-dependent `(time, pose)` `time` coordinate are represented by their consolidated time (see `consolidate_poses`).
+`signals` with a pose-dependent `(time, pose)` `time` coordinate are represented by their consolidated time (see [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>")).
 
 Parameters:
 
@@ -311,7 +311,7 @@ validate_atlas(
 
 Validate that a Dataset is a well-formed atlas.
 
-Companion to `validate_voxeldata`. Checks that `ds` matches the atlas schema produced by `fetch_brainglobe_atlas` and consumed by the `.atlas` accessor:
+Companion to [`validate_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>"). Checks that `ds` matches the atlas schema produced by [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") and consumed by the `.atlas` accessor:
 
 1. **Type**: `ds` is an `xarray.Dataset`.
 2. **Data variables**: `template`, `annotation`, and `hemispheres` are all present as data variables (a `hemispheres` stored as a coordinate is reported as missing).
@@ -406,7 +406,7 @@ validate_labels(
 
 Validate a label map against `data` and ConfUSIus's rules.
 
-Runs `voxeldata.masks.validate_labels`, then `validate_voxeldata` on `labels` and `data`.
+Runs [`voxeldata.masks.validate_labels`](<https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.validate_labels>), then [`validate_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>") on `labels` and `data`.
 
 Parameters:
 
@@ -448,7 +448,7 @@ validate_mask(
 
 Validate a mask against `data` and ConfUSIus's rules.
 
-Runs `voxeldata.masks.validate_mask`, then `validate_voxeldata` on `mask` and `data`.
+Runs [`voxeldata.masks.validate_mask`](<https://confusius.tools/voxeldata/latest/api/masks/#voxeldata.masks.validate_mask>), then [`validate_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">validate_voxeldata</span>") on `mask` and `data`.
 
 Parameters:
 
@@ -695,13 +695,13 @@ validate_voxeldata(
 
 Validate a VoxelData array against ConfUSIus's rules, without modifying it.
 
-Runs `voxeldata.validation.validate_voxeldata`, then checks the rules ConfUSIus adds:
+Runs [`voxeldata.validation.validate_voxeldata`](<https://confusius.tools/voxeldata/latest/api/validation/#voxeldata.validation.validate_voxeldata>), then checks the rules ConfUSIus adds:
 
 - A `pose` dimension has one affine per pose, and unique, finite labels.
 - A `time` coordinate carries `units`, `volume_acquisition_reference`, and `volume_acquisition_duration`.
 - A `slice_time` coordinate stays within each volume's acquisition window.
 
-The optional flags add requirements needed by a particular consumer. Use `canonicalize_voxeldata` when scalar indexing may have removed a voxel dimension.
+The optional flags add requirements needed by a particular consumer. Use [`canonicalize_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.canonicalize_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">canonicalize_voxeldata</span>") when scalar indexing may have removed a voxel dimension.
 
 Parameters:
 

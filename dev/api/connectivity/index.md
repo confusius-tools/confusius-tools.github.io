@@ -54,7 +54,7 @@ Parameters:
   Estimator used to compute covariance matrices. Defaults to `LedoitWolf(store_precision=False)`, which applies a small shrinkage towards zero compared to the maximum-likelihood estimate.
 - #### **`kind`**
 
-  (`(covariance, correlation, 'partial correlation', tangent, precision)`, default: `"covariance"` ) –
+  (`('covariance', 'correlation', 'partial correlation', 'tangent', 'precision')`, default: `"covariance"` ) –
 
   Type of connectivity matrix to compute.
 
@@ -96,7 +96,7 @@ Attributes:
 >
 > **Notes**
 >
-> Adapted from Nilearn's `ConnectivityMeasure` (BSD-3-Clause License; see `NOTICE` for attribution).
+> Adapted from Nilearn's [`ConnectivityMeasure`](<https://nilearn.github.io/stable/modules/generated/nilearn.connectome.ConnectivityMeasure.html#nilearn.connectome.ConnectivityMeasure>) (BSD-3-Clause License; see `NOTICE` for attribution).
 
 **References**
 
@@ -382,7 +382,7 @@ Computes voxel-wise Pearson correlation maps between one or more seed region sig
 
 Two ways to supply the seed signal are supported:
 
-- **Mask-based** (`seed_masks`): integer label maps are passed and the seed signals are extracted from the (optionally cleaned) data via `extract_with_labels`. Signal cleaning via `clean` is applied to the full data array *before* seed extraction so that both the seed signal and the per-voxel signals are preprocessed consistently.
+- **Mask-based** (`seed_masks`): integer label maps are passed and the seed signals are extracted from the (optionally cleaned) data via [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>). Signal cleaning via [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span>") is applied to the full data array *before* seed extraction so that both the seed signal and the per-voxel signals are preprocessed consistently.
 - **Signal-based** (`seed_signals`): pre-computed `(time, region)` seed signals are provided directly. In this case extraction is skipped entirely and the supplied signals are correlated against the (optionally cleaned) data. This is useful when the seed signal has been computed externally or originates from a different modality.
 
 Exactly one of `seed_masks` or `seed_signals` must be provided.
@@ -393,7 +393,7 @@ Parameters:
 
   (`DataArray`, default: `None` ) –
 
-  Integer label maps defining the seed region(s). Two formats are accepted (same as `extract_with_labels`):
+  Integer label maps defining the seed region(s). Two formats are accepted (same as [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>)):
 
   - **Flat label map**: spatial dims only, e.g. `(k, j, i)`. Background voxels are `0`; each unique non-zero integer is a separate seed region.
   - **Stacked mask format**: leading `mask` dim followed by spatial dims, e.g. `(mask, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap.
@@ -413,7 +413,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Keyword arguments forwarded to `clean`. Cleaning is applied before computing correlations. If `mask` is provided, cleaning is applied to the masked `(time, space)` signals for efficiency. If not provided, no cleaning is applied.
+  Keyword arguments forwarded to [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span>"). Cleaning is applied before computing correlations. If `mask` is provided, cleaning is applied to the masked `(time, space)` signals for efficiency. If not provided, no cleaning is applied.
 
   > **Chunking along time**
   >
@@ -422,16 +422,16 @@ Parameters:
 
   (`DataArray`, default: `None` ) –
 
-  Boolean spatial mask selecting which voxels are included in the correlation computation. When provided, voxel signals are first extracted with `extract_with_mask`, so cleaning and correlation are computed only on masked voxels. Output maps retain the full spatial geometry, with voxels outside the mask set to `0`.
+  Boolean spatial mask selecting which voxels are included in the correlation computation. When provided, voxel signals are first extracted with [`extract_with_mask`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_mask>), so cleaning and correlation are computed only on masked voxels. Output maps retain the full spatial geometry, with voxels outside the mask set to `0`.
 
 Attributes:
 
 - **`seed_signals_`** (`(time, region) xarray.DataArray`) –
 
-  Extracted (and cleaned) seed region signals when `seed_masks` is used, or the supplied signals (possibly transposed to `(time, region)` order) when `seed_signals` is used. Set after `fit`.
+  Extracted (and cleaned) seed region signals when `seed_masks` is used, or the supplied signals (possibly transposed to `(time, region)` order) when `seed_signals` is used. Set after [`fit`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>").
 - **`maps_`** (`(region, ...) xarray.DataArray`) –
 
-  Voxel-wise Pearson r maps, one per seed region, set after `fit`. `region` is the leading dimension; the remaining dimensions match the spatial dimensions of the data passed to `fit`. If a single region is present the `region` dimension is squeezed out. `attrs["cmap"]` is set to `"berlin"`, `attrs["norm"]` to `Normalize(vmin=-1, vmax=1)`, and `attrs["long_name"]` to `"Pearson r"` so that plotting functions pick up sensible defaults automatically.
+  Voxel-wise Pearson r maps, one per seed region, set after [`fit`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>"). `region` is the leading dimension; the remaining dimensions match the spatial dimensions of the data passed to [`fit`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>"). If a single region is present the `region` dimension is squeezed out. `attrs["cmap"]` is set to `"berlin"`, `attrs["norm"]` to `Normalize(vmin=-1, vmax=1)`, and `attrs["long_name"]` to `"Pearson r"` so that plotting functions pick up sensible defaults automatically.
 
 Examples:
 
@@ -720,7 +720,7 @@ vector_to_symmetric_matrix(
 
 Return the symmetric matrix given its flattened lower triangular part.
 
-This is the inverse of `symmetric_matrix_to_vector`. Diagonal elements are multiplied by `sqrt(2)` to invert the norm-preserving scaling applied during vectorization. Acts on the last dimension of the input if it is not 1D.
+This is the inverse of [`symmetric_matrix_to_vector`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.symmetric_matrix_to_vector> "<span class=\"doc doc-object-name doc-function-name\">symmetric_matrix_to_vector</span>"). Diagonal elements are multiplied by `sqrt(2)` to invert the norm-preserving scaling applied during vectorization. Acts on the last dimension of the input if it is not 1D.
 
 Parameters:
 

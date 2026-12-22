@@ -56,9 +56,9 @@ fetch_brainglobe_atlas(
 
 Fetch a BrainGlobe brain atlas by name and return it as an atlas Dataset.
 
-Downloads the named atlas via the [BrainGlobe Atlas API](<https://brainglobe.info/documentation/brainglobe-atlasapi/index.html>) on first call, caching it in BrainGlobe's own atlas cache (shared with other BrainGlobe tools), then builds a self-describing atlas `xarray.Dataset`.
+Downloads the named atlas via the [BrainGlobe Atlas API](<https://brainglobe.info/documentation/brainglobe-atlasapi/index.html>) on first call, caching it in BrainGlobe's own atlas cache (shared with other BrainGlobe tools), then builds a self-describing atlas [`xarray.Dataset`](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset>).
 
-The first fetch of an atlas also downloads every available region surface mesh, in one batched call rather than BrainGlobe's one-at-a-time lazy download, so `get_meshes` works offline afterwards for those regions. Regions with no upstream mesh are recorded in `.confusius-unavailable-meshes.json` in the versioned BrainGlobe mesh directory; later fetches skip them silently without network access. Delete this record to recheck availability if upstream meshes change without a version bump. If the BrainGlobe bucket is unreachable, uncached meshes fall back to that lazy download on first use.
+The first fetch of an atlas also downloads every available region surface mesh, in one batched call rather than BrainGlobe's one-at-a-time lazy download, so [`get_meshes`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.get_meshes> "<span class=\"doc doc-object-name doc-function-name\">get_meshes</span>") works offline afterwards for those regions. Regions with no upstream mesh are recorded in `.confusius-unavailable-meshes.json` in the versioned BrainGlobe mesh directory; later fetches skip them silently without network access. Delete this record to recheck availability if upstream meshes change without a version bump. If the BrainGlobe bucket is unreachable, uncached meshes fall back to that lazy download on first use.
 
 Parameters:
 
@@ -268,7 +268,7 @@ Raises:
 
 **References**
 
-1. Khallaf, M. A., Hart, D. W., Luo, W., Murad, F., Cybis Pereira, F., Mendez-Aranda, D., Hagenah, N., Rossi, A., Bégay, V., Okrouhlík, J., Krautwurst, D., Ngalameno, M. K., Ganswindt, A., Barker, A. J., Šumbera, R., Knaden, M., Pezet, S., Woehler, A., Hansson, B. S., Bennett, N. C., &amp; Lewin, G. R. (2026). A queen odour mediates reproductive suppression in a eusocial mammal. *Nature*. [https://doi.org/10.1038/s41586-026-10772-5](<https://doi.org/10.1038/s41586-026-10772-5>)
+1. Khallaf, M. A., Hart, D. W., Luo, W., Murad, F., Cybis Pereira, F., Mendez-Aranda, D., Hagenah, N., Rossi, A., Bégay, V., Okrouhlík, J., Krautwurst, D., Ngalameno, M. K., Ganswindt, A., Barker, A. J., Šumbera, R., Knaden, M., Pezet, S., Woehler, A., Hansson, B. S., Bennett, N. C., & Lewin, G. R. (2026). A queen odour mediates reproductive suppression in a eusocial mammal. *Nature*. [https://doi.org/10.1038/s41586-026-10772-5](<https://doi.org/10.1038/s41586-026-10772-5>)
 2. fUSI dataset on Edmond (Max Planck Society): [https://doi.org/10.17617/3.7QCU1F](<https://doi.org/10.17617/3.7QCU1F>)
 3. Dataset license (CC0 1.0): [https://creativecommons.org/publicdomain/zero/1.0/](<https://creativecommons.org/publicdomain/zero/1.0/>)
 
@@ -344,7 +344,7 @@ Raises:
 
 **References**
 
-1. Landemard, A., Krumin, M., Harris, K. D., &amp; Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>)
+1. Landemard, A., Krumin, M., Harris, K. D., & Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>)
 2. [ConfUSIus dataset collection](<https://github.com/confusius-tools/confusius-datasets>).
 3. Dataset license (CC BY-NC 4.0): [https://creativecommons.org/licenses/by-nc/4.0/](<https://creativecommons.org/licenses/by-nc/4.0/>)
 

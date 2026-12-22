@@ -1,6 +1,6 @@
 # Datasets
 
-The `confusius.datasets` module provides fetchers for publicly available atlases, templates, and fUSI datasets distributed in [fUSI-BIDS](<https://bids.neuroimaging.io/>) format. Each fetcher downloads the dataset on first call, caches it locally for offline reuse, and returns either the path to the root directory, or a more specific object (e.g., a DataArray for templates or an atlas Dataset for atlases). The sample beamformed IQ fetcher is an exception: it reads chunks lazily over the network instead of caching the recording.
+The [`confusius.datasets`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets> "<span class=\"doc doc-object-name doc-module-name\">datasets</span>") module provides fetchers for publicly available atlases, templates, and fUSI datasets distributed in [fUSI-BIDS](<https://bids.neuroimaging.io/>) format. Each fetcher downloads the dataset on first call, caches it locally for offline reuse, and returns either the path to the root directory, or a more specific object (e.g., a DataArray for templates or an [atlas Dataset](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas> "<span class=\"doc doc-object-name doc-module-name\">atlas</span>") for atlases). The sample beamformed IQ fetcher is an exception: it reads chunks lazily over the network instead of caching the recording.
 
 > [!TIP]
 >
@@ -79,7 +79,7 @@ ConfUSIus resolves the cache directory using the following priority chain:
 2. The `CONFUSIUS_DATA` environment variable.
 3. The platform cache directory (e.g. `~/.cache/confusius` on Linux, `~/Library/Caches/confusius` on macOS, `%LOCALAPPDATA%\confusius\Cache` on Windows).
 
-You can inspect the resolved directory at any time with `get_datasets_dir`:
+You can inspect the resolved directory at any time with [`get_datasets_dir`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.get_datasets_dir> "<span class=\"doc doc-object-name doc-function-name\">get_datasets_dir</span>"):
 
 ```pycon
 >>> from confusius.datasets import get_datasets_dir
@@ -91,7 +91,7 @@ Each collection fetcher caches releases under `<recipe>/<version>/` (e.g. `nunez
 
 ## Listing Available Datasets
 
-Use `list_datasets` to print a table of available fetchers and their full download sizes:
+Use [`list_datasets`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.list_datasets> "<span class=\"doc doc-object-name doc-function-name\">list_datasets</span>") to print a table of available fetchers and their full download sizes:
 
 ```pycon
 >>> from confusius.datasets import list_datasets
@@ -125,7 +125,7 @@ confusius datasets --list
 
 Simultaneous neural activity and cerebral blood volume recordings in awake mice, from Nunez-Elizalde et al. (2022)[^/dev/user-guide/datasets/#nunez2022], converted to fUSI-BIDS format and hosted in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/nunez-elizalde-2022-bids/>). Total size: **\~7 GB**.
 
-Use `fetch_nunez_elizalde_2022` to download the dataset. Four filters narrow the download:
+Use [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>") to download the dataset. Four filters narrow the download:
 
 | Filter | BIDS entity | Example |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ bids_root = fetch_nunez_elizalde_2022(
 
 Functional ultrasound imaging data from a rat model of neuroinflammation, from Pereira et al. (2025)[^/dev/user-guide/datasets/#pereira2025], re-exported to fUSI-BIDS format and hosted in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/pereira-2025-bids/>). Total size: **\~30 GB**.
 
-Use `fetch_pereira_2025` to download the dataset. Three filters narrow the download:
+Use [`fetch_pereira_2025`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pereira_2025> "<span class=\"doc doc-object-name doc-function-name\">fetch_pereira_2025</span>") to download the dataset. Three filters narrow the download:
 
 | Filter | BIDS entity / scope | Example |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ bids_root = fetch_pereira_2025(
 
 Functional ultrasound imaging data from freely-moving rats investigating vascular coding of speed in the spatial navigation system, from Cybis Pereira et al. (2026)[^/dev/user-guide/datasets/#cybis2026], hosted in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/cybis-pereira-2026-bids/>). Total size: **\~13 GB**.
 
-Use `fetch_cybis_pereira_2026` to download the dataset. Four filters narrow the download:
+Use [`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span>") to download the dataset. Four filters narrow the download:
 
 | Filter | BIDS entity / scope | Example |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ bids_root = fetch_cybis_pereira_2026(
 
 Transcranial mouse resting-state fUSI recordings and derivatives, from Pepe, Mariani et al. (2026)[^/dev/user-guide/datasets/#pepe_mariani2026], re-exported to fUSI-BIDS format and hosted in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/pepe-mariani-2026-bids/>). Total size: **\~38 GB**.
 
-Use `fetch_pepe_mariani_2026` to download the dataset. Five filters narrow the download:
+Use [`fetch_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_pepe_mariani_2026</span>") to download the dataset. Five filters narrow the download:
 
 | Filter | BIDS entity / scope | Example |
 | --- | --- | --- |
@@ -231,7 +231,7 @@ bids_root = fetch_pepe_mariani_2026(datasets="registered", datatypes="fusi")
 
 Functional ultrasound imaging recordings from awake, head-fixed, freely-running mice, from Landemard et al. (2026)[^/dev/user-guide/datasets/#landemard2026], re-exported to fUSI-BIDS format and hosted in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/landemard-2026-bids/>). Total size: **\~42 GB**.
 
-Use `fetch_landemard_2026` to download the dataset. Four filters narrow the download:
+Use [`fetch_landemard_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_landemard_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_landemard_2026</span>") to download the dataset. Four filters narrow the download:
 
 | Filter | BIDS entity / scope | Example |
 | --- | --- | --- |
@@ -267,7 +267,7 @@ bids_root = fetch_landemard_2026(
 
 Functional ultrasound imaging data from naked mole-rats exposed to olfactory stimulation, from Khallaf et al. (2026)[^/dev/user-guide/datasets/#khallaf2026], organised following BIDS and the proposed fUSI extension BEP-040. The original data is published on [Edmond (10.17617/3.7QCU1F)](<https://doi.org/10.17617/3.7QCU1F>); ConfUSIus downloads individual files from the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#datasets/khallaf-2026-bids/>) rather than the source archive.
 
-Use `fetch_khallaf_2026` to download the dataset. Six filters narrow the download:
+Use [`fetch_khallaf_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_khallaf_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_khallaf_2026</span>") to download the dataset. Six filters narrow the download:
 
 | Filter | BIDS entity / scope | Example |
 | --- | --- | --- |
@@ -310,7 +310,7 @@ bids_root = fetch_khallaf_2026(
 
 ## Working with fUSI-BIDS Datasets
 
-fUSI-BIDS dataset fetchers return a `pathlib.Path` to the dataset's root directory. You may want to use the [PyBIDS](<https://bids-standard.github.io/pybids/>) package for querying files, or simply use `pathlib` for quick exploration:
+fUSI-BIDS dataset fetchers return a [`pathlib.Path`](<https://docs.python.org/3/library/pathlib.html#pathlib.Path>) to the dataset's root directory. You may want to use the [PyBIDS](<https://bids-standard.github.io/pybids/>) package for querying files, or simply use [`pathlib`](<https://docs.python.org/3/library/pathlib.html#module-pathlib>) for quick exploration:
 
 ```python
 # List every power Doppler NIfTI for one subject.
@@ -335,7 +335,7 @@ Versions are immutable and use separate cache directories. Refreshing an unchang
 
 ## Available Samples
 
-`fetch_sample_beamformed_iq` opens a Landemard et al. (2026) recording lazily from the collection:
+[`fetch_sample_beamformed_iq`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_sample_beamformed_iq> "<span class=\"doc doc-object-name doc-function-name\">fetch_sample_beamformed_iq</span>") opens a Landemard et al. (2026) recording lazily from the collection:
 
 ```python
 from confusius.datasets import fetch_sample_beamformed_iq
@@ -350,7 +350,7 @@ Release metadata is cached like other datasets; use `refresh=True` to check for 
 
 A vascular mouse fUSI template from Brunner, Grillet et al. (2021)[^/dev/user-guide/datasets/#brunner2021], sourced from the Macé and Montaldo Zenodo dataset[^/dev/user-guide/datasets/#brunner_dataset] and distributed as a NIfTI with its JSON sidecar in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#templates/brunner-grillet-2021-template/>) under **CC BY 4.0**. Total size: **\~16.3 MB**.
 
-Use `fetch_template_brunner_grillet_2021` to download and load the template directly. Its axes are reordered onto the Allen 50 µm grid, whose affine is explicitly assigned without changing vascular voxel values:
+Use [`fetch_template_brunner_grillet_2021`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_brunner_grillet_2021> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_brunner_grillet_2021</span>") to download and load the template directly. Its axes are reordered onto the Allen 50 µm grid, whose affine is explicitly assigned without changing vascular voxel values:
 
 ```python
 from confusius.datasets import (
@@ -364,7 +364,7 @@ atlas = fetch_brainglobe_atlas("allen_mouse_50um")
 
 A mouse fUSI template derived from Pepe, Mariani et al. (2026)[^/dev/user-guide/datasets/#pepe_mariani2026] and distributed as a NIfTI with its JSON sidecar in the [S3 collection](<https://confusius-datasets.s3.amazonaws.com/index.html#templates/pepe-mariani-2026-template/>). Total size: **\~5.5 MB**.
 
-Use `fetch_template_pepe_mariani_2026` to download and load the template directly. Its native voxel grid and scanner-space `qform` are retained for registration. The `sform` encodes the full Allen atlas alignment, including shear. Use `sform` to resample the atlas onto the template's native grid:
+Use [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>") to download and load the template directly. Its native voxel grid and scanner-space `qform` are retained for registration. The `sform` encodes the full Allen atlas alignment, including shear. Use `sform` to resample the atlas onto the template's native grid:
 
 ```python
 from confusius.datasets import fetch_brainglobe_atlas, fetch_template_pepe_mariani_2026
@@ -379,7 +379,7 @@ resampled_atlas = atlas.atlas.resample_like(
 
 ## Available Brain Atlases
 
-`fetch_brainglobe_atlas` fetches any [BrainGlobe](<https://brainglobe.info/>) atlas by name and returns it as an atlas `xarray.Dataset`. ConfUSIus provides the `.atlas` accessor for common atlas operations like resampling, masking, and region lookups:
+[`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") fetches any [BrainGlobe](<https://brainglobe.info/>) atlas by name and returns it as an atlas [`xarray.Dataset`](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset>). ConfUSIus provides the [`.atlas`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span>") accessor for common atlas operations like resampling, masking, and region lookups:
 
 ```python
 from confusius.datasets import fetch_brainglobe_atlas
@@ -388,17 +388,17 @@ atlas = fetch_brainglobe_atlas("allen_mouse_100um")
 masks = atlas.atlas.get_masks("VISp")
 ```
 
-Unlike the fUSI-BIDS datasets above, BrainGlobe atlases are cached in BrainGlobe's own atlas directory (`~/.brainglobe`, shared with other BrainGlobe tools), so they do not appear in `list_datasets`. Use `data_dir` to override the cache location.
+Unlike the fUSI-BIDS datasets above, BrainGlobe atlases are cached in BrainGlobe's own atlas directory (`~/.brainglobe`, shared with other BrainGlobe tools), so they do not appear in [`list_datasets`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.list_datasets> "<span class=\"doc doc-object-name doc-function-name\">list_datasets</span>"). Use `data_dir` to override the cache location.
 
 ## API Reference
 
-See the `confusius.datasets` API reference for the full list of parameters and return types.
+See the [`confusius.datasets` API reference](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets> "<span class=\"doc doc-object-name doc-module-name\">datasets</span>") for the full list of parameters and return types.
 
 [^/dev/user-guide/datasets/#nunez2022]: Nunez-Elizalde, A.O. et al. (2022). Neural correlates of blood flow measured by ultrasound. *Neuron*, 110(10), 1631–1640. [https://doi.org/10.1016/j.neuron.2022.02.012](<https://doi.org/10.1016/j.neuron.2022.02.012>)
 
 [^/dev/user-guide/datasets/#cybis2026]: Cybis Pereira, F. et al. (2026). A vascular code for speed in the spatial navigation system. *Cell Reports*, 45(1). [https://doi.org/10.1016/j.celrep.2025.116791](<https://doi.org/10.1016/j.celrep.2025.116791>)
 
-[^/dev/user-guide/datasets/#landemard2026]: Landemard, A., Krumin, M., Harris, K. D., &amp; Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>)
+[^/dev/user-guide/datasets/#landemard2026]: Landemard, A., Krumin, M., Harris, K. D., & Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. [https://doi.org/10.1038/s41586-026-10350-9](<https://doi.org/10.1038/s41586-026-10350-9>)
 
 [^/dev/user-guide/datasets/#pereira2025]: Pereira, M. et al. (2025). Induction of haemodynamic travelling waves by glial-related vasomotion in a rat model of neuroinflammation: Implications for functional neuroimaging. *eBioMedicine*, 116, 105777. [https://doi.org/10.1016/j.ebiom.2025.105777](<https://doi.org/10.1016/j.ebiom.2025.105777>)
 

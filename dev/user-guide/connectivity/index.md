@@ -8,10 +8,10 @@
 >
 > **Seed-based analysis:**
 >
-> - `SeedBasedMaps`: Compute seed-based Pearson correlation maps from fUSI time series.
+> - [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>"): Compute seed-based Pearson correlation maps from fUSI time series.
 >
 > **Connectivity matrices:**
 >
-> - `ConnectivityMatrix`: Compute functional connectivity matrices from fUSI time series.
+> - [`ConnectivityMatrix`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.ConnectivityMatrix> "<span class=\"doc doc-object-name doc-class-name\">ConnectivityMatrix</span>"): Compute functional connectivity matrices from fUSI time series.
 >
 > Please refer to the [API Reference](<https://confusius.tools/dev/api/connectivity/index.md>) for more information.

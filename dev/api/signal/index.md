@@ -78,7 +78,7 @@ Parameters:
 
   (`(time,) xarray.DataArray or numpy.ndarray`) –
 
-  Boolean sample mask indicating which timepoints to keep (`True`) vs. remove (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see `ensure_time_aligned`).
+  Boolean sample mask indicating which timepoints to keep (`True`) vs. remove (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")).
 
 Returns:
 
@@ -212,7 +212,7 @@ Parameters:
   If not provided, no detrending is applied.
 - #### **`standardize_method`**
 
-  (`(zscore, psc)`, default: `"zscore"` ) –
+  (`('zscore', 'psc')`, default: `"zscore"` ) –
 
   Standardization method. If not provided, no standardization is applied.
 - #### **`low_cutoff`**
@@ -227,19 +227,19 @@ Parameters:
   High cutoff frequency in Hz. Frequencies above this are attenuated (acts as low-pass filter). If not provided, no low-pass filtering is applied.
 - #### **`filter_method`**
 
-  (`(butterworth, cosine)`, default: `"butterworth"` ) –
+  (`('butterworth', 'cosine')`, default: `"butterworth"` ) –
 
   Filtering method used when `low_cutoff` or `high_cutoff` is provided. Butterworth filtering supports low-pass, high-pass, and band-pass filtering. Cosine filtering supports high-pass filtering only.
 - #### **`filter_kwargs`**
 
   (`dict`, default: `None` ) –
 
-  Extra keyword arguments passed to the selected filtering function. This means `filter_butterworth` when `filter_method="butterworth"` and `filter_cosine` when `filter_method="cosine"`.
+  Extra keyword arguments passed to the selected filtering function. This means [`filter_butterworth`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.filter_butterworth> "<span class=\"doc doc-object-name doc-function-name\">filter_butterworth</span>") when `filter_method="butterworth"` and [`filter_cosine`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.filter_cosine> "<span class=\"doc doc-object-name doc-function-name\">filter_cosine</span>") when `filter_method="cosine"`.
 - #### **`confounds`**
 
   (`(time, n_confounds) xarray.DataArray, numpy.ndarray, or             pandas.DataFrame`, default: `None` ) –
 
-  Confound regressors to remove. Can have shape `(time,)` for a single confound. When provided, confounds are detrended and filtered along with signals before regression. A DataArray must have a `time` dimension; a DataFrame must have a `time` column, its other numeric columns being the confounds; a NumPy array must have time along its first axis. `time` coordinates must match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); an input without `time` coordinates is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see `ensure_time_aligned`). If not provided, no confound regression is applied.
+  Confound regressors to remove. Can have shape `(time,)` for a single confound. When provided, confounds are detrended and filtered along with signals before regression. A DataArray must have a `time` dimension; a DataFrame must have a `time` column, its other numeric columns being the confounds; a NumPy array must have time along its first axis. `time` coordinates must match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); an input without `time` coordinates is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")). If not provided, no confound regression is applied.
 - #### **`standardize_confounds`**
 
   (`bool`, default: `True` ) –
@@ -254,10 +254,10 @@ Parameters:
 
   (`(time,) xarray.DataArray or numpy.ndarray`, default: `None` ) –
 
-  Boolean sample mask indicating which timepoints to keep (`True`) vs. remove (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see `ensure_time_aligned`). If not provided, no scrubbing is applied.
+  Boolean sample mask indicating which timepoints to keep (`True`) vs. remove (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")). If not provided, no scrubbing is applied.
 - #### **`interpolate_method`**
 
-  (`(linear, nearest, zero, slinear, quadratic, cubic, quintic, polynomial, pchip, barycentric, krogh, akima, makima)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'zero', 'slinear', 'quadratic', 'cubic', 'quintic', 'polynomial', 'pchip', 'barycentric', 'krogh', 'akima', 'makima')`, default: `"linear"` ) –
 
   Interpolation method passed to `confusius.signal.interpolate_samples` when using pre-scrubbing interpolation. Ignored if `sample_mask` is not provided or if no detrending or filtering is applied. Common options:
 
@@ -291,7 +291,7 @@ Warns:
 >
 > **Notes**
 >
-> Signals with pose-dependent `(time, pose)` `time` coordinates are cleaned pose by pose along `time`. `confounds` and `sample_mask` are per-volume quantities and align with the whole-volume time (see `ensure_time_aligned`), so the same confounds and mask apply to every pose.
+> Signals with pose-dependent `(time, pose)` `time` coordinates are cleaned pose by pose along `time`. `confounds` and `sample_mask` are per-volume quantities and align with the whole-volume time (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")), so the same confounds and mask apply to every pose.
 
 **References**
 
@@ -595,7 +595,7 @@ Parameters:
   Filter order. Higher orders give steeper roll-off but may be less stable.
 - #### **`padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Type of padding to use. See `scipy.signal.sosfiltfilt` for details. `"odd"` pads with odd-extension (reduces edge effects), `"even"` pads with even-extension, and `"constant"` extends the endpoint values. Pass `None` to disable padding.
 - #### **`padlen`**
@@ -743,10 +743,10 @@ Parameters:
 
   (`(time,) xarray.DataArray or numpy.ndarray`) –
 
-  Boolean sample mask indicating which timepoints to keep (`True`) vs. interpolate (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see `ensure_time_aligned`).
+  Boolean sample mask indicating which timepoints to keep (`True`) vs. interpolate (`False`). A DataArray must have a `time` dimension whose coordinates match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); a NumPy array, or a DataArray without `time` coordinates, is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")).
 - #### **`method`**
 
-  (`(linear, nearest, zero, slinear, quadratic, cubic, quintic, polynomial, pchip, barycentric, krogh, akima, makima)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'zero', 'slinear', 'quadratic', 'cubic', 'quintic', 'polynomial', 'pchip', 'barycentric', 'krogh', 'akima', 'makima')`, default: `"linear"` ) –
 
   Interpolation method passed to `xarray.DataArray.interp`. Common options:
 
@@ -873,7 +873,7 @@ Parameters:
 
   (`(time, n_confounds) xarray.DataArray, numpy.ndarray, or             pandas.DataFrame`) –
 
-  Confound regressors to remove. Can have shape `(time,)` for a single confound. A DataArray must have a `time` dimension; a DataFrame must have a `time` column, its other numeric columns being the confounds; a NumPy array must have time along its first axis. `time` coordinates must match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); an input without `time` coordinates is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see `ensure_time_aligned`).
+  Confound regressors to remove. Can have shape `(time,)` for a single confound. A DataArray must have a `time` dimension; a DataFrame must have a `time` column, its other numeric columns being the confounds; a NumPy array must have time along its first axis. `time` coordinates must match those of `signals` within the default coordinate-comparison tolerance (`rtol=1e-5`, `atol=1e-8`); an input without `time` coordinates is assumed ordered like `signals` and takes its `time` coordinates, with a warning since alignment cannot be verified (see [`ensure_time_aligned`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.ensure_time_aligned> "<span class=\"doc doc-object-name doc-function-name\">ensure_time_aligned</span>")).
 - #### **`standardize_confounds`**
 
   (`bool`, default: `True` ) –
@@ -914,7 +914,7 @@ Warns:
 
 **References**
 
-1. Friston, K. J., Holmes, A. P., Worsley, K. J., Poline, J. P., Frith, C. D., &amp; Frackowiak, R. S. (1994). Statistical parametric maps in functional imaging: a general linear approach. Human brain mapping, 2(4), 189-210.
+1. Friston, K. J., Holmes, A. P., Worsley, K. J., Poline, J. P., Frith, C. D., & Frackowiak, R. S. (1994). Statistical parametric maps in functional imaging: a general linear approach. Human brain mapping, 2(4), 189-210.
 
 Examples:
 
@@ -974,7 +974,7 @@ Parameters:
   Array to standardize. Must have a `time` dimension. Can be any shape, e.g., extracted signals `(time, space)` or VoxelData array `(time, k, j, i)`.
 - #### **`method`**
 
-  (`(zscore, psc)`, default: `"zscore"` ) –
+  (`('zscore', 'psc')`, default: `"zscore"` ) –
 
   Standardization method:
 

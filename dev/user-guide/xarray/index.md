@@ -20,7 +20,7 @@ ConfUSIus has no array class of its own: its data stays in plain Xarray objects,
 
 Xarray has three data structures. ConfUSIus uses each following the [VoxelData](<https://confusius.tools/dev/user-guide/voxeldata/index.md>) model.
 
-A **DataArray** is a single array with dimensions, coordinates, and attributes. Loading a recording with `cf.load`, for example a power Doppler file from the Nunez-Elizalde 2022 dataset, gives a **VoxelData array**:
+A **[DataArray](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray>)** is a single array with dimensions, coordinates, and attributes. Loading a recording with [`cf.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>"), for example a power Doppler file from the [Nunez-Elizalde 2022 dataset](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>"), gives a **VoxelData array**:
 
 ```pycon
 >>> import confusius as cf
@@ -53,14 +53,14 @@ Attributes: (12/24)
 
 From top to bottom:
 
-- **Dimensions** `(time, k, j, i)`, with the voxel dimensions last; see [Dimensions](<https://confusius.tools/dev/user-guide/voxeldata/#dimensions>).
-- **Data**: a [Dask](<https://www.dask.org/>) array, as ConfUSIus loaders read values only when you ask for them. `.data` returns this underlying array, and `.values` a NumPy array, reading the values from disk if needed. `.compute()` loads them but keeps a DataArray.
-- **Coordinates**: timestamps in seconds, integer voxel labels `k`, `j`, and `i`, and world coordinates `z`, `y`, and `x` in millimeters. The `VoxelToWorldIndex` under `Indexes` computes the world coordinates from the voxel labels.
+- **Dimensions** `(time, k, j, i)`, with the voxel dimensions last; see [Dimensions](<https://confusius.tools/dev/user-guide/voxeldata/index.md#dimensions>).
+- **Data**: a [Dask](<https://www.dask.org/>) array, as ConfUSIus loaders read values only when you ask for them. [`.data`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.data.html#xarray.DataArray.data>) returns this underlying array, and [`.values`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.values.html#xarray.DataArray.values>) a NumPy array, reading the values from disk if needed. [`.compute()`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.compute.html#xarray.DataArray.compute>) loads them but keeps a DataArray.
+- **Coordinates**: timestamps in seconds, integer voxel labels `k`, `j`, and `i`, and world coordinates `z`, `y`, and `x` in millimeters. The [`VoxelToWorldIndex`](<https://confusius.tools/voxeldata/latest/api/voxel-to-world-index/#voxeldata.index.VoxelToWorldIndex>) under `Indexes` computes the world coordinates from the voxel labels.
 - **Attributes**: acquisition metadata. Most ConfUSIus functions keep them, and some need them, such as `transmit_frequency` for velocity estimation.
 
-A **Dataset** groups DataArrays that share dimensions and coordinates. An atlas from `fetch_brainglobe_atlas` is a **VoxelData dataset**: its `template`, `annotation`, and `hemispheres` variables share one voxel grid. Select a variable, as in `atlas["template"]`, to get a VoxelData array.
+A **[Dataset](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset>)** groups DataArrays that share dimensions and coordinates. An atlas from [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") is a **VoxelData dataset**: its `template`, `annotation`, and `hemispheres` variables share one voxel grid. Select a variable, as in `atlas["template"]`, to get a VoxelData array.
 
-A **DataTree** nests Datasets in groups, which may use different grids. A **VoxelData tree** keeps results on several grids together, such as registered images and the transforms that produced them.
+A **[DataTree](<https://docs.xarray.dev/en/stable/generated/xarray.DataTree.html#xarray.DataTree>)** nests Datasets in groups, which may use different grids. A **VoxelData tree** keeps results on several grids together, such as registered images and the transforms that produced them.
 
 The VoxelData user guide explains [datasets and trees](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxeldata-datasets-and-trees>) in more detail. Most ConfUSIus functions take DataArrays.
 
@@ -73,7 +73,7 @@ A DataArray mostly behaves like a NumPy array, and NumPy functions such as `np.s
 - `@` sums over every dimension the two arrays share, not over the last and first axes.
 - Reductions and indexing take dimension names.
 
-`.isel` indexes by integer position, and `.sel` by coordinate value:
+[`.isel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.isel.html#xarray.DataArray.isel>) indexes by integer position, and [`.sel`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.sel.html#xarray.DataArray.sel>) by coordinate value:
 
 ```python
 mean_volume = pwd.mean("time")
@@ -81,44 +81,44 @@ first_50_volumes = pwd.isel(time=slice(0, 50))
 band = pwd.sel(y=slice(3, 5))  # Depths 3-5 mm.
 ```
 
-Selecting by world coordinate has a few rules of its own; see [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). With a `pose` dimension, world coordinates and possibly `time` depend on the pose: select a pose first, as in `multipose.sel(pose=0).sel(y=slice(3, 5))`. See [Unconsolidated Multi-Pose Data](<https://confusius.tools/dev/user-guide/voxeldata/#unconsolidated-multi-pose-data>).
+Selecting by world coordinate has a few rules of its own; see [Selecting by World Coordinate](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#selecting-by-world-coordinate>). With a `pose` dimension, world coordinates and possibly `time` depend on the pose: select a pose first, as in `multipose.sel(pose=0).sel(y=slice(3, 5))`. See [Unconsolidated Multi-Pose Data](<https://confusius.tools/dev/user-guide/voxeldata/index.md#unconsolidated-multi-pose-data>).
 
-Scalar indexing such as `pwd.isel(k=0)` drops the `k` dimension but keeps its label as a scalar coordinate. `canonicalize_voxeldata` restores it, and ConfUSIus functions do so automatically. To keep the dimension, index with a list: `pwd.isel(k=[0])`.
+Scalar indexing such as `pwd.isel(k=0)` drops the `k` dimension but keeps its label as a scalar coordinate. [`canonicalize_voxeldata`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.canonicalize_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">canonicalize_voxeldata</span>") restores it, and ConfUSIus functions do so automatically. To keep the dimension, index with a list: `pwd.isel(k=[0])`.
 
 ## Accessors
 
-An **accessor** is Xarray's way of adding a namespace to every DataArray or Dataset, such as `.fusi`, so that related functions are reachable from the data itself. See [Extending Xarray](<https://docs.xarray.dev/en/stable/internals/extending-xarray.html>). Importing ConfUSIus registers three:
+An **accessor** is Xarray's way of adding a namespace to every DataArray or Dataset, such as [`.fusi`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span>"), so that related functions are reachable from the data itself. See [Extending Xarray](<https://docs.xarray.dev/en/stable/internals/extending-xarray.html>). Importing ConfUSIus registers three:
 
 ```python
 import confusius as cf  # Makes .vd, .fusi, and .atlas available.
 ```
 
-**`.vd`** comes from VoxelData and works on any VoxelData array:
+**[`.vd`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor>)** comes from VoxelData and works on any VoxelData array:
 
 | Topic | Methods |
 | --- | --- |
-| [Measuring a Grid](<https://confusius.tools/voxeldata/latest/user-guide/geometry/#measuring-a-grid>) | `spacing`, `origin`, `direction`, `voxel_to_world`, `bounding_box`, `geometry_center` |
-| [Moving a Grid](<https://confusius.tools/voxeldata/latest/user-guide/geometry/#moving-a-grid>) | `translate`, `rotate`, `zoom`, `flip`, `apply_affine`, `set_voxel_to_world` |
-| [Reference Spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces>) | `transforms`, `assign_transforms`, `drop_transforms`, `set_world_space`, `get_relative_transform` |
-| [Voxel Space](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-space>) | `reindex_voxels`, `reindex_voxels_like` |
-| [World Units](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-units>) | `world_units`, `convert_world_units` |
-| [Geometry Dimensions](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions>) | `geometry_dims`, `assign_geometry_coords` |
-| [Time](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#time>) | `dt` |
-| [Signal Extraction](<https://confusius.tools/voxeldata/latest/user-guide/extraction/>) | `extract_with_mask`, `extract_with_labels`, `unmask` |
+| [Measuring a Grid](<https://confusius.tools/voxeldata/latest/user-guide/geometry/#measuring-a-grid>) | [`spacing`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing>), [`origin`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin>), [`direction`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction>), [`voxel_to_world`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world>), [`bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>), [`geometry_center`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_center>) |
+| [Moving a Grid](<https://confusius.tools/voxeldata/latest/user-guide/geometry/#moving-a-grid>) | [`translate`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.translate>), [`rotate`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.rotate>), [`zoom`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.zoom>), [`flip`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.flip>), [`apply_affine`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine>), [`set_voxel_to_world`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_voxel_to_world>) |
+| [Reference Spaces](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#reference-spaces>) | [`transforms`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.transforms>), [`assign_transforms`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_transforms>), [`drop_transforms`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.drop_transforms>), [`set_world_space`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space>), [`get_relative_transform`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.get_relative_transform>) |
+| [Voxel Space](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-space>) | [`reindex_voxels`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels>), [`reindex_voxels_like`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.reindex_voxels_like>) |
+| [World Units](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#world-units>) | [`world_units`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.world_units>), [`convert_world_units`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.convert_world_units>) |
+| [Geometry Dimensions](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#geometry-dimensions>) | [`geometry_dims`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_dims>), [`assign_geometry_coords`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords>) |
+| [Time](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#time>) | [`dt`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt>) |
+| [Signal Extraction](<https://confusius.tools/voxeldata/latest/user-guide/extraction/>) | [`extract_with_mask`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_mask>), [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.extract_with_labels>), [`unmask`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.unmask>) |
 
-**`.fusi`** holds the fUSI-specific operations:
+**[`.fusi`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span>")** holds the fUSI-specific operations:
 
 | Topic | Accessor | Purpose |
 | --- | --- | --- |
-| [Beamformed IQ](<https://confusius.tools/dev/user-guide/beamformed-iq/index.md>) | `.fusi.iq` | Process beamformed IQ into power Doppler, axial velocity, or B-mode. |
-| [Visualization](<https://confusius.tools/dev/user-guide/visualization/index.md>) | `.fusi.plot`, `.fusi.scale` | napari, volume, contour, and carpet plots; decibel, log, and power scaling. |
-| [Registration](<https://confusius.tools/dev/user-guide/registration/index.md>) | `.fusi.register` | Motion correction and registration to a reference volume. |
-| [Functional Connectivity](<https://confusius.tools/dev/user-guide/connectivity/index.md>) | `.fusi.connectivity` | Seed-based functional connectivity maps. |
-| [Input/Output](<https://confusius.tools/dev/user-guide/io/#saving-data>) | `.fusi.save`, `.fusi.to_nifti` | Save to NIfTI or Zarr, or build an in-memory NIfTI image. |
+| [Beamformed IQ](<https://confusius.tools/dev/user-guide/beamformed-iq/index.md>) | [`.fusi.iq`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIIQAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIIQAccessor</span>") | Process beamformed IQ into power Doppler, axial velocity, or B-mode. |
+| [Visualization](<https://confusius.tools/dev/user-guide/visualization/index.md>) | [`.fusi.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIPlotAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIPlotAccessor</span>"), [`.fusi.scale`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIScaleAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIScaleAccessor</span>") | napari, volume, contour, and carpet plots; decibel, log, and power scaling. |
+| [Registration](<https://confusius.tools/dev/user-guide/registration/index.md>) | [`.fusi.register`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIRegistrationAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIRegistrationAccessor</span>") | Motion correction and registration to a reference volume. |
+| [Functional Connectivity](<https://confusius.tools/dev/user-guide/connectivity/index.md>) | [`.fusi.connectivity`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIConnectivityAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIConnectivityAccessor</span>") | Seed-based functional connectivity maps. |
+| [Input/Output](<https://confusius.tools/dev/user-guide/io/index.md#saving-data>) | [`.fusi.save`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>"), [`.fusi.to_nifti`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.to_nifti> "<span class=\"doc doc-object-name doc-function-name\">to_nifti</span>") | Save to NIfTI or Zarr, or build an in-memory NIfTI image. |
 
-**`.atlas`** works on atlas datasets; see the [Atlases guide](<https://confusius.tools/dev/user-guide/atlas/index.md>).
+**[`.atlas`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span>")** works on atlas datasets; see the [Atlases guide](<https://confusius.tools/dev/user-guide/atlas/index.md>).
 
-Most accessor methods have a function counterpart in ConfUSIus or VoxelData, for example `.fusi.register.volumewise()` and `register_volumewise`. The exceptions are properties such as `.vd.spacing`, which exist only on the accessor, and `.fusi.connectivity.seed_map()`, which wraps the `SeedBasedMaps` estimator. Accessors are handy for quick exploration; functions can read more clearly in longer pipelines.
+Most accessor methods have a function counterpart in ConfUSIus or VoxelData, for example [`.fusi.register.volumewise()`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIRegistrationAccessor.volumewise> "<span class=\"doc doc-object-name doc-function-name\">volumewise</span>") and [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). The exceptions are properties such as [`.vd.spacing`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing>), which exist only on the accessor, and [`.fusi.connectivity.seed_map()`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIConnectivityAccessor.seed_map> "<span class=\"doc doc-object-name doc-function-name\">seed_map</span>"), which wraps the [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>") estimator. Accessors are handy for quick exploration; functions can read more clearly in longer pipelines.
 
 ## API Reference
 

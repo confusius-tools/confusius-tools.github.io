@@ -1,6 +1,6 @@
 # FastICA on a single fUSI recording
 
-This example shows how to use FastICA to decompose a fUSI recording into independent components.
+This example shows how to use [FastICA](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA> "<span class=\"doc doc-object-name doc-class-name\">FastICA</span>") to decompose a fUSI recording into independent components.
 
 [PCA](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md>) decomposes fUSI data into spatial maps and time courses by finding orthogonal axes that capture dominant covariance/correlation structure. The resulting components are uncorrelated but not necessarily independent: they may still share higher-order statistical structure.
 
@@ -117,7 +117,7 @@ xarray.DataArray
             25576.12  , 23529.764 ]]]],
         shape=(751, 1, 114, 80), dtype=float32)
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -129,15 +129,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -205,7 +205,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -228,7 +228,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -257,7 +257,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -276,7 +276,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 114, 80))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -340,109 +340,109 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f79a98e3890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f94e9e55f90>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.46016\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
 ## Correct for brain motion
 
-This recording contains some brain motion, which we can mitigate by performing a rigid transform correction with `register_volumewise`. This is the same preprocessing step used in the [PCA example](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/#correct-for-brain-motion>), and it helps avoid components dominated by motion artefacts.
+This recording contains some brain motion, which we can mitigate by performing a rigid transform correction with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). This is the same preprocessing step used in the [PCA example](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md#correct-for-brain-motion>), and it helps avoid components dominated by motion artefacts.
 
 ```python
 data = cf.registration.register_volumewise(data, learning_rate=1e-2)
@@ -452,13 +452,13 @@ data = cf.registration.register_volumewise(data, learning_rate=1e-2)
 
 Temporal ICA treats time courses as signals and voxels as instances. It is useful for separating components that are temporally independent but may overlap in space, and can help separate low-frequency physiological fluctuations.
 
-Before fitting, we standardize the recording by centering and scaling each voxel's time series to zero mean and unit variance with `standardize`, for the same reasons as in the [PCA example](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/#temporal-pca-modetemporal>).
+Before fitting, we standardize the recording by centering and scaling each voxel's time series to zero mean and unit variance with [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span>"), for the same reasons as in the [PCA example](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording/index.md#temporal-pca-modetemporal>).
 
 ```python
 data_std = cf.signal.standardize(data)
 ```
 
-With `mode="temporal"`, FastICA operates on the same `(time, space)` orientation as PCA. The algorithm finds `n_components` time courses that are as statistically independent and non-Gaussian as possible. The `maps_` attribute stores the corresponding spatial mixing weights (the voxel-space directions along which each independent time course has its strongest influence).
+With `mode="temporal"`, [FastICA](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA> "<span class=\"doc doc-object-name doc-class-name\">FastICA</span>") operates on the same `(time, space)` orientation as [PCA](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.PCA> "<span class=\"doc doc-object-name doc-class-name\">PCA</span>"). The algorithm finds `n_components` time courses that are as statistically independent and non-Gaussian as possible. The [`maps_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA> "<span class=\"doc doc-object-name doc-class-name\">FastICA</span>") attribute stores the corresponding spatial mixing weights (the voxel-space directions along which each independent time course has its strongest influence).
 
 ```python
 ica_t = cf.decomposition.FastICA(
@@ -496,7 +496,7 @@ xarray.DataArray
          [ 0.6318028 ,  0.74639934,  1.4053494 , ...,  1.1292399 ,
            0.08552428, -0.13928768]], shape=(751, 10), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -508,15 +508,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -538,7 +538,7 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   FastICA signals
 
@@ -581,6 +581,8 @@ _ = fig.suptitle(
 )
 ```
 
+[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+
 ## Spatial ICA
 
 Spatial ICA (`mode="spatial"`, the default) treats spatial voxels as signals and time points as instances by transposing data to `(space, time)` before fitting. It is the conventional resting-state choice because the spatial dimension is usually much larger than the temporal one, making decomposition better conditioned. In practice, spatial ICA is effective at identifying spatially localized fluctuations and often better at reducing whole-brain motion-related structure.
@@ -617,7 +619,7 @@ xarray.DataArray
          [ -452.74954,  2462.4834 ,  1238.6765 , ...,  1027.5919 ,
            2522.82   , -1685.204  ]], shape=(751, 10), dtype=float32)
   ```
-- [x] Coordinates: (2)
+- [x] Coordinates: (2)☐ ☐
 
   - time
 
@@ -629,15 +631,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3
 
@@ -659,13 +661,13 @@ xarray.DataArray
     ```
 - [x] Attributes: (1)
 
-  **long\_name :**
+  **long\_name**
 
   FastICA signals
 
 ### Spatial maps and time courses
 
-`maps_` is a `(component, k, j, i)` DataArray whose rows are the independent spatial patterns themselves, in contrast to temporal ICA where `maps_` stores mixing weights. Comparing each map with its time course helps judge whether a component reflects a plausible functional or vascular source, or an artefact such as motion or physiological noise.
+[`maps_`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA> "<span class=\"doc doc-object-name doc-class-name\">FastICA</span>") is a `(component, k, j, i)` DataArray whose rows are the independent spatial patterns themselves, in contrast to temporal ICA where `maps_` stores mixing weights. Comparing each map with its time course helps judge whether a component reflects a plausible functional or vascular source, or an artefact such as motion or physiological noise.
 
 ```python
 n_show = 10
@@ -704,13 +706,17 @@ _ = fig.suptitle(
 )
 ```
 
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 231.7 s
+**Total running time:** 225.6 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/02_fastica_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording.ipynb>)
 
 ## API used in this example
 
-`fetch_nunez_elizalde_2022` `_BaseFUSIDecomposer.fit_transform` `FastICA` `load` `plot_stat_map` `register_volumewise` `standardize`
+[`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`_BaseFUSIDecomposer.fit_transform`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA.fit_transform> "<span class=\"doc doc-object-name doc-function-name\">fit_transform</span> (<code>confusius.decomposition._base._BaseFUSIDecomposer.fit_transform</code>)") [`FastICA`](<https://confusius.tools/dev/api/decomposition/index.md#confusius.decomposition.FastICA> "<span class=\"doc doc-object-name doc-class-name\">FastICA</span> (<code>confusius.decomposition.fastica.FastICA</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span> (<code>confusius.registration.volumewise.register_volumewise</code>)") [`standardize`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.standardize> "<span class=\"doc doc-object-name doc-function-name\">standardize</span> (<code>confusius.signal.standardization.standardize</code>)")
 
 [^/dev/examples/_built/decomposition/fastica_single_recording/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.
 

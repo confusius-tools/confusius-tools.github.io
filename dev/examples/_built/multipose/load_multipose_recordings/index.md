@@ -2,7 +2,7 @@
 
 This example shows how to load and save multi-pose fUSI recordings split into several NIfTI files.
 
-The Pepe, Mariani et al. (2026) dataset[^/dev/examples/_built/multipose/load_multipose_recordings/#collection] contains transcranial resting-state recordings acquired in mice. The authors used a linear probe stepped across several positions. Following the fUSI-BIDS specification, recordings are split into several NIfTI files, one per probe position, distinguished by the `chunk-` entity (`chunk-0`, `chunk-1`, ...).
+The [Pepe, Mariani et al. (2026) dataset](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_pepe_mariani_2026</span>")[^/dev/examples/_built/multipose/load_multipose_recordings/#collection] contains transcranial resting-state recordings acquired in mice. The authors used a linear probe stepped across several positions. Following the fUSI-BIDS specification, recordings are split into several NIfTI files, one per probe position, distinguished by the `chunk-` entity (`chunk-0`, `chunk-1`, ...).
 
 ## Fetch one recording
 
@@ -45,7 +45,7 @@ imaging (Fusi). https://doi.org/10.64898/2026.02.05.704055
 
 ## Locate and load every pose
 
-The recording we fetched is split into four NIfTI files, one per pose. Each file contains a 2D+t fUSI recording of a single elevation slice, with its own spatial position and temporal offset. `confusius.load` can load all of them at once using a `{chunk}` placeholder in the filename pattern. The resulting `DataArray` contains all poses stacked along a new `pose` dimension, with one voxel-to-world affine per pose and pose-dependent `time` coordinates.
+The recording we fetched is split into four NIfTI files, one per pose. Each file contains a 2D+t fUSI recording of a single elevation slice, with its own spatial position and temporal offset. [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") can load all of them at once using a `{chunk}` placeholder in the filename pattern. The resulting [`DataArray`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray>) contains all poses stacked along a new `pose` dimension, with one voxel-to-world affine per pose and pose-dependent `time` coordinates.
 
 ```python
 fusi_dir = Path(bids_root) / f"sub-{subject}" / f"ses-{session}" / "fusi"
@@ -79,7 +79,7 @@ xarray.DataArray
   dask.array\<chunksize=(1, 1500, 1, 82, 128), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (4, 1500, 1, 82, 128) </td>                         <td> (1, 1500, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 17 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (8)
+- [x] Coordinates: (8)☐ ☐
 
   - pose
 
@@ -104,15 +104,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3999999999999999
 
@@ -187,7 +187,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -204,7 +204,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -221,14 +221,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [41984 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - pose
 
@@ -283,103 +283,103 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f77ef82ac90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f58ff6296d0>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **depth :**
+  **depth**
 
   \[1, 10\]
 
-  **sequence\_name :**
+  **sequence\_name**
 
   default
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['Fixed-threshold SVD \[60-200\]'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.4
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   5500
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_aperture :**
+  **probe\_aperture**
 
   1.5
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10\]
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500
 
-  **task\_name :**
+  **task\_name**
 
   Sedation
 
-  **task\_description :**
+  **task\_description**
 
   Sedated mouse in stereotaxic frame.
 
@@ -387,7 +387,7 @@ xarray.DataArray
 >
 > **What if my NIfTI files don't have a pose index in their filename?**
 >
-> Load the files individually and combine them with `stack_poses`, listing them in the desired pose order. No particular filename convention is required:
+> Load the files individually and combine them with [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>"), listing them in the desired pose order. No particular filename convention is required:
 >
 > ```python
 > paths = ["left_pwd.nii.gz", "center_pwd.nii.gz", "right_pwd.nii.gz"]
@@ -395,11 +395,11 @@ xarray.DataArray
 > multipose = cf.multipose.stack_poses(poses)
 > ```
 >
-> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. `stack_poses` preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass `pose` to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
+> Each input must be a compatible single-pose VoxelData array with the same time length and voxel grid. [`stack_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>") preserves each pose's geometry and, when timestamps differ, its `(time, pose)` time coordinate. By default, pose labels are `0, 1, ...`; pass [`pose`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses(pose)> "<b><code>pose</code></b>") to provide your own. Labels can be any unique values, such as `["left", "center", "right"]`.
 
 ## Geometry of a multi-pose array
 
-A multi-pose array carries one voxel-to-world affine per pose: `.vd.voxel_to_world` returns them stacked along `pose`.
+A multi-pose array carries one voxel-to-world affine per pose: [`.vd.voxel_to_world`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.voxel_to_world>) returns them stacked along `pose`.
 
 ```python
 print("voxel-to-world shape:", multipose.vd.voxel_to_world.shape)
@@ -409,7 +409,7 @@ print("voxel-to-world shape:", multipose.vd.voxel_to_world.shape)
 voxel-to-world shape: (4, 4, 4)
 ```
 
-Some geometry queries are well-defined without picking a pose. When voxel spacing is identical across poses, `.vd.spacing` works directly on the multi-pose array. `.vd.bounding_box` and `.vd.geometry_center` describe the region enclosing all poses.
+Some geometry queries are well-defined without picking a pose. When voxel spacing is identical across poses, [`.vd.spacing`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.spacing>) works directly on the multi-pose array. [`.vd.bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>) and [`.vd.geometry_center`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_center>) describe the region enclosing all poses.
 
 ```python
 z_min, z_max = multipose.vd.bounding_box["z"]
@@ -422,7 +422,7 @@ spacing (pose-transparent): {'k': 0.4000000059604645, 'j': 0.10000000149011612, 
 z extent of all poses: -3.20 to 0.21 mm
 ```
 
-Origin and direction, however, are inherently single-grid concepts, so `.vd.origin` and `.vd.direction` require selecting a scalar pose first. So does the time step `.vd.dt`, because each pose has its own timestamps in this recording.
+Origin and direction, however, are inherently single-grid concepts, so [`.vd.origin`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin>) and [`.vd.direction`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.direction>) require selecting a scalar pose first. So does the time step [`.vd.dt`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.dt>), because each pose has its own timestamps in this recording.
 
 Looking at each pose's origin confirms they sit at different physical positions along the elevation axis (`z`), stepped by about 1 mm. Their time origins give us their offset start times.
 
@@ -450,7 +450,7 @@ time step (pose 0): 2.4
 
 ## Visualize each pose
 
-We plot the temporal mean of each pose side by side with `plot_volume` and `slice_mode="pose"`, which labels each panel by its `pose` value.
+We plot the temporal mean of each pose side by side with [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") and [`slice_mode="pose"`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume(slice_mode)> "<b><code>slice_mode</code></b>"), which labels each panel by its `pose` value.
 
 > [!WARNING]
 >
@@ -470,9 +470,11 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)
+
 ## Save back to per-pose NIfTI files
 
-Use the same `{chunk}` placeholder with `confusius.save` to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with `.vd.assign_geometry_coords`, e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel `pose` with Xarray's `assign_coords`, which does not update the geometry.
+Use the same `{chunk}` placeholder with [`confusius.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") to write one NIfTI file and JSON sidecar per pose, preserving each pose's geometry and timing. Chunk indices come from the `pose` labels, which must be unique non-negative integers for this format. Relabel other poses first with [`.vd.assign_geometry_coords`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.assign_geometry_coords>), e.g. `multipose.vd.assign_geometry_coords(pose=[0, 1, 2, 3])`. Do not relabel `pose` with Xarray's [`assign_coords`](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.assign_coords.html#xarray.DataArray.assign_coords>), which does not update the geometry.
 
 This demonstration saves only the first ten frames to a temporary directory to keep the example quick and avoid leaving files behind.
 
@@ -484,7 +486,7 @@ with TemporaryDirectory() as output_dir:
 
 ## Consolidate poses into a single volume
 
-Since every pose here shares the same rotation and is offset by a pure translation along elevation, `consolidate_poses` can merge `pose` and the swept voxel dimension (detected from the geometry, `k` here) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
+Since every pose here shares the same rotation and is offset by a pure translation along elevation, [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") can merge `pose` and the swept voxel dimension (detected from the geometry, `k` here) into one physically ordered axis. This results in a single 3D+t recording with `npose` elevation slices, and a single voxel-to-world affine describing the entire volume.
 
 ```python
 consolidated = cf.multipose.consolidate_poses(multipose)
@@ -505,7 +507,7 @@ xarray.DataArray
   dask.array\<chunksize=(1500, 1, 82, 128), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 480.47 MiB </td>                         <td> 120.12 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1500, 4, 82, 128) </td>                         <td> (1500, 1, 82, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 4 chunks in 20 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (8)
+- [x] Coordinates: (8)☐ ☐
 
   - time
 
@@ -517,15 +519,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     2.2
 
@@ -556,15 +558,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.3999999999999999
 
@@ -626,7 +628,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -643,7 +645,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -660,14 +662,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [41984 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -731,107 +733,107 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f77a8e74590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f58e910f1c0>
     ```
 - [ ] Attributes: (24)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **depth :**
+  **depth**
 
   \[1, 10\]
 
-  **sequence\_name :**
+  **sequence\_name**
 
   default
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['Fixed-threshold SVD \[60-200\]'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.4
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   5500
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_aperture :**
+  **probe\_aperture**
 
   1.5
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10\]
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500
 
-  **task\_name :**
+  **task\_name**
 
   Sedation
 
-  **task\_description :**
+  **task\_description**
 
   Sedated mouse in stereotaxic frame.
 
-The consolidated volume can now be plotted with `slice_mode="z"` to show the elevation slices in their physical order.
+The consolidated volume can now be plotted with [`slice_mode="z"`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume(slice_mode)> "<b><code>slice_mode</code></b>") to show the elevation slices in their physical order.
 
 ```python
 plotter = cf.plotting.plot_volume(
@@ -844,12 +846,16 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
+[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 12.9 s
+**Total running time:** 12.6 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/03_multipose/01_load_multipose_recordings.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings.ipynb>)
 
 ## API used in this example
 
-`fetch_pepe_mariani_2026` `load` `save` `consolidate_poses` `VolumePlotter` `plot_volume`
+[`fetch_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026_bids.fetch_pepe_mariani_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span> (<code>confusius.io.loadsave.save</code>)") [`consolidate_poses`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span> (<code>confusius.multipose.consolidate.consolidate_poses</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span> (<code>confusius.plotting.image.plot_volume</code>)")
 
 [^/dev/examples/_built/multipose/load_multipose_recordings/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

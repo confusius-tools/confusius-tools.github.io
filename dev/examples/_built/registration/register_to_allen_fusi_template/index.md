@@ -1,8 +1,8 @@
 # Register a recording to an Allen fUSI template
 
-This example shows the full workflow for aligning a single-slice fUSI recording to one of ConfUSIus's Allen-space fUSI templates: fetch the recording and the template, initialize and refine the registration, inspect diagnostic overlays, resample the Allen Mouse Brain Atlas onto the recording's native grid, and save the aligned atlas for reuse.
+This example shows the full workflow for aligning a single-slice fUSI recording to one of ConfUSIus's Allen-space fUSI templates: fetch the recording and the template, initialize and refine the registration, inspect diagnostic overlays, resample the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas> "<span class=\"doc doc-object-name doc-module-name\">atlas</span>") onto the recording's native grid, and save the aligned atlas for reuse.
 
-We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the Nunez-Elizalde 2022 dataset[^/dev/examples/_built/registration/register_to_allen_fusi_template/#collection], and the Pepe, Mariani 2026 fUSI template, which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space.
+We use an awake freely-running acquisition from subject `CR022`, session `20201007`, in the [Nunez-Elizalde 2022 dataset](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>")[^/dev/examples/_built/registration/register_to_allen_fusi_template/#collection], and the [Pepe, Mariani 2026 fUSI template](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>"), which carries the affine transform required to bring it into Allen Common Coordinate Framework (CCF) space.
 
 ## Fetch the recording and the template
 
@@ -89,7 +89,7 @@ xarray.DataArray
           [-12.375979 , -13.218855 , -13.602358 , ..., -13.363948 ,
            -13.333373 , -13.279113 ]]], shape=(1, 125, 80), dtype=float32)
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -152,7 +152,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -181,7 +181,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -210,7 +210,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -229,7 +229,7 @@ xarray.DataArray
             [-3.95000005, -3.85000005, -3.75000004, ...,  3.75000007,
               3.85000007,  3.95000007]]], shape=(1, 125, 80))
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -275,111 +275,111 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd16c670180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f889b3fd480>
     ```
 - [ ] Attributes: (26)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   2
 
-  **manufacturer :**
+  **manufacturer**
 
   Verasonics
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Vantage 128
 
-  **software\_version :**
+  **software\_version**
 
-  Alan Urban Technology &amp; Consulting (AUTC)
+  Alan Urban Technology & Consulting (AUTC)
 
-  **probe\_manufacturer :**
+  **probe\_manufacturer**
 
   Vermon
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   L22-XTech
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15000000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **probe\_focal\_width :**
+  **probe\_focal\_width**
 
   0.4
 
-  **probe\_focal\_depth :**
+  **probe\_focal\_depth**
 
   8.0
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.3
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.4
 
-  **clutter\_filter\_window\_stride :**
+  **clutter\_filter\_window\_stride**
 
   0.3
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['highpass:15Hz', 'svd:remove\_first\_15\_components'\]
 
-  **task\_name :**
+  **task\_name**
 
   spontaneous
 
-  **task\_description :**
+  **task\_description**
 
   Spontaneous activity without explicit visual stimulation.
 
-  **depth :**
+  **depth**
 
   \[0.0, 5.991680000000001\]
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   25.0
 
-  **units :**
+  **units**
 
   dB
 
-  **scaling :**
+  **scaling**
 
   10\*log10(x/max)
 
@@ -387,7 +387,7 @@ xarray.DataArray
 
 The template is a 3D volume but the recording is a single slice. We can still register the recording to the template, but we need to initialize the registration with a rough guess of where the recording sits in the template, otherwise the registration algorithm may not converge to the right slice. To initialize the registration, we use an affine transform obtained using [napari's manual transform tool](<https://napari.org/stable/howtos/layers/image.html#buttons>) by placing the recording at an approximate location on the template. The transform is not perfect (notice the slight misalignment toward the bottom of the field of view), but it is close enough to allow the registration algorithm to converge to a good solution.
 
-`register_volume` expects a transform mapping `fixed` (template) world coordinates to `moving` (recording) world coordinates, so we invert the napari affine—which instead describes how to place the recording *into* the template's coordinate system—before using it as `initialization`.
+[`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") expects a transform mapping `fixed` (template) world coordinates to `moving` (recording) world coordinates, so we invert the napari affine—which instead describes how to place the recording *into* the template's coordinate system—before using it as `initialization`.
 
 ```python
 # Copied and pasted transform after manual transformation in napari.
@@ -416,6 +416,8 @@ _ = cf.plotting.plot_composite(
 )
 ```
 
+[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)
+
 We use an affine transform: on top of the rotation and translation a rigid transform would allow, it also captures small scale and shear differences between the recording and the template.
 
 ```python
@@ -431,6 +433,8 @@ registered, affine, _ = cf.registration.register_volume(
     show_progress=True,
 )
 ```
+
+[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_08_0_dark.png#only-dark>)
 
 The initialization was already close, so the refinement is small. Comparing the overlay before and after registration, alignment is slightly better after the affine refinement, most noticeably around the anterior choroidal arteries in the bottom part of the field of view.
 
@@ -453,11 +457,13 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Template (red) / recording (cyan)")
 ```
 
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)
+
 ## Resample the Allen atlas onto the recording's native grid
 
 The template is not itself expressed in Allen space, but it carries the affine transform to get there in `template.vd.transforms["sform"]`. Composing it with the inverse of the estimated registration affine gives a single transform from the recording's native coordinates directly to Allen atlas coordinates.
 
-`resample_like` then brings the atlas's template volume, annotations, and hemisphere map onto the recording's grid in one call.
+[`resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") then brings the atlas's template volume, annotations, and hemisphere map onto the recording's grid in one call.
 
 ```python
 world_to_sform = template.vd.transforms["sform"]
@@ -469,7 +475,7 @@ resampled_atlas = atlas.atlas.resample_like(moving, subject_to_atlas)
 
 ## Save and reload the resampled atlas
 
-Registration and atlas resampling are expensive, so for downstream analyses of the same recording it is worth caching the aligned atlas once and reloading it later. `save_atlas` writes the arrays together with the structure hierarchy and meshes, so the reloaded atlas is immediately usable for masks, meshes, and plotting.
+Registration and atlas resampling are expensive, so for downstream analyses of the same recording it is worth caching the aligned atlas once and reloading it later. [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span>") writes the arrays together with the structure hierarchy and meshes, so the reloaded atlas is immediately usable for masks, meshes, and plotting.
 
 ```python
 store_path = f"{CONFUSIUS_DATA_DIR}/resampled_allen_mouse_100um.zarr"
@@ -484,12 +490,16 @@ plotter = cf.plotting.plot_volume(
 _ = plotter.add_contours(resampled_atlas.annotation)
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 89.0 s
+**Total running time:** 73.5 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/03_register_to_allen_fusi_template.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template.ipynb>)
 
 ## API used in this example
 
-`AtlasAccessor` `AtlasAccessor.resample_like` `fetch_brainglobe_atlas` `fetch_nunez_elizalde_2022` `fetch_template_pepe_mariani_2026` `get_datasets_dir` `load_atlas` `save_atlas` `load` `VolumePlotter` `VolumePlotter.add_contours` `plot_composite` `plot_volume` `RegistrationDiagnostics` `resample_like` `register_volume`
+[`AtlasAccessor`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span> (<code>confusius.atlas._accessor.AtlasAccessor</code>)") [`AtlasAccessor.resample_like`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span> (<code>confusius.atlas._accessor.AtlasAccessor.resample_like</code>)") [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span> (<code>confusius.datasets._brainglobe.fetch_brainglobe_atlas</code>)") [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span> (<code>confusius.datasets._nunez_elizalde_2022.fetch_nunez_elizalde_2022</code>)") [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026.fetch_template_pepe_mariani_2026</code>)") [`get_datasets_dir`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.get_datasets_dir> "<span class=\"doc doc-object-name doc-function-name\">get_datasets_dir</span> (<code>confusius.datasets._utils.get_datasets_dir</code>)") [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span> (<code>confusius.io.atlas.load_atlas</code>)") [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span> (<code>confusius.io.atlas.save_atlas</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span> (<code>confusius.plotting.image.VolumePlotter.add_contours</code>)") [`plot_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_composite> "<span class=\"doc doc-object-name doc-function-name\">plot_composite</span> (<code>confusius.plotting.image.plot_composite</code>)") [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span> (<code>confusius.plotting.image.plot_volume</code>)") [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span> (<code>confusius.registration.diagnostics.RegistrationDiagnostics</code>)") [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span> (<code>confusius.registration.resampling.resample_like</code>)") [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span> (<code>confusius.registration.volume.register_volume</code>)")
 
 [^/dev/examples/_built/registration/register_to_allen_fusi_template/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

@@ -15,7 +15,7 @@ bg_color = mpl.colors.to_hex(mpl.rcParams["figure.facecolor"])
 
 ## Load an IQ recording lazily
 
-`fetch_sample_beamformed_iq` opens the recording lazily from the [ConfUSIus Dataset Collection](<https://confusius.tools/dev/user-guide/datasets/index.md>). The IQ array is backed by Dask: opening it reads metadata and coordinates, but not the IQ samples.
+[`fetch_sample_beamformed_iq`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_sample_beamformed_iq> "<span class=\"doc doc-object-name doc-function-name\">fetch_sample_beamformed_iq</span>") opens the recording lazily from the [ConfUSIus Dataset Collection](<https://confusius.tools/dev/user-guide/datasets/index.md>). The IQ array is backed by Dask: opening it reads metadata and coordinates, but not the IQ samples.
 
 ```python
 iq = cf.datasets.fetch_sample_beamformed_iq()
@@ -40,10 +40,10 @@ xarray.DataArray
 
 - [x]
 
-  dask.array\<chunksize=(300, 1, 125, 80), meta=np.ndarray\>
+  dask.array\<chunksize=(12000, 1, 125, 80), meta=np.ndarray\>
 
-  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 84.26 GiB </td>                         <td> 22.89 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1130900, 1, 125, 80) </td>                         <td> (300, 1, 125, 80) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 3770 chunks in 2 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> complex64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (7)
+  <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 84.26 GiB </td>                         <td> 915.53 MiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1130900, 1, 125, 80) </td>                         <td> (12000, 1, 125, 80) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 95 chunks in 2 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> complex64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -55,19 +55,19 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **long\_name :**
+    **long\_name**
 
     Time
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.002
 
@@ -136,7 +136,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -153,7 +153,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -170,14 +170,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [10000 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - i
 
@@ -241,57 +241,57 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7efde42a3620>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fbd14863a10>
     ```
 - [x] Attributes: (9)
 
-  **transmit\_frequency :**
+  **transmit\_frequency**
 
   15625000.0
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.1
 
-  **beamforming\_sound\_velocity :**
+  **beamforming\_sound\_velocity**
 
   1510.0
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-10.0, -7.9, -5.8, -3.6999999999999993, -1.5999999999999996, 0.5000000000000018, 2.6000000000000014, 4.700000000000002, 6.8000000000000025, 8.900000000000002\]
 
-  **compound\_sampling\_frequency :**
+  **compound\_sampling\_frequency**
 
   500.0
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   5000.0
 
-  **beamforming\_method :**
+  **beamforming\_method**
 
   Fourier
 
-  **citation :**
+  **citation**
 
-  Landemard, A., Krumin, M., Harris, K. D., &amp; Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. Nature. https://doi.org/10.1038/s41586-026-10350-9
+  Landemard, A., Krumin, M., Harris, K. D., & Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. Nature. https://doi.org/10.1038/s41586-026-10350-9
 
 ## Understanding chunks
 
 Zarr stores data in independently readable chunks, allowing subsets to be loaded without downloading the whole recording. Here, each chunk has shape `(300, 1, 125, 80)` and size \~23 MiB, as shown above. The 300-frame time chunks match the original ensemble size used during acquisition.
 
-Dask breaks processing into tasks that operate on these chunks. The tasks stay lazy: IQ samples are downloaded and processed when we call `dask.compute`, not when we select data or set up processing.
+Dask breaks processing into tasks that operate on these chunks. The tasks stay lazy: IQ samples are downloaded and processed when we call [`dask.compute`](<https://docs.dask.org/en/stable/api.html#dask.compute>), not when we select data or set up processing.
 
 > [!TIP]
 >
 > **Choosing chunk sizes**
 >
-> You can rechunk the array to work with, for example, 600-frame blocks instead of 300. This changes Dask's layout, not the stored chunks: smaller Dask chunks may still require reading a full storage chunk. When writing IQ data, choose storage chunks that suit your workflow. Processing window widths can also be set explicitly, independently of the chunking.
+> You can [rechunk](<https://docs.xarray.dev/en/stable/generated/xarray.DataArray.chunk.html#xarray.DataArray.chunk>) the array to work with, for example, 600-frame blocks instead of 300. This changes Dask's layout, not the stored chunks: smaller Dask chunks may still require reading a full storage chunk. When writing IQ data, choose storage chunks that suit your workflow. Processing window widths can also be set explicitly, independently of the chunking.
 
 We select the first 900 frames (three chunks) for this short demonstration. The slice stays lazy and preserves the 300-frame chunks without loading IQ samples.
 
@@ -327,9 +327,9 @@ with threadpool_limits(limits=1, user_api="blas"):
 >
 > **Dask, threading, and BLAS**
 >
-> The processing calls above only build lazy computations. A single `dask.compute` executes all four together, letting them share IQ reads. Computing each output separately may download the same data again.
+> The processing calls above only build lazy computations. A single [`dask.compute`](<https://docs.dask.org/en/stable/api.html#dask.compute>) executes all four together, letting them share IQ reads. Computing each output separately may download the same data again.
 >
-> BLAS, the linear algebra library used by SVD, can use multiple threads. Dask also runs tasks in parallel, so we limit BLAS to one thread to avoid too many competing threads slowing processing down. See the [IQ processing guide](<https://confusius.tools/dev/user-guide/beamformed-iq/#working-with-large-recordings>) for more details.
+> BLAS, the linear algebra library used by SVD, can use multiple threads. Dask also runs tasks in parallel, so we limit BLAS to one thread to avoid too many competing threads slowing processing down. See the [IQ processing guide](<https://confusius.tools/dev/user-guide/beamformed-iq/index.md#working-with-large-recordings>) for more details.
 
 ## Plot average maps
 
@@ -362,10 +362,14 @@ for ax, (title, image, cmap, vmin, vmax, unit) in zip(axes.flat, panels, strict=
 plt.show()
 ```
 
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 9.3 s
+**Total running time:** 34.9 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_iq/01_process_beamformed_iq.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq.ipynb>)
 
 ## API used in this example
 
-`fetch_sample_beamformed_iq` `process_iq_to_axial_velocity` `process_iq_to_bmode` `process_iq_to_power_doppler` `plot_volume`
+[`fetch_sample_beamformed_iq`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_sample_beamformed_iq> "<span class=\"doc doc-object-name doc-function-name\">fetch_sample_beamformed_iq</span> (<code>confusius.datasets._sample_beamformed_iq.fetch_sample_beamformed_iq</code>)") [`process_iq_to_axial_velocity`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_axial_velocity> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_axial_velocity</span> (<code>confusius.iq.process.process_iq_to_axial_velocity</code>)") [`process_iq_to_bmode`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_bmode> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_bmode</span> (<code>confusius.iq.process.process_iq_to_bmode</code>)") [`process_iq_to_power_doppler`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_power_doppler> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_power_doppler</span> (<code>confusius.iq.process.process_iq_to_power_doppler</code>)") [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span> (<code>confusius.plotting.image.plot_volume</code>)")

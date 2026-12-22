@@ -87,12 +87,12 @@ Parameters:
   Duration of one volume in the same units as `time`. May be a scalar or one duration per input timing.
 - #### **`from_reference`**
 
-  (`(start, center, end)`, default: `"start"` ) –
+  (`('start', 'center', 'end')`, default: `"start"` ) –
 
   Reference point used by the input timings.
 - #### **`to_reference`**
 
-  (`(start, center, end)`, default: `"start"` ) –
+  (`('start', 'center', 'end')`, default: `"start"` ) –
 
   Reference point to convert the timings to.
 
@@ -161,7 +161,7 @@ ensure_slice_time_acquisition_attrs(
 
 Fill in default metadata attrs on `data`'s `slice_time` coordinate.
 
-Every VoxelData array with a `slice_time` coordinate carries `volume_acquisition_reference`, `volume_acquisition_duration`, and `units` on it. Data built without going through consolidate\_poses (e.g. a `slice_time` coordinate assembled by hand) may still be missing them; this fills in `"start"` and `"s"`, respectively. `volume_acquisition_duration` is inferred from the median consecutive difference along `slice_time`'s sweep dimension (its last dimension). Simultaneous slices (e.g. a stacked-linear-probe pose) are expected and not treated as an error.
+Every VoxelData array with a `slice_time` coordinate carries `volume_acquisition_reference`, `volume_acquisition_duration`, and `units` on it. Data built without going through [consolidate\_poses](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.consolidate_poses> "<span class=\"doc doc-object-name doc-function-name\">consolidate_poses</span>") (e.g. a `slice_time` coordinate assembled by hand) may still be missing them; this fills in `"start"` and `"s"`, respectively. `volume_acquisition_duration` is inferred from the median consecutive difference along `slice_time`'s sweep dimension (its last dimension). Simultaneous slices (e.g. a stacked-linear-probe pose) are expected and not treated as an error.
 
 Parameters:
 
@@ -191,7 +191,7 @@ ensure_time_acquisition_attrs(data: DataArray) -> DataArray
 
 Fill in default metadata attrs on `data`'s `time` coordinate.
 
-Every VoxelData array with a `time` dimension carries `volume_acquisition_reference`, `volume_acquisition_duration`, and `units` on its `time` coordinate. Data built without going through create\_voxeldata or an I/O loader (e.g. a `time` coordinate assembled by hand) may still be missing them; this fills in `"start"` and `"s"`, respectively. `volume_acquisition_duration` is inferred from the representative step for shared time or the smallest positive offset between series at the same time point for dependent timestamps.
+Every VoxelData array with a `time` dimension carries `volume_acquisition_reference`, `volume_acquisition_duration`, and `units` on its `time` coordinate. Data built without going through [create\_voxeldata](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>") or an I/O loader (e.g. a `time` coordinate assembled by hand) may still be missing them; this fills in `"start"` and `"s"`, respectively. `volume_acquisition_duration` is inferred from the representative step for shared time or the smallest positive offset between series at the same time point for dependent timestamps.
 
 Parameters:
 
@@ -327,7 +327,7 @@ Parameters:
   New time coordinates to resample to.
 - #### **`method`**
 
-  (`(linear, nearest, nearest - up, zero, slinear, quadratic, cubic, previous, next)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'nearest-up', 'zero', 'slinear', 'quadratic', 'cubic', 'previous', 'next')`, default: `"linear"` ) –
 
   Interpolation method passed to `scipy.interpolate.interp1d`:
 
@@ -342,7 +342,7 @@ Parameters:
   - `"next"`: use next point's value.
 - #### **`fill_value`**
 
-  (`float or tuple[float, float] or {extrapolate, nan}`, default: `"extrapolate"` ) –
+  (`float or tuple[float, float] or {'extrapolate', 'nan'}`, default: `"extrapolate"` ) –
 
   How to handle target times that fall outside the range of the input time coordinates. `"extrapolate"` allows linear extrapolation. Use a float for a constant fill value, or a tuple `(left, right)` for different values on each side.
 
@@ -356,7 +356,7 @@ Raises:
 
 - `ValueError` –
 
-  If `data` does not have a `time` dimension, has only 1 timepoint, its `time` coordinate is not strictly increasing, or its `time` coordinate has dimensions other than `(time,)` (e.g. pose-dependent multi-pose data, which `correct_slice_timings` resamples onto a shared 1D `time`).
+  If `data` does not have a `time` dimension, has only 1 timepoint, its `time` coordinate is not strictly increasing, or its `time` coordinate has dimensions other than `(time,)` (e.g. pose-dependent multi-pose data, which [`correct_slice_timings`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.correct_slice_timings> "<span class=\"doc doc-object-name doc-function-name\">correct_slice_timings</span>") resamples onto a shared 1D `time`).
 
 ### resample\_to\_uniform\_time
 
@@ -410,7 +410,7 @@ Parameters:
   Time step for the uniform grid. If not provided, derive it from the input coordinate by estimating a representative interval from consecutive time differences. For non-uniform input, the median interval is used and a warning is emitted. The generated grid always starts at `start` and includes `stop` only when it falls on the `start + n * step` lattice.
 - #### **`method`**
 
-  (`(linear, nearest, nearest - up, zero, slinear, quadratic, cubic, previous, next)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'nearest-up', 'zero', 'slinear', 'quadratic', 'cubic', 'previous', 'next')`, default: `"linear"` ) –
 
   Interpolation method passed to `scipy.interpolate.interp1d`:
 
@@ -425,7 +425,7 @@ Parameters:
   - `"next"`: use next point's value.
 - #### **`fill_value`**
 
-  (`float or tuple[float, float] or {extrapolate, nan}`, default: `"extrapolate"` ) –
+  (`float or tuple[float, float] or {'extrapolate', 'nan'}`, default: `"extrapolate"` ) –
 
   How to handle target times that fall outside the range of the input time coordinates. `"extrapolate"` allows linear extrapolation. Use a float for a constant fill value, or a tuple `(left, right)` for different values on each side.
 
@@ -439,7 +439,7 @@ Raises:
 
 - `ValueError` –
 
-  If `data` does not have a `time` dimension, has only 1 timepoint, or its `time` coordinate has dimensions other than `(time,)` (e.g. pose-dependent multi-pose data, which `correct_slice_timings` resamples onto a shared 1D `time`).
+  If `data` does not have a `time` dimension, has only 1 timepoint, or its `time` coordinate has dimensions other than `(time,)` (e.g. pose-dependent multi-pose data, which [`correct_slice_timings`](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.correct_slice_timings> "<span class=\"doc doc-object-name doc-function-name\">correct_slice_timings</span>") resamples onto a shared 1D `time`).
 - `ValueError` –
 
   If `start` is greater than or equal to `stop`, if `step` is not positive, or if no valid representative step can be derived.

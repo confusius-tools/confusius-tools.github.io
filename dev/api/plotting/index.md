@@ -76,7 +76,7 @@ Bases: `LinearSegmentedColormap`
 
 Colormap with a gray band over the thresholded range of a norm.
 
-`VolumePlotter.add_volume` wraps every colormap it draws with in one of these, so that the part of the data masked by `threshold` reads as gray in the colorbar. The source colormap and the threshold are kept, so the same band can be rebuilt on another colormap with `with_source`; the docs gallery uses this to re-theme a drawn figure.
+[`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") wraps every colormap it draws with in one of these, so that the part of the data masked by `threshold` reads as gray in the colorbar. The source colormap and the threshold are kept, so the same band can be rebuilt on another colormap with `with_source`; the docs gallery uses this to re-theme a drawn figure.
 
 Parameters:
 
@@ -152,12 +152,12 @@ Parameters:
 
   (`Figure`, default: `None` ) –
 
-  The figure containing the axes. If not provided, a new figure will be created on the first call to `add_volume`.
+  The figure containing the axes. If not provided, a new figure will be created on the first call to [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>").
 - #### **`axes`**
 
   (`ndarray[Axes] or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or an array of them. If not provided, axes will be created on the first call to `add_volume`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or an array of them. If not provided, axes will be created on the first call to [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>").
 - #### **`bg_color`**
 
   (`str`, default: `"black"` ) –
@@ -180,14 +180,14 @@ Parameters:
   Whether the x-axis increases to the right.
 - #### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
-  Interpolation method used whenever oblique voxel-to-world data is resampled onto the axis-aligned world grid for display -- for the whole array upfront when `slice_mode` is spatial (`"z"`/`"y"`/`"x"`) or any other non-`pose` dim (e.g. `"region"`); per-panel, after slicing, when `slice_mode="pose"` (the only dimension that can vary the underlying voxel-to-world geometry). Applies to `add_volume`; mask data passed to `add_contours` always resamples with `"nearest"` regardless of this setting, since blending distinct integer labels together is never meaningful.
+  Interpolation method used whenever oblique voxel-to-world data is resampled onto the axis-aligned world grid for display -- for the whole array upfront when `slice_mode` is spatial (`"z"`/`"y"`/`"x"`) or any other non-`pose` dim (e.g. `"region"`); per-panel, after slicing, when `slice_mode="pose"` (the only dimension that can vary the underlying voxel-to-world geometry). Applies to [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>"); mask data passed to [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>") always resamples with `"nearest"` regardless of this setting, since blending distinct integer labels together is never meaningful.
 - #### **`resample_fill_value`**
 
   (`float`, default: `None` ) –
 
-  Value assigned to voxels outside the source data's field of view after resampling oblique data. If not provided, defaults to the source data's own minimum value (see `resample_volume`).
+  Value assigned to voxels outside the source data's field of view after resampling oblique data. If not provided, defaults to the source data's own minimum value (see [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>")).
 - #### **`transpose`**
 
   (`bool`, default: `False` ) –
@@ -201,10 +201,10 @@ Attributes:
   World dimension (`"z"`, `"y"`, `"x"`) or extra non-voxel dimension being sliced.
 - **`figure`** (`Figure or None`) –
 
-  The figure. `None` until the first call to `add_volume` when no figure is provided at construction time.
+  The figure. `None` until the first call to [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") when no figure is provided at construction time.
 - **`axes`** (`ndarray or None`) –
 
-  Array of `matplotlib.axes.Axes`. `None` until the first call to `add_volume` when no axes are provided at construction time.
+  Array of [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>). `None` until the first call to [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") when no axes are provided at construction time.
 
 Methods:
 
@@ -283,7 +283,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Extra keyword arguments forwarded to `resample_like` when `resample=True`. Ignored when `resample=False`.
+  Extra keyword arguments forwarded to [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") when `resample=True`. Ignored when `resample=False`.
 - ##### **`rtol`**
 
   (`float`, default: `1e-5` ) –
@@ -296,7 +296,7 @@ Parameters:
   Absolute tolerance used to validate that `data1` and `data2` share coordinates when `resample=False`. Ignored when `resample=True`.
 - ##### **`normalize_strategy`**
 
-  (`(per_volume, per_slice, shared)`, default: `"per_volume"` ) –
+  (`('per_volume', 'per_slice', 'shared')`, default: `"per_volume"` ) –
 
   Intensity normalisation strategy.
 
@@ -375,7 +375,7 @@ Raises:
 >
 > **Notes**
 >
-> The composite is rendered with `pcolormesh` using its RGB-`C` codepath, so panels line up with overlays drawn by `add_volume` / `add_contours`. Hover tooltips, colormaps, colorbars, and intensity thresholds are not supported on composite axes — use `add_volume` for those.
+> The composite is rendered with [`pcolormesh`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pcolormesh.html#matplotlib.axes.Axes.pcolormesh>) using its RGB-`C` codepath, so panels line up with overlays drawn by [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") / [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"). Hover tooltips, colormaps, colorbars, and intensity thresholds are not supported on composite axes — use `add_volume` for those.
 
 #### add\_contours
 
@@ -407,7 +407,7 @@ Parameters:
   - **Flat label map**: Spatial dims only, e.g. `(k, j, i)`. Background voxels labeled `0`; each unique non-zero integer identifies a distinct, non-overlapping region. The `region` coordinate of the output holds the integer label values.
   - **Stacked mask format**: Has a leading `mask` dimension followed by spatial dims, e.g. `(mask, k, j, i)`. Each layer has values in `{0,   region_id}` and regions may overlap. The `region` coordinate of the output holds the `mask` coordinate values (e.g., region label).
 
-  Drawn on the same display geometry as the plotter's own data -- world space, resampled onto the axis-aligned grid as needed (see `VolumePlotter`).
+  Drawn on the same display geometry as the plotter's own data -- world space, resampled onto the axis-aligned grid as needed (see [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>")).
 - ##### **`colors`**
 
   (`dict[int | str, str] or str`, default: `None` ) –
@@ -451,7 +451,7 @@ Parameters:
 
   –
 
-  Additional keyword arguments passed to `matplotlib.axes.Axes.plot`.
+  Additional keyword arguments passed to [`matplotlib.axes.Axes.plot`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot>).
 
 Returns:
 
@@ -503,7 +503,7 @@ add_stat_map(
 
 Overlay a statistical map on the axes.
 
-Thin wrapper around `add_volume` that additionally picks the colormap and range automatically based on the sign of `stat_map`, as done by `plot_stat_map`. Use this method instead of `plot_stat_map` to overlay a statistical map onto an existing plot (e.g. one built with `add_composite`).
+Thin wrapper around [`add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") that additionally picks the colormap and range automatically based on the sign of `stat_map`, as done by [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span>"). Use this method instead of `plot_stat_map` to overlay a statistical map onto an existing plot (e.g. one built with [`add_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_composite> "<span class=\"doc doc-object-name doc-function-name\">add_composite</span>")).
 
 Parameters:
 
@@ -560,7 +560,7 @@ Parameters:
   Threshold applied to `|stat_map|`. See `threshold_mode` for the masking direction. If not provided, no thresholding is applied.
 - ##### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Controls how `threshold` is applied:
 
@@ -585,7 +585,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - ##### **`show_titles`**
 
   (`bool`, default: `True` ) –
@@ -732,7 +732,7 @@ Parameters:
   Threshold value for masking.
 - ##### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Whether to mask values below or above threshold.
 - ##### **`alpha`**
@@ -754,7 +754,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - ##### **`roi_labels`**
 
   (`dict[int, str]`, default: `None` ) –
@@ -846,7 +846,7 @@ Parameters:
 
   –
 
-  Additional arguments passed to `matplotlib.figure.Figure.savefig`.
+  Additional arguments passed to [`matplotlib.figure.Figure.savefig`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html#matplotlib.figure.Figure.savefig>).
 
 Raises:
 
@@ -881,7 +881,7 @@ draw_napari_labels(
 
 Open a napari viewer to interactively paint integer labels over fUSI data.
 
-Displays the data as an image layer and adds an empty Labels layer on top. The user can paint integer labels directly on the image using napari's brush tool. After painting, call `extract_labels_from_layer` with the returned Labels layer and the original data to obtain an integer label map as a DataArray on the same voxel grid.
+Displays the data as an image layer and adds an empty Labels layer on top. The user can paint integer labels directly on the image using napari's brush tool. After painting, call [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") with the returned Labels layer and the original data to obtain an integer label map as a DataArray on the same voxel grid.
 
 Parameters:
 
@@ -899,12 +899,12 @@ Parameters:
 
   (`Viewer`, default: `None` ) –
 
-  Existing napari viewer to add layers to. If not provided, a new viewer is created via `plot_napari`.
+  Existing napari viewer to add layers to. If not provided, a new viewer is created via [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>").
 - #### **`**kwargs`**
 
   –
 
-  Additional keyword arguments forwarded to `plot_napari` for the image layer (e.g. `colormap`, `contrast_limits`).
+  Additional keyword arguments forwarded to [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") for the image layer (e.g. `colormap`, `contrast_limits`).
 
 Returns:
 
@@ -913,7 +913,7 @@ Returns:
   The napari viewer instance with the image and Labels layers.
 - **`labels_layer`** ( `Labels` ) –
 
-  The empty Labels layer initialised to zeros. After the user paints labels in the viewer, pass this layer to `extract_labels_from_layer` to obtain an integer label map.
+  The empty Labels layer initialised to zeros. After the user paints labels in the viewer, pass this layer to [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") to obtain an integer label map.
 
 Raises:
 
@@ -927,7 +927,7 @@ Raises:
 >
 > The Labels layer is initialised with the same `scale` and `translate` parameters as the image layer so that the napari canvas shows a consistent world coordinate frame regardless of voxel spacing or data origin.
 >
-> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with `.vd.apply_affine` without resampling voxels; labels must be transformed consistently when changing frames.
+> Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with [`.vd.apply_affine`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine>) without resampling voxels; labels must be transformed consistently when changing frames.
 
 Examples:
 
@@ -951,7 +951,7 @@ extract_labels_from_layer(
 
 Convert a napari Labels layer to an integer label map DataArray.
 
-Reads the integer array painted in `labels_layer` and wraps it in a VoxelData array on `data`'s voxel grid. The result is compatible with `extract_with_labels`, `plot_contours`, and `VolumePlotter.add_contours`.
+Reads the integer array painted in `labels_layer` and wraps it in a VoxelData array on `data`'s voxel grid. The result is compatible with [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>").
 
 Parameters:
 
@@ -959,7 +959,7 @@ Parameters:
 
   (`Labels`) –
 
-  A Labels layer populated by the user (e.g. via `draw_napari_labels`). Integer values identify distinct regions; zero is the background and is excluded from downstream analyses.
+  A Labels layer populated by the user (e.g. via [`draw_napari_labels`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.draw_napari_labels> "<span class=\"doc doc-object-name doc-function-name\">draw_napari_labels</span>")). Integer values identify distinct regions; zero is the background and is excluded from downstream analyses.
 - #### **`data`**
 
   (`DataArray`) –
@@ -970,7 +970,7 @@ Returns:
 
 - `DataArray` –
 
-  Stacked integer VoxelData array where the `mask` coordinate holds each unique non-zero label integer. Each layer has values `m` where the user painted label `m` and `0` elsewhere. This format is directly compatible with `extract_with_labels`, `plot_contours`, and `VolumePlotter.add_contours`, and can be sliced by label (e.g. `label_map.sel(mask=2)`) for per-label display. The `attrs` dict carries:
+  Stacked integer VoxelData array where the `mask` coordinate holds each unique non-zero label integer. Each layer has values `m` where the user painted label `m` and `0` elsewhere. This format is directly compatible with [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"), and can be sliced by label (e.g. `label_map.sel(mask=2)`) for per-label display. The `attrs` dict carries:
 
   - `"long_name"`: "Drawn label map"
   - `"labels_layer_name"`: name of the source napari layer.
@@ -1038,7 +1038,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Input data array with a `time` dimension: a VoxelData array, or an already-extracted signals array (e.g. `extract_with_labels` output).
+  Input data array with a `time` dimension: a VoxelData array, or an already-extracted signals array (e.g. [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>) output).
 - #### **`mask`**
 
   (`DataArray`, default: `None` ) –
@@ -1217,7 +1217,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Extra keyword arguments forwarded to `resample_like` when `resample=True`. Ignored when `resample=False`.
+  Extra keyword arguments forwarded to [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") when `resample=True`. Ignored when `resample=False`.
 - #### **`rtol`**
 
   (`float`, default: `1e-5` ) –
@@ -1230,7 +1230,7 @@ Parameters:
   Absolute tolerance used to validate that `data1` and `data2` share coordinates when `resample=False`. Ignored when `resample=True`.
 - #### **`normalize_strategy`**
 
-  (`(per_volume, per_slice, shared)`, default: `"per_volume"` ) –
+  (`('per_volume', 'per_slice', 'shared')`, default: `"per_volume"` ) –
 
   Intensity normalisation strategy.
 
@@ -1311,7 +1311,7 @@ Parameters:
 
   (`ndarray or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically. If not provided, new axes are created inside `figure`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically. If not provided, new axes are created inside `figure`.
 - #### **`nrows`**
 
   (`int`, default: `None` ) –
@@ -1329,7 +1329,7 @@ Parameters:
   Figure resolution in dots per inch. Ignored when `figure` is provided.
 - #### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world `data1`/`data2` onto an axis-aligned world grid for display. Distinct from `resample_kwargs`, which controls resampling `data2` onto `data1`'s grid for compositing.
 - #### **`resample_fill_value`**
@@ -1354,9 +1354,9 @@ Raises:
 >
 > **Notes**
 >
-> Rendering uses `pcolormesh` with an RGB `C` array, so panels share their cell geometry with `plot_volume` / `plot_contours` and overlay correctly. Colormaps, colorbars, intensity thresholds, and hover tooltips are not supported on composite axes — use `plot_volume` for those.
+> Rendering uses [`pcolormesh`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pcolormesh.html#matplotlib.axes.Axes.pcolormesh>) with an RGB `C` array, so panels share their cell geometry with [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") / [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>") and overlay correctly. Colormaps, colorbars, intensity thresholds, and hover tooltips are not supported on composite axes — use `plot_volume` for those.
 >
-> The returned `VolumePlotter` stores the coordinate-to-axis mapping, so you can overlay further volumes or contours with `VolumePlotter.add_volume` or `VolumePlotter.add_contours`.
+> The returned [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>") stores the coordinate-to-axis mapping, so you can overlay further volumes or contours with [`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") or [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>").
 
 Examples:
 
@@ -1480,7 +1480,7 @@ Parameters:
 
   (`ndarray or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or a 2D array of them. A single `Axes` is wrapped automatically. If not provided, new axes are created inside `figure`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or a 2D array of them. A single `Axes` is wrapped automatically. If not provided, new axes are created inside `figure`.
 - #### **`roi_labels`**
 
   (`dict[int, str]`, default: `None` ) –
@@ -1490,7 +1490,7 @@ Parameters:
 
   –
 
-  Additional keyword arguments passed to `matplotlib.axes.Axes.plot`.
+  Additional keyword arguments passed to [`matplotlib.axes.Axes.plot`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot>).
 
 Returns:
 
@@ -1513,7 +1513,7 @@ Raises:
 >
 > Contours are computed with `skimage.measure.find_contours` on a binary mask for each label, then mapped to world coordinates via linear interpolation between coordinate centers. Each panel has `aspect="equal"` so that 1 unit in x matches 1 unit in y.
 >
-> The returned `VolumePlotter` stores the coordinate-to-axis mapping, so you can overlay a volume afterwards with `VolumePlotter.add_volume`.
+> The returned [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>") stores the coordinate-to-axis mapping, so you can overlay a volume afterwards with [`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>").
 
 Examples:
 
@@ -1558,7 +1558,7 @@ plot_contrast_matrix(
 
 Plot a GLM contrast as an array of weights aligned with the design regressors.
 
-Visualizes the same `contrast_def` you would pass to `compute_contrast`, laid out under `design_matrix`'s regressor columns. Each contrast is drawn as one row of a heatmap on a symmetric range `[-m, m]` (`m = max(|weights|)`), so positive and negative weights read symmetrically.
+Visualizes the same `contrast_def` you would pass to [`compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span>"), laid out under `design_matrix`'s regressor columns. Each contrast is drawn as one row of a heatmap on a symmetric range `[-m, m]` (`m = max(|weights|)`), so positive and negative weights read symmetrically.
 
 Parameters:
 
@@ -1662,7 +1662,7 @@ Parameters:
 
   (`(n_volumes, n_regressors) pandas.DataFrame or numpy.ndarray`) –
 
-  Design matrix to plot, e.g. an entry of the `design_matrices_` attribute of a fitted `FirstLevelModel`. Volumes run along the rows (top to bottom) and regressors along the columns. When a DataFrame is passed, its column names label the regressors and its index (the per-volume acquisition times, in seconds) labels the y-axis (see `index_yaxis`).
+  Design matrix to plot, e.g. an entry of the `design_matrices_` attribute of a fitted [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>"). Volumes run along the rows (top to bottom) and regressors along the columns. When a DataFrame is passed, its column names label the regressors and its index (the per-volume acquisition times, in seconds) labels the y-axis (see `index_yaxis`).
 - #### **`cmap`**
 
   (`str or Colormap`, default: `None` ) –
@@ -1783,7 +1783,7 @@ Parameters:
   Whether to annotate each group's colored rectangle with its value.
 - #### **`triangle`**
 
-  (`(full, lower, diag_lower, diag_upper, upper)`, default: `"full"` ) –
+  (`('full', 'lower', 'diag_lower', 'diag_upper', 'upper')`, default: `"full"` ) –
 
   Which part of the matrix to display:
 
@@ -1924,7 +1924,7 @@ Parameters:
 
   (`DataFrame`) –
 
-  Motion summary table, typically `result.attrs["motion_params"]` from `register_volumewise`. The function plots whichever standard columns are present.
+  Motion summary table, typically `result.attrs["motion_params"]` from [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>"). The function plots whichever standard columns are present.
 - #### **`figsize`**
 
   (`tuple of float`, default: `None` ) –
@@ -1996,12 +1996,12 @@ Parameters:
   Existing napari viewer to add the layer to. If not provided, a new viewer is created.
 - #### **`layer_type`**
 
-  (`(image, labels, auto)`, default: `"image"` ) –
+  (`('image', 'labels', 'auto')`, default: `"image"` ) –
 
   Type of layer to create. Use "image" for fUSI data and "labels" for ROI masks, segmentations, or other label data. "auto" picks "labels" for integer or boolean data and "image" otherwise.
 - #### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world `data` onto an axis-aligned world grid for display. If not provided, defaults to `"nearest"` for labels layers (including those inferred with `layer_type="auto"`; blending distinct integer labels together is never meaningful) and `"linear"` for image layers.
 - #### **`resample_fill_value`**
@@ -2118,7 +2118,7 @@ plot_stat_map(
 
 Plot a statistical map, optionally over a background volume.
 
-Performs the recurring pattern of `plot_volume` to show a background anatomical volume + `VolumePlotter.add_stat_map` to overlay a statistical map, with the colormap and range picked automatically based on whether the statistic is diverging (has both positive and negative values) or one-signed.
+Performs the recurring pattern of [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") to show a background anatomical volume + [`VolumePlotter.add_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_stat_map> "<span class=\"doc doc-object-name doc-function-name\">add_stat_map</span>") to overlay a statistical map, with the colormap and range picked automatically based on whether the statistic is diverging (has both positive and negative values) or one-signed.
 
 Parameters:
 
@@ -2151,7 +2151,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `plot_volume` for the background layer (e.g. `cmap`, `vmin`, `vmax`, `norm`, `alpha`, `roi_labels`). Ignored when `bg_volume` is not provided. Layout and text styling (`slice_coords`, `slice_mode`, `show_titles`, `fontsize`, etc.) are controlled by this function's own parameters instead, so that both layers share consistent styling.
+  Additional keyword arguments forwarded to [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>") for the background layer (e.g. `cmap`, `vmin`, `vmax`, `norm`, `alpha`, `roi_labels`). Ignored when `bg_volume` is not provided. Layout and text styling (`slice_coords`, `slice_mode`, `show_titles`, `fontsize`, etc.) are controlled by this function's own parameters instead, so that both layers share consistent styling.
 - #### **`cmap`**
 
   (`str or Colormap`, default: `None` ) –
@@ -2195,7 +2195,7 @@ Parameters:
   Threshold applied to `|stat_map|`. See `threshold_mode` for the masking direction. If not provided, no thresholding is applied.
 - #### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Controls how `threshold` is applied:
 
@@ -2215,7 +2215,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - #### **`show_titles`**
 
   (`bool`, default: `True` ) –
@@ -2270,7 +2270,7 @@ Parameters:
 
   (`ndarray or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
 - #### **`nrows`**
 
   (`int`, default: `None` ) –
@@ -2288,7 +2288,7 @@ Parameters:
   Figure resolution in dots per inch. Ignored when `figure` is provided.
 - #### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world `stat_map`/`bg_volume` onto an axis-aligned world grid for display. Applied to both, since they share one `VolumePlotter`.
 - #### **`resample_fill_value`**
@@ -2316,7 +2316,7 @@ Raises:
 >
 > **Notes**
 >
-> When `bg_volume` is provided, this is equivalent to calling `plot_volume(bg_volume, show_colorbar=False, ...)` followed by `plotter.add_stat_map(stat_map, ...)`. Use `VolumePlotter.add_stat_map` directly to overlay a statistical map onto an existing plot, or `VolumePlotter.add_volume` for full manual control over the colormap and range.
+> When `bg_volume` is provided, this is equivalent to calling `plot_volume(bg_volume, show_colorbar=False, ...)` followed by `plotter.add_stat_map(stat_map, ...)`. Use [`VolumePlotter.add_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_stat_map> "<span class=\"doc doc-object-name doc-function-name\">add_stat_map</span>") directly to overlay a statistical map onto an existing plot, or [`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") for full manual control over the colormap and range.
 
 Examples:
 
@@ -2450,7 +2450,7 @@ Parameters:
   Threshold applied to `|data|`. See `threshold_mode` for the masking direction. If not provided, no thresholding is applied.
 - #### **`threshold_mode`**
 
-  (`(lower, upper)`, default: `"lower"` ) –
+  (`('lower', 'upper')`, default: `"lower"` ) –
 
   Controls how `threshold` is applied:
 
@@ -2475,7 +2475,7 @@ Parameters:
 
   (`dict`, default: `None` ) –
 
-  Additional keyword arguments forwarded to `matplotlib.figure.Figure.colorbar` (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
+  Additional keyword arguments forwarded to [`matplotlib.figure.Figure.colorbar`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.colorbar.html#matplotlib.figure.Figure.colorbar>) (e.g. `shrink`, `fraction`, `pad`, `aspect`). Useful to shrink the colorbar when it spans a multi-panel grid, since the defaults are sized for a single axes.
 - #### **`roi_labels`**
 
   (`dict[int, str]`, default: `None` ) –
@@ -2535,7 +2535,7 @@ Parameters:
 
   (`ndarray or Axes`, default: `None` ) –
 
-  Existing axes to draw into: either a single `matplotlib.axes.Axes` or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
+  Existing axes to draw into: either a single [`matplotlib.axes.Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) or a 2D array of them. Must contain exactly as many elements as there are slices. A single `Axes` is wrapped automatically and limits the plot to one slice. If not provided, new axes are created inside `figure`.
 - #### **`nrows`**
 
   (`int`, default: `None` ) –
@@ -2558,7 +2558,7 @@ Parameters:
   Mapping from integer label to display name. When provided (or when `data.attrs["roi_labels"]` is populated), hovering the cursor over a voxel shows `<data_name>=<id> (<roi_name>)` in the matplotlib status bar.
 - #### **`resample_interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation method used when resampling oblique (non-axis-aligned) voxel-to-world `data` onto an axis-aligned world grid for display.
 - #### **`resample_fill_value`**
@@ -2589,7 +2589,7 @@ Raises:
 >
 > **Notes**
 >
-> Rendering is done with `pcolormesh`, which accepts coordinate arrays directly and therefore handles non-uniform coordinate spacing correctly. Because each panel is drawn in world coordinate space, multiple calls with different `axes` elements will overlay correctly as long as the displayed dimensions are the same.
+> Rendering is done with [`pcolormesh`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.pcolormesh.html#matplotlib.pyplot.pcolormesh>), which accepts coordinate arrays directly and therefore handles non-uniform coordinate spacing correctly. Because each panel is drawn in world coordinate space, multiple calls with different `axes` elements will overlay correctly as long as the displayed dimensions are the same.
 >
 > The two dimensions that remain after slicing define the panel axes: the first remaining dimension maps to the vertical axis and the second to the horizontal axis. Coordinates are used directly as axis tick values; each axis has `aspect="equal"` so that 1 unit in x matches 1 unit in y.
 >

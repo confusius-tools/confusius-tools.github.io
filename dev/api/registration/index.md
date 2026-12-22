@@ -205,7 +205,7 @@ Called at every `sitkIterationEvent`.
 
 Per-call diagnostics for a registration optimization.
 
-Returned as the third element of `register_volume`. Useful for plotting metric convergence curves, comparing runs, and detecting frames that failed to converge.
+Returned as the third element of [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>"). Useful for plotting metric convergence curves, comparing runs, and detecting frames that failed to converge.
 
 Attributes:
 
@@ -417,7 +417,7 @@ Raises:
 
 **References**
 
-1. Power, J. D., Barnes, K. A., Snyder, A. Z., Schlaggar, B. L. &amp; Petersen, S. E. Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion. Neuroimage 59, 2142-2154
+1. Power, J. D., Barnes, K. A., Snyder, A. Z., Schlaggar, B. L. & Petersen, S. E. Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion. Neuroimage 59, 2142-2154
 
 ### create\_motion\_dataframe
 
@@ -627,7 +627,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Dense displacement field DataArray as produced by `sample_displacement_field` or `sample_displacement_field_like`.
+  Dense displacement field DataArray as produced by [`sample_displacement_field`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field</span>") or [`sample_displacement_field_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field_like> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field_like</span>").
 - #### **`max_iterations`**
 
   (`int`, default: `20` ) –
@@ -883,22 +883,22 @@ Parameters:
   Mask for the moving image. Must have boolean dtype and match the shape and coordinates of `moving`. When provided, only voxels where the mask is True are used for computing the similarity metric. This is useful when the moving image contains NaN values or regions that should be excluded from registration.
 - #### **`transform_type`**
 
-  (`(translation, rigid, affine, bspline)`, default: `"translation"` ) –
+  (`('translation', 'rigid', 'affine', 'bspline')`, default: `"translation"` ) –
 
   Transform model to use during registration. `"translation"` allows only shifts. `"rigid"` adds rotation. `"affine"` adds scaling and shearing. `"bspline"` fits a non-linear deformable transform (see `mesh_size`).
 - #### **`metric`**
 
-  (`(correlation, mattes_mi)`, default: `"correlation"` ) –
+  (`('correlation', 'mattes_mi')`, default: `"correlation"` ) –
 
   Similarity metric. `"correlation"` (normalized cross-correlation) is appropriate for same-modality registration. `"mattes_mi"` (Mattes mutual information) is better suited for multi-modal registration or when the intensity relationship between images is non-linear.
 - #### **`fixed_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to `fixed` only for the registration optimizer. Floats apply power scaling with that exponent; `"sqrt"` is an alias for `0.5`.
 - #### **`moving_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to `moving` only for the registration optimizer, with the same options as `fixed_intensity_scaling`. Returned/resampled data keeps the original input intensities.
 - #### **`number_of_histogram_bins`**
@@ -918,7 +918,7 @@ Parameters:
   Seed for random metric sampling. Only used when `metric_sampling_percentage < 1`. If not provided, SimpleITK's default `sitkWallClock` seed is used.
 - #### **`learning_rate`**
 
-  (`float or auto`, default: `"auto"` ) –
+  (`float or 'auto'`, default: `"auto"` ) –
 
   Optimizer step size in normalized units. `"auto"` re-estimates the rate at every iteration. A float uses that value directly; if registration diverges or fails to converge, reduce it.
 - #### **`number_of_iterations`**
@@ -938,7 +938,7 @@ Parameters:
   Number of values of the similarity metric which are used to estimate the energy profile of the similarity metric.
 - #### **`initialization`**
 
-  (`(center_geometry, center_moments)`, default: `"center_geometry"` ) –
+  (`('center_geometry', 'center_moments')`, default: `"center_geometry"` ) –
 
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
@@ -980,7 +980,7 @@ Parameters:
   Whether to resample the moving volume onto the fixed grid after estimating the transform. When `True`, the output is resampled onto the fixed grid and its coordinates match `fixed`. When `False`, only the transform is computed and the moving volume is returned unchanged with its original coordinates.
 - #### **`resample_interpolation`**
 
-  (`(linear, bspline)`, default: `"linear"` ) –
+  (`('linear', 'bspline')`, default: `"linear"` ) –
 
   Interpolator used when resampling the moving volume onto the fixed grid. `"linear"` is fast and appropriate for most cases. `"bspline"` (3rd-order B-spline) produces smoother results and reduces ringing, useful for atlas registration. Only used when `resample=True`.
 - #### **`fill_value`**
@@ -1017,7 +1017,7 @@ Parameters:
 
   (`callable`, default: `None` ) –
 
-  Factory that builds the progress reporter, called inside `register_volume` as `progress_plotter(registration_method, fixed_img, moving_img, *, plot_metric, plot_composite, resample_kwargs, max_composite_slices)`. Here `resample_kwargs` carries `interpolation`, `fill_value`, and `sitk_threads`. The returned object must implement the `RegistrationProgress` protocol (`update()` / `close()`). If not provided, the default `MatplotlibRegistrationProgressPlotter` is used. Ignored when `show_progress=False`. Custom factories are expected to be safe to call from a non-GUI thread; GUI side effects must be marshalled via thread-safe primitives such as Qt signals.
+  Factory that builds the progress reporter, called inside `register_volume` as `progress_plotter(registration_method, fixed_img, moving_img, *, plot_metric, plot_composite, resample_kwargs, max_composite_slices)`. Here `resample_kwargs` carries `interpolation`, `fill_value`, and `sitk_threads`. The returned object must implement the [`RegistrationProgress`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationProgress> "<span class=\"doc doc-object-name doc-class-name\">RegistrationProgress</span>") protocol (`update()` / `close()`). If not provided, the default [`MatplotlibRegistrationProgressPlotter`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.MatplotlibRegistrationProgressPlotter> "<span class=\"doc doc-object-name doc-class-name\">MatplotlibRegistrationProgressPlotter</span>") is used. Ignored when `show_progress=False`. Custom factories are expected to be safe to call from a non-GUI thread; GUI side effects must be marshalled via thread-safe primitives such as Qt signals.
 - #### **`abort_event`**
 
   (`Event`, default: `None` ) –
@@ -1140,22 +1140,22 @@ Parameters:
   Number of parallel jobs. Negative values resolve to `max(1, os.cpu_count() + 1 + n_jobs)`, so `-1` means all CPUs, `-2` means all minus one, and so on. Use `1` for serial processing.
 - #### **`transform`**
 
-  (`(translation, rigid, affine)`, default: `"translation"` ) –
+  (`('translation', 'rigid', 'affine')`, default: `"translation"` ) –
 
   Transform model to use during registration. `"translation"` allows only shifts. `"rigid"` adds rotation. `"affine"` adds scaling and shearing. B-spline is not available for motion correction.
 - #### **`metric`**
 
-  (`(correlation, mattes_mi)`, default: `"correlation"` ) –
+  (`('correlation', 'mattes_mi')`, default: `"correlation"` ) –
 
   Similarity metric. `"correlation"` (normalized cross-correlation) is appropriate for same-modality registration. `"mattes_mi"` (Mattes mutual information) is better suited for multi-modal registration or when the intensity relationship between images is non-linear.
 - #### **`fixed_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to `fixed`, only for the registration optimizer. Useful when `fixed` comes from another source than `data` and does not share its intensity range. Only allowed together with `fixed`; the reference frame selected by `reference_time` always uses `moving_intensity_scaling`. If not provided, `fixed` is scaled with `moving_intensity_scaling` too.
 - #### **`moving_intensity_scaling`**
 
-  (`(none, db, sqrt)`, default: `"none"` ) –
+  (`('none', 'db', 'sqrt')`, default: `"none"` ) –
 
   Intensity transform applied to every frame of `data`, only for the registration optimizer. Floats apply power scaling with that exponent; `"sqrt"` is an alias for `0.5`. Returned/resampled data keeps the original input intensities.
 - #### **`number_of_histogram_bins`**
@@ -1165,7 +1165,7 @@ Parameters:
   Number of histogram bins used by Mattes mutual information. Only relevant when `metric="mattes_mi"`.
 - #### **`learning_rate`**
 
-  (`float or auto`, default: `0.01` ) –
+  (`float or 'auto'`, default: `0.01` ) –
 
   Optimizer step size in normalised units (after `SetOptimizerScalesFromPhysicalShift`). `"auto"` re-estimates the rate at every iteration. A float uses that value directly; increase it for large inter-volume shifts, or reduce it if registration creates motion in otherwise stable data.
 - #### **`number_of_iterations`**
@@ -1185,7 +1185,7 @@ Parameters:
   Number of recent metric values used to estimate the energy profile for convergence checking.
 - #### **`initialization`**
 
-  (`(center_geometry, center_moments)`, default: `"center_geometry"` ) –
+  (`('center_geometry', 'center_moments')`, default: `"center_geometry"` ) –
 
   Initial transform mapping `fixed` to `moving` coordinates, applied before optimization:
 
@@ -1214,7 +1214,7 @@ Parameters:
   Gaussian smoothing sigma (in voxels) applied at each pyramid level, from coarsest to finest. Must have the same length as `shrink_factors`. Only used when `use_multi_resolution=True`.
 - #### **`resample_interpolation`**
 
-  (`(linear, bspline)`, default: `"linear"` ) –
+  (`('linear', 'bspline')`, default: `"linear"` ) –
 
   Interpolator used when resampling each volume onto the reference grid. `"linear"` is fast and appropriate for motion correction. `"bspline"` (3rd-order B-spline) produces smoother results at the cost of speed.
 - #### **`fill_value`**
@@ -1241,13 +1241,13 @@ Parameters:
 
   (`bool`, default: `False` ) –
 
-  Whether to keep the full per-frame `RegistrationDiagnostics` list on the returned DataArray under `attrs["registration_diagnostics"]`. Disabled by default because each diagnostics object carries the full optimizer metric trace, which adds up over long recordings. The cheap per-frame summaries (`final_metric_value`, `n_iterations`) are always added to `motion_params` regardless of this flag.
+  Whether to keep the full per-frame [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") list on the returned DataArray under `attrs["registration_diagnostics"]`. Disabled by default because each diagnostics object carries the full optimizer metric trace, which adds up over long recordings. The cheap per-frame summaries (`final_metric_value`, `n_iterations`) are always added to `motion_params` regardless of this flag.
 
 Returns:
 
 - `DataArray` –
 
-  Registered data with the same coordinates as input (a scalar-selected voxel dimension, as in `data.isel(k=0)`, is restored), input attributes, and added motion metadata in `attrs["reference_time"]` (the index of the frame used as target, or `None` when `fixed` was given) and `attrs["motion_params"]`. `motion_params` always carries per-frame `final_metric_value`, `n_iterations`, and `status` columns. When `keep_diagnostics=True`, `attrs["registration_diagnostics"]` also carries a list of `RegistrationDiagnostics` (one entry per frame) with the full per-iteration metric trace.
+  Registered data with the same coordinates as input (a scalar-selected voxel dimension, as in `data.isel(k=0)`, is restored), input attributes, and added motion metadata in `attrs["reference_time"]` (the index of the frame used as target, or `None` when `fixed` was given) and `attrs["motion_params"]`. `motion_params` always carries per-frame `final_metric_value`, `n_iterations`, and `status` columns. When `keep_diagnostics=True`, `attrs["registration_diagnostics"]` also carries a list of [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") (one entry per frame) with the full per-iteration metric trace.
 
 Raises:
 
@@ -1291,7 +1291,7 @@ resample_like(
 
 Resample a volume onto the grid of a reference DataArray.
 
-Convenience wrapper around `resample_volume` that extracts the position-anchored output grid (`sizes`, `spacing`, `origin`, `direction`) from `reference`'s geometry via the `vd` accessor, so the grid is correct even if `reference` has been cropped or strided from a larger DataArray.
+Convenience wrapper around [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>") that extracts the position-anchored output grid (`sizes`, `spacing`, `origin`, `direction`) from `reference`'s geometry via the `vd` accessor, so the grid is correct even if `reference` has been cropped or strided from a larger DataArray.
 
 Parameters:
 
@@ -1309,7 +1309,7 @@ Parameters:
 
   (`(4, 4) numpy.ndarray or xarray.DataArray`) –
 
-  Registration transform, as returned by `register_volume`. Maps points from the reference world space to moving world space (pull/inverse convention).
+  Registration transform, as returned by [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>"). Maps points from the reference world space to moving world space (pull/inverse convention).
 
   - **Affine** (`numpy.ndarray`): homogeneous matrix whose translation entries are expressed in the same world units as `moving` and `reference`.
   - **B-spline** (`xarray.DataArray`): control-point DataArray.
@@ -1318,7 +1318,7 @@ Parameters:
   When `transform` is a DataArray, its world units must also match those of `reference`.
 - #### **`interpolation`**
 
-  (`(auto, linear, nearest, bspline)`, default: `"auto"` ) –
+  (`('auto', 'linear', 'nearest', 'bspline')`, default: `"auto"` ) –
 
   Interpolation method used during resampling. `"auto"` picks `"nearest"` when `moving` has an integer dtype (e.g. atlas region labels), and `"linear"` otherwise.
 - #### **`fill_value`**
@@ -1374,9 +1374,9 @@ resample_volume(
 
 Resample a volume onto an explicit output grid using a pre-computed transform.
 
-Low-level resampling primitive. For the common case of resampling onto the grid of another DataArray, use `resample_like` instead.
+Low-level resampling primitive. For the common case of resampling onto the grid of another DataArray, use [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") instead.
 
-The output grid is specified as position-anchored `sizes`/`spacing`/`origin`/ `direction` metadata (matching what a SimpleITK image expects), not as a single affine. A DataArray's `voxel_to_world` affine is defined in terms of its voxel coordinate values, which stay unchanged across cropping or striding; it does not generally describe where the array's position `(0, ..., 0)` sits, or the world distance between consecutive positions, once the array has been cropped or strided. Use `reference.vd.spacing`/`reference.vd.origin` (as `resample_like` does) to derive a position-anchored grid from an existing DataArray.
+The output grid is specified as position-anchored `sizes`/`spacing`/`origin`/ `direction` metadata (matching what a SimpleITK image expects), not as a single affine. A DataArray's `voxel_to_world` affine is defined in terms of its voxel coordinate values, which stay unchanged across cropping or striding; it does not generally describe where the array's position `(0, ..., 0)` sits, or the world distance between consecutive positions, once the array has been cropped or strided. Use `reference.vd.spacing`/`reference.vd.origin` (as [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>") does) to derive a position-anchored grid from an existing DataArray.
 
 Parameters:
 
@@ -1389,11 +1389,11 @@ Parameters:
 
   (`(4, 4) numpy.ndarray or xarray.DataArray`) –
 
-  Registration transform, as returned by `register_volume`.
+  Registration transform, as returned by [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 
   - **Affine** (`numpy.ndarray`): homogeneous `(4, 4)` matrix mapping output (fixed) world coordinates to moving world coordinates (pull/inverse convention).
   - **B-spline** (`xarray.DataArray`): control-point DataArray with `attrs["type"]   == "bspline_transform"` as returned by `register_volume(transform="bspline")`.
-  - **Displacement field** (`xarray.DataArray`): dense field with `attrs["type"] == "displacement_field_transform"`, as returned by `sample_displacement_field` or `invert_displacement_field`.
+  - **Displacement field** (`xarray.DataArray`): dense field with `attrs["type"] == "displacement_field_transform"`, as returned by [`sample_displacement_field`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field</span>") or [`invert_displacement_field`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.invert_displacement_field> "<span class=\"doc doc-object-name doc-function-name\">invert_displacement_field</span>").
 - #### **`output_sizes`**
 
   (`mapping of str to int`) –
@@ -1416,7 +1416,7 @@ Parameters:
   `(3, 3)` matrix whose columns are the unit world-space direction of each output voxel axis, in native `k/j/i` column order. `reference.vd.direction` can be passed directly.
 - #### **`interpolation`**
 
-  (`(auto, linear, nearest, bspline)`, default: `"auto"` ) –
+  (`('auto', 'linear', 'nearest', 'bspline')`, default: `"auto"` ) –
 
   Interpolation method used during resampling. `"auto"` picks `"nearest"` when `moving` has an integer dtype (e.g. atlas region labels), and `"linear"` otherwise.
 - #### **`fill_value`**
@@ -1459,7 +1459,7 @@ sample_displacement_field(
 
 Sample a registration transform onto an explicit output grid.
 
-Low-level sampling primitive. For the common case of sampling onto the grid of another DataArray, use `sample_displacement_field_like` instead.
+Low-level sampling primitive. For the common case of sampling onto the grid of another DataArray, use [`sample_displacement_field_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field_like> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field_like</span>") instead.
 
 Parameters:
 
@@ -1467,7 +1467,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Registration transform DataArray to sample. Currently this accepts B-spline control-point DataArrays produced by `register_volume`.
+  Registration transform DataArray to sample. Currently this accepts B-spline control-point DataArrays produced by [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 - #### **`shape`**
 
   (`sequence of int`) –
@@ -1518,7 +1518,7 @@ sample_displacement_field_like(
 
 Sample a registration transform onto the grid of a reference DataArray.
 
-Convenience wrapper around `sample_displacement_field` that extracts the output grid from `reference`'s voxel-to-world geometry.
+Convenience wrapper around [`sample_displacement_field`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field</span>") that extracts the output grid from `reference`'s voxel-to-world geometry.
 
 Parameters:
 
@@ -1526,7 +1526,7 @@ Parameters:
 
   (`DataArray`) –
 
-  Registration transform DataArray to sample. Currently this accepts the B-spline control-point DataArrays produced by `register_volume`.
+  Registration transform DataArray to sample. Currently this accepts the B-spline control-point DataArrays produced by [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>").
 - #### **`reference`**
 
   (`DataArray`) –

@@ -10,7 +10,7 @@ The public S3 bucket contains two prefixes, `datasets/` and `templates/`, with i
 
 Fetchers resolve the latest published release on the first download, then reuse the cached version. Pass `refresh=True` to check for a newer release without overwriting an earlier one. Set `data_dir` for a particular fetch, or the `CONFUSIUS_DATA` environment variable to choose the download-cache directory for all fetchers (for example, `export CONFUSIUS_DATA=/path/to/cache`). `data_dir` takes priority; otherwise the platform cache directory is used by default.
 
-`list_datasets` prints the available fetchers, full dataset/template sizes, and whether their metadata is cached locally, without downloading data.
+[`list_datasets`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.list_datasets> "<span class=\"doc doc-object-name doc-function-name\">list_datasets</span>") prints the available fetchers, full dataset/template sizes, and whether their metadata is cached locally, without downloading data.
 
 ```python
 from pathlib import Path
@@ -44,7 +44,7 @@ cf.datasets.list_datasets()
 
 ## Data formats
 
-Datasets follow fUSI-BIDS, the functional ultrasound extension of [BIDS](<https://bids.neuroimaging.io/>); see the [current specification draft](<https://docs.google.com/document/d/1W3z01mf1E8cfg_OY7ZGqeUeOKv659jCHQBXavtmT-T8/edit?usp=sharing>). Images are stored as [NIfTI](<https://nifti.nimh.nih.gov/>) files with acquisition, processing, and timing metadata in JSON sidecars. `confusius.load` loads both automatically, merging matching sidecars according to the BIDS inheritance principle: more specific metadata overrides less specific metadata.
+Datasets follow fUSI-BIDS, the functional ultrasound extension of [BIDS](<https://bids.neuroimaging.io/>); see the [current specification draft](<https://docs.google.com/document/d/1W3z01mf1E8cfg_OY7ZGqeUeOKv659jCHQBXavtmT-T8/edit?usp=sharing>). Images are stored as [NIfTI](<https://nifti.nimh.nih.gov/>) files with acquisition, processing, and timing metadata in JSON sidecars. [`confusius.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") loads both automatically, merging matching sidecars according to the BIDS inheritance principle: more specific metadata overrides less specific metadata.
 
 Templates are reference NIfTI volumes for spatial alignment; their fetchers return VoxelData arrays directly. The [gallery](<https://confusius.tools/dev/examples/index.md>) shows how to use collection datasets and templates in analysis workflows.
 
@@ -103,6 +103,8 @@ plotter = image_qform.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
+[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)
+
 ## Explore the data further
 
 The worked analysis examples show how to answer scientific questions with these recordings, including the preprocessing, models, and visualizations:
@@ -116,8 +118,10 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 4.9 s
+**Total running time:** 4.6 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `list_datasets` `load` `VolumePlotter` `FUSIAccessor` `FUSIAccessor.scale`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`list_datasets`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.list_datasets> "<span class=\"doc doc-object-name doc-function-name\">list_datasets</span> (<code>confusius.datasets._registry.list_datasets</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.scale`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.scale> "<span class=\"doc doc-object-name doc-attribute-name\">scale</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.scale</code>)")

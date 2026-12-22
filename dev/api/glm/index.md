@@ -64,7 +64,7 @@ Functions:
 
 Passive container for contrast results.
 
-Holds a contrast's effect/variance estimates and the precomputed test statistics. To construct one from raw `(effect, variance, dof)`, use `from_estimate`; that is where the t/F statistic, p-value, and z-score are computed.
+Holds a contrast's effect/variance estimates and the precomputed test statistics. To construct one from raw `(effect, variance, dof)`, use [`from_estimate`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast.from_estimate> "<span class=\"doc doc-object-name doc-function-name\">from_estimate</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-classmethod\"><code>classmethod</code></small>   </span>"); that is where the t/F statistic, p-value, and z-score are computed.
 
 Supports addition for fixed-effects combination across runs, and scalar multiplication/division for rescaling.
 
@@ -111,10 +111,10 @@ Methods:
 
 - **`from_estimate`** –
 
-  Build a `Contrast` from raw estimates.
+  Build a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") from raw estimates.
 - **`from_results`** –
 
-  Build a `Contrast` from regression results.
+  Build a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") from regression results.
 
 #### from\_estimate
 
@@ -132,9 +132,9 @@ from_estimate(
 ) -> Contrast
 ```
 
-Build a `Contrast` from raw estimates.
+Build a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") from raw estimates.
 
-Computes the test statistic, *p*-values, and *z*-scores for the supplied `baseline` and packs everything into a `Contrast` result object.
+Computes the test statistic, *p*-values, and *z*-scores for the supplied `baseline` and packs everything into a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") result object.
 
 Parameters:
 
@@ -203,9 +203,9 @@ from_results(
 ) -> Contrast
 ```
 
-Build a `Contrast` from regression results.
+Build a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") from regression results.
 
-Dispatches to a *t* or *F* contrast based on the shape of `contrast_vec` (or `stat_type` when provided), then packages the per-voxel effect, variance, and degrees of freedom into a `Contrast`. For *F*-contrasts, the whitened-effect representation is used so that the standard `sum(effect²) / dim / variance` formula in `from_estimate` recovers the proper quadratic-form *F* statistic — see `compute_f_contrast` for the whitening derivation.
+Dispatches to a *t* or *F* contrast based on the shape of `contrast_vec` (or `stat_type` when provided), then packages the per-voxel effect, variance, and degrees of freedom into a [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>"). For *F*-contrasts, the whitened-effect representation is used so that the standard `sum(effect²) / dim / variance` formula in [`from_estimate`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast.from_estimate> "<span class=\"doc doc-object-name doc-function-name\">from_estimate</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-classmethod\"><code>classmethod</code></small>   </span>") recovers the proper quadratic-form *F* statistic — see [`compute_f_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.RegressionResults.compute_f_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_f_contrast</span>") for the whitening derivation.
 
 Parameters:
 
@@ -244,7 +244,7 @@ First-level GLM estimator for voxel-wise fUSI analysis.
 
 Fits a General Linear Model to VoxelData arrays and computes statistical contrasts. Supports multiple runs (fixed-effects combination) and autoregressive noise modelling.
 
-This implementation is adapted from `nilearn.glm.first_level.FirstLevelModel`.
+This implementation is adapted from [`nilearn.glm.first_level.FirstLevelModel`](<https://nilearn.github.io/stable/modules/generated/nilearn.glm.first_level.FirstLevelModel.html#nilearn.glm.first_level.FirstLevelModel>).
 
 Parameters:
 
@@ -252,7 +252,7 @@ Parameters:
 
   (`('glover', 'spm', 'verhoef2025', 'claron2021', 'fir')`, default: `"glover"` ) –
 
-  Hemodynamic response function model. A callable matching the `HRFModel` protocol (a function taking `dt` and `oversampling` and returning a 1D array) is invoked to produce a custom HRF kernel. If not provided, skips HRF convolution and uses the raw block regressors, matching `make_first_level_design_matrix`.
+  Hemodynamic response function model. A callable matching the `HRFModel` protocol (a function taking `dt` and `oversampling` and returning a 1D array) is invoked to produce a custom HRF kernel. If not provided, skips HRF convolution and uses the raw block regressors, matching [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span>").
 - #### **`drift_model`**
 
   (`('cosine', 'polynomial')`, default: `"cosine"` ) –
@@ -302,7 +302,7 @@ Parameters:
 
   (`float or dict[str, float]`, default: `None` ) –
 
-  Full width at half maximum of the Gaussian smoothing kernel, in the data's world units, applied to each run before model fitting. A scalar smooths the voxel dimensions `k`, `j`, and `i`; a dict maps voxel dimension names to per-dimension FWHM. Other dimensions, such as `time` or `pose`, are never smoothed. Smoothing is delegated to `smooth_volume`, which requires each smoothed dimension to have regularly spaced voxels. If not provided, no smoothing is applied.
+  Full width at half maximum of the Gaussian smoothing kernel, in the data's world units, applied to each run before model fitting. A scalar smooths the voxel dimensions `k`, `j`, and `i`; a dict maps voxel dimension names to per-dimension FWHM. Other dimensions, such as `time` or `pose`, are never smoothed. Smoothing is delegated to [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span>"), which requires each smoothed dimension to have regularly spaced voxels. If not provided, no smoothing is applied.
 - #### **`mask`**
 
   (`DataArray`, default: `None` ) –
@@ -318,10 +318,10 @@ Attributes:
 
 - **`design_matrices_`** (`list of pandas.DataFrame`) –
 
-  Design matrix for each run (set after `fit`).
+  Design matrix for each run (set after [`fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>")).
 - **`results_`** (`list of RegressionResults`) –
 
-  Per-run regression results (set after `fit`).
+  Per-run regression results (set after [`fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>")).
 
 Examples:
 
@@ -709,7 +709,7 @@ Returns:
   Dictionary with keys:
 
   - `"effect"`: Raw contrast effect `c·θ`, shape `(q, n_voxels)`.
-  - `"whitened_effect"`: Effect whitened by `cholesky(invcov)`, shape `(q, n_voxels)`. Designed so that `sum(whitened_effect**2, axis=0) / q / dispersion == F`, which is what `Contrast` consumes downstream.
+  - `"whitened_effect"`: Effect whitened by `cholesky(invcov)`, shape `(q, n_voxels)`. Designed so that `sum(whitened_effect**2, axis=0) / q / dispersion == F`, which is what [`Contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.Contrast> "<span class=\"doc doc-object-name doc-class-name\">Contrast</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") consumes downstream.
   - `"covariance"`: Per-voxel contrast covariance with dispersion, shape `(n_voxels, q, q)`.
   - `"dispersion"`: Per-voxel residual variance, shape `(n_voxels,)`.
   - `"F"`: *F*-statistic `(n_voxels,)`.
@@ -748,7 +748,7 @@ Second-level GLM estimator for group-level fUSI analysis.
 
 Fits a voxel-wise OLS model to a collection of first-level contrast maps (one per subject or session). This is equivalent to a mass-univariate one-sample *t*-test by default, but any linear group-level model can be specified via a design matrix.
 
-`second_level_input` accepts either a list of fitted `FirstLevelModel` objects or a list of spatial `xarray.DataArray` maps (e.g. output of `compute_contrast` with `output_type="effect"`). When `FirstLevelModel` objects are passed, `first_level_contrast` must be provided so the effect map can be extracted automatically from each model.
+`second_level_input` accepts either a list of fitted [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") objects or a list of spatial `xarray.DataArray` maps (e.g. output of [`compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span>") with `output_type="effect"`). When `FirstLevelModel` objects are passed, `first_level_contrast` must be provided so the effect map can be extracted automatically from each model.
 
 This implementation is adapted from \[`nilearn.glm.second_level.SecondLevelModel`\]\[ nilearn.glm.second\_level.SecondLevelModel\].
 
@@ -756,10 +756,10 @@ Attributes:
 
 - **`design_matrix_`** (`DataFrame`) –
 
-  Design matrix used for fitting (set after `fit`).
+  Design matrix used for fitting (set after [`fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.SecondLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>")).
 - **`results_`** (`RegressionResults`) –
 
-  Regression results (set after `fit`).
+  Regression results (set after [`fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.SecondLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span>")).
 
 Examples:
 
@@ -868,7 +868,7 @@ fit(
 
 Fit the group-level GLM.
 
-Accepts either a list of fitted `FirstLevelModel` objects or a list of spatial contrast maps (`xarray.DataArray` with no `time` dimension). All maps must share the same spatial dimensions and shape.
+Accepts either a list of fitted [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") objects or a list of spatial contrast maps (`xarray.DataArray` with no `time` dimension). All maps must share the same spatial dimensions and shape.
 
 Parameters:
 
@@ -876,7 +876,7 @@ Parameters:
 
   (`list of FirstLevelModel or list of xarray.DataArray`) –
 
-  Input data. When a list of `FirstLevelModel` is provided, `first_level_contrast` must be given and effect maps are extracted automatically via `compute_contrast`. When a list of `xarray.DataArray` is provided, maps are used directly.
+  Input data. When a list of [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span>") is provided, `first_level_contrast` must be given and effect maps are extracted automatically via [`compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span>"). When a list of `xarray.DataArray` is provided, maps are used directly.
 - ##### **`first_level_contrast`**
 
   (`str or ndarray`, default: `None` ) –
@@ -1028,7 +1028,7 @@ Returns:
 
 **References**
 
-1. Claron, J., Hingot, V., Rivals, I., Rahal, L., Couture, O., Deffieux, T., Tanter, M., &amp; Pezet, S. (2021). Large-scale functional ultrasound imaging of the spinal cord reveals in-depth spatiotemporal responses of spinal nociceptive circuits in both normal and inflammatory states. Pain, 162(4), 1047-1059. https://doi.org/10.1097/j.pain.0000000000002078
+1. Claron, J., Hingot, V., Rivals, I., Rahal, L., Couture, O., Deffieux, T., Tanter, M., & Pezet, S. (2021). Large-scale functional ultrasound imaging of the spinal cord reveals in-depth spatiotemporal responses of spinal nociceptive circuits in both normal and inflammatory states. Pain, 162(4), 1047-1059. https://doi.org/10.1097/j.pain.0000000000002078
 
 ### gamma\_difference\_hrf
 
@@ -1048,7 +1048,7 @@ gamma_difference_hrf(
 
 Return an HRF modeled as the difference of two gamma functions.
 
-The general parameterization underlying `glover_hrf` and `spm_hrf`; expose the parameters directly to build custom double-gamma HRFs.
+The general parameterization underlying [`glover_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.glover_hrf> "<span class=\"doc doc-object-name doc-function-name\">glover_hrf</span>") and [`spm_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.spm_hrf> "<span class=\"doc doc-object-name doc-function-name\">spm_hrf</span>"); expose the parameters directly to build custom double-gamma HRFs.
 
 Parameters:
 
@@ -1506,4 +1506,4 @@ Returns:
 
 **References**
 
-1. Verhoef, L., Soloukey, S., Springeling, G., Flikweert, A. J., Lippe, B., de Jong, A. J., Radeljic-Jakic, N., Baas, M., Voorneveld, J., Vincent, A. J. P. E., &amp; Kruizinga, P. (2025). Miniaturized Four-Dimensional Functional Ultrasound for Mapping Human Brain Activity. medRxiv. https://doi.org/10.1101/2025.08.19.25332261
+1. Verhoef, L., Soloukey, S., Springeling, G., Flikweert, A. J., Lippe, B., de Jong, A. J., Radeljic-Jakic, N., Baas, M., Voorneveld, J., Vincent, A. J. P. E., & Kruizinga, P. (2025). Miniaturized Four-Dimensional Functional Ultrasound for Mapping Human Brain Activity. medRxiv. https://doi.org/10.1101/2025.08.19.25332261

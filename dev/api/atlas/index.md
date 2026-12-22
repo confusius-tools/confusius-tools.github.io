@@ -4,7 +4,7 @@
 
 Brain atlases and region-aware utilities.
 
-An atlas is an `xarray.Dataset` with a registered `.atlas` accessor. Fetch one from BrainGlobe with `fetch_brainglobe_atlas`, save/load it with `save_atlas` / `load_atlas`, and operate on it through `ds.atlas.*` (see `AtlasAccessor`). The core operations are also exposed as standalone functions that take the Dataset as their first argument — `get_atlas_meshes`, `get_atlas_masks`, and `search_atlas` — each of which validates its input as an atlas first.
+An atlas is an [`xarray.Dataset`](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset>) with a registered `.atlas` accessor. Fetch one from BrainGlobe with [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>"), save/load it with [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span>") / [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>"), and operate on it through `ds.atlas.*` (see [`AtlasAccessor`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor> "<span class=\"doc doc-object-name doc-class-name\">AtlasAccessor</span>")). The core operations are also exposed as standalone functions that take the Dataset as their first argument — [`get_atlas_meshes`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.get_atlas_meshes> "<span class=\"doc doc-object-name doc-function-name\">get_atlas_meshes</span>"), [`get_atlas_masks`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.get_atlas_masks> "<span class=\"doc doc-object-name doc-function-name\">get_atlas_masks</span>"), and [`search_atlas`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.search_atlas> "<span class=\"doc doc-object-name doc-function-name\">search_atlas</span>") — each of which validates its input as an atlas first.
 
 Classes:
 
@@ -28,7 +28,7 @@ Functions:
 
 Brain-atlas operations on an atlas `xarray.Dataset`.
 
-Registered as the `.atlas` namespace on any Dataset produced by `fetch_brainglobe_atlas` or `load_atlas`. `Dataset.attrs["structures"]` holds the BrainGlobe `StructuresDict` directly, so structural queries keep working for as long as that attribute rides along (xarray drops `attrs` on many ops by default; use `xarray.set_options(keep_attrs=True)` in pipelines).
+Registered as the `.atlas` namespace on any Dataset produced by [`fetch_brainglobe_atlas`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") or [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>"). `Dataset.attrs["structures"]` holds the BrainGlobe [`StructuresDict`](<https://brainglobe.info/documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.structure_class.StructuresDict.html#brainglobe_atlasapi.structure_class.StructuresDict>) directly, so structural queries keep working for as long as that attribute rides along (xarray drops `attrs` on many ops by default; use `xarray.set_options(keep_attrs=True)` in pipelines).
 
 Parameters:
 
@@ -69,7 +69,7 @@ Attributes:
   Region annotations VoxelData array.
 - **`cmap`** (`ListedColormap`) –
 
-  `ListedColormap` derived from `annotation.attrs["rgb_lookup"]`.
+  [`ListedColormap`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.ListedColormap.html#matplotlib.colors.ListedColormap>) derived from `annotation.attrs["rgb_lookup"]`.
 - **`hemispheres`** (`DataArray`) –
 
   Hemisphere map VoxelData array (1 = left, 2 = right).
@@ -78,7 +78,7 @@ Attributes:
   DataFrame with columns `acronym`, `name`, `rgb_triplet`.
 - **`norm`** (`BoundaryNorm`) –
 
-  `BoundaryNorm` derived from `annotation.attrs["rgb_lookup"]`.
+  [`BoundaryNorm`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.BoundaryNorm.html#matplotlib.colors.BoundaryNorm>) derived from `annotation.attrs["rgb_lookup"]`.
 - **`structures`** (`StructuresDict`) –
 
   BrainGlobe structure dictionary held in `Dataset.attrs["structures"]`.
@@ -108,7 +108,7 @@ Returns:
 cmap: ListedColormap
 ```
 
-`ListedColormap` derived from `annotation.attrs["rgb_lookup"]`.
+[`ListedColormap`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.ListedColormap.html#matplotlib.colors.ListedColormap>) derived from `annotation.attrs["rgb_lookup"]`.
 
 Returns:
 
@@ -152,7 +152,7 @@ Returns:
 norm: BoundaryNorm
 ```
 
-`BoundaryNorm` derived from `annotation.attrs["rgb_lookup"]`.
+[`BoundaryNorm`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.BoundaryNorm.html#matplotlib.colors.BoundaryNorm>) derived from `annotation.attrs["rgb_lookup"]`.
 
 Returns:
 
@@ -239,7 +239,7 @@ Parameters:
   One or more regions, each given as a structure index or acronym.
 - ##### **`sides`**
 
-  (`(left, right, both)`, default: `"left"` ) –
+  (`('left', 'right', 'both')`, default: `"left"` ) –
 
   Hemisphere filter. Pass a scalar to apply the same side to all regions, or a sequence of the same length as `regions` for per-region control.
 
@@ -286,7 +286,7 @@ get_meshes(
 
 Return one surface mesh per requested region, keyed by acronym.
 
-Reads each region's mesh, transforms its vertices from micron space to the DataArrays' current world space (millimetres), then optionally drops out-of-grid vertices and clips to one hemisphere. The mesh comes from the structure's `mesh_filename`: for a freshly fetched atlas this points into the BrainGlobe cache; for an atlas loaded with `load_atlas` it points at the mesh bundled inside the store.
+Reads each region's mesh, transforms its vertices from micron space to the DataArrays' current world space (millimetres), then optionally drops out-of-grid vertices and clips to one hemisphere. The mesh comes from the structure's `mesh_filename`: for a freshly fetched atlas this points into the BrainGlobe cache; for an atlas loaded with [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>") it points at the mesh bundled inside the store.
 
 Parameters:
 
@@ -297,7 +297,7 @@ Parameters:
   One or more regions, each given as a structure index or acronym.
 - ##### **`sides`**
 
-  (`(left, right, both)`, default: `"left"` ) –
+  (`('left', 'right', 'both')`, default: `"left"` ) –
 
   Hemisphere filter. Pass a scalar to apply the same side to all regions, or a sequence of the same length as `regions` for per-region control. `"both"` keeps the full mesh. `"left"` and `"right"` keep only vertices whose nearest `hemispheres` voxel carries that side's label (`hemispheres.attrs["left"]` / `["right"]`), sampled in the current world space. Faces are kept only when all three of their vertices survive, so the cut face is not closed. Sampling the hemisphere map makes this orientation-agnostic and correct after an arbitrary resample.
 - ##### **`clip`**
@@ -389,7 +389,7 @@ Parameters:
   Unit world-space direction columns for native `k`/`j`/`i` output axes.
 - ##### **`interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation used for the atlas template volume.
 - ##### **`sitk_threads`**
@@ -434,7 +434,7 @@ Parameters:
   Pull transform mapping reference world coordinates to atlas world coordinates.
 - ##### **`interpolation`**
 
-  (`(linear, nearest, bspline)`, default: `"linear"` ) –
+  (`('linear', 'nearest', 'bspline')`, default: `"linear"` ) –
 
   Interpolation used for the atlas template volume.
 - ##### **`sitk_threads`**
@@ -475,7 +475,7 @@ Parameters:
   Substring or regex pattern.
 - ##### **`field`**
 
-  (`(all, acronym, name)`, default: `"all"` ) –
+  (`('all', 'acronym', 'name')`, default: `"all"` ) –
 
   Which column to search.
 
@@ -486,7 +486,7 @@ Returns:
 
 - `DataFrame` –
 
-  Filtered view of `lookup` matching the search criteria.
+  Filtered view of [`lookup`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas.AtlasAccessor.lookup> "<span class=\"doc doc-object-name doc-attribute-name\">lookup</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span>") matching the search criteria.
 
 Examples:
 
@@ -509,7 +509,7 @@ Parameters:
 
   (`object`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `treelib.Tree.show`.
+  Additional keyword arguments forwarded to [`treelib.Tree.show`](<https://treelib.readthedocs.io/en/latest/treelib.html#treelib.tree.Tree.show>).
 
 Returns:
 
@@ -546,7 +546,7 @@ Parameters:
   One or more regions, each given as a structure index or acronym.
 - #### **`sides`**
 
-  (`(left, right, both)`, default: `"left"` ) –
+  (`('left', 'right', 'both')`, default: `"left"` ) –
 
   Hemisphere filter. Pass a scalar to apply the same side to all regions, or a sequence of the same length as `regions` for per-region control.
 
@@ -591,7 +591,7 @@ get_atlas_meshes(
 
 Return one surface mesh per requested region, keyed by acronym.
 
-Reads each region's mesh, transforms its vertices from micron space to the atlas's world space (millimetres), then optionally drops out-of-grid vertices and clips to one hemisphere. The mesh comes from the structure's `mesh_filename`: for a freshly fetched atlas this points into the BrainGlobe cache; for an atlas loaded with `load_atlas` it points at the mesh bundled inside the store.
+Reads each region's mesh, transforms its vertices from micron space to the atlas's world space (millimetres), then optionally drops out-of-grid vertices and clips to one hemisphere. The mesh comes from the structure's `mesh_filename`: for a freshly fetched atlas this points into the BrainGlobe cache; for an atlas loaded with [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>") it points at the mesh bundled inside the store.
 
 Parameters:
 
@@ -607,7 +607,7 @@ Parameters:
   One or more regions, each given as a structure index or acronym.
 - #### **`sides`**
 
-  (`(left, right, both)`, default: `"left"` ) –
+  (`('left', 'right', 'both')`, default: `"left"` ) –
 
   Hemisphere filter. Pass a scalar to apply the same side to all regions, or a sequence of the same length as `regions` for per-region control. `"both"` keeps the full mesh. `"left"` and `"right"` keep only vertices whose nearest `hemispheres` voxel carries that side's label (`hemispheres.attrs["left"]` / `["right"]`), sampled in the atlas's world space. Faces are kept only when all three of their vertices survive, so the cut face is not closed. Sampling the hemisphere map makes this orientation-agnostic and correct after an arbitrary resample.
 - #### **`clip`**
@@ -672,7 +672,7 @@ Parameters:
   Substring or regex pattern.
 - #### **`field`**
 
-  (`(all, acronym, name)`, default: `"all"` ) –
+  (`('all', 'acronym', 'name')`, default: `"all"` ) –
 
   Which column to search.
 

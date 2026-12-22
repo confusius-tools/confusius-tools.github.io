@@ -2,7 +2,7 @@
 
 If you use ConfUSIus in your research, please cite the following preprint:
 
-> Le Meur-Diebolt, S., &amp; Cybis Pereira, F. (2026). ConfUSIus: an accessible and scalable toolkit for functional ultrasound imaging analysis. *bioRxiv*. https://doi.org/10.64898/2026.10.27.762250
+> Le Meur-Diebolt, S., & Cybis Pereira, F. (2026). ConfUSIus: an accessible and scalable toolkit for functional ultrasound imaging analysis. *bioRxiv*. https://doi.org/10.64898/2026.10.27.762250
 
 Or in BibTeX format:
 
@@ -28,9 +28,9 @@ ConfUSIus stands on the shoulders of giants. It is built on top of many excellen
 
 ### BrainGlobe
 
-The `atlas` module uses the [BrainGlobe Atlas API](<https://brainglobe.info>) to interface with neuroanatomical atlases. If you use the atlas features in your research, please also cite BrainGlobe:
+The [`atlas`](<https://confusius.tools/dev/api/atlas/index.md#confusius.atlas> "<span class=\"doc doc-object-name doc-module-name\">atlas</span>") module uses the [BrainGlobe Atlas API](<https://brainglobe.info>) to interface with neuroanatomical atlases. If you use the atlas features in your research, please also cite BrainGlobe:
 
-> Claudi, F., Petrucco, L., Tyson, A. L., Branco, T., Margrie, T. W., &amp; Portugues, R. (2020). BrainGlobe Atlas API: a common interface for neuroanatomical atlases. *Journal of Open Source Software*, 5(54), 2668. https://doi.org/10.21105/joss.02668
+> Claudi, F., Petrucco, L., Tyson, A. L., Branco, T., Margrie, T. W., & Portugues, R. (2020). BrainGlobe Atlas API: a common interface for neuroanatomical atlases. *Journal of Open Source Software*, 5(54), 2668. https://doi.org/10.21105/joss.02668
 
 Or in BibTeX format:
 
@@ -70,7 +70,7 @@ Or in BibTeX format:
 
 ### Nilearn
 
-The `signal`, `glm`, and `connectivity` modules contain code derived from [Nilearn](<https://nilearn.github.io>). If you use these modules in your research, please also cite Nilearn:
+The [`signal`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal> "<span class=\"doc doc-object-name doc-module-name\">signal</span>"), [`glm`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm> "<span class=\"doc doc-object-name doc-module-name\">glm</span>"), and [`connectivity`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity> "<span class=\"doc doc-object-name doc-module-name\">connectivity</span>") modules contain code derived from [Nilearn](<https://nilearn.github.io>). If you use these modules in your research, please also cite Nilearn:
 
 > Nilearn contributors (2023). Nilearn. Zenodo. https://doi.org/10.5281/zenodo.8397156
 
@@ -89,9 +89,9 @@ Or in BibTeX format:
 
 ### SimpleITK
 
-The `registration` module uses [SimpleITK](<https://simpleitk.org>) for image registration and resampling. If you use the registration features in your research, please also cite SimpleITK:
+The [`registration`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration> "<span class=\"doc doc-object-name doc-module-name\">registration</span>") module uses [SimpleITK](<https://simpleitk.org>) for image registration and resampling. If you use the registration features in your research, please also cite SimpleITK:
 
-> Beare, R., Lowekamp, B., &amp; Yaniv, Z. (2018). Image Segmentation, Registration and Characterization in R with SimpleITK. *Journal of Statistical Software*, 86(8), 1–35. https://doi.org/10.18637/jss.v086.i08
+> Beare, R., Lowekamp, B., & Yaniv, Z. (2018). Image Segmentation, Registration and Characterization in R with SimpleITK. *Journal of Statistical Software*, 86(8), 1–35. https://doi.org/10.18637/jss.v086.i08
 
 Or in BibTeX format:
 
@@ -113,9 +113,9 @@ Or in BibTeX format:
 
 ### Nunez-Elizalde et al. (2022)
 
-The `fetch_nunez_elizalde_2022` function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
+The [`fetch_nunez_elizalde_2022`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_nunez_elizalde_2022> "<span class=\"doc doc-object-name doc-function-name\">fetch_nunez_elizalde_2022</span>") function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
 
-> Nunez-Elizalde, A. O., Krumin, M., Reddy, C. B., Montaldo, G., Urban, A., Harris, K. D., &amp; Carandini, M. (2022). Neural correlates of blood flow measured by ultrasound. *Neuron*, 110(10), 1631–1640.e4. https://doi.org/10.1016/j.neuron.2022.02.012
+> Nunez-Elizalde, A. O., Krumin, M., Reddy, C. B., Montaldo, G., Urban, A., Harris, K. D., & Carandini, M. (2022). Neural correlates of blood flow measured by ultrasound. *Neuron*, 110(10), 1631–1640.e4. https://doi.org/10.1016/j.neuron.2022.02.012
 
 Or in BibTeX format:
 
@@ -141,9 +141,9 @@ License: **[CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>)**.
 
 ### Cybis Pereira et al. (2026)
 
-The `fetch_cybis_pereira_2026` function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
+The [`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span>") function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
 
-> Cybis Pereira, F., Castedo, S. H., Meur-Diebolt, S. L., Ialy-Radio, N., Bhattacharya, S., Ferrier, J., Osmanski, B. F., Cocco, S., Monasson, R., Pezet, S., &amp; Tanter, M. (2026). A vascular code for speed in the spatial navigation system. *Cell Reports*, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
+> Cybis Pereira, F., Castedo, S. H., Meur-Diebolt, S. L., Ialy-Radio, N., Bhattacharya, S., Ferrier, J., Osmanski, B. F., Cocco, S., Monasson, R., Pezet, S., & Tanter, M. (2026). A vascular code for speed in the spatial navigation system. *Cell Reports*, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 
 Or in BibTeX format:
 
@@ -174,9 +174,9 @@ License: **[CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>)**.
 
 ### Landemard et al. (2026)
 
-The `fetch_landemard_2026` function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
+The [`fetch_landemard_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_landemard_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_landemard_2026</span>") function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
 
-> Landemard, A., Krumin, M., Harris, K. D., &amp; Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. https://doi.org/10.1038/s41586-026-10350-9
+> Landemard, A., Krumin, M., Harris, K. D., & Carandini, M. (2026). Brainwide blood volume reflects opposing neural populations. *Nature*. https://doi.org/10.1038/s41586-026-10350-9
 
 Or in BibTeX format:
 
@@ -198,9 +198,9 @@ License: **[CC BY-NC 4.0](<https://creativecommons.org/licenses/by-nc/4.0/>)**.
 
 ### Pereira et al. (2025)
 
-The `fetch_pereira_2025` function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
+The [`fetch_pereira_2025`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pereira_2025> "<span class=\"doc doc-object-name doc-function-name\">fetch_pereira_2025</span>") function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
 
-> Pereira, M., Droguerre, M., Valdebenito, M., Vidal, L., Marcy, G., Benkeder, S., Marchal, P., Comte, J.-C., Pascual, O., Zimmer, L., &amp; Vidal, B. (2025). Induction of haemodynamic travelling waves by glial-related vasomotion in a rat model of neuroinflammation: Implications for functional neuroimaging. *eBioMedicine*, 116, 105777. https://doi.org/10.1016/j.ebiom.2025.105777
+> Pereira, M., Droguerre, M., Valdebenito, M., Vidal, L., Marcy, G., Benkeder, S., Marchal, P., Comte, J.-C., Pascual, O., Zimmer, L., & Vidal, B. (2025). Induction of haemodynamic travelling waves by glial-related vasomotion in a rat model of neuroinflammation: Implications for functional neuroimaging. *eBioMedicine*, 116, 105777. https://doi.org/10.1016/j.ebiom.2025.105777
 
 ```bibtex
 @article{pereira_induction_2025,
@@ -218,9 +218,9 @@ License: **[CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>)**.
 
 ### Pepe, Mariani et al. (2026)
 
-The `fetch_pepe_mariani_2026` function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
+The [`fetch_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_pepe_mariani_2026</span>") function provides a fUSI-BIDS re-export of this dataset. If you use it, please cite:
 
-> Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., &amp; Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). *bioRxiv*. https://doi.org/10.64898/2026.02.05.704055
+> Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., & Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). *bioRxiv*. https://doi.org/10.64898/2026.02.05.704055
 
 ```bibtex
 @article{Pepe2026,
@@ -238,9 +238,9 @@ License: **[CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>)**.
 
 ### Khallaf et al. (2026)
 
-The `fetch_khallaf_2026` function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
+The [`fetch_khallaf_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_khallaf_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_khallaf_2026</span>") function provides a fUSI-BIDS conversion of this dataset. If you use it, please cite:
 
-> Khallaf, M. A., Hart, D. W., Luo, W., Murad, F., Cybis Pereira, F., Mendez-Aranda, D., Hagenah, N., Rossi, A., Bégay, V., Okrouhlík, J., Krautwurst, D., Ngalameno, M. K., Ganswindt, A., Barker, A. J., Šumbera, R., Knaden, M., Pezet, S., Woehler, A., Hansson, B. S., Bennett, N. C., &amp; Lewin, G. R. (2026). A queen odour mediates reproductive suppression in a eusocial mammal. *Nature*. https://doi.org/10.1038/s41586-026-10772-5
+> Khallaf, M. A., Hart, D. W., Luo, W., Murad, F., Cybis Pereira, F., Mendez-Aranda, D., Hagenah, N., Rossi, A., Bégay, V., Okrouhlík, J., Krautwurst, D., Ngalameno, M. K., Ganswindt, A., Barker, A. J., Šumbera, R., Knaden, M., Pezet, S., Woehler, A., Hansson, B. S., Bennett, N. C., & Lewin, G. R. (2026). A queen odour mediates reproductive suppression in a eusocial mammal. *Nature*. https://doi.org/10.1038/s41586-026-10772-5
 
 Or in BibTeX format:
 
@@ -270,9 +270,9 @@ License: **[CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>)**.
 
 ### Brunner, Grillet et al. (2021)
 
-The `fetch_template_brunner_grillet_2021` function provides an Allen-aligned vascular mouse template. If you use this template in your research, please cite the paper:
+The [`fetch_template_brunner_grillet_2021`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_brunner_grillet_2021> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_brunner_grillet_2021</span>") function provides an Allen-aligned vascular mouse template. If you use this template in your research, please cite the paper:
 
-> Brunner, C., Grillet, M., Urban, A., Roska, B., Montaldo, G., &amp; Macé, E. (2021). Whole-brain functional ultrasound imaging in awake head-fixed mice. *Nature Protocols*, 16, 3547–3571. https://doi.org/10.1038/s41596-021-00548-8
+> Brunner, C., Grillet, M., Urban, A., Roska, B., Montaldo, G., & Macé, E. (2021). Whole-brain functional ultrasound imaging in awake head-fixed mice. *Nature Protocols*, 16, 3547–3571. https://doi.org/10.1038/s41596-021-00548-8
 
 Or in BibTeX format:
 
@@ -296,9 +296,9 @@ License: **[CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>)**.
 
 ### Pepe, Mariani et al. (2026)
 
-The `fetch_template_pepe_mariani_2026` function provides a mouse fUSI template derived from Pepe, Mariani et al. (2026). If you use this template in your research, please also cite the corresponding article:
+The [`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span>") function provides a mouse fUSI template derived from Pepe, Mariani et al. (2026). If you use this template in your research, please also cite the corresponding article:
 
-> Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., &amp; Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). *bioRxiv*. https://doi.org/10.64898/2026.02.05.704055
+> Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., & Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). *bioRxiv*. https://doi.org/10.64898/2026.02.05.704055
 
 Or in BibTeX format:
 

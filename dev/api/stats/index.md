@@ -107,9 +107,9 @@ apply_statistical_threshold(
 
 Threshold a statistical map with multiple-comparison correction.
 
-Applies a voxel-level statistical threshold followed by an optional cluster-extent threshold. The input is assumed to be z-scaled, such as a map returned by `compute_contrast`.
+Applies a voxel-level statistical threshold followed by an optional cluster-extent threshold. The input is assumed to be z-scaled, such as a map returned by [`compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span>").
 
-The z-scores are converted to p-values, adjusted for multiple comparisons with `adjust_pvalues`, and voxels whose adjusted p-value is at or below `alpha` are kept. Set `method` to `None` to instead apply the explicit `threshold` z-score cutoff.
+The z-scores are converted to p-values, adjusted for multiple comparisons with [`adjust_pvalues`](<https://confusius.tools/dev/api/stats/index.md#confusius.stats.adjust_pvalues> "<span class=\"doc doc-object-name doc-function-name\">adjust_pvalues</span>"), and voxels whose adjusted p-value is at or below `alpha` are kept. Set `method` to `None` to instead apply the explicit `threshold` z-score cutoff.
 
 If a mask is not provided, `skipzero` and `skipna` can be used to exclude zero and non-finite voxels from the tested voxels.
 

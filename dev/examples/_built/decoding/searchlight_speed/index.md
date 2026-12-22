@@ -110,7 +110,7 @@ xarray.DataArray
               64.25058854,   65.21577368,   55.2309584 ]]]],
         shape=(1440, 1, 112, 128))
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - time
 
@@ -122,15 +122,15 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     s
 
-    **volume\_acquisition\_reference :**
+    **volume\_acquisition\_reference**
 
     start
 
-    **volume\_acquisition\_duration :**
+    **volume\_acquisition\_duration**
 
     0.5000249999999369
 
@@ -203,7 +203,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -226,7 +226,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -255,7 +255,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -274,7 +274,7 @@ xarray.DataArray
             [-6.98499966, -6.87499966, -6.76499966, ...,  6.76500027,
               6.87500027,  6.98500027]]], shape=(1, 112, 128))
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - time
 
@@ -336,87 +336,87 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd6c935d310>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f246ec71090>
     ```
 - [ ] Attributes: (20)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-7.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 7.0\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   400.0
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   3200.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
@@ -428,7 +428,7 @@ The rat moves freely, so a real analysis should first correct volume-to-volume b
 >
 > **Recommended in a real analysis**
 >
-> Register every volume to a reference frame with `register_volumewise` before building the regressors, then continue with the corrected `data`. Removing motion-driven variance sharpens the speed maps and their statistics. See the [Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>) example for the full workflow and diagnostics.
+> Register every volume to a reference frame with [`register_volumewise`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volumewise> "<span class=\"doc doc-object-name doc-function-name\">register_volumewise</span>") before building the regressors, then continue with the corrected `data`. Removing motion-driven variance sharpens the speed maps and their statistics. See the [Motion correction of a single recording](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction/index.md>) example for the full workflow and diagnostics.
 >
 > ```python
 > data = cf.registration.register_volumewise(data, learning_rate=1)
@@ -501,9 +501,9 @@ speed_regressor = design_matrix["speed"].to_numpy()
 
 The point of this example is to compare a univariate analysis with a multivariate one, which only works if everything *else* is held equal. So the decoder gets the same preprocessing the GLM applies.
 
-**Spatial smoothing.** `FirstLevelModel(smoothing_fwhm=0.3)` smooths each run with `smooth_volume` before fitting. We apply the same call with the same value, rather than leaving the searchlight to work on unsmoothed data while the GLM enjoys the noise reduction.
+**Spatial smoothing.** `FirstLevelModel(smoothing_fwhm=0.3)` smooths each run with [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span>") before fitting. We apply the same call with the same value, rather than leaving the searchlight to work on unsmoothed data while the GLM enjoys the noise reduction.
 
-**Drift and confound removal.** Power Doppler carries slow drift and nuisance signal that have nothing to do with locomotion. The GLM handles them with cosine drift and CompCor regressors in its design; a decoder has no design matrix, so we remove the same regressors from the data up front with `clean`, reusing the design matrix's own nuisance columns.
+**Drift and confound removal.** Power Doppler carries slow drift and nuisance signal that have nothing to do with locomotion. The GLM handles them with cosine drift and [CompCor](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span>") regressors in its design; a decoder has no design matrix, so we remove the same regressors from the data up front with [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span>"), reusing the design matrix's own nuisance columns.
 
 The target is cleaned with the same regressors as the data, so both sides have the same nuisance structure removed. This mirrors what the GLM does implicitly when it fits the speed regressor and the nuisance regressors jointly.
 
@@ -539,7 +539,7 @@ Two details matter for fUSI data:
 - `radius` is in the units of the data's spatial coordinates, not in voxel indices. Each neighborhood is the set of voxels within `radius` millimeters of the center.
 - Consecutive fUSI volumes are strongly autocorrelated. Cross-validating with shuffled folds would put near-duplicate volumes in both the training and test sets and inflate the scores. `SearchLight` therefore builds contiguous temporal folds by default. Each fold also needs to be long enough to contain both quiet and active periods, since the animal moves in bursts, which is why we keep the fold count low.
 
-The estimator is a `RidgeCV`: ridge regression that selects its own penalty from a grid. Neighboring fUSI voxels are highly correlated, and the right amount of regularization varies across the plane. By default `RidgeCV` picks the penalty by leave-one-out generalized cross-validation, which does put temporally adjacent volumes in its train and test sets, unlike the contiguous folds we use for the outer searchlight cross-validation. That is not a problem: the penalty search runs entirely inside each outer training fold and never sees the outer test fold, so it only affects which penalty is chosen.
+The estimator is a [`RidgeCV`](<https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.RidgeCV.html#sklearn.linear_model.RidgeCV>): ridge regression that selects its own penalty from a grid. Neighboring fUSI voxels are highly correlated, and the right amount of regularization varies across the plane. By default `RidgeCV` picks the penalty by leave-one-out generalized cross-validation, which does put temporally adjacent volumes in its train and test sets, unlike the contiguous folds we use for the outer searchlight cross-validation. That is not a problem: the penalty search runs entirely inside each outer training fold and never sees the outer test fold, so it only affects which penalty is chosen.
 
 ```python
 estimator = RidgeCV(alphas=np.logspace(0, 10, 5))
@@ -577,7 +577,7 @@ xarray.DataArray
           [        nan,         nan,         nan, ...,         nan,
                    nan,         nan]]], shape=(1, 112, 128))
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -644,7 +644,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -661,7 +661,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -678,14 +678,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [14336 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -729,95 +729,95 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fd6bc2a3590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f24682b62d0>
     ```
 - [ ] Attributes: (22)
 
-  **sform\_code :**
+  **sform\_code**
 
   2
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-7.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 7.0\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   400.0
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   3200.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
-  **units :**
+  **units**
 
   R²
 
-  **long\_name :**
+  **long\_name**
 
   Searchlight CV score
 
@@ -865,6 +865,8 @@ for ax in axes:
     ax.set_aspect("equal")
 ```
 
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)
+
 We quantify the spatial agreement between the two maps by the Dice overlap of their top 5 percent of voxels.
 
 ```python
@@ -889,10 +891,12 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 67.1 s
+**Total running time:** 69.3 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `SearchLight` `SearchLight.fit` `make_first_level_design_matrix` `claron2021_hrf` `FirstLevelModel` `FirstLevelModel.compute_contrast` `FirstLevelModel.fit` `load` `compute_compcor_confounds` `clean` `smooth_volume` `FUSIAccessor` `FUSIAccessor.plot`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`SearchLight`](<https://confusius.tools/dev/api/decoding/index.md#confusius.decoding.SearchLight> "<span class=\"doc doc-object-name doc-class-name\">SearchLight</span> (<code>confusius.decoding.searchlight.SearchLight</code>)") [`SearchLight.fit`](<https://confusius.tools/dev/api/decoding/index.md#confusius.decoding.SearchLight.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.decoding.searchlight.SearchLight.fit</code>)") [`make_first_level_design_matrix`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.make_first_level_design_matrix> "<span class=\"doc doc-object-name doc-function-name\">make_first_level_design_matrix</span> (<code>confusius.glm._design.make_first_level_design_matrix</code>)") [`claron2021_hrf`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.claron2021_hrf> "<span class=\"doc doc-object-name doc-function-name\">claron2021_hrf</span> (<code>confusius.glm._hrf_models.claron2021_hrf</code>)") [`FirstLevelModel`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel> "<span class=\"doc doc-object-name doc-class-name\">FirstLevelModel</span> (<code>confusius.glm.first_level.FirstLevelModel</code>)") [`FirstLevelModel.compute_contrast`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.compute_contrast> "<span class=\"doc doc-object-name doc-function-name\">compute_contrast</span> (<code>confusius.glm.first_level.FirstLevelModel.compute_contrast</code>)") [`FirstLevelModel.fit`](<https://confusius.tools/dev/api/glm/index.md#confusius.glm.FirstLevelModel.fit> "<span class=\"doc doc-object-name doc-function-name\">fit</span> (<code>confusius.glm.first_level.FirstLevelModel.fit</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`compute_compcor_confounds`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.compute_compcor_confounds> "<span class=\"doc doc-object-name doc-function-name\">compute_compcor_confounds</span> (<code>confusius.signal.confounds.compute_compcor_confounds</code>)") [`clean`](<https://confusius.tools/dev/api/signal/index.md#confusius.signal.clean> "<span class=\"doc doc-object-name doc-function-name\">clean</span> (<code>confusius.signal.core.clean</code>)") [`smooth_volume`](<https://confusius.tools/dev/api/spatial/index.md#confusius.spatial.smooth_volume> "<span class=\"doc doc-object-name doc-function-name\">smooth_volume</span> (<code>confusius.spatial.smooth.smooth_volume</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.plot> "<span class=\"doc doc-object-name doc-attribute-name\">plot</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.plot</code>)")
 
 [^/dev/examples/_built/decoding/searchlight_speed/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

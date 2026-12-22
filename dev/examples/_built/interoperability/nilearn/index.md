@@ -1,6 +1,6 @@
 # Use nilearn on a VoxelData array
 
-This example shows how to pass data between ConfUSIus and [nilearn](<https://nilearn.github.io>). `convert_to_nifti` returns an in-memory NIfTI image and fUSI-BIDS metadata. `convert_from_nifti` converts a NIfTI image back to a VoxelData array.
+This example shows how to pass data between ConfUSIus and [nilearn](<https://nilearn.github.io>). [`convert_to_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_to_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_to_nifti</span>") returns an in-memory NIfTI image and fUSI-BIDS metadata. [`convert_from_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_from_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_from_nifti</span>") converts a NIfTI image back to a VoxelData array.
 
 We use nilearn to find the clusters of a statistical map from [Cybis Pereira *et al.* 2026](<https://doi.org/10.1016/j.celrep.2025.116791>)[^/dev/examples/_built/interoperability/nilearn/#collection]. Then we plot these clusters with ConfUSIus.
 
@@ -14,7 +14,7 @@ We use nilearn to find the clusters of a statistical map from [Cybis Pereira *et
 
 ## Load a statistical map
 
-`fetch_cybis_pereira_2026` downloads the `glm-speed` results of one rat. The file that we load contains t-statistic maps for the contrast between fUSI signal and animal speed. Its `time` dimension holds the lag between speed and fUSI. We keep the map at a lag of 2 s as we know this is a lag that shows a strong correlation.
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span>") downloads the `glm-speed` results of one rat. The file that we load contains t-statistic maps for the contrast between fUSI signal and animal speed. Its `time` dimension holds the lag between speed and fUSI. We keep the map at a lag of 2 s as we know this is a lag that shows a strong correlation.
 
 ```python
 from pathlib import Path
@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8016/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_8289/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -68,7 +68,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 
 nilearn reads the world coordinates of an image from `img.affine`. NiBabel [sets this affine](<https://nipy.org/nibabel/nifti_images.html#choosing-the-image-affine>) to the `sform` when `sform_code` is not 0. If `sform_code` is 0, NiBabel uses the `qform`.
 
-In this file, the `qform` points to the probe space. In that space, the imaging plane is aligned with the `x` and `y` axes, which makes the cluster coordinates easy to read. Thus we move the world coordinates to that space with `.vd.set_world_space`. Then we set `sform_code` to 0, and `convert_to_nifti` writes only the `qform`.
+In this file, the `qform` points to the probe space. In that space, the imaging plane is aligned with the `x` and `y` axes, which makes the cluster coordinates easy to read. Thus we move the world coordinates to that space with [`.vd.set_world_space`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space>). Then we set `sform_code` to 0, and [`convert_to_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_to_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_to_nifti</span>") writes only the `qform`.
 
 ```python
 stat = stat.vd.set_world_space("qform")
@@ -79,7 +79,7 @@ img, metadata = stat.fusi.to_nifti()
 
 ## Find the clusters with nilearn
 
-`get_clusters_table` finds the clusters of voxels with a value more than `stat_threshold`. It returns a table with the peak of each cluster, in the world coordinates of the image. With `return_label_maps=True`, it also returns the cluster labels as NIfTI images.
+[`get_clusters_table`](<https://nilearn.github.io/stable/modules/generated/nilearn.reporting.get_clusters_table.html#nilearn.reporting.get_clusters_table>) finds the clusters of voxels with a value more than `stat_threshold`. It returns a table with the peak of each cluster, in the world coordinates of the image. With `return_label_maps=True`, it also returns the cluster labels as NIfTI images.
 
 nilearn gives the cluster size in full cubic millimeters. As a result, a cluster smaller than 1 mm³ shows a size of 0.
 
@@ -104,7 +104,7 @@ table
 
 ## Convert the cluster labels to a VoxelData array
 
-`convert_from_nifti` converts the label image to a VoxelData array. This array has the same world coordinates as `stat`.
+[`convert_from_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_from_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_from_nifti</span>") converts the label image to a VoxelData array. This array has the same world coordinates as `stat`.
 
 ```python
 labels = cf.io.convert_from_nifti(label_maps[0])
@@ -122,7 +122,7 @@ xarray.DataArray
   dask.array\<chunksize=(1, 112, 128), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 56.00 kiB </td>                         <td> 56.00 kiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1, 112, 128) </td>                         <td> (1, 112, 128) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 1 chunks in 2 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> int32 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -189,7 +189,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -206,7 +206,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -223,14 +223,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [14336 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -274,11 +274,11 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f16a672f130>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6b7ec4bf00>
     ```
 - [ ] Attributes: (1)
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
@@ -313,12 +313,16 @@ for _, row in peaks.iterrows():
 _ = ax.legend()
 ```
 
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 5.0 s
+**Total running time:** 6.0 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `load` `convert_from_nifti` `VolumePlotter` `VolumePlotter.add_contours` `plot_stat_map` `FUSIAccessor` `FUSIAccessor.to_nifti`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`convert_from_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.convert_from_nifti> "<span class=\"doc doc-object-name doc-function-name\">convert_from_nifti</span> (<code>confusius.io.nifti.convert_from_nifti</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span> (<code>confusius.plotting.image.VolumePlotter.add_contours</code>)") [`plot_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_stat_map> "<span class=\"doc doc-object-name doc-function-name\">plot_stat_map</span> (<code>confusius.plotting.image.plot_stat_map</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.to_nifti`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.to_nifti> "<span class=\"doc doc-object-name doc-function-name\">to_nifti</span> (<code>confusius.xarray.accessors.FUSIAccessor.to_nifti</code>)")
 
 [^/dev/examples/_built/interoperability/nilearn/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

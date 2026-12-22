@@ -426,7 +426,7 @@ Parameters:
   Name of the variable passed to `check_path`, used in the error message.
 - #### **`type`**
 
-  (`(file, dir)`, default: `"file"` ) –
+  (`('file', 'dir')`, default: `"file"` ) –
 
   Type of path to check for. If `"file"`, checks that the path is a file. If `"dir"`, checks that the path is a directory. If not provided, no type check is performed, meaning the path may not exist.
 
@@ -478,7 +478,7 @@ convert_autc_dats_to_zarr(
 
 Convert AUTC DAT files to a Zarr store readable by `confusius.io.load`.
 
-Beamformed IQ data is converted to a Zarr group with an `iq` array of shape `(time, k, j, i)` chunked along the first dimension. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` on the `iq` array rather than dense `z`/`y`/`x` coordinate arrays, matching `confusius.io.save`'s Zarr convention. Load the result with `confusius.io.load` to get a VoxelData array.
+Beamformed IQ data is converted to a Zarr group with an `iq` array of shape `(time, k, j, i)` chunked along the first dimension. Voxel-to-world geometry is stored as `attrs["voxel_to_world"]` on the `iq` array rather than dense `z`/`y`/`x` coordinate arrays, matching [`confusius.io.save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>")'s Zarr convention. Load the result with [`confusius.io.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>") to get a VoxelData array.
 
 Parameters:
 
@@ -501,7 +501,7 @@ Parameters:
 
   (`sequence[float]`, default: `None` ) –
 
-  World position of voxel index 0 in `(z, y, x)` order (elevation, depth, lateral), in millimeters in the probe-relative coordinate system (origin at the center of the probe face). If not provided, defaults to the same probe-centered/surface-referenced convention as `create_voxeldata`: elevation and lateral centered on the probe, depth referenced to the probe surface.
+  World position of voxel index 0 in `(z, y, x)` order (elevation, depth, lateral), in millimeters in the probe-relative coordinate system (origin at the center of the probe face). If not provided, defaults to the same probe-centered/surface-referenced convention as [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>"): elevation and lateral centered on the probe, depth referenced to the probe surface.
 - #### **`dats_pattern`**
 
   (`str`, default: `"bf*part*.dat"` ) –
@@ -619,14 +619,14 @@ Raises:
 >
 > **Notes**
 >
-> Load the output with `confusius.io.load`, which rebuilds the `VoxelToWorldIndex` and world coordinates from `attrs["voxel_to_world"]`::
+> Load the output with [`confusius.io.load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span>"), which rebuilds the `VoxelToWorldIndex` and world coordinates from `attrs["voxel_to_world"]`::
 >
 > ```text
 > import confusius as cf
 > iq = cf.io.load("output.zarr")
 > ```
 >
-> The group also follows Xarray conventions, but `xarray.open_zarr` returns plain `k`/`j`/`i` arrays that are not VoxelData.
+> The group also follows Xarray conventions, but [`xarray.open_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr>) returns plain `k`/`j`/`i` arrays that are not VoxelData.
 >
 > Metadata attributes (e.g., `transmit_frequency`, `beamforming_sound_velocity`) are stored on the `iq` DataArray (accessible via `iq.attrs`), consistent with how reduction functions return DataArrays with attributes.
 >
@@ -683,7 +683,7 @@ Parameters:
   - `-1` or `None` as a blocksize indicate the size of the corresponding dimension.
 - #### **`coordinate_affine`**
 
-  (`(auto, sform, qform)`, default: `"auto"` ) –
+  (`('auto', 'sform', 'qform')`, default: `"auto"` ) –
 
   Header affine to use as the primary coordinate-defining geometry.
 
@@ -833,11 +833,11 @@ Load a VoxelData array from file, dispatching by extension.
 
 Supported formats:
 
-- **NIfTI** (`.nii`, `.nii.gz`): loaded via `load_nifti`.
-- **SCAN** (`.scan`): loaded via `load_scan`.
-- **EchoFrame DAT** (`.dat`): loaded via `load_echoframe_dat`. If no metadata path is provided, `load_echoframe_dat` looks for `ScanParameters.mat` next to the DAT file.
-- **Iconeus RAW** (`.raw`): loaded via `load_iconeus_raw`. If no metadata path is provided, `load_iconeus_raw` looks for the matching `.hraw` sidecar next to the RAW file.
-- **Zarr** (`.zarr`): loaded via `voxeldata.io.load_array`. The store must have been written by `save` or VoxelData; for other Zarr stores, use `xarray.open_zarr` and build a VoxelData array with `create_voxeldata`.
+- **NIfTI** (`.nii`, `.nii.gz`): loaded via [`load_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_nifti> "<span class=\"doc doc-object-name doc-function-name\">load_nifti</span>").
+- **SCAN** (`.scan`): loaded via [`load_scan`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_scan> "<span class=\"doc doc-object-name doc-function-name\">load_scan</span>").
+- **EchoFrame DAT** (`.dat`): loaded via [`load_echoframe_dat`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_echoframe_dat> "<span class=\"doc doc-object-name doc-function-name\">load_echoframe_dat</span>"). If no metadata path is provided, [`load_echoframe_dat`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_echoframe_dat> "<span class=\"doc doc-object-name doc-function-name\">load_echoframe_dat</span>") looks for `ScanParameters.mat` next to the DAT file.
+- **Iconeus RAW** (`.raw`): loaded via [`load_iconeus_raw`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_iconeus_raw> "<span class=\"doc doc-object-name doc-function-name\">load_iconeus_raw</span>"). If no metadata path is provided, [`load_iconeus_raw`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_iconeus_raw> "<span class=\"doc doc-object-name doc-function-name\">load_iconeus_raw</span>") looks for the matching `.hraw` sidecar next to the RAW file.
+- **Zarr** (`.zarr`): loaded via [`voxeldata.io.load_array`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_array>). The store must have been written by [`save`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save> "<span class=\"doc doc-object-name doc-function-name\">save</span>") or VoxelData; for other Zarr stores, use [`xarray.open_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr>) and build a VoxelData array with [`create_voxeldata`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.create_voxeldata> "<span class=\"doc doc-object-name doc-function-name\">create_voxeldata</span>").
 
 Atlas-derived masks and annotations get their colormap and normalization back, since saving drops them.
 
@@ -847,7 +847,7 @@ Parameters:
 
   (`str or Path`) –
 
-  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see `load_nifti`.
+  Local file path, or HTTP(S) URL to a Zarr store. URL query parameters apply to every metadata and chunk request. For local NIfTI files, a `{chunk}` placeholder in the filename loads matching integer chunks in numeric order along `pose`; see [`load_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_nifti> "<span class=\"doc doc-object-name doc-function-name\">load_nifti</span>").
 - #### **`variable`**
 
   (`str`, default: `None` ) –
@@ -894,7 +894,7 @@ load_atlas(path: str | Path, **kwargs: Any) -> Dataset
 
 Load an atlas Dataset from a Zarr store.
 
-The serialized structures are rebuilt into a `StructuresDict` in `attrs["structures"]`. The `cmap`/`norm` colormap objects dropped on save are rebuilt into `annotation.attrs` from `rgb_lookup`, and each ROI's `mesh_filename` is re-pointed at the meshes bundled under the store's `meshes/` subdirectory, so `get_meshes` works on the loaded atlas without the BrainGlobe cache. See the warning on `save_atlas` for meshes that were not bundled.
+The serialized structures are rebuilt into a [`StructuresDict`](<https://brainglobe.info/documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.structure_class.StructuresDict.html#brainglobe_atlasapi.structure_class.StructuresDict>) in `attrs["structures"]`. The `cmap`/`norm` colormap objects dropped on save are rebuilt into `annotation.attrs` from `rgb_lookup`, and each ROI's `mesh_filename` is re-pointed at the meshes bundled under the store's `meshes/` subdirectory, so `get_meshes` works on the loaded atlas without the BrainGlobe cache. See the warning on [`save_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_atlas> "<span class=\"doc doc-object-name doc-function-name\">save_atlas</span>") for meshes that were not bundled.
 
 Parameters:
 
@@ -907,7 +907,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.open_zarr` by `voxeldata.io.load_dataset`.
+  Additional keyword arguments forwarded to [`xarray.open_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.open_zarr.html#xarray.open_zarr>) by [`voxeldata.io.load_dataset`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.load_dataset>).
 
 Returns:
 
@@ -931,7 +931,7 @@ Load a BPS file and return its brain-to-lab affine.
 
 BPS files are HDF5 sidecars produced by Iconeus' Brain Positioning System (BPS). They store a `BrainToLab` affine that maps Iconeus brain space coordinates `(x_brain, y_brain, z_brain, 1)` to Iconeus laboratory space coordinates `(x_lab, y_lab, z_lab, 1)` in meters.
 
-Since SCAN files loaded by ConfUSIus have their laboratory space modified (see [World Space](<https://confusius.tools/user-guide/voxeldata/#world-space>)), the `BrainToLab` affine is also modified to match the ConfUSIus-modified Iconeus laboratory space.
+Since SCAN files loaded by ConfUSIus have their laboratory space modified (see [World Space](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-space>)), the `BrainToLab` affine is also modified to match the ConfUSIus-modified Iconeus laboratory space.
 
 The Iconeus brain space isn't modified, as its units and intent are not declared by the BPS format.
 
@@ -951,7 +951,7 @@ Returns:
 
 **References**
 
-1. Nouhoum, M., Ferrier, J., Osmanski, B.-F., Ialy-Radio, N., Pezet, S., Tanter, M., &amp; Deffieux, T. (2021). A functional ultrasound brain GPS for automatic vascular-based neuronavigation. Scientific Reports, 11(1), 15197. https://doi.org/10.1038/s41598-021-94764-7
+1. Nouhoum, M., Ferrier, J., Osmanski, B.-F., Ialy-Radio, N., Pezet, S., Tanter, M., & Deffieux, T. (2021). A functional ultrasound brain GPS for automatic vascular-based neuronavigation. Scientific Reports, 11(1), 15197. https://doi.org/10.1038/s41598-021-94764-7
 
 ### load\_echoframe\_dat
 
@@ -1148,7 +1148,7 @@ Parameters:
 
   (`str or Path`) –
 
-  Path to the NIfTI file (`.nii` or `.nii.gz`). A single `{chunk}` placeholder in the filename loads all matching integer chunk indices in numeric order and stacks them with stack\_poses. Chunk indices become integer `pose` labels, even when only one file matches. Each chunk must satisfy `stack_poses`' single-pose input requirements.
+  Path to the NIfTI file (`.nii` or `.nii.gz`). A single `{chunk}` placeholder in the filename loads all matching integer chunk indices in numeric order and stacks them with [stack\_poses](<https://confusius.tools/dev/api/multipose/index.md#confusius.multipose.stack_poses> "<span class=\"doc doc-object-name doc-function-name\">stack_poses</span>"). Chunk indices become integer `pose` labels, even when only one file matches. Each chunk must satisfy `stack_poses`' single-pose input requirements.
 - #### **`chunks`**
 
   (`int or tuple[int, ...] or str or None`, default: `"auto"` ) –
@@ -1163,7 +1163,7 @@ Parameters:
   - `-1` or `None` as a blocksize indicate the size of the corresponding dimension.
 - #### **`coordinate_affine`**
 
-  (`(auto, sform, qform)`, default: `"auto"` ) –
+  (`('auto', 'sform', 'qform')`, default: `"auto"` ) –
 
   Header affine to use as the primary coordinate-defining geometry.
 
@@ -1194,7 +1194,7 @@ Raises:
 >
 > Gzip-compressed `.nii.gz` files do not support random access: each independent Dask computation may decompress the file again. Use `.compute()` if the file fits in memory, `.persist()` before many chunked operations, or prefer Zarr or uncompressed `.nii` for larger random-access workloads.
 >
-> Each valid header form (`sform_code > 0`, `qform_code > 0`) gets a `"sform"` or `"qform"` entry in `da.vd.transforms`: a 4×4 affine in `(z, y, x)` convention mapping loaded world coordinates to that form's world space. Since these affines act on world positions rather than voxel indices, they survive slicing and downsampling. The form defining the loaded geometry gets an identity entry, which keeps it recoverable by `save_nifti` after `set_world_space` re-anchors the world space. The raw codes are kept in `da.attrs["sform_code"]` and `da.attrs["qform_code"]` (only when \> 0) so a save/load roundtrip reproduces them.
+> Each valid header form (`sform_code > 0`, `qform_code > 0`) gets a `"sform"` or `"qform"` entry in `da.vd.transforms`: a 4×4 affine in `(z, y, x)` convention mapping loaded world coordinates to that form's world space. Since these affines act on world positions rather than voxel indices, they survive slicing and downsampling. The form defining the loaded geometry gets an identity entry, which keeps it recoverable by [`save_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_nifti> "<span class=\"doc doc-object-name doc-function-name\">save_nifti</span>") after [`set_world_space`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.set_world_space>) re-anchors the world space. The raw codes are kept in `da.attrs["sform_code"]` and `da.attrs["qform_code"]` (only when \> 0) so a save/load roundtrip reproduces them.
 >
 > With `coordinate_affine="auto"`, if neither form is valid, a warning is emitted, coordinates are built from `pixdim` only (origin 0, step = voxel size), and `da.vd.transforms` stays empty.
 >
@@ -1229,7 +1229,7 @@ SCAN files (`.scan`) come in two on-disk formats. `load_scan` sniffs the format 
 - **v1**: an HDF5 container produced by IcoScan/NeuroScan, holding power Doppler data and spatial/temporal metadata for 2D, 3D, or 3D+t fUSI volumes. The returned DataArray wraps an open `h5py` handle via a Dask array; keep it in scope (or call `.compute()`) before the handle is garbage-collected.
 - **v2**: a flat binary file (variable-length header + little-endian `float64` payload). Each Dask chunk opens its own read-only memory map.
 
-When a `bps_path` is provided, the returned VoxelData array includes a `brain` affine (see `load_bps`).
+When a `bps_path` is provided, the returned VoxelData array includes a `brain` affine (see [`load_bps`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_bps> "<span class=\"doc doc-object-name doc-function-name\">load_bps</span>")).
 
 Parameters:
 
@@ -1301,8 +1301,8 @@ Save a VoxelData array to file, dispatching by extension.
 
 Supported formats:
 
-- **NIfTI** (`.nii`, `.nii.gz`): saved via `save_nifti`.
-- **Zarr** (`.zarr`): saved via `voxeldata.io.save`.
+- **NIfTI** (`.nii`, `.nii.gz`): saved via [`save_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_nifti> "<span class=\"doc doc-object-name doc-function-name\">save_nifti</span>").
+- **Zarr** (`.zarr`): saved via [`voxeldata.io.save`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save>).
 
 Parameters:
 
@@ -1326,7 +1326,7 @@ Raises:
 
 - `ValueError` –
 
-  If the file extension is not supported, if `data_array` is not valid VoxelData, or, for Zarr, if an attribute is named like persisted geometry metadata (for example `voxel_to_world`). See `save_nifti` for NIfTI-specific errors.
+  If the file extension is not supported, if `data_array` is not valid VoxelData, or, for Zarr, if an attribute is named like persisted geometry metadata (for example `voxel_to_world`). See [`save_nifti`](<https://confusius.tools/dev/api/io/index.md#confusius.io.save_nifti> "<span class=\"doc doc-object-name doc-function-name\">save_nifti</span>") for NIfTI-specific errors.
 
 ### save\_atlas
 
@@ -1338,9 +1338,9 @@ save_atlas(
 
 Save an atlas Dataset to a Zarr store, bundling its region meshes.
 
-The store is a VoxelData Dataset store: `voxeldata.load_dataset` reads its variables with their geometry, and `load_atlas` additionally restores the atlas metadata described below.
+The store is a VoxelData Dataset store: `voxeldata.load_dataset` reads its variables with their geometry, and [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>") additionally restores the atlas metadata described below.
 
-The in-memory `attrs["structures"]` `StructuresDict` is serialized to a flat JSON list for storage. Meshes already downloaded into the BrainGlobe cache are copied into a `meshes/` subdirectory of the store (as plain sibling files) and their `mesh_filename` is stored as a basename, so a loaded atlas can render them without the BrainGlobe cache. The non-serializable `cmap`/`norm` matplotlib objects in `annotation.attrs` are stripped before writing (the caller's in-memory Dataset is left untouched); `load_atlas` rebuilds the `StructuresDict`, the `cmap`/`norm` from `rgb_lookup`, and re-points the bundled mesh paths on load.
+The in-memory `attrs["structures"]` [`StructuresDict`](<https://brainglobe.info/documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.structure_class.StructuresDict.html#brainglobe_atlasapi.structure_class.StructuresDict>) is serialized to a flat JSON list for storage. Meshes already downloaded into the BrainGlobe cache are copied into a `meshes/` subdirectory of the store (as plain sibling files) and their `mesh_filename` is stored as a basename, so a loaded atlas can render them without the BrainGlobe cache. The non-serializable `cmap`/`norm` matplotlib objects in `annotation.attrs` are stripped before writing (the caller's in-memory Dataset is left untouched); [`load_atlas`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load_atlas> "<span class=\"doc doc-object-name doc-function-name\">load_atlas</span>") rebuilds the `StructuresDict`, the `cmap`/`norm` from `rgb_lookup`, and re-points the bundled mesh paths on load.
 
 > [!WARNING]
 >
@@ -1364,7 +1364,7 @@ Parameters:
 
   (`Any`, default: `{}` ) –
 
-  Additional keyword arguments forwarded to `xarray.Dataset.to_zarr` by `voxeldata.io.save`.
+  Additional keyword arguments forwarded to [`xarray.Dataset.to_zarr`](<https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_zarr.html#xarray.Dataset.to_zarr>) by [`voxeldata.io.save`](<https://confusius.tools/voxeldata/latest/api/io/#voxeldata.io.save>).
 
 Returns:
 
@@ -1376,10 +1376,10 @@ Raises:
 
 - `ValueError` –
 
-  If `path` does not end with the `.zarr` suffix, or if `ds` is not a well-formed atlas Dataset (see `validate_atlas`).
+  If `path` does not end with the `.zarr` suffix, or if `ds` is not a well-formed atlas Dataset (see [`validate_atlas`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_atlas> "<span class=\"doc doc-object-name doc-function-name\">validate_atlas</span>")).
 - `TypeError` –
 
-  If `ds` is not a well-formed atlas Dataset (see `validate_atlas`).
+  If `ds` is not a well-formed atlas Dataset (see [`validate_atlas`](<https://confusius.tools/dev/api/validation/index.md#confusius.validation.validate_atlas> "<span class=\"doc doc-object-name doc-function-name\">validate_atlas</span>")).
 
 ### save\_nifti
 

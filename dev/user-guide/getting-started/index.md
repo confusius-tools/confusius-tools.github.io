@@ -123,7 +123,7 @@ ConfUSIus supports the complete fUSI analysis pipeline, from raw data acquisitio
 1. **Data Acquisition**: Acquire beamformed IQ data from your ultrasound system (AUTC, EchoFrame, Iconeus, or custom setups).
 2. **Format Conversion**: Convert proprietary formats to Xarray-compatible formats (typically Zarr for large datasets, or NIfTI for BIDS compliance).
 3. **Process Beamformed IQs**: Apply clutter filtering and extract hemodynamic signals such as power Doppler, velocity, or custom measures from beamformed IQ data.
-4. **Quality Control, Visualization &amp; Registration**: These steps can be performed in parallel as needed:
+4. **Quality Control, Visualization & Registration**: These steps can be performed in parallel as needed:
 
    - Monitor data quality using metrics like global signal, DVARS, or axial tissue velocity.
    - Explore data interactively with napari or create static figures with Matplotlib.

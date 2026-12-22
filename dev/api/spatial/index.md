@@ -77,7 +77,7 @@ Raises:
 >
 > where \\(\\Delta\\) is the world spacing of that voxel dimension (`.vd.spacing`), in the same world units as `fwhm`.
 >
-> Smoothing is applied via `scipy.ndimage.gaussian_filter` with zero sigma for non-smoothed dimensions, making the operation separable and efficient.
+> Smoothing is applied via [`scipy.ndimage.gaussian_filter`](<https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.gaussian_filter.html#scipy.ndimage.gaussian_filter>) with zero sigma for non-smoothed dimensions, making the operation separable and efficient.
 
 Examples:
 

@@ -1,6 +1,6 @@
 # Transforms 101
 
-A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-to-world-affine>). The `.vd` accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., `plot_volume`) or when requested explicitly (e.g., `resample_like`).
+A VoxelData array stores values on a voxel grid positioned in world space by a [voxel-to-world affine](<https://confusius.tools/voxeldata/latest/user-guide/voxeldata/#voxel-to-world-affine>). The [`.vd`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor>) accessor lets you translate, rotate, zoom, and flip that grid by updating its affine. **The data values are not resampled**: resampling occurs when plotting (e.g., [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>")) or when requested explicitly (e.g., [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>")).
 
 In this example, we'll transform one `z` slice of the mouse fUSI template from Pepe, Mariani et al. (2026)[^/dev/examples/_built/io/transforms_101/#collection], keeping the full template as a fixed background.
 
@@ -54,7 +54,7 @@ xarray.DataArray
   dask.array\<chunksize=(1, 91, 116), meta=np.ndarray\>
 
   <table>     <tr>         <td>             <table style="border-collapse: collapse;">                 <thead>                     <tr>                         <td> </td>                         <th> Array </th>                         <th> Chunk </th>                     </tr>                 </thead>                 <tbody>                      <tr>                         <th> Bytes </th>                         <td> 82.47 kiB </td>                         <td> 82.47 kiB </td>                     </tr>                      <tr>                         <th> Shape </th>                         <td> (1, 91, 116) </td>                         <td> (1, 91, 116) </td>                     </tr>                     <tr>                         <th> Dask graph </th>                         <td colspan="2"> 1 chunks in 6 graph layers </td>                     </tr>                     <tr>                         <th> Data type </th>                         <td colspan="2"> float64 numpy.ndarray </td>                     </tr>                 </tbody>             </table>         </td>         <td>                  </td>     </tr> </table>
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -118,7 +118,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -135,7 +135,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -152,14 +152,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [10556 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -206,23 +206,23 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fde2e8dad50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f7c24c49450>
     ```
 - [ ] Attributes: (4)
 
-  **sform\_code :**
+  **sform\_code**
 
   5
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **citation :**
+  **citation**
 
-  Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., &amp; Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). bioRxiv. https://doi.org/10.64898/2026.02.05.704055
+  Pepe, C., Mariani, J.-C., Urosevic, M., Gini, S., Stuefer, A., Ricci, F., Galbusera, A., Iurilli, G., & Gozzi, A. (2026). Structural and dynamic embedding of the mouse functional connectome revealed by functional ultrasound imaging (fUSI). bioRxiv. https://doi.org/10.64898/2026.02.05.704055
 
-  **scaling :**
+  **scaling**
 
   |x|^0.5
 
@@ -242,9 +242,11 @@ panel_kwargs = {
 _ = template.fusi.plot.composite(plane, **panel_kwargs)
 ```
 
+[![Example output from cell 4, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)[![Example output from cell 4, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)
+
 ## Rotate
 
-`.vd.rotate()` takes an angle in degrees and a world-axis name. By default, it rotates about the **geometry center**: the midpoint of the array's bounding box, available as `.vd.geometry_center`. Here, a 30° rotation about `z` turns the plane in place. The yellow dot marks the fixed point.
+[`.vd.rotate()`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.rotate>) takes an angle in degrees and a world-axis name. By default, it rotates about the **geometry center**: the midpoint of the array's bounding box, available as [`.vd.geometry_center`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.geometry_center>). Here, a 30° rotation about `z` turns the plane in place. The yellow dot marks the fixed point.
 
 ```python
 rotated_about_center = plane.vd.rotate(30, "z")
@@ -259,6 +261,8 @@ _ = plotter.axes.ravel()[3].plot(
     markersize=15,
 )
 ```
+
+[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)
 
 The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original plane in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
 
@@ -390,11 +394,13 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 _ = plot_plane_in_3d(plane, rotated_about_center, center=center, axis="z")
 ```
 
+[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)
+
 ### Rotate about a given point
 
 To rotate about a given point rather than the geometry center, pass its world position as `center`. Here, we select a point slightly offset from the top-left corner (yellow dot), so the plane swings around that point instead of turning in place.
 
-The first sampled voxel's world position is available as `.vd.origin`; passing `center="origin"` uses it directly.
+The first sampled voxel's world position is available as [`.vd.origin`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.origin>); passing `center="origin"` uses it directly.
 
 ```python
 first_voxel = plane.vd.origin
@@ -412,9 +418,13 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)
+
 ```python
 _ = plot_plane_in_3d(plane, rotated_about_pivot, center=pivot, axis="z")
 ```
+
+[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)
 
 ### Rotate out of the plane
 
@@ -426,11 +436,15 @@ tilted = plane.vd.rotate(15, "y")
 _ = template.fusi.plot.composite(tilted, **panel_kwargs)
 ```
 
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)
+
 ```python
 _ = plot_plane_in_3d(plane, tilted, center=center, axis="y")
 ```
 
-A view sliced along `y` shows the full tilt. The yellow rectangle marks the `.vd.bounding_box` of the six `z` panels above: they cover only a small part of the tilted plane.
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)
+
+A view sliced along `y` shows the full tilt. The yellow rectangle marks the [`.vd.bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>) of the six `z` panels above: they cover only a small part of the tilted plane.
 
 ```python
 plotter = template.fusi.plot.composite(
@@ -446,6 +460,8 @@ _ = plotter.axes.ravel()[0].add_patch(
     )
 )
 ```
+
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)
 
 ### Rotate about multiple axes
 
@@ -464,15 +480,19 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)
+
 The 3D view shows the shared pivot and all three fixed world axes. The axes indicate the successive rotations, not the path taken by the plane.
 
 ```python
 _ = plot_plane_in_3d(plane, rotated_about_point, center=pivot, axis="zyx")
 ```
 
+[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)
+
 ## Translate
 
-`translate` shifts the grid by a `(z, y, x)` vector in world units (millimetres here). The vector `(-0.2, 1, 3)` moves the plane -0.2 mm along `z` (two panels), 1 mm along `y`, and 3 mm along `x`.
+[`translate`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.translate>) shifts the grid by a `(z, y, x)` vector in world units (millimetres here). The vector `(-0.2, 1, 3)` moves the plane -0.2 mm along `z` (two panels), 1 mm along `y`, and 3 mm along `x`.
 
 ```python
 translated = plane.vd.translate((-0.2, 1, 3))
@@ -480,15 +500,19 @@ translated = plane.vd.translate((-0.2, 1, 3))
 _ = template.fusi.plot.composite(translated, **panel_kwargs)
 ```
 
+[![Example output from cell 23, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)[![Example output from cell 23, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)
+
 In 3D, the displacement along all three axes is easier to see. A translation has no fixed point.
 
 ```python
 _ = plot_plane_in_3d(plane, translated)
 ```
 
+[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)
+
 ## Zoom
 
-`zoom` scales the grid about its geometry center by default. A factor of 2 doubles its size along every axis, **including its thickness along `z`**, so the plane appears in several `z` panels. Its center stays fixed, while the brain appears twice as large.
+[`zoom`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.zoom>) scales the grid about its geometry center by default. A factor of 2 doubles its size along every axis, **including its thickness along `z`**, so the plane appears in several `z` panels. Its center stays fixed, while the brain appears twice as large.
 
 ```python
 zoomed_about_center = plane.vd.zoom(2)
@@ -503,11 +527,15 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
+[![Example output from cell 27, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)[![Example output from cell 27, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)
+
 The 3D view shows the enlarged plane and its doubled thickness.
 
 ```python
 _ = plot_plane_in_3d(plane, zoomed_about_center, center=center)
 ```
+
+[![Example output from cell 29, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)[![Example output from cell 29, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)
 
 ### Zoom about a given point
 
@@ -527,13 +555,17 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)
+
 ```python
 _ = plot_plane_in_3d(plane, zoomed_about_pivot, center=pivot)
 ```
 
+[![Example output from cell 32, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)[![Example output from cell 32, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)
+
 ## Flip
 
-`flip` reflects the array across a plane perpendicular to a world axis. Like rotation and zoom, it uses the geometry center by default. To make the reflection clearer, we'll keep only one half of the brain and reflect it along world `x` about the **original plane's** center. This moves it to the opposite hemisphere without changing its data values.
+[`flip`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.flip>) reflects the array across a plane perpendicular to a world axis. Like rotation and zoom, it uses the geometry center by default. To make the reflection clearer, we'll keep only one half of the brain and reflect it along world `x` about the **original plane's** center. This moves it to the opposite hemisphere without changing its data values.
 
 > [!WARNING]
 >
@@ -548,16 +580,22 @@ hemisphere = plane.isel(i=slice(0, plane.sizes["i"] // 2))
 _ = template.fusi.plot.composite(hemisphere, **panel_kwargs)
 ```
 
+[![Example output from cell 34, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)[![Example output from cell 34, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)
+
 ```python
 flipped = hemisphere.vd.flip("x", center=center)
 _ = template.fusi.plot.composite(flipped, **panel_kwargs)
 ```
+
+[![Example output from cell 35, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)[![Example output from cell 35, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)
 
 The 3D view shows the original and reflected halves on opposite sides of the fixed point (yellow). Unlike reversing the array with `isel`, `flip` changes only its voxel-to-world affine; the voxel labels and values stay unchanged. The full plane's `center` is passed explicitly because the cropped hemisphere has a different geometry center.
 
 ```python
 _ = plot_plane_in_3d(hemisphere, flipped, center=center)
 ```
+
+[![Example output from cell 37, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)[![Example output from cell 37, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)
 
 ## Summary
 
@@ -574,7 +612,7 @@ Every transform returns a new DataArray with unchanged data values and voxel lab
 > - **Zooms and flips** about the same pivot commute with each other when they scale or reflect along the fixed world axes.
 > - **Mixed transforms** generally do not commute. However, a uniform zoom and rotation about the same fixed point do commute.
 
-To place a transformed array on another voxel grid, use `resample_like`. This is what `plot_composite` does internally to display the transformed plane on the template grid.
+To place a transformed array on another voxel grid, use [`resample_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_like> "<span class=\"doc doc-object-name doc-function-name\">resample_like</span>"). This is what [`plot_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_composite> "<span class=\"doc doc-object-name doc-function-name\">plot_composite</span>") does internally to display the transformed plane on the template grid.
 
 ```python
 np.array_equal(zoomed_about_center.values, plane.values)
@@ -608,10 +646,12 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 24.0 s
+**Total running time:** 23.0 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.ipynb>)
 
 ## API used in this example
 
-`fetch_template_pepe_mariani_2026` `VolumePlotter` `FUSIAccessor` `FUSIAccessor.plot`
+[`fetch_template_pepe_mariani_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_template_pepe_mariani_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_template_pepe_mariani_2026</span> (<code>confusius.datasets._pepe_mariani_2026.fetch_template_pepe_mariani_2026</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`FUSIAccessor`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor> "<span class=\"doc doc-object-name doc-class-name\">FUSIAccessor</span> (<code>confusius.xarray.accessors.FUSIAccessor</code>)") [`FUSIAccessor.plot`](<https://confusius.tools/dev/api/xarray/index.md#confusius.xarray.FUSIAccessor.plot> "<span class=\"doc doc-object-name doc-attribute-name\">plot</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-property\"><code>property</code></small>   </span> (<code>confusius.xarray.accessors.FUSIAccessor.plot</code>)")
 
 [^/dev/examples/_built/io/transforms_101/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

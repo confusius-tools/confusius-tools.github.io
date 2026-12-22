@@ -1,8 +1,8 @@
 # Registration of two sessions from the same subject
 
-This example shows how to align two power Doppler images acquired from the same subject in different sessions. We use `register_volume` with a rigid transform, which is appropriate when the imaged anatomy is the same but the probe placement differs slightly between the two recordings.
+This example shows how to align two power Doppler images acquired from the same subject in different sessions. We use [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") with a rigid transform, which is appropriate when the imaged anatomy is the same but the probe placement differs slightly between the two recordings.
 
-We pick two `susi` acquisitions from the [Cybis Pereira 2026 dataset](<https://doi.org/10.1016/j.celrep.2025.116791>)[^/dev/examples/_built/registration/register_volume_same_subject/#collection] using `fetch_cybis_pereira_2026`: subject `rat75`, slice `slice32`, recorded on consecutive days (sessions `20220523` and `20220524`).
+We pick two `susi` acquisitions from the [Cybis Pereira 2026 dataset](<https://doi.org/10.1016/j.celrep.2025.116791>)[^/dev/examples/_built/registration/register_volume_same_subject/#collection] using [`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span>"): subject `rat75`, slice `slice32`, recorded on consecutive days (sessions `20220523` and `20220524`).
 
 ## Fetch and load both recordings
 
@@ -88,7 +88,7 @@ xarray.DataArray
           [-21.18090479, -21.5516875 , -22.47616461, ..., -21.60698958,
            -22.72244543, -22.63380267]]], shape=(1, 112, 128))
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -155,7 +155,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -172,7 +172,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -189,14 +189,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [14336 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -240,95 +240,95 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff84af14c30>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc852bf0180>
     ```
 - [ ] Attributes: (22)
 
-  **sform\_code :**
+  **sform\_code**
 
   5
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-3.0, -1.0, 1.0, 3.0\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   500.0
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   2000.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
-  **units :**
+  **units**
 
   dB
 
-  **scaling :**
+  **scaling**
 
   10\*log10(x/max)
 
@@ -365,7 +365,7 @@ xarray.DataArray
           [-24.93807723, -24.42417414, -24.06650479, ..., -25.98793503,
            -25.85946308, -25.83676812]]], shape=(1, 112, 128))
   ```
-- [x] Coordinates: (6)
+- [x] Coordinates: (6)☐ ☐
 
   - k
 
@@ -432,7 +432,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -449,7 +449,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -466,14 +466,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [14336 values with dtype=float64]
     ```
-- [ ] Indexes: (4)
+- [ ] Indexes: (4)☐ ☐
 
   - k
 
@@ -517,125 +517,127 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff8488d56a0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc8504898c0>
     ```
 - [ ] Attributes: (22)
 
-  **sform\_code :**
+  **sform\_code**
 
   5
 
-  **qform\_code :**
+  **qform\_code**
 
   1
 
-  **clutter\_filter\_window\_duration :**
+  **clutter\_filter\_window\_duration**
 
   0.2
 
-  **clutter\_filters :**
+  **clutter\_filters**
 
   \['svd:remove\_first\_60\_components'\]
 
-  **IsHadamard :**
+  **IsHadamard**
 
   True
 
-  **manufacturer :**
+  **manufacturer**
 
   Iconeus
 
-  **manufacturers\_model\_name :**
+  **manufacturers\_model\_name**
 
   Iconeus One
 
-  **plane\_wave\_angles :**
+  **plane\_wave\_angles**
 
   \[-7.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 7.0\]
 
-  **power\_doppler\_integration\_duration :**
+  **power\_doppler\_integration\_duration**
 
   0.2
 
-  **ProbeElevationAperture :**
+  **ProbeElevationAperture**
 
   1.5
 
-  **ProbeElevationFocus :**
+  **ProbeElevationFocus**
 
   8
 
-  **probe\_model :**
+  **probe\_model**
 
   IcoPrime light
 
-  **probe\_number\_of\_elements :**
+  **probe\_number\_of\_elements**
 
   128
 
-  **probe\_pitch :**
+  **probe\_pitch**
 
   0.11
 
-  **probe\_radius\_of\_curvature :**
+  **probe\_radius\_of\_curvature**
 
   0
 
-  **probe\_type :**
+  **probe\_type**
 
   linear
 
-  **UltrafastSamplingFrequency :**
+  **UltrafastSamplingFrequency**
 
   400.0
 
-  **probe\_center\_frequency :**
+  **probe\_center\_frequency**
 
   15.625
 
-  **pulse\_repetition\_frequency :**
+  **pulse\_repetition\_frequency**
 
   3200.0
 
-  **transmit\_voltage :**
+  **transmit\_voltage**
 
   15
 
-  **units :**
+  **units**
 
   dB
 
-  **scaling :**
+  **scaling**
 
   10\*log10(x/max)
 
 ## Inspect the misalignment before registration
 
-We visualize the alignment with `plot_composite`, which resamples `moving` onto `fixed`'s grid and draws the two as a red/cyan composite: matched anatomy appear in white, while any residual red/cyan fringe reveals the displacement that `register_volume` will correct.
+We visualize the alignment with [`plot_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_composite> "<span class=\"doc doc-object-name doc-function-name\">plot_composite</span>"), which resamples `moving` onto `fixed`'s grid and draws the two as a red/cyan composite: matched anatomy appear in white, while any residual red/cyan fringe reveals the displacement that [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") will correct.
 
 ```python
 _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 ```
 
+[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)
+
 ## Run the registration
 
-A rigid transform captures the rotation and translation difference between the two sessions. `register_volume` returns three values:
+A rigid transform captures the rotation and translation difference between the two sessions. [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") returns three values:
 
 1. the moving image, resampled onto the fixed grid (the default, `resample=True`);
 2. the rigid transform matrix that maps fixed-world coordinates to moving-world coordinates;
-3. a `RegistrationDiagnostics` dataclass holding the per-iteration metric values and the optimizer stop condition, which we use below to plot the convergence curve.
+3. a [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") dataclass holding the per-iteration metric values and the optimizer stop condition, which we use below to plot the convergence curve.
 
 > [!TIP]
 >
 > **Watch registration progress live**
 >
-> Pass `show_progress=True` to `register_volume` to follow the optimization in real time. A live matplotlib window opens during the call and updates at every iteration with both the similarity-metric curve and a fixed/moving composite overlay. It is the fastest way to tell whether the optimizer is making progress, stuck in a local minimum, or diverging—and to decide which arguments to tweak from the warning above.
+> Pass `show_progress=True` to [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") to follow the optimization in real time. A live matplotlib window opens during the call and updates at every iteration with both the similarity-metric curve and a fixed/moving composite overlay. It is the fastest way to tell whether the optimizer is making progress, stuck in a local minimum, or diverging—and to decide which arguments to tweak from the warning above.
 
 > [!WARNING]
 >
 > **Registration is sensitive to its arguments**
 >
-> The result depends heavily on the choice of `transform_type`, `metric`, `learning_rate`, `number_of_iterations`, `convergence_window_size`, `initialization`, and the multi-resolution settings (`use_multi_resolution`, `shrink_factors`, `smoothing_sigmas`). The default values are usually a good starting point and work well in many cases, but you should definitely try different arguments (start with the default!). If the result is not satisfactory, inspect the `RegistrationDiagnostics` convergence curve and the post-registration overlay, and sweep these arguments until you get a stable, well-converged result.
+> The result depends heavily on the choice of `transform_type`, `metric`, `learning_rate`, `number_of_iterations`, `convergence_window_size`, `initialization`, and the multi-resolution settings (`use_multi_resolution`, `shrink_factors`, `smoothing_sigmas`). The default values are usually a good starting point and work well in many cases, but you should definitely try different arguments (start with the default!). If the result is not satisfactory, inspect the [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span>") convergence curve and the post-registration overlay, and sweep these arguments until you get a stable, well-converged result.
 
 ```python
 registered, rigid_transform, diagnostics = cf.registration.register_volume(
@@ -643,6 +645,8 @@ registered, rigid_transform, diagnostics = cf.registration.register_volume(
 )
 print(f"Rigid transform:\n{rigid_transform}")
 ```
+
+[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)
 
 ```text
 Rigid transform:
@@ -669,6 +673,8 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
+
 ## Inspect convergence with the registration diagnostics
 
 `diagnostics.metric_values` holds the optimizer's similarity-metric value at each iteration. With the default `metric="correlation"`, SimpleITK minimizes the negative normalized cross-correlation, so a lower (more negative) value means a better fit. The curve typically drops sharply at the start and then plateaus.
@@ -681,11 +687,13 @@ ax.set_ylabel(f"Similarity metric ({diagnostics.metric})")
 _ = ax.set_title(diagnostics.stop_condition)
 ```
 
-The resulting rigid transform is encoded in physical units and can be reused, composed with other transforms, or applied to additional volumes from the same session with `resample_volume`.
+[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)
+
+The resulting rigid transform is encoded in physical units and can be reused, composed with other transforms, or applied to additional volumes from the same session with [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>").
 
 ## Refine with a B-spline transform
 
-A rigid transform only models a single global rotation and translation. Any residual local mismatch—e.g. small elastic tissue deformation between sessions—needs a nonrigid model. `register_volume` with `transform_type="bspline"` fits a local displacement field on top of an initial transform, here the rigid transform found above.
+A rigid transform only models a single global rotation and translation. Any residual local mismatch—e.g. small elastic tissue deformation between sessions—needs a nonrigid model. [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span>") with `transform_type="bspline"` fits a local displacement field on top of an initial transform, here the rigid transform found above.
 
 > [!WARNING]
 >
@@ -707,6 +715,8 @@ registered_bspline, bspline_transform, diagnostics_bspline = (
 bspline_transform
 ```
 
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_0_dark.png#only-dark>)
+
 xarray.DataArray
 
 - component: 3
@@ -716,52 +726,52 @@ xarray.DataArray
 
 - [ ]
 
-  1.782e-10 1.603e-12 1.447e-13 -2.688e-12 ... -876.6 -155.4 -30.15
+  \-5.29e-10 1.481e-13 -4.65e-14 -1.858e-13 ... -1.111e+03 -180.7 -47.07
 
   ```
-  array([[[[ 1.78215969e-10,  1.60253224e-12,  1.44720629e-13, ...,
-            -1.30703367e-12, -3.88137083e-12,  2.33085332e-13],
-           [ 1.25017890e-12,  1.08909913e-13,  1.55717969e-14, ...,
-            -4.18507524e-13, -1.11452991e-13,  1.29957520e-14],
-           [-5.67667822e-13, -1.28080003e-13, -1.29146229e-13, ...,
-            -1.25828640e-13,  2.95446296e-14,  2.53224551e-14],
+  array([[[[-5.29018368e-10,  1.48088836e-13, -4.65007776e-14, ...,
+            -1.61784828e-12, -5.22163319e-13, -4.55698100e-13],
+           [-1.00613669e-12, -2.88114653e-14, -9.20968644e-15, ...,
+            -3.87329035e-13, -8.49944342e-14,  2.93669364e-14],
+           [-2.46818631e-13, -1.08326502e-13, -1.32165955e-13, ...,
+            -1.43174563e-13,  6.40250205e-14,  1.16971270e-13],
            ...,
-           [-1.45484050e-13, -9.14982523e-15,  3.49776148e-13, ...,
-             1.66787637e-13,  1.08784165e-13,  1.97349766e-14],
-           [ 1.16206953e-13,  8.79209537e-14,  2.58241019e-13, ...,
-             1.30821592e-13,  7.26960018e-14,  1.38144658e-14],
-           [ 4.43146672e-13,  2.75896085e-13,  4.15521804e-13, ...,
-             5.57100545e-13,  4.14018821e-13,  1.77595367e-13]],
+           [-2.56393600e-13, -8.11024475e-15,  4.81367854e-13, ...,
+             1.83423367e-13,  1.22383588e-13,  2.66809405e-14],
+           [ 1.56363266e-13,  1.39667176e-13,  2.92018385e-13, ...,
+             1.38707763e-13,  1.08482025e-13,  1.20038289e-13],
+           [ 7.88650103e-12,  1.00159354e-12,  9.49287552e-13, ...,
+             4.36490718e-13,  3.19495424e-13,  6.41343563e-13]],
 
-          [[ 2.08836464e-13,  1.87787418e-15,  1.69586062e-16, ...,
-            -1.53160400e-15, -4.54825549e-15,  2.73133306e-16],
-           [ 1.46498062e-15,  1.27622465e-16,  1.82472930e-17, ...,
-            -4.90414141e-16, -1.30602486e-16,  1.52286403e-17],
-           [-6.65202682e-16, -1.50086298e-16, -1.51335719e-16, ...,
-            -1.47448113e-16,  3.46208929e-17,  2.96732779e-17],
+          [[-6.19912591e-13,  1.73532984e-16, -5.44903918e-17, ...,
+            -1.89582177e-15, -6.11879741e-16, -5.33994686e-16],
+           [-1.17900787e-15, -3.37617587e-17, -1.07920652e-17, ...,
+            -4.53878665e-16, -9.95979047e-17,  3.44126690e-17],
+           [-2.89226215e-16, -1.26938814e-16, -1.54874285e-16, ...,
+            -1.67774357e-16,  7.50255937e-17,  1.37068897e-16],
   ...
-            -9.72538377e-02, -5.77683192e-02, -3.99101829e-03],
-           [ 3.13221743e-02,  6.36267347e-02,  1.46310174e-01, ...,
-            -1.82077225e-01, -6.21098340e-02, -1.41535400e-02],
-           [ 2.62110025e-01,  4.11716792e-01,  1.46406883e-01, ...,
-            -1.02717214e+00, -1.82054273e-01, -3.53326386e-02]],
+            -9.21016588e-02, -5.60546992e-02, -2.72617371e-03],
+           [ 2.77959099e-01,  7.51807891e-02,  1.75265869e-01, ...,
+            -1.38489028e-01, -6.84235091e-02, -1.81561543e-02],
+           [ 3.25328552e-01,  1.43411773e-01,  7.69840033e-02, ...,
+            -1.30185897e+00, -2.11745031e-01, -5.51546387e-02]],
 
-          [[-3.57510966e+05,  1.50547389e+02, -4.97594885e+02, ...,
-            -3.18027869e+02, -5.21302314e+00,  2.70114767e+02],
-           [-2.36300594e+03,  8.69095374e+01, -4.95615097e+01, ...,
-            -8.11194102e+01,  1.24163607e+01,  6.77527466e+01],
-           [-4.09242262e+02,  9.67386870e+01,  5.29249939e+01, ...,
-            -1.02591195e+02,  2.67945853e+01,  9.80936431e+01],
+          [[ 2.71909111e+04,  5.21201096e+01, -3.90637099e+02, ...,
+            -8.36273656e+02, -4.30884747e+00,  1.70683752e+01],
+           [-8.03463840e+02,  1.82423565e+01, -1.00128754e+02, ...,
+            -7.44639917e+01,  9.56089388e+00,  2.02762040e+01],
+           [-7.82923137e+02,  1.43246858e+02,  5.25748409e+01, ...,
+            -1.05611520e+02,  1.59761587e+01,  2.08313325e+01],
            ...,
-           [-4.62168793e+01,  8.63257087e+01,  2.12120962e+02, ...,
-            -8.29940643e+01, -4.92980813e+01, -3.40583817e+00],
-           [ 2.67295834e+01,  5.42975110e+01,  1.24857551e+02, ...,
-            -1.55380284e+02, -5.30030247e+01, -1.20782876e+01],
-           [ 2.23678354e+02,  3.51349117e+02,  1.24940081e+02, ...,
-            -8.76563771e+02, -1.55360697e+02, -3.01520156e+01]]]],
+           [-8.80152130e+01,  6.93725846e+01,  2.13127253e+02, ...,
+            -7.85973200e+01, -4.78357198e+01, -2.32645048e+00],
+           [ 2.37203546e+02,  6.41574603e+01,  1.49567638e+02, ...,
+            -1.18183174e+02, -5.83909619e+01, -1.54940214e+01],
+           [ 2.77627526e+02,  1.22384126e+02,  6.56962797e+01, ...,
+            -1.11097485e+03, -1.80698070e+02, -4.70676308e+01]]]],
         shape=(3, 9, 9, 9))
   ```
-- [x] Coordinates: (7)
+- [x] Coordinates: (7)☐ ☐
 
   - component
 
@@ -825,7 +835,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -842,7 +852,7 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
@@ -859,14 +869,14 @@ xarray.DataArray
 
     ☐ ☐
 
-    **units :**
+    **units**
 
     mm
 
     ```
     [729 values with dtype=float64]
     ```
-- [ ] Indexes: (5)
+- [ ] Indexes: (5)☐ ☐
 
   - component
 
@@ -913,19 +923,19 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff82b962ac0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fc836b2c9f0>
     ```
 - [x] Attributes: (3)
 
-  **type :**
+  **type**
 
   bspline\_transform
 
-  **transform\_type :**
+  **transform\_type**
 
   bspline\_transform
 
-  **order :**
+  **order**
 
   3
 
@@ -940,7 +950,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8943
+Rigid + B-spline final metric: -0.8950
 ```
 
 ```python
@@ -956,6 +966,8 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_0_dark.png#only-dark>)
+
 ## Inspect B-spline convergence
 
 ```python
@@ -966,9 +978,11 @@ ax.set_ylabel(f"Similarity metric ({diagnostics_bspline.metric})")
 _ = ax.set_title(diagnostics_bspline.stop_condition)
 ```
 
+[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_0_dark.png#only-dark>)
+
 ## Visualize the deformation
 
-To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with `sample_displacement_field_like`, which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, stored in `bspline_transform.vd.transforms["bspline_initialization"]`, giving the *combined* rigid + B-spline warp; removing that frame leaves only the *local* B-spline deformation.
+To see the deformation directly, sample the B-spline transform onto `fixed`'s grid with [`sample_displacement_field_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field_like> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field_like</span>"), which returns one displacement vector per voxel of the reference grid. Sampling `bspline_transform` includes the rigid pre-affine it was initialized with, stored in `bspline_transform.vd.transforms["bspline_initialization"]`, giving the *combined* rigid + B-spline warp; removing that frame leaves only the *local* B-spline deformation.
 
 The sampled field follows the pull convention (fixed-to-moving): at each fixed-grid point it indicates where to look in `moving`. That is correct for warping, but less intuitive to read as motion, so for the figure below we invert the field and plot the approximate moving-to-fixed displacement instead. The inverse is only approximate, because a B-spline transform has no closed-form inverse and must be inverted through its sampled displacement field.
 
@@ -1024,12 +1038,16 @@ for ax, background, field, title in [
 fig.tight_layout()
 ```
 
+[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_0_light.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_0_dark.png#only-dark>)
+
 ---
 
-**Total running time:** 77.7 s
+**Total running time:** 75.0 s
+
+[![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 
 ## API used in this example
 
-`fetch_cybis_pereira_2026` `load` `VolumePlotter` `plot_composite` `plot_volume` `invert_displacement_field` `sample_displacement_field_like` `RegistrationDiagnostics` `register_volume`
+[`fetch_cybis_pereira_2026`](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_cybis_pereira_2026> "<span class=\"doc doc-object-name doc-function-name\">fetch_cybis_pereira_2026</span> (<code>confusius.datasets._cybis_pereira_2026.fetch_cybis_pereira_2026</code>)") [`load`](<https://confusius.tools/dev/api/io/index.md#confusius.io.load> "<span class=\"doc doc-object-name doc-function-name\">load</span> (<code>confusius.io.loadsave.load</code>)") [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span> (<code>confusius.plotting.image.VolumePlotter</code>)") [`plot_composite`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_composite> "<span class=\"doc doc-object-name doc-function-name\">plot_composite</span> (<code>confusius.plotting.image.plot_composite</code>)") [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span> (<code>confusius.plotting.image.plot_volume</code>)") [`invert_displacement_field`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.invert_displacement_field> "<span class=\"doc doc-object-name doc-function-name\">invert_displacement_field</span> (<code>confusius.registration.bspline.invert_displacement_field</code>)") [`sample_displacement_field_like`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.sample_displacement_field_like> "<span class=\"doc doc-object-name doc-function-name\">sample_displacement_field_like</span> (<code>confusius.registration.bspline.sample_displacement_field_like</code>)") [`RegistrationDiagnostics`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.RegistrationDiagnostics> "<span class=\"doc doc-object-name doc-class-name\">RegistrationDiagnostics</span>     <span class=\"doc doc-labels\">       <small class=\"doc doc-label doc-label-dataclass\"><code>dataclass</code></small>   </span> (<code>confusius.registration.diagnostics.RegistrationDiagnostics</code>)") [`register_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.register_volume> "<span class=\"doc doc-object-name doc-function-name\">register_volume</span> (<code>confusius.registration.volume.register_volume</code>)")
 
 [^/dev/examples/_built/registration/register_volume_same_subject/#collection]: See [The ConfUSIus Dataset Collection](<https://confusius.tools/dev/examples/_built/io/dataset_collection/index.md>) for available studies, formats, licenses, and reproducible subset downloads.

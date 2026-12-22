@@ -109,7 +109,7 @@ Parameters:
   Filter order. Due to forward-backward filtering, the effective order is doubled.
 - #### **`padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Padding extension type. Pass `None` to disable padding.
 - #### **`padlen`**
@@ -160,7 +160,7 @@ Parameters:
   Second-order sections filter coefficients, typically obtained from SciPy functions like `scipy.signal.butter`, `scipy.signal.cheby1`, etc.
 - #### **`padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Padding extension type. Pass `None` to disable padding.
 - #### **`padlen`**
@@ -438,7 +438,7 @@ Parameters:
   Volume sampling frequency in hertz.
 - #### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before velocity computation.
 
@@ -468,7 +468,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - #### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - #### **`butterworth_padlen`**
@@ -585,7 +585,7 @@ Parameters:
   Complex beamformed IQ data, where `time` is the temporal dimension and `(k, j, i)` are spatial dimensions.
 - #### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before power Doppler computation.
 
@@ -620,7 +620,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - #### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - #### **`butterworth_padlen`**
@@ -662,7 +662,7 @@ compute_processed_volume_timings(
 
 Compute timings from processing input IQ volumes with nested sliding windows.
 
-The IQ processing functions `process_iq_to_power_doppler` and `process_iq_to_axial_velocity` use nested sliding windows:
+The IQ processing functions [`process_iq_to_power_doppler`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_power_doppler> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_power_doppler</span>") and [`process_iq_to_axial_velocity`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.process_iq_to_axial_velocity> "<span class=\"doc doc-object-name doc-function-name\">process_iq_to_axial_velocity</span>") use nested sliding windows:
 
 1. **Outer windows** (clutter filtering): Defined by `clutter_window_width` and `clutter_window_stride`.
 2. **Inner windows** (Doppler/velocity): Within each outer window, defined by `inner_window_width` and `inner_window_stride`.
@@ -698,7 +698,7 @@ Parameters:
   Stride of the inner window, in volumes.
 - #### **`processed_time_reference`**
 
-  (`(start, center, end)`, default: `"start"` ) –
+  (`('start', 'center', 'end')`, default: `"start"` ) –
 
   Which point of the output window bin to use as the output timings:
 
@@ -777,7 +777,7 @@ Compute the high cutoff threshold for the cumulative-energy SVD clutter filter.
 
 Iterates over sliding temporal windows of an IQ acquisition and computes the cumulative eigenvalue spectrum for each window. The threshold is defined as the minimum cumulative energy at a given singular-value index across all windows, ensuring that the chosen cutoff does not over-filter any window.
 
-The result is returned as a lazy scalar `dask.array.Array`. Call `.compute` on it to obtain the concrete `float` value when needed.
+The result is returned as a lazy scalar [`dask.array.Array`](<https://docs.dask.org/en/stable/generated/dask.array.Array.html#dask.array.Array>). Call [`.compute`](<https://docs.dask.org/en/stable/generated/dask.array.Array.compute.html#dask.array.Array.compute>) on it to obtain the concrete `float` value when needed.
 
 Parameters:
 
@@ -811,7 +811,7 @@ Returns:
 
 - `Array` –
 
-  Lazy scalar array containing the minimum cumulative energy at `singular_value_index` across all sliding windows. Call `.compute()` to materialise the value. It can be passed directly as `high_cutoff` to `clutter_filter_svd_from_cumulative_energy` after computing.
+  Lazy scalar array containing the minimum cumulative energy at `singular_value_index` across all sliding windows. Call `.compute()` to materialise the value. It can be passed directly as `high_cutoff` to [`clutter_filter_svd_from_cumulative_energy`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.clutter_filter_svd_from_cumulative_energy> "<span class=\"doc doc-object-name doc-function-name\">clutter_filter_svd_from_cumulative_energy</span>") after computing.
 
 Raises:
 
@@ -825,7 +825,7 @@ Raises:
 >
 > For efficiency, this function computes the eigendecomposition of the temporal Gram matrix rather than full SVD of the data matrix, avoiding computation of the large spatial covariance matrix.
 >
-> Eigenvalues are sorted in ascending order, so the cumulative sum accumulates from the lowest-energy (noise/blood) component to the highest-energy (tissue/clutter) component. The threshold is set to the cumulative energy just *below* the top `singular_value_index` components, so that when used as `high_cutoff` in `clutter_filter_svd_from_cumulative_energy`, exactly those `singular_value_index` high-energy (tissue/clutter) components have cumulative energy that exceeds the threshold and are removed.
+> Eigenvalues are sorted in ascending order, so the cumulative sum accumulates from the lowest-energy (noise/blood) component to the highest-energy (tissue/clutter) component. The threshold is set to the cumulative energy just *below* the top `singular_value_index` components, so that when used as `high_cutoff` in [`clutter_filter_svd_from_cumulative_energy`](<https://confusius.tools/dev/api/iq/index.md#confusius.iq.clutter_filter_svd_from_cumulative_energy> "<span class=\"doc doc-object-name doc-function-name\">clutter_filter_svd_from_cumulative_energy</span>"), exactly those `singular_value_index` high-energy (tissue/clutter) components have cumulative energy that exceeds the threshold and are removed.
 
 **References**
 
@@ -904,7 +904,7 @@ Parameters:
   Stride of the sliding window. If not provided, `window_stride` will be set to `window_width`.
 - #### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   `"svd_indices"`: By default, `filter_method` is `"svd_indices"` to use a static SVD clutter filter based on singular vector indices. Assuming singular vectors in decreasing singular value order, singular vectors with indices outside `[low_cutoff, high_cutoff[` are regressed out.
 
@@ -925,7 +925,7 @@ Parameters:
   When using the Butterworth clutter filter, the order of the filter.
 - #### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - #### **`butterworth_padlen`**
@@ -985,7 +985,7 @@ Parameters:
 
   (`callable`) –
 
-  Function accepting one `(window_volumes, k, j, i)` NumPy array and returning a NumPy array with `output_shape` and `output_dtype`. Configure additional callback arguments with `functools.partial`.
+  Function accepting one `(window_volumes, k, j, i)` NumPy array and returning a NumPy array with `output_shape` and `output_dtype`. Configure additional callback arguments with [`functools.partial`](<https://docs.python.org/3/library/functools.html#functools.partial>).
 - #### **`output_shape`**
 
   (`tuple[int, ...]`) –
@@ -1082,7 +1082,7 @@ Parameters:
   Stride of the sliding temporal window for clutter filtering, in volumes. If not provided, equals `clutter_window_width`.
 - #### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before velocity computation.
 
@@ -1112,7 +1112,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - #### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - #### **`butterworth_padlen`**
@@ -1278,7 +1278,7 @@ Parameters:
   Stride of the sliding temporal window for clutter filtering, in volumes. If not provided, equals `clutter_window_width`.
 - #### **`filter_method`**
 
-  (`(svd_indices, svd_energy, svd_cumulative_energy, butterworth)`, default: `"svd_indices"` ) –
+  (`('svd_indices', 'svd_energy', 'svd_cumulative_energy', 'butterworth')`, default: `"svd_indices"` ) –
 
   Clutter filtering method to apply before power Doppler computation.
 
@@ -1308,7 +1308,7 @@ Parameters:
   Order of Butterworth filter. Effective order is doubled due to forward-backward filtering.
 - #### **`butterworth_padtype`**
 
-  (`(odd, even, constant, None)`, default: `"odd"` ) –
+  (`('odd', 'even', 'constant', None)`, default: `"odd"` ) –
 
   Butterworth padding extension type. Pass `None` to disable padding.
 - #### **`butterworth_padlen`**
