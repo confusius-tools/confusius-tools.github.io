@@ -673,7 +673,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
