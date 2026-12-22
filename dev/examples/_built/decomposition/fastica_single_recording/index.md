@@ -340,7 +340,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f677b183890>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f9145363890>
     ```
 - [ ] Attributes: (24)
 
@@ -706,7 +706,7 @@ _ = fig.suptitle(
 
 ---
 
-**Total running time:** 160.6 s
+**Total running time:** 234.1 s
 
 ## API used in this example
 
