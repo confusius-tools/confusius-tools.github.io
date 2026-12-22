@@ -275,7 +275,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f95c6af0180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fcf0cbe4180>
     ```
 - [ ] Attributes: (26)
 
@@ -486,7 +486,7 @@ _ = plotter.add_contours(resampled_atlas.annotation)
 
 ---
 
-**Total running time:** 94.6 s
+**Total running time:** 65.7 s
 
 ## API used in this example
 
