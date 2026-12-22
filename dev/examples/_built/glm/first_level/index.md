@@ -248,7 +248,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7fc624329590>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f11df04e980>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -263,7 +263,7 @@ iFitted
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...90\>, beta=6.7) |
+|  | hrf\_model | functools.par...80\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -282,7 +282,7 @@ iFitted
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7fc676858050\>, \<confusius.gl...x7fc5fcc3bce0\>, \<confusius.gl...x7fc61c300cb0\>, \<confusius.gl...x7fc5fca7bdf0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f11b4848a50\>, \<confusius.gl...x7f11b4863e10\>, \<confusius.gl...x7f11d6720cb0\>, \<confusius.gl...x7f11b457c380\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -394,7 +394,7 @@ _ = plotter.add_contours(
 
 ---
 
-**Total running time:** 85.4 s
+**Total running time:** 110.2 s
 
 ## API used in this example
 
