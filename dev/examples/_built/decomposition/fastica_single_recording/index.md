@@ -706,7 +706,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/15c0f696042476ba2aad78df38f53d1c2937ecda3f552ec042838ba846c3a47b.png#only-light>)](<https://confusius.tools/shared-assets/15c0f696042476ba2aad78df38f53d1c2937ecda3f552ec042838ba846c3a47b.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/e0ed0574062ef471c09f599f21c75f808aea16ecad19c84944f99a6b70a1197e.png#only-dark>)](<https://confusius.tools/shared-assets/e0ed0574062ef471c09f599f21c75f808aea16ecad19c84944f99a6b70a1197e.png#only-dark>)
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_16_0_dark.png#only-dark>)
 
 ---
 

@@ -7,6 +7,7 @@ Current development version for the next ConfUSIus release.
 ### 🔧 Maintenance
 
 - The test checking that wheel scrolling over a combo box scrolls the napari sidebar no longer fails intermittently when the machine is under load ([\#675](<https://github.com/confusius-tools/confusius/pull/675>)).
+- Parallel tests no longer hang when an idle loky worker times out during a run ([\#679](<https://github.com/confusius-tools/confusius/pull/679>)).
 
 ### 🖼 Napari plugin
 
