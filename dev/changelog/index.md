@@ -11,6 +11,7 @@ Current development version for the next ConfUSIus release.
 ### 🖼 Napari plugin
 
 - The video panel reads videos itself and works alongside napari-video 0.3. ConfUSIus no longer installs napari-video or OpenCV, and variable frame rate videos are decoded at the right frame ([\#682](<https://github.com/confusius-tools/confusius/pull/682>)).
+- Closing the guided tour no longer risks crashing napari with PyQt6 6.12 ([\#696](<https://github.com/confusius-tools/confusius/pull/696>)).
 
 ## 0.11.1
 

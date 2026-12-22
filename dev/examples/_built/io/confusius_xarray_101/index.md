@@ -260,7 +260,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff240aea900>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6c323e6900>
     ```
 - [ ] Attributes: (24)
 
@@ -680,7 +680,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff26a952990>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6c5bf46990>
     ```
 - [ ] Attributes: (24)
 
@@ -1036,7 +1036,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7ff23e2e8910>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6c2fbb4910>
     ```
 - [ ] Attributes: (24)
 
@@ -1356,7 +1356,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)](<https://confusius.tools/shared-assets/204584da150c29c30305878403a53ffe829abc620e64c59653058b5aaae1a1af.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)](<https://confusius.tools/shared-assets/da5de260c44e1595d7d58aa007b60a48c2e11a8a61ffeb755b4fc76d0de41081.png#only-dark>)
+[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_19_0_dark.png#only-dark>)
 
 ## Mask low-intensity pixels with `where`
 
@@ -1385,7 +1385,7 @@ cf.save(
 
 ---
 
-**Total running time:** 6.9 s
+**Total running time:** 9.1 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/01_confusius_xarray_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101.ipynb>)
 

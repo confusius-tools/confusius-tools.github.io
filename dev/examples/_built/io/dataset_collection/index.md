@@ -103,7 +103,7 @@ plotter = image_qform.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)
+[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)
 
 ## Explore the data further
 
@@ -118,7 +118,7 @@ Beyond these examples, the ConfUSIus dataset collection can support further anal
 
 ---
 
-**Total running time:** 4.5 s
+**Total running time:** 5.5 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/04_dataset_collection.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/dataset_collection.ipynb>)
 

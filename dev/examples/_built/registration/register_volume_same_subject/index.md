@@ -240,7 +240,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f35caad0180>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6fdeae0180>
     ```
 - [ ] Attributes: (22)
 
@@ -517,7 +517,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f35c83318c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6fdc37d8c0>
     ```
 - [ ] Attributes: (22)
 
@@ -650,9 +650,9 @@ print(f"Rigid transform:\n{rigid_transform}")
 
 ```text
 Rigid transform:
-[[ 1.00000000e+00 -1.19034059e-20 -6.54108347e-21  1.24629613e-19]
- [ 1.15250165e-20  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
- [ 7.18685176e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
+[[ 1.00000000e+00 -8.56493346e-21  8.59601164e-21  8.96755349e-20]
+ [ 9.02544086e-21  9.98481665e-01 -5.50850618e-02 -1.77089580e-01]
+ [-8.11116013e-21  5.50850618e-02  9.98481665e-01  8.54466682e-01]
  [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
 ```
 
@@ -673,7 +673,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
@@ -726,49 +726,49 @@ xarray.DataArray
 
 - [ ]
 
-  \-7.052e-10 -5.476e-12 -1.425e-13 -1.5e-13 ... -868.5 -175.8 -43.38
+  \-4.941e-13 6.16e-14 7.146e-14 ... -1.859e+03 -1.704e+03 -335.9
 
   ```
-  array([[[[-7.05166693e-10, -5.47583319e-12, -1.42542063e-13, ...,
-            -2.84660809e-13, -8.07880449e-14, -3.09773426e-15],
-           [-6.99123692e-12, -9.80825308e-14, -3.33583873e-14, ...,
-            -1.34257271e-13, -2.01842387e-14,  5.39864093e-15],
-           [-1.14153418e-12, -1.36952167e-13, -9.55619490e-14, ...,
-            -7.49612885e-14,  3.61470720e-14,  3.13147966e-14],
+  array([[[[-4.94065735e-13,  6.16024455e-14,  7.14611944e-14, ...,
+            -2.14025998e-12, -1.31032020e-13, -1.66792166e-14],
+           [-1.43154614e-13, -3.34206901e-15, -4.53684649e-15, ...,
+            -5.65478799e-13, -5.05657884e-14,  7.06807891e-15],
+           [-6.79304705e-13, -1.43509048e-13, -1.80971749e-13, ...,
+            -1.32671108e-13,  4.79525084e-14,  6.72513006e-14],
            ...,
-           [-1.48956110e-13, -2.56694820e-14,  2.70677775e-13, ...,
-             1.51196426e-13,  8.30903265e-14,  1.57386294e-14],
-           [ 3.29549341e-13,  2.41577258e-13,  1.74297188e-13, ...,
-             1.13575233e-13,  5.20164581e-14,  9.32887576e-15],
-           [ 3.56215304e-09,  1.56175808e-12,  4.76198710e-13, ...,
-             6.76900969e-13,  4.16703743e-13,  9.80749437e-14]],
+           [-3.90311155e-13, -2.76554431e-14,  3.49292990e-13, ...,
+             2.31622278e-13,  3.73180678e-13,  3.99034860e-13],
+           [ 2.03165991e-12,  1.27760897e-13,  3.25748263e-13, ...,
+             1.39028999e-13,  6.55232632e-14,  1.51584924e-14],
+           [ 1.77948158e-11,  9.36283786e-13,  1.81584235e-12, ...,
+             4.57890150e-13,  1.94557483e-13,  4.38438390e-14]],
 
-          [[-8.26326189e-13, -6.41667323e-15, -1.67033182e-16, ...,
-            -3.33570314e-16, -9.46687870e-17, -3.62997701e-18],
-           [-8.19244875e-15, -1.14934756e-16, -3.90899182e-17, ...,
-            -1.57324923e-16, -2.36522298e-17,  6.32621806e-18],
-           [-1.33766891e-15, -1.60482848e-16, -1.11981096e-16, ...,
-            -8.78408961e-17,  4.23577457e-17,  3.66952043e-17],
+          [[-5.78954522e-16,  7.21867796e-17,  8.37394270e-17, ...,
+            -2.50799257e-15, -1.53545520e-16, -1.95449859e-17],
+           [-1.67750980e-16, -3.91629257e-18, -5.31635287e-18, ...,
+            -6.62637548e-16, -5.92538396e-17,  8.28249351e-18],
+           [-7.96020655e-16, -1.68166312e-16, -2.12065733e-16, ...,
+            -1.55466231e-16,  5.61915543e-17,  7.88062028e-17],
   ...
-            -1.02312392e-01, -4.51630519e-02, -1.77835189e-03],
-           [ 4.77578006e-02,  3.72894457e-02,  1.43116663e-01, ...,
-            -1.23658034e-01, -4.91164745e-02, -4.35428430e-03],
-           [ 1.13549708e-01,  2.25854696e-01,  5.33532877e-01, ...,
-            -1.01775215e+00, -2.06016333e-01, -5.08356275e-02]],
+            -7.85940547e-02, -5.82472436e-02, -5.81491926e-03],
+           [ 1.20565590e-01,  1.19703347e-01,  1.35739557e-01, ...,
+            -1.24072749e-01, -8.26574179e-02, -2.12854951e-02],
+           [ 1.74681988e+00,  2.17899115e-01,  8.82972953e-02, ...,
+            -2.17842365e+00, -1.99674581e+00, -3.93627478e-01]],
 
-          [[ 2.66511855e+03,  4.13881050e+02, -5.22679049e+02, ...,
-            -2.07276144e+02, -1.16721985e+01,  1.25416094e+03],
-           [ 9.64749194e+01,  3.44714813e+01, -8.15093816e+01, ...,
-            -7.83062037e+01,  1.00577339e+01,  6.25503165e+01],
-           [-7.16574292e+02,  8.31125288e+01,  4.31610674e+01, ...,
-            -1.08846001e+02,  3.88406523e+00,  2.81586487e+00],
+          [[ 1.97828988e+03,  3.28631150e+02, -3.37387764e+02, ...,
+            -2.45683071e+02, -1.48886475e+01,  3.76246330e+02],
+           [ 1.19769576e+02,  4.40672376e+01, -9.15775470e+01, ...,
+            -6.94738916e+01,  1.57666195e+01,  2.62097220e+01],
+           [-7.28431201e+02,  8.06658458e+01,  5.89056374e+01, ...,
+            -9.64668009e+01,  1.13824197e+01,  1.05811029e+01],
            ...,
-           [-4.89478094e+01,  8.24750566e+01,  1.52583913e+02, ...,
-            -8.73109120e+01, -3.85410522e+01, -1.51760233e+00],
-           [ 4.07553477e+01,  3.18219078e+01,  1.22132286e+02, ...,
-            -1.05526765e+02, -4.19148071e+01, -3.71584051e+00],
-           [ 9.69005641e+01,  1.92738916e+02,  4.55304011e+02, ...,
-            -8.68524997e+02, -1.75809336e+02, -4.33818857e+01]]]],
+           [-6.34152439e+01,  7.75528967e+01,  2.36816194e+02, ...,
+            -6.70702585e+01, -4.97067838e+01, -4.96231093e+00],
+           [ 1.02887747e+02,  1.02151931e+02,  1.15836843e+02, ...,
+            -1.05880672e+02, -7.05378340e+01, -1.81645249e+01],
+           [ 1.49069409e+03,  1.85949820e+02,  7.53507682e+01, ...,
+            -1.85901386e+03, -1.70397438e+03, -3.35912120e+02]]]],
         shape=(3, 9, 9, 9))
   ```
 - [x] Coordinates: (7)☐ ☐
@@ -923,7 +923,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f35aebedcc0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f6fc2a189f0>
     ```
 - [x] Attributes: (3)
 
@@ -950,7 +950,7 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8906
+Rigid + B-spline final metric: -0.8911
 ```
 
 ```python
@@ -1042,7 +1042,7 @@ fig.tight_layout()
 
 ---
 
-**Total running time:** 49.8 s
+**Total running time:** 67.3 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 
