@@ -336,7 +336,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f4b3f86cf50>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7efd956a1090>
     ```
 - [ ] Attributes: (20)
 
@@ -729,7 +729,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f4b38eae390>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7efd8abea2d0>
     ```
 - [ ] Attributes: (22)
 
@@ -865,7 +865,7 @@ for ax in axes:
     ax.set_aspect("equal")
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)](<https://confusius.tools/shared-assets/28f19cd1e00c9823f8e7455a018569cf73784ea12160a35415e17d9ac6d71bb8.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)](<https://confusius.tools/shared-assets/602f63ab49e1043df6eeba6fc7f8e0c172fdcc1173a4ea9da6857eb9caa5e662.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed_output_dark/cell_17_0_dark.png#only-dark>)
 
 We quantify the spatial agreement between the two maps by the Dice overlap of their top 5 percent of voxels.
 
@@ -891,7 +891,7 @@ The overlap is partial: the two maps answer related but different questions. The
 
 ---
 
-**Total running time:** 81.0 s
+**Total running time:** 72.4 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/08_decoding/01_searchlight_speed.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decoding/searchlight_speed.ipynb>)
 

@@ -206,7 +206,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f513dc3d310>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f5112d21450>
     ```
 - [ ] Attributes: (4)
 
@@ -262,7 +262,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)
+[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)
 
 The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original plane in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
 
@@ -646,7 +646,7 @@ array([[ 0.2       ,  0.        ,  0.        , -1.67043706],
 
 ---
 
-**Total running time:** 28.4 s
+**Total running time:** 24.5 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/05_transforms_101.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/transforms_101.ipynb>)
 

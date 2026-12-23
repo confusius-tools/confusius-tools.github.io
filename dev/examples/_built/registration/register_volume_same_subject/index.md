@@ -240,7 +240,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f63b6ddc2b0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb54ce08180>
     ```
 - [ ] Attributes: (22)
 
@@ -517,7 +517,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f63b46798c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fb54a8698c0>
     ```
 - [ ] Attributes: (22)
 
@@ -673,7 +673,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
@@ -715,229 +715,52 @@ registered_bspline, bspline_transform, diagnostics_bspline = (
 bspline_transform
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_0_dark.png#only-dark>)
-
-xarray.DataArray
-
-- component: 3
-- k: 9
-- j: 9
-- i: 9
-
-- [ ]
-
-  6.813e-13 1.753e-13 7.34e-14 -2.368e-12 ... -683.5 -976.3 -374.1
-
-  ```
-  array([[[[ 6.81290650e-13,  1.75290902e-13,  7.33956744e-14, ...,
-            -1.10482856e-12, -1.72667450e-13, -4.04503977e-14],
-           [ 2.81782953e-15,  1.98003847e-14, -3.03923300e-16, ...,
-            -2.87320626e-13, -5.20352493e-14,  3.88654801e-14],
-           [-2.36845884e-13, -1.31927181e-13, -1.52091912e-13, ...,
-            -1.18454024e-13,  6.16393225e-14,  5.41379941e-14],
-           ...,
-           [-2.10677917e-13, -8.56077258e-15,  4.22715175e-13, ...,
-             1.92041195e-13,  1.54471795e-13,  4.09024320e-14],
-           [ 3.39090098e-13,  1.13417430e-13,  3.15066429e-13, ...,
-             1.86248488e-13,  6.91713507e-14,  9.72263943e-15],
-           [ 2.19776885e-12,  3.35885831e-13,  6.81615376e-13, ...,
-             8.51493799e-13,  1.49790064e-13,  3.79491378e-14]],
-
-          [[ 7.98347820e-16,  2.05408822e-16,  8.60062832e-17, ...,
-            -1.29465665e-15, -2.02334616e-16, -4.74004551e-17],
-           [ 3.30197994e-18,  2.32024232e-17, -3.56142424e-19, ...,
-            -3.36687133e-16, -6.09757785e-17,  4.55432219e-17],
-           [-2.77539982e-16, -1.54594485e-16, -1.78223855e-16, ...,
-            -1.38806414e-16,  7.22299928e-17,  6.34398102e-17],
-  ...
-            -8.44881688e-02, -5.72354366e-02, -5.13399996e-03],
-           [ 3.92927865e-02,  5.31121932e-02,  1.60343772e-01, ...,
-            -1.42149301e-01, -1.03868819e-01, -5.27384290e-02],
-           [ 3.66810271e-02,  1.35652490e-01,  7.72288091e-02, ...,
-            -8.00931442e-01, -1.14406946e+00, -4.38348699e-01]],
-
-          [[ 1.02253497e+04,  4.65502540e+02, -7.67387974e+02, ...,
-            -3.52466307e+02, -5.63852028e+00,  3.90633200e+02],
-           [-1.20739182e+02,  1.99314542e+01, -9.54280184e+01, ...,
-            -7.10448301e+01,  1.77686845e+01,  5.43810533e+01],
-           [-6.24323829e+02,  6.14287966e+01,  6.85869019e+01, ...,
-            -1.03248578e+02,  1.55722527e+01,  9.88923452e+00],
-           ...,
-           [-5.83953033e+01,  1.00809298e+02,  2.32421689e+02, ...,
-            -7.21001525e+01, -4.88433322e+01, -4.38123100e+00],
-           [ 3.35315103e+01,  4.53246565e+01,  1.36833483e+02, ...,
-            -1.21306763e+02, -8.86391293e+01, -4.50056966e+01],
-           [ 3.13026973e+01,  1.15762542e+02,  6.59051911e+01, ...,
-            -6.83495452e+02, -9.76321105e+02, -3.74076192e+02]]]],
-        shape=(3, 9, 9, 9))
-  ```
-- [x] Coordinates: (7)☐ ☐
-
-  - component
-
-    (component)
-
-    \<U1
-
-    'k' 'j' 'i'
-
-    ☐ ☐
-
-    ```
-    array(['k', 'j', 'i'], dtype='<U1')
-    ```
-  - k
-
-    (k)
-
-    int64
-
-    0 1 2 3 4 5 6 7 8
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3, 4, 5, 6, 7, 8])
-    ```
-  - j
-
-    (j)
-
-    int64
-
-    0 1 2 3 4 5 6 7 8
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3, 4, 5, 6, 7, 8])
-    ```
-  - i
-
-    (i)
-
-    int64
-
-    0 1 2 3 4 5 6 7 8
-
-    ☐ ☐
-
-    ```
-    array([0, 1, 2, 3, 4, 5, 6, 7, 8])
-    ```
-  - z
-
-    (k, j, i)
-
-    float64
-
-    \-0.2833 -0.2833 ... 0.2833 0.2833
-
-    ☐ ☐
-
-    **units**
-
-    mm
-
-    ```
-    [729 values with dtype=float64]
-    ```
-  - y
-
-    (k, j, i)
-
-    float64
-
-    3.095 3.095 3.095 ... 17.85 17.85
-
-    ☐ ☐
-
-    **units**
-
-    mm
-
-    ```
-    [729 values with dtype=float64]
-    ```
-  - x
-
-    (k, j, i)
-
-    float64
-
-    \-9.405 -7.054 ... 7.054 9.405
-
-    ☐ ☐
-
-    **units**
-
-    mm
-
-    ```
-    [729 values with dtype=float64]
-    ```
-- [ ] Indexes: (5)☐ ☐
-
-  - component
-
-    PandasIndex
-
-    ☐ ☐
-
-    ```
-    PandasIndex(Index(['k', 'j', 'i'], dtype='str', name='component'))
-    ```
-  - k
-
-    PandasIndex
-
-    ☐ ☐
-
-    ```
-    PandasIndex(Index([0, 1, 2, 3, 4, 5, 6, 7, 8], dtype='int64', name='k'))
-    ```
-  - j
-
-    PandasIndex
-
-    ☐ ☐
-
-    ```
-    PandasIndex(Index([0, 1, 2, 3, 4, 5, 6, 7, 8], dtype='int64', name='j'))
-    ```
-  - i
-
-    PandasIndex
-
-    ☐ ☐
-
-    ```
-    PandasIndex(Index([0, 1, 2, 3, 4, 5, 6, 7, 8], dtype='int64', name='i'))
-    ```
-  - z  
-    y  
-    x
-
-    VoxelToWorldIndex
-
-    ☐ ☐
-
-    ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f639aef89f0>
-    ```
-- [x] Attributes: (3)
-
-  **type**
-
-  bspline\_transform
-
-  **transform\_type**
-
-  bspline\_transform
-
-  **order**
-
-  3
+```text
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+File ~/work/confusius/confusius/src/confusius/registration/volume.py:972, in register_volume(moving, fixed, fixed_mask, moving_mask, transform_type, metric, fixed_intensity_scaling, moving_intensity_scaling, number_of_histogram_bins, metric_sampling_percentage, metric_sampling_seed, learning_rate, number_of_iterations, convergence_minimum_value, convergence_window_size, initialization, optimizer_weights, mesh_size, use_multi_resolution, shrink_factors, smoothing_sigmas, resample, resample_interpolation, fill_value, sitk_threads, show_progress, plot_metric, plot_composite, max_composite_slices, progress_plotter, abort_event)
+    971     with set_sitk_thread_count(sitk_threads):
+--> 972         sitk_optimized_transform = registration.Execute(
+    973             fixed_reg, moving_reg
+    974         )
+    975 except RuntimeError as exc:
+
+File ~/work/confusius/confusius/.venv/lib/python3.14/site-packages/SimpleITK/SimpleITK.py:12434, in ImageRegistrationMethod.Execute(self, fixed, moving)
+  12432 
+  12433         """
+> 12434         val = _SimpleITK.ImageRegistrationMethod_Execute(self, fixed, moving)
+  12435 
+
+RuntimeError: Exception thrown in SimpleITK ImageRegistrationMethod_Execute: /tmp/SimpleITK-build/ITK/Modules/Numerics/Optimizersv4/src/itkObjectToObjectOptimizerBase.cxx:130:
+ITK ERROR: GradientDescentOptimizerv4Template(0x43785e50): m_Scales values must be > epsilon.[6.900013496167804e-22, 5.02487242230713e-16, 1.5822012851346596e-7, 0.00001618482718278704, 0.000005456764864615055, 0.000011922093671941469, 0.00011137550468430933, 0.000013982219696666191, 1.9199748985255088e-11, 3.830544508179147e-13, 2.789594535710447e-7, 0.000017651514311705828, 0.0018056280912808337, 0.000608773131513204, 0.0006256902971807286, 0.00417522349111984, 0.000524162761829923, 7.197564959322988e-10, 1.6347587598089211e-10, 0.00011905132793036133, 0.0009483044909342951, 0.0019472998600529568, 0.0011818413553512002, 0.0035053550168283217, 0.0022442049101328194, 0.00028174028200153497, 3.868729580046684e-10, 7.569782639671469e-10, 0.0005512695191988332, 0.0043911426261222285, 0.0035373026555796548, 0.0011926126012027733, 0.00018629679231569417, 0.003101395445586948, 0.00038935305038007484, 5.34641923505193e-10, 7.469521328546636e-10, 0.0005439679878936187, 0.004332982208697379, 0.0026263694430968027, 0.000885488633071983, 0.001582484185164802, 0.0014755796672675883, 0.0001852461108585647, 2.5437154517472787e-10, 7.146608455807082e-10, 0.0005204518538108176, 0.004145664217812523, 0.0032407662834620507, 0.0010926344402884018, 0.0021790575867971017, 0.0030823938075438422, 0.00038696756105305053, 5.313662780294832e-10, 5.808843479674465e-10, 0.0004230291019653753, 0.0033696423564836386, 0.00196321128553704, 0.001134634399934443, 0.003365338645553033, 0.0022767459100867422, 0.0002858255197007428, 3.924826209182293e-10, 5.043729401152729e-11, 0.000036730965916228745, 0.0002925808602076394, 0.0008104507091968811, 0.0002732459793671683, 0.0006078443328572267, 0.00016972247745846233, 0.000021307171392963865, 2.925803994896881e-11, 4.71039326755918e-13, 3.430344509538162e-7, 0.0000027324441989898985, 0.000002180217899362516, 7.350672513269626e-7, 5.786526972486654e-7, 0.0000010779690953003015, 1.3532958400101706e-7, 1.8582843683920003e-13, 1.4544368069581454e-11, 0.000010591937943184113, 0.00008437018296085314, 0.0007285919767562696, 0.00047549061989932476, 0.0014103106329560154, 0.0021239259366437183, 0.0002666403097322671, 3.661383619984784e-10, 7.633113976417098e-10, 0.0005558816246332238, 0.0044278803960589065, 0.05417952169738451, 0.018266794389650884, 0.05177439586245886, 0.07962132687262274, 0.009995760630032801, 1.3725724469132233e-8, 7.359189583504644e-9, 0.0053593307715065945, 0.04268980050349204, 0.04962474370025045, 0.023019710414763802, 0.06827672514840082, 0.07550398931920994, 0.009478864940981801, 1.3015946787330536e-8, 1.4435541934449962e-8, 0.010512685291313127, 0.08373889520463214, 0.06745620482025276, 0.022743069432029094, 0.028369412362351222, 0.07987209118263797, 0.010027241894109746, 1.3768953110773792e-8, 1.4244344057652224e-8, 0.010373445413026722, 0.08262977862280466, 0.06089693789468483, 0.020531592170464758, 0.06089693789468929, 0.07049333452085685, 0.008849821091408739, 1.215217234576784e-8, 1.3628550643303831e-8, 0.00992499377862453, 0.07905763284112237, 0.06180126935051893, 0.020836490335791526, 0.041554531574573735, 0.0779413469107167, 0.009784853851383606, 1.3436116860170161e-8, 1.1077438763075829e-8, 0.008067146220042327, 0.06425893034948628, 0.0660502449064515, 0.02226904567063544, 0.06417685877284246, 0.06463638091323982, 0.008114531834340525, 1.1142506536223927e-8, 8.09690087574027e-9, 0.005896569115968362, 0.04696917767308805, 0.03648404012031983, 0.012300707693656642, 0.02736331374038478, 0.03907288104924981, 0.004905258194438894, 6.735677745457273e-9, 7.561783026866978e-11, 0.000055068694730880987, 0.000438650214416413, 0.00009814681683752156, 0.00007540693948489734, 0.00022365784750228703, 0.00041932937119812115, 0.000052643131988296815, 7.228715766423309e-11, 6.285243882347e-10, 0.0004577229674873921, 0.003645996674023036, 0.002065309833581678, 0.0007638636823176758, 0.0022656284440050888, 0.0027399680854254976, 0.00034397900903685954, 4.723363510254695e-10, 1.3100890839608871e-8, 0.009540725457923427, 0.07599673985840955, 0.05870135061129222, 0.01979134308347065, 0.056028500252055254, 0.07399230914687803, 0.009289086727715232, 1.2755351964793673e-8, 1.0361028610616913e-8, 0.007545420433272735, 0.06010311860651372, 0.05500652339253859, 0.01854562058545322, 0.05159459439634792, 0.061463250958870355, 0.007716173144305128, 1.0595498477446034e-8, 1.1923043653906615e-8, 0.00868295809198992, 0.06916418570355211, 0.06336276611990845, 0.02227466688834727, 0.0660669175026835, 0.05985978549717352, 0.007514872091394276, 1.0319081014996744e-8, 1.4373522775588608e-8, 0.010467519830927611, 0.08337912929808328, 0.0639440599671888, 0.023128368997232415, 0.06859900775042116, 0.08201602647898214, 0.010296394203802411, 1.4138540837322713e-8, 9.797967736240749e-9, 0.007135371278576846, 0.05683686814411289, 0.04399052977902483, 0.014906962125340307, 0.04421422066094788, 0.07904336809846012, 0.00992320296505152, 1.3626091579526181e-8, 1.4403104290405086e-8, 0.010489062572931774, 0.08355072821550096, 0.05219386928808136, 0.021283416222619537, 0.06312685665753755, 0.08118394551168014, 0.010191933721910813, 1.3995100448227367e-8, 1.2260080967745983e-8, 0.008928405559668265, 0.07111929985417906, 0.03574672154676887, 0.021125115175085415, 0.06265733393468549, 0.06810021960504958, 0.008549386461666782, 1.1739629158462342e-8, 2.4661575217928876e-10, 0.0001795979536110811, 0.0014305892167090363, 0.0009535558664342295, 0.0005635195797730907, 0.0016714055377184255, 0.002616382714007386, 0.0003284639474498106, 4.51031773140877e-10, 3.6526018506531055e-10, 0.00026600077726420115, 0.002118831734655363, 0.0034615763354757596, 0.001167081236659725, 0.0005491703177627393, 0.0005468223840886635, 0.00006864876375694018, 9.426536420721364e-11, 1.3692803541141686e-8, 0.009971785959916305, 0.07943035640860316, 0.0676866258400697, 0.022820756596112126, 0.04712234570383962, 0.03950137483982066, 0.004959051839059581, 6.8095447349278295e-9, 1.2807188292951772e-8, 0.009326836540368975, 0.0742930056405341, 0.05650128819980099, 0.01971122967805113, 0.058463733331856164, 0.07156474505725946, 0.008984327305748753, 1.2336870169637947e-8, 1.1002098573552058e-8, 0.008012279717145972, 0.06382189069606417, 0.04888931708983231, 0.020786514075840996, 0.06165303919024626, 0.0829650936897807, 0.010415541284535161, 1.4302148196347272e-8, 1.204008443207296e-8, 0.008768193053964474, 0.06984312560813215, 0.06416405037842701, 0.021633109314187774, 0.05156007259076253, 0.07319604393655371, 0.009189122600602253, 1.2618085766319264e-8, 1.1409265006025025e-8, 0.008308798724853005, 0.06618381568710975, 0.05990684297962294, 0.021923484601029355, 0.06502530681010031, 0.07942329792826812, 0.009970899829499091, 1.3691586746882185e-8, 1.4003106642115503e-8, 0.010197764233535998, 0.08123038850780433, 0.06668663390624367, 0.02248360620285955, 0.06273104726737853, 0.07699259046096998, 0.009665745783980531, 1.3272563072538258e-8, 1.0969964232502913e-8, 0.007988877879321505, 0.06363548313311927, 0.06886530446486248, 0.023218151763437767, 0.06080072943418278, 0.06219889177499738, 0.007808526409398054, 1.0722313785743065e-8, 5.610172667550218e-10, 0.00040856089745357394, 0.003254395735107308, 0.003521855136677389, 0.0011874044221200114, 0.001158515544686593, 0.001841272941106086, 0.0002311557003225925, 3.174125080822212e-10, 3.664702354367176e-10, 0.0002668819966097081, 0.002125851095777993, 0.0018703166069421382, 0.0006305830659300869, 0.0005120974468783867, 0.0030144202253899036, 0.0003784340728147995, 5.196484795635878e-10, 1.3738165677005986e-8, 0.010004820941196105, 0.07969349686784802, 0.03657161018786628, 0.012330232214517001, 0.03201818016006542, 0.0814038361987053, 0.010219539072871283, 1.4033006862138925e-8, 1.2421036775715947e-8, 0.009045621647481409, 0.07205298572241316, 0.05213049331055043, 0.022678931055244995, 0.06726596965900085, 0.08319040345837524, 0.010443826953751711, 1.4340988792552439e-8, 1.3468982687781567e-8, 0.009808788394580948, 0.07813199774342774, 0.06417643249630302, 0.021637283983772546, 0.05931100643038278, 0.07759783804015737, 0.009741729319562048, 1.3376900212129367e-8, 1.2391678290108883e-8, 0.009024241326632135, 0.07188268057225915, 0.06830316063087273, 0.02302862321997347, 0.060287577743207275, 0.06449813028301646, 0.008097175677881829, 1.1118673850305062e-8, 1.0204839255095848e-8, 0.007431675514874932, 0.059197082371447066, 0.06929583867649929, 0.023363307713053005, 0.0664265061456456, 0.06339368818143722, 0.007958522639672984, 1.0928281795993408e-8, 1.2734466149375764e-8, 0.009273876629644323, 0.0738711529652821, 0.066907555042212, 0.02291553281151262, 0.0679677331821405, 0.07464813177105568, 0.009371419517490416, 1.2868407612457852e-8, 8.842644785405317e-9, 0.006439657215387887, 0.051295151121733225, 0.0678287338657297, 0.02329506990146133, 0.06909344454458373, 0.05518361749621587, 0.006927820131330988, 9.512967928635195e-9, 2.1934795385772283e-10, 0.00015974017592406688, 0.0012724118986731712, 0.002511727968979421, 0.0011913381089251156, 0.003533522496865405, 0.0028221570825791194, 0.0003542971181947637, 4.865047097604561e-10, 6.332888031802787e-10, 0.000461192653265798, 0.003673634489266596, 0.002677507934527841, 0.0009027301346412797, 0.0021800113591741005, 0.004267082408045805, 0.0005356948447704338, 7.355918285429611e-10, 1.2383139388451995e-8, 0.009018022870641356, 0.0718331474016107, 0.053578152803631915, 0.019848468706385004, 0.05887078586415786, 0.08343725008232122, 0.010474816386636141, 1.4383542074081298e-8, 1.3820503913542651e-8, 0.01006478377268722, 0.08017113137542244, 0.06886930023297494, 0.023219498949095054, 0.06549022098808104, 0.07362286734977677, 0.009242706543968283, 1.2691664803053841e-8, 1.1093393424479123e-8, 0.008078765204333888, 0.06435148147995663, 0.06088112577119238, 0.022635463496366175, 0.06713704438075176, 0.07469886435584916, 0.009377788549428128, 1.2877153277713537e-8, 1.0095592973188849e-8, 0.007352116896036289, 0.05856335743239184, 0.062474157051607956, 0.02214478757127788, 0.0656816939584155, 0.08052136058316217, 0.010108751984018758, 1.3880879064335224e-8
+
+The above exception was the direct cause of the following exception:
+
+RuntimeError                              Traceback (most recent call last)
+Cell In[9], line 2
+      1 registered_bspline, bspline_transform, diagnostics_bspline = (
+----> 2     cf.registration.register_volume(
+      3         moving=moving,
+      4         fixed=fixed,
+      5         transform_type="bspline",
+
+File ~/work/confusius/confusius/src/confusius/registration/volume.py:976, in register_volume(moving, fixed, fixed_mask, moving_mask, transform_type, metric, fixed_intensity_scaling, moving_intensity_scaling, number_of_histogram_bins, metric_sampling_percentage, metric_sampling_seed, learning_rate, number_of_iterations, convergence_minimum_value, convergence_window_size, initialization, optimizer_weights, mesh_size, use_multi_resolution, shrink_factors, smoothing_sigmas, resample, resample_interpolation, fill_value, sitk_threads, show_progress, plot_metric, plot_composite, max_composite_slices, progress_plotter, abort_event)
+    972         sitk_optimized_transform = registration.Execute(
+    973             fixed_reg, moving_reg
+    974         )
+    975 except RuntimeError as exc:
+--> 976     raise _translate_registration_runtime_error(
+    977         exc,
+    978         transform_type=transform_type,
+    979         learning_rate=requested_learning_rate,
+    980     ) from exc
+    981 executed = True
+    982 aborted = effective_abort_event.is_set()
+
+RuntimeError: SimpleITK could not compute valid optimizer scales for this registration. Some transform parameters have near-zero world effect, so the gradient-descent optimizer cannot choose a stable step size. This is most common for `transform_type='bspline'`, especially when the control-point grid is too fine for the image extent or overlap. Retry with a fixed `learning_rate` such as `0.1` or `0.01` instead of `"auto"`. If that still fails, use a coarser `mesh_size` or run affine/rigid registration first and pass the result as `initialization`.
+```
+
+[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)
 
 ## Check the alignment after B-spline refinement
 
@@ -950,7 +773,13 @@ print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.
 
 ```text
 Rigid final metric: -0.8197
-Rigid + B-spline final metric: -0.8944
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[10], line 2
+      1 print(f"Rigid final metric: {diagnostics.final_metric_value:.4f}")
+----> 2 print(f"Rigid + B-spline final metric: {diagnostics_bspline.final_metric_value:.4f}")
+
+NameError: name 'diagnostics_bspline' is not defined
 ```
 
 ```python
@@ -966,7 +795,23 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_0_dark.png#only-dark>)
+```text
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[11], line 5
+      1 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+      2 
+      3 for ax, moving_view, title in [
+      4     (axes[0], registered, "Rigid"),
+----> 5     (axes[1], registered_bspline, "Rigid + B-spline"),
+      6 ]:
+      7     cf.plotting.plot_composite(fixed, moving_view, axes=ax, bg_color=bg_color)
+      8     ax.set_title(title)
+
+NameError: name 'registered_bspline' is not defined
+```
+
+[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)
 
 ## Inspect B-spline convergence
 
@@ -978,7 +823,20 @@ ax.set_ylabel(f"Similarity metric ({diagnostics_bspline.metric})")
 _ = ax.set_title(diagnostics_bspline.stop_condition)
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_0_dark.png#only-dark>)
+```text
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[12], line 2
+      1 fig, ax = plt.subplots(figsize=(7, 3))
+----> 2 ax.plot(diagnostics_bspline.metric_values, color="#d93a54")
+      3 ax.set_xlabel("Iteration")
+      4 ax.set_ylabel(f"Similarity metric ({diagnostics_bspline.metric})")
+      5 _ = ax.set_title(diagnostics_bspline.stop_condition)
+
+NameError: name 'diagnostics_bspline' is not defined
+```
+
+[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)
 
 ## Visualize the deformation
 
@@ -1002,6 +860,20 @@ local_field = cf.registration.sample_displacement_field_like(local_bspline, fixe
 # resampling.
 composite_inverse_field = cf.registration.invert_displacement_field(composite_field)
 local_inverse_field = cf.registration.invert_displacement_field(local_field)
+```
+
+```text
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[13], line 3
+      1 # Combined rigid + B-spline field.
+      2 composite_field = cf.registration.sample_displacement_field_like(
+----> 3     bspline_transform, fixed
+      4 )
+      5 
+      6 # Local-only field: drop the rigid pre-affine, stored as a space transform, before
+
+NameError: name 'bspline_transform' is not defined
 ```
 
 A quiver plot draws the in-plane displacement as arrows over the anatomy, so the *direction* of the warp is easy to read. The field carries a leading `component` axis labeled by the native voxel dim names, so we use the `i` and `j` displacement components (lateral and axial), drop the degenerate `k` (elevation) of the single slice, and subsample the dense grid so the arrows stay legible. Displacements are still plotted against the world `x`/`y` coordinates attached to the `i`/`j` dims.
@@ -1038,11 +910,26 @@ for ax, background, field, title in [
 fig.tight_layout()
 ```
 
-[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_0_light.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_0_dark.png#only-dark>)
+```text
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[14], line 4
+      1 fig, axes = plt.subplots(1, 2, figsize=(8, 3))
+      2 
+      3 for ax, background, field, title in [
+----> 4     (axes[0], fixed, composite_inverse_field, "Approximate inverse combined warp"),
+      5     (axes[1], fixed, local_inverse_field, "Approximate inverse local B-spline warp"),
+      6 ]:
+      7     cf.plotting.plot_volume(background, axes=ax, show_colorbar=False, bg_color=bg_color)
+
+NameError: name 'composite_inverse_field' is not defined
+```
+
+[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 57.0 s
+**Total running time:** 28.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/01_register_volume_same_subject.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject.ipynb>)
 

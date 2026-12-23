@@ -65,7 +65,7 @@ moving
 ```
 
 ```text
-/tmp/ipykernel_32255/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_32084/415482052.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -282,7 +282,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f11dfe11590>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f4093af9590>
     ```
 - [ ] Attributes: (26)
 
@@ -676,11 +676,11 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 13.0 s
+**Total running time:** 12.6 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/01_atlas_correlation_matrix.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix.ipynb>)
 

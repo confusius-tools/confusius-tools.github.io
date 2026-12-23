@@ -1,13 +1,14 @@
 # Changelog
 
-## 0.11.2.dev0
+## 0.11.2
 
-Current development version for the next ConfUSIus release.
+Released 2026-12-23.
 
 ### 🔧 Maintenance
 
 - The test checking that wheel scrolling over a combo box scrolls the napari sidebar no longer fails intermittently when the machine is under load ([\#675](<https://github.com/confusius-tools/confusius/pull/675>)).
 - Parallel tests no longer hang when an idle loky worker times out during a run ([\#679](<https://github.com/confusius-tools/confusius/pull/679>)).
+- The oldest supported version of each direct dependency is now tested on every pull request. ConfUSIus now requires scikit-learn 1.7.2 and nibabel 5.2.0 or later ([\#698](<https://github.com/confusius-tools/confusius/pull/698>)).
 
 ### 🖼 Napari plugin
 
