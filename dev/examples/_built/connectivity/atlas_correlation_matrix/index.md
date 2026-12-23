@@ -676,7 +676,7 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)
 
 ---
 
