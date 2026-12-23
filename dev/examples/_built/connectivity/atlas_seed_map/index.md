@@ -61,7 +61,7 @@ moving = data.mean(dim="time").fusi.scale.db().compute()
 ```
 
 ```text
-/tmp/ipykernel_34409/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
+/tmp/ipykernel_33778/3634357438.py:10: UserWarning: Time coordinate is non-uniform; using the median step to build a uniform target grid.
   data = cf.timing.resample_to_uniform_time(cf.load(data_path))
 ```
 
@@ -329,7 +329,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f4cf26e7c40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f8c20a67bd0>
     ```
   - region
 
@@ -448,7 +448,7 @@ xarray.DataArray
 
   **norm**
 
-  \<matplotlib.colors.Normalize object at 0x7f4cf0a88590\>
+  \<matplotlib.colors.Normalize object at 0x7f8c20a34590\>
 
 ## Plot the seed maps
 
@@ -482,11 +482,11 @@ plotter.add_contours(seed_masks.rename(mask="region"), linewidths=1.5)
 _ = fig.suptitle("Seed-based connectivity maps", fontsize=16)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 14.7 s
+**Total running time:** 14.2 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/06_connectivity/02_atlas_seed_map.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map.ipynb>)
 

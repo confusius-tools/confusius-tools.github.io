@@ -60,7 +60,7 @@ system. Cell Reports, 45(1). https://doi.org/10.1016/j.celrep.2025.116791
 ```
 
 ```text
-/tmp/ipykernel_8598/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
+/tmp/ipykernel_8111/2528182235.py:31: UserWarning: fUSI-BIDS validation warning:   - DelayAfterTrigger: Input should be greater than or equal to 0
   stat = cf.load(stat_path).sel(time=2, method="nearest")
 ```
 
@@ -274,7 +274,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f810e877f00>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fee29687f00>
     ```
 - [ ] Attributes: (1)
 
@@ -313,11 +313,11 @@ for _, row in peaks.iterrows():
 _ = ax.legend()
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)](<https://confusius.tools/shared-assets/6d01cc9b89f759d6b049d63d77e0c29acb75448bf8b92309bb589d2b4b989ed5.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)](<https://confusius.tools/shared-assets/0957ae89474aa926c2ab0a0fd1e9f3fb7b478dc91afcc2d22f344fb39d085730.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn_output_dark/cell_10_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 6.1 s
+**Total running time:** 5.3 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/02_interoperability/01_nilearn.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/interoperability/nilearn.ipynb>)
 

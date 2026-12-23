@@ -250,7 +250,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f298ad8a4b0>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f8a2086e8d0>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -263,7 +263,7 @@ On GitHub, the HTML representation is unable to render, please try loading this 
 
 |  |  |  |
 | --- | --- | --- |
-|  | hrf\_model | functools.par...b0\>, beta=6.7) |
+|  | hrf\_model | functools.par...d0\>, beta=6.7) |
 |  | smoothing\_fwhm | 0.3 |
 |  | show\_progress | True |
 |  | drift\_model | 'cosine' |
@@ -282,7 +282,7 @@ On GitHub, the HTML representation is unable to render, please try loading this 
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f2968691950\>, \<confusius.gl...x7f2968451350\>, \<confusius.gl...x7f2968308830\>, \<confusius.gl...x7f29684e8af0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7f8a2013e0d0\>, \<confusius.gl...x7f89f0fb5480\>, \<confusius.gl...x7f89f0f9a210\>, \<confusius.gl...x7f89f0e59590\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -398,11 +398,11 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 110.2 s
+**Total running time:** 130.5 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.ipynb>)
 

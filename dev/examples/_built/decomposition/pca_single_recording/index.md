@@ -338,7 +338,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7fe9ee285f90>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7fca2d5ade50>
     ```
 - [ ] Attributes: (24)
 
@@ -475,22 +475,22 @@ xarray.DataArray
 
 - [ ]
 
-  73.07 -8.361 -4.076 11.58 11.83 ... 0.01418 -0.8985 -0.2969 2.585e-05
+  73.07 -8.361 -4.076 11.58 11.83 ... 0.01418 -0.8985 -0.297 1.711e-05
 
   ```
-  array([[ 7.3066635e+01, -8.3605871e+00, -4.0763474e+00, ...,
-           1.0820087e+00,  1.6663245e+00,  4.5841425e-06],
-         [ 5.2037041e+01,  2.2309393e+01, -1.4225260e+01, ...,
-           8.1314236e-01, -4.4685099e-01, -5.7125599e-06],
-         [ 4.5891487e+01,  2.2932837e+01, -2.1960238e+01, ...,
-          -7.2199710e-02, -7.4381337e-02,  1.8829988e-07],
+  array([[ 7.3066635e+01, -8.3605938e+00, -4.0763493e+00, ...,
+           1.0819744e+00,  1.6663108e+00,  4.4641160e-06],
+         [ 5.2037067e+01,  2.2309378e+01, -1.4225268e+01, ...,
+           8.1317788e-01, -4.4685724e-01, -5.8623887e-06],
+         [ 4.5891502e+01,  2.2932816e+01, -2.1960232e+01, ...,
+          -7.2219506e-02, -7.4409738e-02,  8.7668259e-06],
          ...,
-         [ 7.4077148e+01, -5.9905901e+00,  4.1795812e+00, ...,
-           1.2390802e+00,  8.1381299e-02,  8.2125753e-06],
-         [ 7.5606850e+01, -6.2057152e+00,  1.7687132e+01, ...,
-          -1.1357043e+00, -4.9657997e-01,  5.2099913e-06],
-         [ 5.1808723e+01, -1.8981842e+01,  1.5910512e+01, ...,
-          -8.9847302e-01, -2.9692146e-01,  2.5848100e-05]],
+         [ 7.4077156e+01, -5.9905930e+00,  4.1795883e+00, ...,
+           1.2390769e+00,  8.1436560e-02,  5.4601655e-06],
+         [ 7.5606865e+01, -6.2057152e+00,  1.7687122e+01, ...,
+          -1.1357114e+00, -4.9661902e-01, -5.1508582e-06],
+         [ 5.1808727e+01, -1.8981846e+01,  1.5910517e+01, ...,
+          -8.9845270e-01, -2.9696307e-01,  1.7107752e-05]],
         shape=(751, 751), dtype=float32)
   ```
 - [x] Coordinates: (2)☐ ☐
@@ -606,7 +606,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/0518443a5e40d766cb82edc601e1c0c185956507a449dc2823c6941c1282b9b8.png#only-light>)](<https://confusius.tools/shared-assets/0518443a5e40d766cb82edc601e1c0c185956507a449dc2823c6941c1282b9b8.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/7df15438d9812e9ac43cb8418b8001553b6c34a3f27c1296bd7ce86975180bcd.png#only-dark>)](<https://confusius.tools/shared-assets/7df15438d9812e9ac43cb8418b8001553b6c34a3f27c1296bd7ce86975180bcd.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Spatial PCA (`mode="spatial"`)
 
@@ -625,22 +625,22 @@ xarray.DataArray
 
 - [ ]
 
-  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.222 39.7 15.21 -0.0003497
+  \-3.187e+04 -1.548e+03 883.6 -3.861e+03 ... 1.22 39.7 15.21 -0.0002054
 
   ```
-  array([[-3.18660117e+04, -1.54776697e+03,  8.83632385e+02, ...,
-          -4.14226875e+01, -7.76361084e+01,  1.03231956e-04],
-         [-7.83757568e+03, -7.99474463e+03,  1.94659521e+03, ...,
-          -3.73602791e+01,  1.92131672e+01,  5.81328350e-05],
-         [-7.64179785e+03, -1.13111875e+04,  3.10128491e+03, ...,
-           7.67941666e+00,  5.17655659e+00, -1.38164934e-04],
+  array([[-3.1866018e+04, -1.5477708e+03,  8.8363214e+02, ...,
+          -4.1424507e+01, -7.7635727e+01, -1.7870289e-03],
+         [-7.8375801e+03, -7.9947446e+03,  1.9465958e+03, ...,
+          -3.7359180e+01,  1.9214447e+01, -1.9122931e-03],
+         [-7.6417998e+03, -1.1311187e+04,  3.1012859e+03, ...,
+           7.6807852e+00,  5.1755657e+00, -1.3932862e-03],
          ...,
-         [-3.34484531e+04,  1.15906726e+03,  5.94010156e+03, ...,
-          -5.00947495e+01, -3.77140141e+00, -5.87628980e-04],
-         [-3.14558008e+04,  6.79484033e+03,  4.77665918e+03, ...,
-           4.78394547e+01,  2.48785057e+01,  7.40509495e-05],
-         [-2.85970078e+04,  7.54298926e+03,  2.42952896e+02, ...,
-           3.97026482e+01,  1.52072191e+01, -3.49675189e-04]],
+         [-3.3448461e+04,  1.1590632e+03,  5.9401030e+03, ...,
+          -5.0095970e+01, -3.7689300e+00, -2.1253349e-03],
+         [-3.1455812e+04,  6.7948394e+03,  4.7766587e+03, ...,
+           4.7840229e+01,  2.4876234e+01, -1.9575502e-03],
+         [-2.8597014e+04,  7.5429863e+03,  2.4295357e+02, ...,
+           3.9703899e+01,  1.5206299e+01, -2.0537173e-04]],
         shape=(751, 751), dtype=float32)
   ```
 - [x] Coordinates: (2)☐ ☐
@@ -732,7 +732,7 @@ _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fonts
 
 ---
 
-**Total running time:** 275.0 s
+**Total running time:** 234.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/05_decomposition/01_pca_single_recording.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording.ipynb>)
 
