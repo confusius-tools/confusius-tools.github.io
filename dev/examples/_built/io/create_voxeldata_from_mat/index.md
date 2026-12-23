@@ -375,7 +375,7 @@ plotter = mean_doppler.fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Motion-correct, smooth, and fit a simple task GLM
 

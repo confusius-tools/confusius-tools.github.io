@@ -490,7 +490,7 @@ plotter = cf.plotting.plot_volume(
 _ = plotter.add_contours(resampled_atlas.annotation)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)
 
 ---
 
