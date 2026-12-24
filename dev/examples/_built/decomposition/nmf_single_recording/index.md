@@ -598,7 +598,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d0143b1a335065c994a9fa4446c6cb24ba7872ab2ac3cd0c8ee285258951d7f0.png#only-light>)](<https://confusius.tools/shared-assets/d0143b1a335065c994a9fa4446c6cb24ba7872ab2ac3cd0c8ee285258951d7f0.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d16a71209e4762f272ecdd7b79de999d3914b2f806a4470721e53edf2cf0e32e.png#only-dark>)](<https://confusius.tools/shared-assets/d16a71209e4762f272ecdd7b79de999d3914b2f806a4470721e53edf2cf0e32e.png#only-dark>)
 
 ## Spatial NMF
 
