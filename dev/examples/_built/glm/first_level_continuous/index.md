@@ -485,7 +485,7 @@ ax.set_xlabel("Time (s)")
 _ = ax.set_ylabel("Animal speed (cm/s)")
 ```
 
-[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)
+[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/c36adee431e8d1e090e21bc7545e55003bef12e12ef1b534f397a24e0feeeb6e.png#only-light>)](<https://confusius.tools/shared-assets/c36adee431e8d1e090e21bc7545e55003bef12e12ef1b534f397a24e0feeeb6e.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/8fdb5848e35816bc82d0f536cdbaa00650d0952414efec8e53d17cb391417960.png#only-dark>)](<https://confusius.tools/shared-assets/8fdb5848e35816bc82d0f536cdbaa00650d0952414efec8e53d17cb391417960.png#only-dark>)
 
 ## Encode speed as a parametric modulator
 

@@ -103,7 +103,7 @@ plotter = image_qform.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 8, image 0](<https://confusius.tools/0.11.2/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/dataset_collection_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/0.11.2/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/dataset_collection_output_dark/cell_08_0_dark.png#only-dark>)
+[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)](<https://confusius.tools/shared-assets/374400937c468418d3bfd73ea9ac3a0f27c75beec690afd6e8434e984362cba9.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)](<https://confusius.tools/shared-assets/90d5c3f8ba6fd30895e9ec13d892a60a79cc7dcf208ab4540820d3ef09ea3534.png#only-dark>)
 
 ## Explore the data further
 

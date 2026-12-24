@@ -1339,7 +1339,7 @@ ax.set_ylabel("Power Doppler intensity (a.u.)")
 _ = ax.legend(loc="upper right")
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/72e8bc0939c668d875441c9596b0bc1b5801ede4e51455d705cc02f0bf9bc141.png#only-light>)](<https://confusius.tools/shared-assets/72e8bc0939c668d875441c9596b0bc1b5801ede4e51455d705cc02f0bf9bc141.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/7e7180f51f8027155d18dd16d2f2e2dc9c3893e8370644af7329012341b4fbe8.png#only-dark>)](<https://confusius.tools/shared-assets/7e7180f51f8027155d18dd16d2f2e2dc9c3893e8370644af7329012341b4fbe8.png#only-dark>)
 
 ## Compute and plot the mean power Doppler volume
 
@@ -1370,7 +1370,7 @@ plotter = mean_db_masked.fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/beb2d2bd98383fc08740eb336829b2beac62af9e258cf5d47b2acbb591519c7b.png#only-light>)](<https://confusius.tools/shared-assets/beb2d2bd98383fc08740eb336829b2beac62af9e258cf5d47b2acbb591519c7b.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/b14be25a20ac720db247c5cc0e96e306ceb806fe5e0a1fc49bebdca5ee423155.png#only-dark>)](<https://confusius.tools/shared-assets/b14be25a20ac720db247c5cc0e96e306ceb806fe5e0a1fc49bebdca5ee423155.png#only-dark>)
 
 ## Save a processed result
 

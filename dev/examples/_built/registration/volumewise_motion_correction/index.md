@@ -522,7 +522,7 @@ axs[1].set_title(f"Voxel at {xy_position}")
 _ = axs[1].legend(frameon=False, ncols=2)
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)
 
 ## Check the alignment over time
 
@@ -561,7 +561,7 @@ for ax, raster, title in [
 _ = axes[0].set_ylabel("y (mm)")
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)
 
 For a full visual check of the corrected movie, open the result in napari with [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") or inspect it in the ConfUSIus plugin. We intentionally do not embed a full before/after GIF here because it would make the rendered notebook unnecessarily heavy. For a full preprocessing workflow, you would usually run the same correction on the complete recording before downstream QC, decomposition, or connectivity analysis.
 

@@ -104,7 +104,7 @@ The viewer opens with a scale bar, a colorbar and world scaling on every axis. Z
 
 It returns `(viewer, layers)`, where `layers` is a list; unpack a single layer with `viewer, [layer] = ...`. Arrays with a `pose` dimension open as one layer per pose, placed with that pose's voxel-to-world affine and named `<data name> [pose <pose value>]`. Pass `name=` to replace the data name.
 
-[![napari viewer with a 2D+t power Doppler dataset](<https://confusius.tools/dev/images/visualization/napari-overview.png>)](<https://confusius.tools/dev/images/visualization/napari-overview.png>)
+[![napari viewer with a 2D+t power Doppler dataset](<https://confusius.tools/shared-assets/017ebd3bec4c9970c1a2043937dcf36ac7404ad8c9df6337423f4f9947094b64.png>)](<https://confusius.tools/shared-assets/017ebd3bec4c9970c1a2043937dcf36ac7404ad8c9df6337423f4f9947094b64.png>)
 
 > [!TIP]
 >
@@ -151,7 +151,7 @@ viewer, labels_layers = cf.plotting.plot_napari(
 )
 ```
 
-[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/dev/images/visualization/napari-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-labels.png>)
+[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)
 
 > [!TIP]
 >
@@ -177,7 +177,7 @@ viewer, layers = pwd_3d.fusi.plot.napari(dim_order=("y", "z", "x"))
 
 Napari can also render volumes in 3D: press <kbd class="key-control">Ctrl</kbd>\+<kbd class="key-y">Y</kbd>, or click the second icon in the bottom-left controls. Drag to orbit, scroll to zoom, and use the layer controls to adjust the rendering.
 
-[![3D orbit of the angiography volume](<https://confusius.tools/dev/images/visualization/napari-3d-orbit.gif>)](<https://confusius.tools/dev/images/visualization/napari-3d-orbit.gif>)
+[![3D orbit of the angiography volume](<https://confusius.tools/shared-assets/7e8e31f0c2ccb853a68c84f02cfd54b084e5b8d80be74afed20f29fd9b792418.gif>)](<https://confusius.tools/shared-assets/7e8e31f0c2ccb853a68c84f02cfd54b084e5b8d80be74afed20f29fd9b792418.gif>)
 
 ## Manual ROI Drawing
 
@@ -199,7 +199,7 @@ viewer, labels_layer = cf.plotting.draw_napari_labels(
 
 The Labels layer shares the image layer's world coordinates, so painted labels line up with the image whatever its voxel size or origin.
 
-[![napari viewer with two painted ROI regions](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)
+[![napari viewer with two painted ROI regions](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)
 
 When you're done, [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") converts the Labels layer into a stacked integer DataArray for [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"):
 
@@ -245,7 +245,7 @@ plotter = mean_vol.fusi.plot.volume()
 
 It returns a [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>"), which holds the Matplotlib [`Figure`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure>) and [`Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) and can add overlays (see [Overlaying Contours](<#overlaying-contours>)).
 
-[![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)
+[![Mean power Doppler volume](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>)](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)
 
 Several slices are laid out in a roughly square grid. Pass `slice_mode` to slice along another world axis:
 
@@ -255,7 +255,7 @@ angio = cf.load("sub-01_acq-angio_pwd.zarr")
 plotter = angio.fusi.plot.volume(slice_mode="z", show_colorbar=False)
 ```
 
-[![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/dev/images/visualization/plot-volume-3d-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-volume-3d-light.png#only-light>) [![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/dev/images/visualization/plot-volume-3d-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-volume-3d-dark.png#only-dark>)
+[![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/shared-assets/75140eee0fac03b3316b5a067f3cf249d486d60aab0c8052ef137d0a3cf6546c.png#only-light>)](<https://confusius.tools/shared-assets/75140eee0fac03b3316b5a067f3cf249d486d60aab0c8052ef137d0a3cf6546c.png#only-light>) [![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/shared-assets/89f3d76f43e0f537ef645e6860ac677f704411443a89defb0b02345390a259c1.png#only-dark>)](<https://confusius.tools/shared-assets/89f3d76f43e0f537ef645e6860ac677f704411443a89defb0b02345390a259c1.png#only-dark>)
 
 ### Selecting Slices and Colormap
 
@@ -280,7 +280,7 @@ plotter = angio.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)
+[![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>)](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)
 
 ### Slicing Over a Non-Spatial Dimension
 
@@ -432,7 +432,7 @@ plotter = angio.fusi.plot.composite(
 
 By default (`resample=True`), `angio_2` is resampled onto `angio`'s grid, so the volumes don't need the same coordinates, only the same [world units](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-units>). The returned [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>") can draw atlas outlines over the composite with [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>").
 
-[![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)
+[![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>)](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)
 
 ### Normalization Strategies
 
@@ -471,7 +471,7 @@ fig, ax = pwd.fusi.plot.carpet(mask=brain_mask)
 
 Without a `mask`, the plot shows every non-zero voxel. With one, it shows the voxels where the mask is `True`, or non-zero for an integer label map. See [`plot_carpet`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_carpet> "<span class=\"doc doc-object-name doc-function-name\">plot_carpet</span>") for other options.
 
-[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)
+[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>)](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)
 
 ## Matrix Plots
 

@@ -470,7 +470,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_dark/cell_15_0_dark.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)](<https://confusius.tools/shared-assets/5dceed7e734e6d437b427f22ef9a41da6324a75d2ef77c9dc4ec6ba8dd7419b4.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)](<https://confusius.tools/shared-assets/f0f5ae99b673431f665eee38b831a7de21843943a9f51ade020fdc011cfa6877.png#only-dark>)
 
 ## Save back to per-pose NIfTI files
 
@@ -846,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)
 
 ---
 

@@ -148,7 +148,7 @@ ax.axhline(threshold, color="red", linestyle="--", label=f"Threshold ({threshold
 ax.legend()
 ```
 
-[![DVARS time series with threshold](<https://confusius.tools/0.11.2/images/qc/qc-dvars-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-dvars-light.png#only-light>) [![DVARS time series with threshold](<https://confusius.tools/0.11.2/images/qc/qc-dvars-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-dvars-dark.png#only-dark>)
+[![DVARS time series with threshold](<https://confusius.tools/shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light>)](<https://confusius.tools/shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light>) [![DVARS time series with threshold](<https://confusius.tools/shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark>)](<https://confusius.tools/shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark>)
 
 ```python
 print(f"{flagged.sum().item()} outlier frames detected out of {len(dvars)} total.")
@@ -166,7 +166,7 @@ from confusius.plotting import plot_carpet
 fig, ax = plot_carpet(pwd, mask=brain_mask)
 ```
 
-[![Carpet plot](<https://confusius.tools/0.11.2/images/qc/qc-carpet-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-carpet-light.png#only-light>) [![Carpet plot](<https://confusius.tools/0.11.2/images/qc/qc-carpet-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-carpet-dark.png#only-dark>)
+[![Carpet plot](<https://confusius.tools/shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light>)](<https://confusius.tools/shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light>) [![Carpet plot](<https://confusius.tools/shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark>)](<https://confusius.tools/shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark>)
 
 Vertical streaks across voxels correspond to time points where many voxels change simultaneously. Horizontal banding can reveal spatially structured noise such as pulsatility or drift confined to specific voxel groups.
 
@@ -208,9 +208,9 @@ plotter = mean_pwd.fusi.plot.volume(slice_mode="z", vmin=-20, vmax=0)
 plotter = cv.fusi.plot.volume(slice_mode="z", vmin=0, vmax=1)
 ```
 
-[![Mean power Doppler](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-dark.png#only-dark>)
+[![Mean power Doppler](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>)](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>) [![Mean power Doppler](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)
 
-[![Coefficient of variation spatial map](<https://confusius.tools/0.11.2/images/qc/qc-cv-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-cv-light.png#only-light>) [![Coefficient of variation spatial map](<https://confusius.tools/0.11.2/images/qc/qc-cv-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-cv-dark.png#only-dark>)
+[![Coefficient of variation spatial map](<https://confusius.tools/shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light>)](<https://confusius.tools/shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light>) [![Coefficient of variation spatial map](<https://confusius.tools/shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark>)](<https://confusius.tools/shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark>)
 
 ## Temporal SNR
 
@@ -236,9 +236,9 @@ tsnr = compute_tsnr(pwd)
 
 Comparing tSNR to the mean power Doppler image makes the paradox concrete: low-signal regions—gel layers, shadow zones—appear bright in tSNR because their mean signal, though small in absolute terms, remains large relative to their near-zero temporal variability.
 
-[![Mean power Doppler](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-mean-pwd-dark.png#only-dark>)
+[![Mean power Doppler](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>)](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>) [![Mean power Doppler](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)
 
-[![tSNR spatial map](<https://confusius.tools/0.11.2/images/qc/qc-tsnr-light.png#only-light>)](<https://confusius.tools/0.11.2/images/qc/qc-tsnr-light.png#only-light>) [![tSNR spatial map](<https://confusius.tools/0.11.2/images/qc/qc-tsnr-dark.png#only-dark>)](<https://confusius.tools/0.11.2/images/qc/qc-tsnr-dark.png#only-dark>)
+[![tSNR spatial map](<https://confusius.tools/shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light>)](<https://confusius.tools/shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light>) [![tSNR spatial map](<https://confusius.tools/shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark>)](<https://confusius.tools/shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark>)
 
 ## API Reference
 

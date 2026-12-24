@@ -564,7 +564,7 @@ axes[1].set_ylabel("Cumulative explained variance (%)")
 _ = axes[1].set_title("Cumulative variance")
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/f22e250f4e4c8b71ddab65110d253dacffb86c73fb2c17b7ebb0d35e04b5e676.png#only-light>)](<https://confusius.tools/shared-assets/f22e250f4e4c8b71ddab65110d253dacffb86c73fb2c17b7ebb0d35e04b5e676.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/8a39f4a0a04d429ef4897d025ae7a28d26e18917ded4848e7061e6c86115cf09.png#only-dark>)](<https://confusius.tools/shared-assets/8a39f4a0a04d429ef4897d025ae7a28d26e18917ded4848e7061e6c86115cf09.png#only-dark>)
 
 ## Temporal PCA maps and corresponding time courses
 
@@ -606,7 +606,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)
 
 ## Spatial PCA (`mode="spatial"`)
 
@@ -728,7 +728,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 18, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)
+[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/9a0e6d3862efba6fe99c3b7d74364b2e55587a80dd56f2143dec1a17cad403bc.png#only-light>)](<https://confusius.tools/shared-assets/9a0e6d3862efba6fe99c3b7d74364b2e55587a80dd56f2143dec1a17cad403bc.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/78f8060e1dfaebedb258d34654e566333d9ce85a1c9f5e5f6d17e29afa560bb7.png#only-dark>)](<https://confusius.tools/shared-assets/78f8060e1dfaebedb258d34654e566333d9ce85a1c9f5e5f6d17e29afa560bb7.png#only-dark>)
 
 ---
 

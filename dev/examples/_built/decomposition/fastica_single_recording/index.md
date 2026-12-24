@@ -581,7 +581,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/c194ca90d04436adf3e33c4d706e81f2ec7330b31b0a8492b5cefc54d6c8305c.png#only-light>)](<https://confusius.tools/shared-assets/c194ca90d04436adf3e33c4d706e81f2ec7330b31b0a8492b5cefc54d6c8305c.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/4d7a97fd8775e6601380b7b6fc16960c1c77c134aede6591dbe0e0f309f7e6ec.png#only-dark>)](<https://confusius.tools/shared-assets/4d7a97fd8775e6601380b7b6fc16960c1c77c134aede6591dbe0e0f309f7e6ec.png#only-dark>)
 
 ## Spatial ICA
 

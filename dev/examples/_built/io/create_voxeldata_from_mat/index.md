@@ -660,7 +660,7 @@ plotter = z_map.fusi.plot.stat_map(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)
 
 ## Plot the strongest task-positive voxels
 
@@ -688,7 +688,7 @@ ax.set_ylabel("Signal (% rest baseline)")
 _ = ax.legend(loc="upper left")
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)
+[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)
 
 ---
 

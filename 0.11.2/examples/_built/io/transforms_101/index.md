@@ -242,7 +242,7 @@ panel_kwargs = {
 _ = template.fusi.plot.composite(plane, **panel_kwargs)
 ```
 
-[![Example output from cell 4, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)[![Example output from cell 4, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)
+[![Example output from cell 4, image 0](<https://confusius.tools/shared-assets/d0e37556832ac1d9734f5347b5029891841180932a3bffa7f151c8b6c1ba02e4.png#only-light>)](<https://confusius.tools/shared-assets/d0e37556832ac1d9734f5347b5029891841180932a3bffa7f151c8b6c1ba02e4.png#only-light>)[![Example output from cell 4, image 0](<https://confusius.tools/shared-assets/eee2fadfee5e71262fd1dd523350b863373b37b40aa74aacb58f5fd29412967d.png#only-dark>)](<https://confusius.tools/shared-assets/eee2fadfee5e71262fd1dd523350b863373b37b40aa74aacb58f5fd29412967d.png#only-dark>)
 
 ## Rotate
 
@@ -262,7 +262,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 6, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_06_0_dark.png#only-dark>)
+[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)](<https://confusius.tools/shared-assets/0c4479fbf3dc80f54d5745a264fe677d0554ce13c11002e85c3126559c1a9b54.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)](<https://confusius.tools/shared-assets/59c8c2b0cfef1af81c4eda727eb1899defd873f33480a22480c9151478f63691.png#only-dark>)
 
 The composite plots only show the transformed plane sliced along the red template's `z` axis. When transforms change the plane's `z` position, each template panel will only show narrow intersections of the transformed plane. To help visualize the full 3D geometry, we can plot the original and transformed planes in 3D. The 3D views will show the original plane in red, the transformed plane in cyan, and the transformation center in yellow. Rotation axes are also drawn as yellow arrows.
 
@@ -394,7 +394,7 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 _ = plot_plane_in_3d(plane, rotated_about_center, center=center, axis="z")
 ```
 
-[![Example output from cell 9, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)
+[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/a4617f7089f0c9c89d0fdf031aef2094e978cbdc88398bf6229d14fbe57a858b.png#only-light>)](<https://confusius.tools/shared-assets/a4617f7089f0c9c89d0fdf031aef2094e978cbdc88398bf6229d14fbe57a858b.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/ebc5f5ccd2836a5f7d54c378fac3088e8ffa9b897ad1d67931cc7bc7a5cd0df1.png#only-dark>)](<https://confusius.tools/shared-assets/ebc5f5ccd2836a5f7d54c378fac3088e8ffa9b897ad1d67931cc7bc7a5cd0df1.png#only-dark>)
 
 ### Rotate about a given point
 
@@ -418,13 +418,13 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/57da51fdce7695a477c438307ebcf231bd8b16bb0d3b9d2564edebb993d46fd2.png#only-light>)](<https://confusius.tools/shared-assets/57da51fdce7695a477c438307ebcf231bd8b16bb0d3b9d2564edebb993d46fd2.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/48095f9fc87976973f6077cf5d7cf372b6e078948a5027aeeefc815fea968bb7.png#only-dark>)](<https://confusius.tools/shared-assets/48095f9fc87976973f6077cf5d7cf372b6e078948a5027aeeefc815fea968bb7.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, rotated_about_pivot, center=pivot, axis="z")
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/588b26713d529e02863e003b9eed1acd32c497660cc24528afcaf41d0c69a637.png#only-light>)](<https://confusius.tools/shared-assets/588b26713d529e02863e003b9eed1acd32c497660cc24528afcaf41d0c69a637.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/45724b038656bfce7b66e264010198439ba954c3e5f84532508e05bbf7cef1e3.png#only-dark>)](<https://confusius.tools/shared-assets/45724b038656bfce7b66e264010198439ba954c3e5f84532508e05bbf7cef1e3.png#only-dark>)
 
 ### Rotate out of the plane
 
@@ -436,13 +436,13 @@ tilted = plane.vd.rotate(15, "y")
 _ = template.fusi.plot.composite(tilted, **panel_kwargs)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/f7ee499e0c635590804ecaf287cf72a306fe487ff3c022a482e04a2b1e89d274.png#only-light>)](<https://confusius.tools/shared-assets/f7ee499e0c635590804ecaf287cf72a306fe487ff3c022a482e04a2b1e89d274.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1f48a865bb92a6f64971b27ffc4f1360821a3af81aa9b389b996b094d9e11451.png#only-dark>)](<https://confusius.tools/shared-assets/1f48a865bb92a6f64971b27ffc4f1360821a3af81aa9b389b996b094d9e11451.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, tilted, center=center, axis="y")
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/e79d8361705509ab2a85594ff585c231a278cfd5fb2637227f4278d0cb255f8f.png#only-light>)](<https://confusius.tools/shared-assets/e79d8361705509ab2a85594ff585c231a278cfd5fb2637227f4278d0cb255f8f.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/fecd724b85eda9075611d263dadcbbb5d281c0019ea7fa5f63ec5ed75888f2d8.png#only-dark>)](<https://confusius.tools/shared-assets/fecd724b85eda9075611d263dadcbbb5d281c0019ea7fa5f63ec5ed75888f2d8.png#only-dark>)
 
 A view sliced along `y` shows the full tilt. The yellow rectangle marks the [`.vd.bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>) of the six `z` panels above: they cover only a small part of the tilted plane.
 
@@ -461,7 +461,7 @@ _ = plotter.axes.ravel()[0].add_patch(
 )
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/15448cea87520fdbba50346fa41f258d001ced53ad0433ee94234fc3deb783a2.png#only-light>)](<https://confusius.tools/shared-assets/15448cea87520fdbba50346fa41f258d001ced53ad0433ee94234fc3deb783a2.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/e29542a4b0ff9f30b14dd7ac1a12ed3164a765fa3f825a3945edc851f5d87809.png#only-dark>)](<https://confusius.tools/shared-assets/e29542a4b0ff9f30b14dd7ac1a12ed3164a765fa3f825a3945edc851f5d87809.png#only-dark>)
 
 ### Rotate about multiple axes
 
@@ -480,7 +480,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)
+[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/bb01386861d48ce1a1128c79e0e0d4f1b15eb4284335684aaee50c5e32013f8a.png#only-light>)](<https://confusius.tools/shared-assets/bb01386861d48ce1a1128c79e0e0d4f1b15eb4284335684aaee50c5e32013f8a.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/33bbd30ca60c9c3515bb0f9272d72681687d3fc705acf742efcc4cf6bb1a94b5.png#only-dark>)](<https://confusius.tools/shared-assets/33bbd30ca60c9c3515bb0f9272d72681687d3fc705acf742efcc4cf6bb1a94b5.png#only-dark>)
 
 The 3D view shows the shared pivot and all three fixed world axes. The axes indicate the successive rotations, not the path taken by the plane.
 
@@ -488,7 +488,7 @@ The 3D view shows the shared pivot and all three fixed world axes. The axes indi
 _ = plot_plane_in_3d(plane, rotated_about_point, center=pivot, axis="zyx")
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/c304917a543715308678d54862794ade29ea9cfa6db4c24f333c3346ffacfc92.png#only-light>)](<https://confusius.tools/shared-assets/c304917a543715308678d54862794ade29ea9cfa6db4c24f333c3346ffacfc92.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/2aab23f6140645c5c026f5dc1f1fd9bd457713e45808f75e8a7dc5e5fb9007c8.png#only-dark>)](<https://confusius.tools/shared-assets/2aab23f6140645c5c026f5dc1f1fd9bd457713e45808f75e8a7dc5e5fb9007c8.png#only-dark>)
 
 ## Translate
 
@@ -500,7 +500,7 @@ translated = plane.vd.translate((-0.2, 1, 3))
 _ = template.fusi.plot.composite(translated, **panel_kwargs)
 ```
 
-[![Example output from cell 23, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)[![Example output from cell 23, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)
+[![Example output from cell 23, image 0](<https://confusius.tools/shared-assets/81d1e7f74da23e7648b464d9d700bc232956d5e20337f156f96378814ce3dcb0.png#only-light>)](<https://confusius.tools/shared-assets/81d1e7f74da23e7648b464d9d700bc232956d5e20337f156f96378814ce3dcb0.png#only-light>)[![Example output from cell 23, image 0](<https://confusius.tools/shared-assets/8938d3eb6e13fca80a84cc7683da3e02c50b9fb9e1045d995a80e961c84e93ac.png#only-dark>)](<https://confusius.tools/shared-assets/8938d3eb6e13fca80a84cc7683da3e02c50b9fb9e1045d995a80e961c84e93ac.png#only-dark>)
 
 In 3D, the displacement along all three axes is easier to see. A translation has no fixed point.
 
@@ -508,7 +508,7 @@ In 3D, the displacement along all three axes is easier to see. A translation has
 _ = plot_plane_in_3d(plane, translated)
 ```
 
-[![Example output from cell 25, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)
+[![Example output from cell 25, image 0](<https://confusius.tools/shared-assets/07cbc492774dd9f4a3df31abd39c64c731979f1e2095127ef8558c2643c57152.png#only-light>)](<https://confusius.tools/shared-assets/07cbc492774dd9f4a3df31abd39c64c731979f1e2095127ef8558c2643c57152.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/shared-assets/4112a20cbc38deaa04a420105e2a34e47395f7209478bc1ad8762f966d2d5dc6.png#only-dark>)](<https://confusius.tools/shared-assets/4112a20cbc38deaa04a420105e2a34e47395f7209478bc1ad8762f966d2d5dc6.png#only-dark>)
 
 ## Zoom
 
@@ -527,7 +527,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 27, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)[![Example output from cell 27, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)
+[![Example output from cell 27, image 0](<https://confusius.tools/shared-assets/cb919149c4198c80ef4bb38cf65ed931c2a2030a9fc0adbe24a090f5ceed626a.png#only-light>)](<https://confusius.tools/shared-assets/cb919149c4198c80ef4bb38cf65ed931c2a2030a9fc0adbe24a090f5ceed626a.png#only-light>)[![Example output from cell 27, image 0](<https://confusius.tools/shared-assets/3b320f1d99d93abed63d346bc76bb9fafcecf301e7a82be5e14daa2727c08904.png#only-dark>)](<https://confusius.tools/shared-assets/3b320f1d99d93abed63d346bc76bb9fafcecf301e7a82be5e14daa2727c08904.png#only-dark>)
 
 The 3D view shows the enlarged plane and its doubled thickness.
 
@@ -535,7 +535,7 @@ The 3D view shows the enlarged plane and its doubled thickness.
 _ = plot_plane_in_3d(plane, zoomed_about_center, center=center)
 ```
 
-[![Example output from cell 29, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)[![Example output from cell 29, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)
+[![Example output from cell 29, image 0](<https://confusius.tools/shared-assets/4d37fb24f2fecbb2bf18d9ddbe84d94f0a1a60d03b4c60a4194e2eb9e5501137.png#only-light>)](<https://confusius.tools/shared-assets/4d37fb24f2fecbb2bf18d9ddbe84d94f0a1a60d03b4c60a4194e2eb9e5501137.png#only-light>)[![Example output from cell 29, image 0](<https://confusius.tools/shared-assets/74cc5879e43be668a64b08d1dd64504777e45c03a03190855d74e6c7030d0026.png#only-dark>)](<https://confusius.tools/shared-assets/74cc5879e43be668a64b08d1dd64504777e45c03a03190855d74e6c7030d0026.png#only-dark>)
 
 ### Zoom about a given point
 
@@ -555,13 +555,13 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/be418260d6af22fcd01739dba9125cc0cf95adca6291afac4a429a99a78369d0.png#only-light>)](<https://confusius.tools/shared-assets/be418260d6af22fcd01739dba9125cc0cf95adca6291afac4a429a99a78369d0.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/f1a02caebdfc1f8875774126bb588219b380be445e49b4e5ab84bf1e022af54a.png#only-dark>)](<https://confusius.tools/shared-assets/f1a02caebdfc1f8875774126bb588219b380be445e49b4e5ab84bf1e022af54a.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, zoomed_about_pivot, center=pivot)
 ```
 
-[![Example output from cell 32, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)[![Example output from cell 32, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)
+[![Example output from cell 32, image 0](<https://confusius.tools/shared-assets/85331305cd0e1b0fd6fcdeeb9822efb424c77108f4320557764140f2044a189f.png#only-light>)](<https://confusius.tools/shared-assets/85331305cd0e1b0fd6fcdeeb9822efb424c77108f4320557764140f2044a189f.png#only-light>)[![Example output from cell 32, image 0](<https://confusius.tools/shared-assets/1f06b893fa7b470dbe20194ba0c021b1e35eb1408e947bafdad0edc50f7c0529.png#only-dark>)](<https://confusius.tools/shared-assets/1f06b893fa7b470dbe20194ba0c021b1e35eb1408e947bafdad0edc50f7c0529.png#only-dark>)
 
 ## Flip
 
@@ -580,14 +580,14 @@ hemisphere = plane.isel(i=slice(0, plane.sizes["i"] // 2))
 _ = template.fusi.plot.composite(hemisphere, **panel_kwargs)
 ```
 
-[![Example output from cell 34, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)[![Example output from cell 34, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)
+[![Example output from cell 34, image 0](<https://confusius.tools/shared-assets/e9881b46d184214ca21ca4730fbfd7ea4728ec4bce99737bebd515f611df5bc5.png#only-light>)](<https://confusius.tools/shared-assets/e9881b46d184214ca21ca4730fbfd7ea4728ec4bce99737bebd515f611df5bc5.png#only-light>)[![Example output from cell 34, image 0](<https://confusius.tools/shared-assets/dca4b16533e964b54be4d2a451aff6a79df467484854671204167e36137f4ac1.png#only-dark>)](<https://confusius.tools/shared-assets/dca4b16533e964b54be4d2a451aff6a79df467484854671204167e36137f4ac1.png#only-dark>)
 
 ```python
 flipped = hemisphere.vd.flip("x", center=center)
 _ = template.fusi.plot.composite(flipped, **panel_kwargs)
 ```
 
-[![Example output from cell 35, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)[![Example output from cell 35, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)
+[![Example output from cell 35, image 0](<https://confusius.tools/shared-assets/fcd345e6e80090c394a34cb411d128253546a35bfbdcd61defc8288ce9098ca0.png#only-light>)](<https://confusius.tools/shared-assets/fcd345e6e80090c394a34cb411d128253546a35bfbdcd61defc8288ce9098ca0.png#only-light>)[![Example output from cell 35, image 0](<https://confusius.tools/shared-assets/0f6a554cfe7401f28e6ee1a6124b2aa25cd342239486c12f0768a49417d91c61.png#only-dark>)](<https://confusius.tools/shared-assets/0f6a554cfe7401f28e6ee1a6124b2aa25cd342239486c12f0768a49417d91c61.png#only-dark>)
 
 The 3D view shows the original and reflected halves on opposite sides of the fixed point (yellow). Unlike reversing the array with `isel`, `flip` changes only its voxel-to-world affine; the voxel labels and values stay unchanged. The full plane's `center` is passed explicitly because the cropped hemisphere has a different geometry center.
 
@@ -595,7 +595,7 @@ The 3D view shows the original and reflected halves on opposite sides of the fix
 _ = plot_plane_in_3d(hemisphere, flipped, center=center)
 ```
 
-[![Example output from cell 37, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)[![Example output from cell 37, image 0](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)](<https://confusius.tools/0.11.2/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)
+[![Example output from cell 37, image 0](<https://confusius.tools/shared-assets/ae7557eea755f459289351ce0938682be378bbbcae3da486ad6e2eebe8c91f1e.png#only-light>)](<https://confusius.tools/shared-assets/ae7557eea755f459289351ce0938682be378bbbcae3da486ad6e2eebe8c91f1e.png#only-light>)[![Example output from cell 37, image 0](<https://confusius.tools/shared-assets/38f06e3ae60515583ff53be5e1355c7f039685834ce8e7e74068ae2dd86f94e2.png#only-dark>)](<https://confusius.tools/shared-assets/38f06e3ae60515583ff53be5e1355c7f039685834ce8e7e74068ae2dd86f94e2.png#only-dark>)
 
 ## Summary
 

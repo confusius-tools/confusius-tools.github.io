@@ -8,7 +8,7 @@ ConfUSIus ships a [napari](<https://napari.org>) plugin for exploring fUSI data,
 >
 > This guide only covers ConfUSIus features. If napari is new to you, start with the official [napari tutorials](<https://napari.org/stable/tutorials/index.html>), which cover the viewer, layers, and annotation tools. The napari [plugin hub](<https://napari-hub.org>) also lists plugins for loading videos, multimodal recordings and more, all usable alongside ConfUSIus.
 
-[![ConfUSIus plugin overview](<https://confusius.tools/0.11.2/images/gui/plugin-signals.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-signals.png>)
+[![ConfUSIus plugin overview](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)
 
 ## Launching the Plugin
 

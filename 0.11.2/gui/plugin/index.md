@@ -12,7 +12,7 @@ The ConfUSIus sidebar has five panels, each expanded or collapsed by clicking it
 
 The Data I/O Panel loads and saves fUSI files, and loads behavioral videos.
 
-[![ConfUSIus Data I/O panel](<https://confusius.tools/0.11.2/images/gui/plugin-data-io.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-data-io.png>)
+[![ConfUSIus Data I/O panel](<https://confusius.tools/shared-assets/479500c817dc84737d23133491da68952e82c252d145141f25075f9e38d7f7f8.png>)](<https://confusius.tools/shared-assets/479500c817dc84737d23133491da68952e82c252d145141f25075f9e38d7f7f8.png>)
 
 ### Loading data
 
@@ -47,7 +47,7 @@ When multiple videos are loaded, the video viewer shows them side by side in its
 >
 > Synchronization assumes regularly sampled fUSI data and videos. Napari approximates irregular fUSI timestamps using the median sample interval; videos are timed from frame indices and the reported frame rate, not individual frame timestamps. Irregular sampling can therefore misalign the displayed frames, so don't rely on frame-accurate synchronization.
 
-[![ConfUSIus playing a video in sync with a fUSI recording](<https://confusius.tools/0.11.2/images/gui/plugin-video.gif>)](<https://confusius.tools/0.11.2/images/gui/plugin-video.gif>)
+[![ConfUSIus playing a video in sync with a fUSI recording](<https://confusius.tools/shared-assets/885f8e66eb6f9032b00dbce1477fd0a45e574564defc6e824e30186f316b40d4.gif>)](<https://confusius.tools/shared-assets/885f8e66eb6f9032b00dbce1477fd0a45e574564defc6e824e30186f316b40d4.gif>)
 
 Video layers are listed in a **video layer list** dock under napari's own layer list, and behave like any other napari layer. The dock's controls are:
 
@@ -99,19 +99,19 @@ Pick one of three source modes in the **Source** group:
 
 Hold <kbd class="key-shift">Shift</kbd> and move the mouse over the canvas. The plot updates live with the single-voxel signal at the cursor position.
 
-[![ConfUSIus Signals panel — hover mode](<https://confusius.tools/0.11.2/images/gui/plugin-signals.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-signals.png>)
+[![ConfUSIus Signals panel — hover mode](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)
 
 ****Points****
 
 Select a Points layer from the dropdown (or click **\+** to create one). Each point is plotted as a separate line colored by its face color. Add or remove points in napari and the plot updates automatically.
 
-[![ConfUSIus Signals panel — points mode](<https://confusius.tools/0.11.2/images/gui/plugin-signals-points.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-signals-points.png>)
+[![ConfUSIus Signals panel — points mode](<https://confusius.tools/shared-assets/276e7ddb2db2b46faf112c78b843c109e778c20925d6d77965eabe0a84476c63.png>)](<https://confusius.tools/shared-assets/276e7ddb2db2b46faf112c78b843c109e778c20925d6d77965eabe0a84476c63.png>)
 
 ****Labels****
 
 Select a Labels layer from the dropdown (or click **\+** to create one). The mean signal is extracted for each distinct non-zero label and plotted as a separate line, colored by the label's color in the napari colormap. Paint ROIs with napari's brush tool to compare their average signals.
 
-[![ConfUSIus Signals panel — labels mode](<https://confusius.tools/0.11.2/images/gui/plugin-signals-labels.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-signals-labels.png>)
+[![ConfUSIus Signals panel — labels mode](<https://confusius.tools/shared-assets/6769d003a33f7afe08ab65192c4e1fa070a1a9521fa61ceac475858d8d6cd8ef.png>)](<https://confusius.tools/shared-assets/6769d003a33f7afe08ab65192c4e1fa070a1a9521fa61ceac475858d8d6cd8ef.png>)
 
 In Points and Labels modes, the **Reference** dropdown selects which image layer to extract signals from. It defaults to **All image layers**, which plots each layer as a separate line (distinguished by line style).
 
@@ -158,7 +158,7 @@ Click the **Export** button in the plot toolbar to export all currently plotted 
 
 The Events Panel annotates *periods of time*, not individual frames, following the [BIDS events](<https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html>) convention (`onset`, `duration`, and an optional `trial_type`). Annotated events shade the [signal plot](<#signals-panel>) and are named in the time overlay while they are active.
 
-[![Creating events with the Start/End workflow](<https://confusius.tools/0.11.2/images/gui/plugin-events-create.gif>)](<https://confusius.tools/0.11.2/images/gui/plugin-events-create.gif>)
+[![Creating events with the Start/End workflow](<https://confusius.tools/shared-assets/b9fbb230b495ae2e025bb3762d8cd30145fae2f6c15369de4645c0efb76d26e5.gif>)](<https://confusius.tools/shared-assets/b9fbb230b495ae2e025bb3762d8cd30145fae2f6c15369de4645c0efb76d26e5.gif>)
 
 ### Annotating events
 
@@ -197,7 +197,7 @@ Use **Load** to import a BIDS events `.tsv` file (`onset` and `duration` are req
 
 The QC Panel computes quality control metrics for a selected image layer.
 
-[![ConfUSIus QC panel](<https://confusius.tools/0.11.2/images/gui/plugin-qc.png>)](<https://confusius.tools/0.11.2/images/gui/plugin-qc.png>)
+[![ConfUSIus QC panel](<https://confusius.tools/shared-assets/e22b92bcad1e95cb3e35ea1473b042e70c4c79319d9a4ff3e904faaf7f17c5a3.png>)](<https://confusius.tools/shared-assets/e22b92bcad1e95cb3e35ea1473b042e70c4c79319d9a4ff3e904faaf7f17c5a3.png>)
 
 Select a layer from the **Layer** dropdown, check the metrics you want, and click **Compute**.
 
@@ -290,7 +290,7 @@ For `bspline`, a staged workflow usually works best: first run `rigid` or `affin
 
 The animation below uses between-session angiography volumes from the same animal across different days. The original layers stay untouched: preview layers show the run's progress, and the registered result is added as a new layer when the run completes.
 
-[![ConfUSIus Registration panel — rigid between-session angiography run](<https://confusius.tools/0.11.2/images/gui/plugin-registration.gif>)](<https://confusius.tools/0.11.2/images/gui/plugin-registration.gif>)
+[![ConfUSIus Registration panel — rigid between-session angiography run](<https://confusius.tools/shared-assets/9ac2de2019591f3033bfd08077afd01f0faf3844192087e97b3cf613dc689ecc.gif>)](<https://confusius.tools/shared-assets/9ac2de2019591f3033bfd08077afd01f0faf3844192087e97b3cf613dc689ecc.gif>)
 
 ### Correct Motion
 
@@ -332,7 +332,7 @@ Use **Correct motion** for motion correction inside a single time series.
 
 This workflow returns a `Motion corrected` layer and updates the progress bar as frames finish. The animation below uses a short open-field recording chunk and shows the result filling in progressively.
 
-[![ConfUSIus Registration panel — motion correction](<https://confusius.tools/0.11.2/images/gui/plugin-registration-volumewise.gif>)](<https://confusius.tools/0.11.2/images/gui/plugin-registration-volumewise.gif>)
+[![ConfUSIus Registration panel — motion correction](<https://confusius.tools/shared-assets/7e6cc5aa4f6cb68812187d88d15cdf01bf9538ac5a99684dd9b6b93e3ccf7b91.gif>)](<https://confusius.tools/shared-assets/7e6cc5aa4f6cb68812187d88d15cdf01bf9538ac5a99684dd9b6b93e3ccf7b91.gif>)
 
 ### Transforms
 

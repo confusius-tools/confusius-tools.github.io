@@ -1808,7 +1808,7 @@ The viewer opens with a scale bar, a colorbar and world scaling on every axis. Z
 
 It returns `(viewer, layers)`, where `layers` is a list; unpack a single layer with `viewer, [layer] = ...`. Arrays with a `pose` dimension open as one layer per pose, placed with that pose's voxel-to-world affine and named `<data name> [pose <pose value>]`. Pass `name=` to replace the data name.
 
-[![napari viewer with a 2D+t power Doppler dataset](<https://confusius.tools/dev/images/visualization/napari-overview.png>)](<https://confusius.tools/dev/images/visualization/napari-overview.png>)
+[![napari viewer with a 2D+t power Doppler dataset](<https://confusius.tools/shared-assets/017ebd3bec4c9970c1a2043937dcf36ac7404ad8c9df6337423f4f9947094b64.png>)](<https://confusius.tools/shared-assets/017ebd3bec4c9970c1a2043937dcf36ac7404ad8c9df6337423f4f9947094b64.png>)
 
 > [!TIP]
 >
@@ -1855,7 +1855,7 @@ viewer, labels_layers = cf.plotting.plot_napari(
 )
 ```
 
-[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/dev/images/visualization/napari-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-labels.png>)
+[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)
 
 > [!TIP]
 >
@@ -1881,7 +1881,7 @@ viewer, layers = pwd_3d.fusi.plot.napari(dim_order=("y", "z", "x"))
 
 Napari can also render volumes in 3D: press <kbd class="key-control">Ctrl</kbd>\+<kbd class="key-y">Y</kbd>, or click the second icon in the bottom-left controls. Drag to orbit, scroll to zoom, and use the layer controls to adjust the rendering.
 
-[![3D orbit of the angiography volume](<https://confusius.tools/dev/images/visualization/napari-3d-orbit.gif>)](<https://confusius.tools/dev/images/visualization/napari-3d-orbit.gif>)
+[![3D orbit of the angiography volume](<https://confusius.tools/shared-assets/7e8e31f0c2ccb853a68c84f02cfd54b084e5b8d80be74afed20f29fd9b792418.gif>)](<https://confusius.tools/shared-assets/7e8e31f0c2ccb853a68c84f02cfd54b084e5b8d80be74afed20f29fd9b792418.gif>)
 
 ## Manual ROI Drawing
 
@@ -1903,7 +1903,7 @@ viewer, labels_layer = cf.plotting.draw_napari_labels(
 
 The Labels layer shares the image layer's world coordinates, so painted labels line up with the image whatever its voxel size or origin.
 
-[![napari viewer with two painted ROI regions](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)
+[![napari viewer with two painted ROI regions](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)
 
 When you're done, [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") converts the Labels layer into a stacked integer DataArray for [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"):
 
@@ -1949,7 +1949,7 @@ plotter = mean_vol.fusi.plot.volume()
 
 It returns a [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>"), which holds the Matplotlib [`Figure`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure>) and [`Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) and can add overlays (see [Overlaying Contours](<#overlaying-contours>)).
 
-[![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)
+[![Mean power Doppler volume](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>)](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)
 
 Several slices are laid out in a roughly square grid. Pass `slice_mode` to slice along another world axis:
 
@@ -1959,7 +1959,7 @@ angio = cf.load("sub-01_acq-angio_pwd.zarr")
 plotter = angio.fusi.plot.volume(slice_mode="z", show_colorbar=False)
 ```
 
-[![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/dev/images/visualization/plot-volume-3d-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-volume-3d-light.png#only-light>) [![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/dev/images/visualization/plot-volume-3d-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-volume-3d-dark.png#only-dark>)
+[![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/shared-assets/75140eee0fac03b3316b5a067f3cf249d486d60aab0c8052ef137d0a3cf6546c.png#only-light>)](<https://confusius.tools/shared-assets/75140eee0fac03b3316b5a067f3cf249d486d60aab0c8052ef137d0a3cf6546c.png#only-light>) [![3D angiography volume shown as an elevation-slice grid](<https://confusius.tools/shared-assets/89f3d76f43e0f537ef645e6860ac677f704411443a89defb0b02345390a259c1.png#only-dark>)](<https://confusius.tools/shared-assets/89f3d76f43e0f537ef645e6860ac677f704411443a89defb0b02345390a259c1.png#only-dark>)
 
 ### Selecting Slices and Colormap
 
@@ -1984,7 +1984,7 @@ plotter = angio.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)
+[![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>)](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)
 
 ### Slicing Over a Non-Spatial Dimension
 
@@ -2136,7 +2136,7 @@ plotter = angio.fusi.plot.composite(
 
 By default (`resample=True`), `angio_2` is resampled onto `angio`'s grid, so the volumes don't need the same coordinates, only the same [world units](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-units>). The returned [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>") can draw atlas outlines over the composite with [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>").
 
-[![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)
+[![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>)](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)
 
 ### Normalization Strategies
 
@@ -2175,7 +2175,7 @@ fig, ax = pwd.fusi.plot.carpet(mask=brain_mask)
 
 Without a `mask`, the plot shows every non-zero voxel. With one, it shows the voxels where the mask is `True`, or non-zero for an integer label map. See [`plot_carpet`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_carpet> "<span class=\"doc doc-object-name doc-function-name\">plot_carpet</span>") for other options.
 
-[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)
+[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>)](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)
 
 ## Matrix Plots
 
@@ -2367,7 +2367,7 @@ ax.axhline(threshold, color="red", linestyle="--", label=f"Threshold ({threshold
 ax.legend()
 ```
 
-[![DVARS time series with threshold](<https://confusius.tools/dev/images/qc/qc-dvars-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-dvars-light.png#only-light>) [![DVARS time series with threshold](<https://confusius.tools/dev/images/qc/qc-dvars-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-dvars-dark.png#only-dark>)
+[![DVARS time series with threshold](<https://confusius.tools/shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light>)](<https://confusius.tools/shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light>) [![DVARS time series with threshold](<https://confusius.tools/shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark>)](<https://confusius.tools/shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark>)
 
 ```python
 print(f"{flagged.sum().item()} outlier frames detected out of {len(dvars)} total.")
@@ -2385,7 +2385,7 @@ from confusius.plotting import plot_carpet
 fig, ax = plot_carpet(pwd, mask=brain_mask)
 ```
 
-[![Carpet plot](<https://confusius.tools/dev/images/qc/qc-carpet-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-carpet-light.png#only-light>) [![Carpet plot](<https://confusius.tools/dev/images/qc/qc-carpet-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-carpet-dark.png#only-dark>)
+[![Carpet plot](<https://confusius.tools/shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light>)](<https://confusius.tools/shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light>) [![Carpet plot](<https://confusius.tools/shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark>)](<https://confusius.tools/shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark>)
 
 Vertical streaks across voxels correspond to time points where many voxels change simultaneously. Horizontal banding can reveal spatially structured noise such as pulsatility or drift confined to specific voxel groups.
 
@@ -2427,9 +2427,9 @@ plotter = mean_pwd.fusi.plot.volume(slice_mode="z", vmin=-20, vmax=0)
 plotter = cv.fusi.plot.volume(slice_mode="z", vmin=0, vmax=1)
 ```
 
-[![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)
+[![Mean power Doppler](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>)](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>) [![Mean power Doppler](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)
 
-[![Coefficient of variation spatial map](<https://confusius.tools/dev/images/qc/qc-cv-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-cv-light.png#only-light>) [![Coefficient of variation spatial map](<https://confusius.tools/dev/images/qc/qc-cv-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-cv-dark.png#only-dark>)
+[![Coefficient of variation spatial map](<https://confusius.tools/shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light>)](<https://confusius.tools/shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light>) [![Coefficient of variation spatial map](<https://confusius.tools/shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark>)](<https://confusius.tools/shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark>)
 
 ## Temporal SNR
 
@@ -2455,9 +2455,9 @@ tsnr = compute_tsnr(pwd)
 
 Comparing tSNR to the mean power Doppler image makes the paradox concrete: low-signal regions—gel layers, shadow zones—appear bright in tSNR because their mean signal, though small in absolute terms, remains large relative to their near-zero temporal variability.
 
-[![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-light.png#only-light>) [![Mean power Doppler](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-mean-pwd-dark.png#only-dark>)
+[![Mean power Doppler](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>)](<https://confusius.tools/shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light>) [![Mean power Doppler](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)](<https://confusius.tools/shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark>)
 
-[![tSNR spatial map](<https://confusius.tools/dev/images/qc/qc-tsnr-light.png#only-light>)](<https://confusius.tools/dev/images/qc/qc-tsnr-light.png#only-light>) [![tSNR spatial map](<https://confusius.tools/dev/images/qc/qc-tsnr-dark.png#only-dark>)](<https://confusius.tools/dev/images/qc/qc-tsnr-dark.png#only-dark>)
+[![tSNR spatial map](<https://confusius.tools/shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light>)](<https://confusius.tools/shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light>) [![tSNR spatial map](<https://confusius.tools/shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark>)](<https://confusius.tools/shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark>)
 
 ## API Reference
 
@@ -2619,7 +2619,7 @@ plotter = cf.plotting.plot_volume(
 plotter.add_contours(atlas.atlas.annotation.sel(z=slice(6, 6)))
 ```
 
-[![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>) [![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)
+[![Coronal template slice with Allen region annotation contours](<https://confusius.tools/shared-assets/89612d28de37c4ec0ac365a83c9fce9a6500a4530759f072fe7e346a8efa06c1.png#only-light>)](<https://confusius.tools/shared-assets/89612d28de37c4ec0ac365a83c9fce9a6500a4530759f072fe7e346a8efa06c1.png#only-light>) [![Coronal template slice with Allen region annotation contours](<https://confusius.tools/shared-assets/8ee7c45bf07f9070abc7f95bb3058bdddeb72ba4cd60d4e9f536f2302cecc155.png#only-dark>)](<https://confusius.tools/shared-assets/8ee7c45bf07f9070abc7f95bb3058bdddeb72ba4cd60d4e9f536f2302cecc155.png#only-dark>)
 
 ## Region Surface Meshes
 
@@ -2639,7 +2639,7 @@ import napari
 napari.Viewer(ndisplay=3).add_surface(atlas.atlas.get_meshes("root")["root"])
 ```
 
-[![Whole-brain surface mesh of the Allen mouse atlas in napari](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)
+[![Whole-brain surface mesh of the Allen mouse atlas in napari](<https://confusius.tools/shared-assets/9a8dde8157496defc3f6b56924781551513f478beb3674f23067a3b9810124b0.png>)](<https://confusius.tools/shared-assets/9a8dde8157496defc3f6b56924781551513f478beb3674f23067a3b9810124b0.png>)
 
 Pass `sides="left"` or `sides="right"` to clip to one hemisphere, or a list of sides to choose one per region; single-hemisphere meshes come back under `_L`/`_R`-suffixed keys. Because meshes come back in the atlas's current world space, they stay aligned with the volumes after a resample (see below). All region meshes are downloaded together the first time an atlas is fetched, so they are available offline afterwards.
 
@@ -3301,7 +3301,7 @@ ConfUSIus ships a [napari](<https://napari.org>) plugin for exploring fUSI data,
 >
 > This guide only covers ConfUSIus features. If napari is new to you, start with the official [napari tutorials](<https://napari.org/stable/tutorials/index.html>), which cover the viewer, layers, and annotation tools. The napari [plugin hub](<https://napari-hub.org>) also lists plugins for loading videos, multimodal recordings and more, all usable alongside ConfUSIus.
 
-[![ConfUSIus plugin overview](<https://confusius.tools/dev/images/gui/plugin-signals.png>)](<https://confusius.tools/dev/images/gui/plugin-signals.png>)
+[![ConfUSIus plugin overview](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)
 
 ## Launching the Plugin
 
@@ -3403,7 +3403,7 @@ The ConfUSIus sidebar has five panels, each expanded or collapsed by clicking it
 
 The Data I/O Panel loads and saves fUSI files, and loads behavioral videos.
 
-[![ConfUSIus Data I/O panel](<https://confusius.tools/dev/images/gui/plugin-data-io.png>)](<https://confusius.tools/dev/images/gui/plugin-data-io.png>)
+[![ConfUSIus Data I/O panel](<https://confusius.tools/shared-assets/479500c817dc84737d23133491da68952e82c252d145141f25075f9e38d7f7f8.png>)](<https://confusius.tools/shared-assets/479500c817dc84737d23133491da68952e82c252d145141f25075f9e38d7f7f8.png>)
 
 ### Loading data
 
@@ -3438,7 +3438,7 @@ When multiple videos are loaded, the video viewer shows them side by side in its
 >
 > Synchronization assumes regularly sampled fUSI data and videos. Napari approximates irregular fUSI timestamps using the median sample interval; videos are timed from frame indices and the reported frame rate, not individual frame timestamps. Irregular sampling can therefore misalign the displayed frames, so don't rely on frame-accurate synchronization.
 
-[![ConfUSIus playing a video in sync with a fUSI recording](<https://confusius.tools/dev/images/gui/plugin-video.gif>)](<https://confusius.tools/dev/images/gui/plugin-video.gif>)
+[![ConfUSIus playing a video in sync with a fUSI recording](<https://confusius.tools/shared-assets/885f8e66eb6f9032b00dbce1477fd0a45e574564defc6e824e30186f316b40d4.gif>)](<https://confusius.tools/shared-assets/885f8e66eb6f9032b00dbce1477fd0a45e574564defc6e824e30186f316b40d4.gif>)
 
 Video layers are listed in a **video layer list** dock under napari's own layer list, and behave like any other napari layer. The dock's controls are:
 
@@ -3490,19 +3490,19 @@ Pick one of three source modes in the **Source** group:
 
 Hold <kbd class="key-shift">Shift</kbd> and move the mouse over the canvas. The plot updates live with the single-voxel signal at the cursor position.
 
-[![ConfUSIus Signals panel — hover mode](<https://confusius.tools/dev/images/gui/plugin-signals.png>)](<https://confusius.tools/dev/images/gui/plugin-signals.png>)
+[![ConfUSIus Signals panel — hover mode](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)](<https://confusius.tools/shared-assets/65132e16578a3fffe9a7a8fe3ad921063bda69c2c96a8b0ae929d11f57fcddb4.png>)
 
 ****Points****
 
 Select a Points layer from the dropdown (or click **\+** to create one). Each point is plotted as a separate line colored by its face color. Add or remove points in napari and the plot updates automatically.
 
-[![ConfUSIus Signals panel — points mode](<https://confusius.tools/dev/images/gui/plugin-signals-points.png>)](<https://confusius.tools/dev/images/gui/plugin-signals-points.png>)
+[![ConfUSIus Signals panel — points mode](<https://confusius.tools/shared-assets/276e7ddb2db2b46faf112c78b843c109e778c20925d6d77965eabe0a84476c63.png>)](<https://confusius.tools/shared-assets/276e7ddb2db2b46faf112c78b843c109e778c20925d6d77965eabe0a84476c63.png>)
 
 ****Labels****
 
 Select a Labels layer from the dropdown (or click **\+** to create one). The mean signal is extracted for each distinct non-zero label and plotted as a separate line, colored by the label's color in the napari colormap. Paint ROIs with napari's brush tool to compare their average signals.
 
-[![ConfUSIus Signals panel — labels mode](<https://confusius.tools/dev/images/gui/plugin-signals-labels.png>)](<https://confusius.tools/dev/images/gui/plugin-signals-labels.png>)
+[![ConfUSIus Signals panel — labels mode](<https://confusius.tools/shared-assets/6769d003a33f7afe08ab65192c4e1fa070a1a9521fa61ceac475858d8d6cd8ef.png>)](<https://confusius.tools/shared-assets/6769d003a33f7afe08ab65192c4e1fa070a1a9521fa61ceac475858d8d6cd8ef.png>)
 
 In Points and Labels modes, the **Reference** dropdown selects which image layer to extract signals from. It defaults to **All image layers**, which plots each layer as a separate line (distinguished by line style).
 
@@ -3549,7 +3549,7 @@ Click the **Export** button in the plot toolbar to export all currently plotted 
 
 The Events Panel annotates *periods of time*, not individual frames, following the [BIDS events](<https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html>) convention (`onset`, `duration`, and an optional `trial_type`). Annotated events shade the [signal plot](<#signals-panel>) and are named in the time overlay while they are active.
 
-[![Creating events with the Start/End workflow](<https://confusius.tools/dev/images/gui/plugin-events-create.gif>)](<https://confusius.tools/dev/images/gui/plugin-events-create.gif>)
+[![Creating events with the Start/End workflow](<https://confusius.tools/shared-assets/b9fbb230b495ae2e025bb3762d8cd30145fae2f6c15369de4645c0efb76d26e5.gif>)](<https://confusius.tools/shared-assets/b9fbb230b495ae2e025bb3762d8cd30145fae2f6c15369de4645c0efb76d26e5.gif>)
 
 ### Annotating events
 
@@ -3588,7 +3588,7 @@ Use **Load** to import a BIDS events `.tsv` file (`onset` and `duration` are req
 
 The QC Panel computes quality control metrics for a selected image layer.
 
-[![ConfUSIus QC panel](<https://confusius.tools/dev/images/gui/plugin-qc.png>)](<https://confusius.tools/dev/images/gui/plugin-qc.png>)
+[![ConfUSIus QC panel](<https://confusius.tools/shared-assets/e22b92bcad1e95cb3e35ea1473b042e70c4c79319d9a4ff3e904faaf7f17c5a3.png>)](<https://confusius.tools/shared-assets/e22b92bcad1e95cb3e35ea1473b042e70c4c79319d9a4ff3e904faaf7f17c5a3.png>)
 
 Select a layer from the **Layer** dropdown, check the metrics you want, and click **Compute**.
 
@@ -3681,7 +3681,7 @@ For `bspline`, a staged workflow usually works best: first run `rigid` or `affin
 
 The animation below uses between-session angiography volumes from the same animal across different days. The original layers stay untouched: preview layers show the run's progress, and the registered result is added as a new layer when the run completes.
 
-[![ConfUSIus Registration panel — rigid between-session angiography run](<https://confusius.tools/dev/images/gui/plugin-registration.gif>)](<https://confusius.tools/dev/images/gui/plugin-registration.gif>)
+[![ConfUSIus Registration panel — rigid between-session angiography run](<https://confusius.tools/shared-assets/9ac2de2019591f3033bfd08077afd01f0faf3844192087e97b3cf613dc689ecc.gif>)](<https://confusius.tools/shared-assets/9ac2de2019591f3033bfd08077afd01f0faf3844192087e97b3cf613dc689ecc.gif>)
 
 ### Correct Motion
 
@@ -3723,7 +3723,7 @@ Use **Correct motion** for motion correction inside a single time series.
 
 This workflow returns a `Motion corrected` layer and updates the progress bar as frames finish. The animation below uses a short open-field recording chunk and shows the result filling in progressively.
 
-[![ConfUSIus Registration panel — motion correction](<https://confusius.tools/dev/images/gui/plugin-registration-volumewise.gif>)](<https://confusius.tools/dev/images/gui/plugin-registration-volumewise.gif>)
+[![ConfUSIus Registration panel — motion correction](<https://confusius.tools/shared-assets/7e6cc5aa4f6cb68812187d88d15cdf01bf9538ac5a99684dd9b6b93e3ccf7b91.gif>)](<https://confusius.tools/shared-assets/7e6cc5aa4f6cb68812187d88d15cdf01bf9538ac5a99684dd9b6b93e3ccf7b91.gif>)
 
 ### Transforms
 
@@ -25858,7 +25858,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/fastica_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/c194ca90d04436adf3e33c4d706e81f2ec7330b31b0a8492b5cefc54d6c8305c.png#only-light>)](<https://confusius.tools/shared-assets/c194ca90d04436adf3e33c4d706e81f2ec7330b31b0a8492b5cefc54d6c8305c.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/4d7a97fd8775e6601380b7b6fc16960c1c77c134aede6591dbe0e0f309f7e6ec.png#only-dark>)](<https://confusius.tools/shared-assets/4d7a97fd8775e6601380b7b6fc16960c1c77c134aede6591dbe0e0f309f7e6ec.png#only-dark>)
 
 ## Spatial ICA
 
@@ -26747,7 +26747,7 @@ _ = fig.suptitle(
 )
 ```
 
-[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_18_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_light/cell_18_0_light.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_18_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/nmf_single_recording_output_dark/cell_18_0_dark.png#only-dark>)
+[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/512e46a4390e12e68883d1086c09cf8543fa200e752d7187a3cdf10df111f7f6.png#only-light>)](<https://confusius.tools/shared-assets/512e46a4390e12e68883d1086c09cf8543fa200e752d7187a3cdf10df111f7f6.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/9398708c721d6206f7e2655a28ba5feb0e2a7b2413596bd52dcbeb53c914774a.png#only-dark>)](<https://confusius.tools/shared-assets/9398708c721d6206f7e2655a28ba5feb0e2a7b2413596bd52dcbeb53c914774a.png#only-dark>)
 
 ---
 
@@ -27329,7 +27329,7 @@ axes[1].set_ylabel("Cumulative explained variance (%)")
 _ = axes[1].set_title("Cumulative variance")
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/f22e250f4e4c8b71ddab65110d253dacffb86c73fb2c17b7ebb0d35e04b5e676.png#only-light>)](<https://confusius.tools/shared-assets/f22e250f4e4c8b71ddab65110d253dacffb86c73fb2c17b7ebb0d35e04b5e676.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/8a39f4a0a04d429ef4897d025ae7a28d26e18917ded4848e7061e6c86115cf09.png#only-dark>)](<https://confusius.tools/shared-assets/8a39f4a0a04d429ef4897d025ae7a28d26e18917ded4848e7061e6c86115cf09.png#only-dark>)
 
 ## Temporal PCA maps and corresponding time courses
 
@@ -27493,7 +27493,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Spatial PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_18_0_light.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_18_0_dark.png#only-dark>)
+[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/9a0e6d3862efba6fe99c3b7d74364b2e55587a80dd56f2143dec1a17cad403bc.png#only-light>)](<https://confusius.tools/shared-assets/9a0e6d3862efba6fe99c3b7d74364b2e55587a80dd56f2143dec1a17cad403bc.png#only-light>)[![Example output from cell 18, image 0](<https://confusius.tools/shared-assets/78f8060e1dfaebedb258d34654e566333d9ce85a1c9f5e5f6d17e29afa560bb7.png#only-dark>)](<https://confusius.tools/shared-assets/78f8060e1dfaebedb258d34654e566333d9ce85a1c9f5e5f6d17e29afa560bb7.png#only-dark>)
 
 ---
 
@@ -27727,7 +27727,7 @@ ax.set_ylabel("Response (a.u.)")
 _ = ax.set_title("Claron et al. 2021 fUSI HRF (beta=6.7)")
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/5ce5844ca7107c1955f684ad60eb9bb442c5a961b9059eeb9d72dc8d06cd79b5.png#only-light>)](<https://confusius.tools/shared-assets/5ce5844ca7107c1955f684ad60eb9bb442c5a961b9059eeb9d72dc8d06cd79b5.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/fff9e4cc5fea68255ccbf92fe9ea6b4b0e6bdd95b656a17a8b6a22ec2176b942.png#only-dark>)](<https://confusius.tools/shared-assets/fff9e4cc5fea68255ccbf92fe9ea6b4b0e6bdd95b656a17a8b6a22ec2176b942.png#only-dark>)
 
 ## Model physiological noise with CompCor
 
@@ -27812,7 +27812,7 @@ _ = cf.plotting.plot_design_matrix(
 )
 ```
 
-[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)
+[![Example output from cell 22, image 0](<https://confusius.tools/shared-assets/a8b0b3c069a325997a8c3794490c018cc96cec86be12debb0a11e5ffbd1c81dc.png#only-light>)](<https://confusius.tools/shared-assets/a8b0b3c069a325997a8c3794490c018cc96cec86be12debb0a11e5ffbd1c81dc.png#only-light>)[![Example output from cell 22, image 0](<https://confusius.tools/shared-assets/7df4abd5927c9e16f5aee3b183ec5337b676682d782aa255a57fc03362eedfc8.png#only-dark>)](<https://confusius.tools/shared-assets/7df4abd5927c9e16f5aee3b183ec5337b676682d782aa255a57fc03362eedfc8.png#only-dark>)
 
 ## Compute and display the activation map
 
@@ -27824,7 +27824,7 @@ _ = cf.plotting.plot_contrast_matrix(
 )
 ```
 
-[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)
+[![Example output from cell 24, image 0](<https://confusius.tools/shared-assets/30b624a72b3129be9ecadf70fda2c8107eb23e21b1fdae6d8586efb42f73eb95.png#only-light>)](<https://confusius.tools/shared-assets/30b624a72b3129be9ecadf70fda2c8107eb23e21b1fdae6d8586efb42f73eb95.png#only-light>)[![Example output from cell 24, image 0](<https://confusius.tools/shared-assets/66ad7079ebe8b92b51aa678f07db1bfb2b9c45b3b91a5f77eb8082fc2812eac8.png#only-dark>)](<https://confusius.tools/shared-assets/66ad7079ebe8b92b51aa678f07db1bfb2b9c45b3b91a5f77eb8082fc2812eac8.png#only-dark>)
 
 The `"active"` contrast then tests, at every voxel, whether that stimulation regressor has a non-zero effect, and returns a z-score map. We display it over a range of atlas slices with the region boundaries drawn on top for anatomical context.
 
@@ -27850,7 +27850,7 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)
+[![Example output from cell 26, image 0](<https://confusius.tools/shared-assets/ebd46c58a825683f1badd2edcd4b4f4a68e944917cc4e52cfaa1f2d7e2c19c32.png#only-light>)](<https://confusius.tools/shared-assets/ebd46c58a825683f1badd2edcd4b4f4a68e944917cc4e52cfaa1f2d7e2c19c32.png#only-light>)[![Example output from cell 26, image 0](<https://confusius.tools/shared-assets/de347babf05f3042967bf70d26d84454ed0ad9936c791d32d14398bdb4f25470.png#only-dark>)](<https://confusius.tools/shared-assets/de347babf05f3042967bf70d26d84454ed0ad9936c791d32d14398bdb4f25470.png#only-dark>)
 
 ## Threshold for statistical significance
 
@@ -28410,7 +28410,7 @@ ax.set_xlabel("Time (s)")
 _ = ax.set_ylabel("Animal speed (cm/s)")
 ```
 
-[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_continuous_output_dark/cell_07_0_dark.png#only-dark>)
+[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/c36adee431e8d1e090e21bc7545e55003bef12e12ef1b534f397a24e0feeeb6e.png#only-light>)](<https://confusius.tools/shared-assets/c36adee431e8d1e090e21bc7545e55003bef12e12ef1b534f397a24e0feeeb6e.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/8fdb5848e35816bc82d0f536cdbaa00650d0952414efec8e53d17cb391417960.png#only-dark>)](<https://confusius.tools/shared-assets/8fdb5848e35816bc82d0f536cdbaa00650d0952414efec8e53d17cb391417960.png#only-dark>)
 
 ## Encode speed as a parametric modulator
 
@@ -30224,7 +30224,7 @@ ax.set_ylabel("Power Doppler intensity (a.u.)")
 _ = ax.legend(loc="upper right")
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_17_0_dark.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/72e8bc0939c668d875441c9596b0bc1b5801ede4e51455d705cc02f0bf9bc141.png#only-light>)](<https://confusius.tools/shared-assets/72e8bc0939c668d875441c9596b0bc1b5801ede4e51455d705cc02f0bf9bc141.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/7e7180f51f8027155d18dd16d2f2e2dc9c3893e8370644af7329012341b4fbe8.png#only-dark>)](<https://confusius.tools/shared-assets/7e7180f51f8027155d18dd16d2f2e2dc9c3893e8370644af7329012341b4fbe8.png#only-dark>)
 
 ## Compute and plot the mean power Doppler volume
 
@@ -30255,7 +30255,7 @@ plotter = mean_db_masked.fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/confusius_xarray_101_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/beb2d2bd98383fc08740eb336829b2beac62af9e258cf5d47b2acbb591519c7b.png#only-light>)](<https://confusius.tools/shared-assets/beb2d2bd98383fc08740eb336829b2beac62af9e258cf5d47b2acbb591519c7b.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/b14be25a20ac720db247c5cc0e96e306ceb806fe5e0a1fc49bebdca5ee423155.png#only-dark>)](<https://confusius.tools/shared-assets/b14be25a20ac720db247c5cc0e96e306ceb806fe5e0a1fc49bebdca5ee423155.png#only-dark>)
 
 ## Save a processed result
 
@@ -30942,7 +30942,7 @@ plotter = z_map.fusi.plot.stat_map(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)
 
 ## Plot the strongest task-positive voxels
 
@@ -30970,7 +30970,7 @@ ax.set_ylabel("Signal (% rest baseline)")
 _ = ax.legend(loc="upper left")
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)
+[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)
 
 ---
 
@@ -31383,7 +31383,7 @@ panel_kwargs = {
 _ = template.fusi.plot.composite(plane, **panel_kwargs)
 ```
 
-[![Example output from cell 4, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_04_0_light.png#only-light>)[![Example output from cell 4, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_04_0_dark.png#only-dark>)
+[![Example output from cell 4, image 0](<https://confusius.tools/shared-assets/d0e37556832ac1d9734f5347b5029891841180932a3bffa7f151c8b6c1ba02e4.png#only-light>)](<https://confusius.tools/shared-assets/d0e37556832ac1d9734f5347b5029891841180932a3bffa7f151c8b6c1ba02e4.png#only-light>)[![Example output from cell 4, image 0](<https://confusius.tools/shared-assets/eee2fadfee5e71262fd1dd523350b863373b37b40aa74aacb58f5fd29412967d.png#only-dark>)](<https://confusius.tools/shared-assets/eee2fadfee5e71262fd1dd523350b863373b37b40aa74aacb58f5fd29412967d.png#only-dark>)
 
 ## Rotate
 
@@ -31535,7 +31535,7 @@ As in the composite plots, `+x` points right, `+y` down, and `+z` toward the vie
 _ = plot_plane_in_3d(plane, rotated_about_center, center=center, axis="z")
 ```
 
-[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_09_0_dark.png#only-dark>)
+[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/a4617f7089f0c9c89d0fdf031aef2094e978cbdc88398bf6229d14fbe57a858b.png#only-light>)](<https://confusius.tools/shared-assets/a4617f7089f0c9c89d0fdf031aef2094e978cbdc88398bf6229d14fbe57a858b.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/ebc5f5ccd2836a5f7d54c378fac3088e8ffa9b897ad1d67931cc7bc7a5cd0df1.png#only-dark>)](<https://confusius.tools/shared-assets/ebc5f5ccd2836a5f7d54c378fac3088e8ffa9b897ad1d67931cc7bc7a5cd0df1.png#only-dark>)
 
 ### Rotate about a given point
 
@@ -31559,13 +31559,13 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_11_0_dark.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/57da51fdce7695a477c438307ebcf231bd8b16bb0d3b9d2564edebb993d46fd2.png#only-light>)](<https://confusius.tools/shared-assets/57da51fdce7695a477c438307ebcf231bd8b16bb0d3b9d2564edebb993d46fd2.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/48095f9fc87976973f6077cf5d7cf372b6e078948a5027aeeefc815fea968bb7.png#only-dark>)](<https://confusius.tools/shared-assets/48095f9fc87976973f6077cf5d7cf372b6e078948a5027aeeefc815fea968bb7.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, rotated_about_pivot, center=pivot, axis="z")
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/588b26713d529e02863e003b9eed1acd32c497660cc24528afcaf41d0c69a637.png#only-light>)](<https://confusius.tools/shared-assets/588b26713d529e02863e003b9eed1acd32c497660cc24528afcaf41d0c69a637.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/45724b038656bfce7b66e264010198439ba954c3e5f84532508e05bbf7cef1e3.png#only-dark>)](<https://confusius.tools/shared-assets/45724b038656bfce7b66e264010198439ba954c3e5f84532508e05bbf7cef1e3.png#only-dark>)
 
 ### Rotate out of the plane
 
@@ -31577,13 +31577,13 @@ tilted = plane.vd.rotate(15, "y")
 _ = template.fusi.plot.composite(tilted, **panel_kwargs)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/f7ee499e0c635590804ecaf287cf72a306fe487ff3c022a482e04a2b1e89d274.png#only-light>)](<https://confusius.tools/shared-assets/f7ee499e0c635590804ecaf287cf72a306fe487ff3c022a482e04a2b1e89d274.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1f48a865bb92a6f64971b27ffc4f1360821a3af81aa9b389b996b094d9e11451.png#only-dark>)](<https://confusius.tools/shared-assets/1f48a865bb92a6f64971b27ffc4f1360821a3af81aa9b389b996b094d9e11451.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, tilted, center=center, axis="y")
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_15_0_dark.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/e79d8361705509ab2a85594ff585c231a278cfd5fb2637227f4278d0cb255f8f.png#only-light>)](<https://confusius.tools/shared-assets/e79d8361705509ab2a85594ff585c231a278cfd5fb2637227f4278d0cb255f8f.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/fecd724b85eda9075611d263dadcbbb5d281c0019ea7fa5f63ec5ed75888f2d8.png#only-dark>)](<https://confusius.tools/shared-assets/fecd724b85eda9075611d263dadcbbb5d281c0019ea7fa5f63ec5ed75888f2d8.png#only-dark>)
 
 A view sliced along `y` shows the full tilt. The yellow rectangle marks the [`.vd.bounding_box`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.bounding_box>) of the six `z` panels above: they cover only a small part of the tilted plane.
 
@@ -31602,7 +31602,7 @@ _ = plotter.axes.ravel()[0].add_patch(
 )
 ```
 
-[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_17_0_light.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_17_0_dark.png#only-dark>)
+[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/15448cea87520fdbba50346fa41f258d001ced53ad0433ee94234fc3deb783a2.png#only-light>)](<https://confusius.tools/shared-assets/15448cea87520fdbba50346fa41f258d001ced53ad0433ee94234fc3deb783a2.png#only-light>)[![Example output from cell 17, image 0](<https://confusius.tools/shared-assets/e29542a4b0ff9f30b14dd7ac1a12ed3164a765fa3f825a3945edc851f5d87809.png#only-dark>)](<https://confusius.tools/shared-assets/e29542a4b0ff9f30b14dd7ac1a12ed3164a765fa3f825a3945edc851f5d87809.png#only-dark>)
 
 ### Rotate about multiple axes
 
@@ -31621,7 +31621,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_19_0_light.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_19_0_dark.png#only-dark>)
+[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/bb01386861d48ce1a1128c79e0e0d4f1b15eb4284335684aaee50c5e32013f8a.png#only-light>)](<https://confusius.tools/shared-assets/bb01386861d48ce1a1128c79e0e0d4f1b15eb4284335684aaee50c5e32013f8a.png#only-light>)[![Example output from cell 19, image 0](<https://confusius.tools/shared-assets/33bbd30ca60c9c3515bb0f9272d72681687d3fc705acf742efcc4cf6bb1a94b5.png#only-dark>)](<https://confusius.tools/shared-assets/33bbd30ca60c9c3515bb0f9272d72681687d3fc705acf742efcc4cf6bb1a94b5.png#only-dark>)
 
 The 3D view shows the shared pivot and all three fixed world axes. The axes indicate the successive rotations, not the path taken by the plane.
 
@@ -31629,7 +31629,7 @@ The 3D view shows the shared pivot and all three fixed world axes. The axes indi
 _ = plot_plane_in_3d(plane, rotated_about_point, center=pivot, axis="zyx")
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/c304917a543715308678d54862794ade29ea9cfa6db4c24f333c3346ffacfc92.png#only-light>)](<https://confusius.tools/shared-assets/c304917a543715308678d54862794ade29ea9cfa6db4c24f333c3346ffacfc92.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/2aab23f6140645c5c026f5dc1f1fd9bd457713e45808f75e8a7dc5e5fb9007c8.png#only-dark>)](<https://confusius.tools/shared-assets/2aab23f6140645c5c026f5dc1f1fd9bd457713e45808f75e8a7dc5e5fb9007c8.png#only-dark>)
 
 ## Translate
 
@@ -31641,7 +31641,7 @@ translated = plane.vd.translate((-0.2, 1, 3))
 _ = template.fusi.plot.composite(translated, **panel_kwargs)
 ```
 
-[![Example output from cell 23, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_23_0_light.png#only-light>)[![Example output from cell 23, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_23_0_dark.png#only-dark>)
+[![Example output from cell 23, image 0](<https://confusius.tools/shared-assets/81d1e7f74da23e7648b464d9d700bc232956d5e20337f156f96378814ce3dcb0.png#only-light>)](<https://confusius.tools/shared-assets/81d1e7f74da23e7648b464d9d700bc232956d5e20337f156f96378814ce3dcb0.png#only-light>)[![Example output from cell 23, image 0](<https://confusius.tools/shared-assets/8938d3eb6e13fca80a84cc7683da3e02c50b9fb9e1045d995a80e961c84e93ac.png#only-dark>)](<https://confusius.tools/shared-assets/8938d3eb6e13fca80a84cc7683da3e02c50b9fb9e1045d995a80e961c84e93ac.png#only-dark>)
 
 In 3D, the displacement along all three axes is easier to see. A translation has no fixed point.
 
@@ -31649,7 +31649,7 @@ In 3D, the displacement along all three axes is easier to see. A translation has
 _ = plot_plane_in_3d(plane, translated)
 ```
 
-[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_25_0_light.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_25_0_dark.png#only-dark>)
+[![Example output from cell 25, image 0](<https://confusius.tools/shared-assets/07cbc492774dd9f4a3df31abd39c64c731979f1e2095127ef8558c2643c57152.png#only-light>)](<https://confusius.tools/shared-assets/07cbc492774dd9f4a3df31abd39c64c731979f1e2095127ef8558c2643c57152.png#only-light>)[![Example output from cell 25, image 0](<https://confusius.tools/shared-assets/4112a20cbc38deaa04a420105e2a34e47395f7209478bc1ad8762f966d2d5dc6.png#only-dark>)](<https://confusius.tools/shared-assets/4112a20cbc38deaa04a420105e2a34e47395f7209478bc1ad8762f966d2d5dc6.png#only-dark>)
 
 ## Zoom
 
@@ -31668,7 +31668,7 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 27, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_27_0_light.png#only-light>)[![Example output from cell 27, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_27_0_dark.png#only-dark>)
+[![Example output from cell 27, image 0](<https://confusius.tools/shared-assets/cb919149c4198c80ef4bb38cf65ed931c2a2030a9fc0adbe24a090f5ceed626a.png#only-light>)](<https://confusius.tools/shared-assets/cb919149c4198c80ef4bb38cf65ed931c2a2030a9fc0adbe24a090f5ceed626a.png#only-light>)[![Example output from cell 27, image 0](<https://confusius.tools/shared-assets/3b320f1d99d93abed63d346bc76bb9fafcecf301e7a82be5e14daa2727c08904.png#only-dark>)](<https://confusius.tools/shared-assets/3b320f1d99d93abed63d346bc76bb9fafcecf301e7a82be5e14daa2727c08904.png#only-dark>)
 
 The 3D view shows the enlarged plane and its doubled thickness.
 
@@ -31676,7 +31676,7 @@ The 3D view shows the enlarged plane and its doubled thickness.
 _ = plot_plane_in_3d(plane, zoomed_about_center, center=center)
 ```
 
-[![Example output from cell 29, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_29_0_light.png#only-light>)[![Example output from cell 29, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_29_0_dark.png#only-dark>)
+[![Example output from cell 29, image 0](<https://confusius.tools/shared-assets/4d37fb24f2fecbb2bf18d9ddbe84d94f0a1a60d03b4c60a4194e2eb9e5501137.png#only-light>)](<https://confusius.tools/shared-assets/4d37fb24f2fecbb2bf18d9ddbe84d94f0a1a60d03b4c60a4194e2eb9e5501137.png#only-light>)[![Example output from cell 29, image 0](<https://confusius.tools/shared-assets/74cc5879e43be668a64b08d1dd64504777e45c03a03190855d74e6c7030d0026.png#only-dark>)](<https://confusius.tools/shared-assets/74cc5879e43be668a64b08d1dd64504777e45c03a03190855d74e6c7030d0026.png#only-dark>)
 
 ### Zoom about a given point
 
@@ -31696,13 +31696,13 @@ _ = plotter.axes.ravel()[3].plot(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_31_0_dark.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/be418260d6af22fcd01739dba9125cc0cf95adca6291afac4a429a99a78369d0.png#only-light>)](<https://confusius.tools/shared-assets/be418260d6af22fcd01739dba9125cc0cf95adca6291afac4a429a99a78369d0.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/f1a02caebdfc1f8875774126bb588219b380be445e49b4e5ab84bf1e022af54a.png#only-dark>)](<https://confusius.tools/shared-assets/f1a02caebdfc1f8875774126bb588219b380be445e49b4e5ab84bf1e022af54a.png#only-dark>)
 
 ```python
 _ = plot_plane_in_3d(plane, zoomed_about_pivot, center=pivot)
 ```
 
-[![Example output from cell 32, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_32_0_light.png#only-light>)[![Example output from cell 32, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_32_0_dark.png#only-dark>)
+[![Example output from cell 32, image 0](<https://confusius.tools/shared-assets/85331305cd0e1b0fd6fcdeeb9822efb424c77108f4320557764140f2044a189f.png#only-light>)](<https://confusius.tools/shared-assets/85331305cd0e1b0fd6fcdeeb9822efb424c77108f4320557764140f2044a189f.png#only-light>)[![Example output from cell 32, image 0](<https://confusius.tools/shared-assets/1f06b893fa7b470dbe20194ba0c021b1e35eb1408e947bafdad0edc50f7c0529.png#only-dark>)](<https://confusius.tools/shared-assets/1f06b893fa7b470dbe20194ba0c021b1e35eb1408e947bafdad0edc50f7c0529.png#only-dark>)
 
 ## Flip
 
@@ -31721,14 +31721,14 @@ hemisphere = plane.isel(i=slice(0, plane.sizes["i"] // 2))
 _ = template.fusi.plot.composite(hemisphere, **panel_kwargs)
 ```
 
-[![Example output from cell 34, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_34_0_light.png#only-light>)[![Example output from cell 34, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_34_0_dark.png#only-dark>)
+[![Example output from cell 34, image 0](<https://confusius.tools/shared-assets/e9881b46d184214ca21ca4730fbfd7ea4728ec4bce99737bebd515f611df5bc5.png#only-light>)](<https://confusius.tools/shared-assets/e9881b46d184214ca21ca4730fbfd7ea4728ec4bce99737bebd515f611df5bc5.png#only-light>)[![Example output from cell 34, image 0](<https://confusius.tools/shared-assets/dca4b16533e964b54be4d2a451aff6a79df467484854671204167e36137f4ac1.png#only-dark>)](<https://confusius.tools/shared-assets/dca4b16533e964b54be4d2a451aff6a79df467484854671204167e36137f4ac1.png#only-dark>)
 
 ```python
 flipped = hemisphere.vd.flip("x", center=center)
 _ = template.fusi.plot.composite(flipped, **panel_kwargs)
 ```
 
-[![Example output from cell 35, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_35_0_light.png#only-light>)[![Example output from cell 35, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_35_0_dark.png#only-dark>)
+[![Example output from cell 35, image 0](<https://confusius.tools/shared-assets/fcd345e6e80090c394a34cb411d128253546a35bfbdcd61defc8288ce9098ca0.png#only-light>)](<https://confusius.tools/shared-assets/fcd345e6e80090c394a34cb411d128253546a35bfbdcd61defc8288ce9098ca0.png#only-light>)[![Example output from cell 35, image 0](<https://confusius.tools/shared-assets/0f6a554cfe7401f28e6ee1a6124b2aa25cd342239486c12f0768a49417d91c61.png#only-dark>)](<https://confusius.tools/shared-assets/0f6a554cfe7401f28e6ee1a6124b2aa25cd342239486c12f0768a49417d91c61.png#only-dark>)
 
 The 3D view shows the original and reflected halves on opposite sides of the fixed point (yellow). Unlike reversing the array with `isel`, `flip` changes only its voxel-to-world affine; the voxel labels and values stay unchanged. The full plane's `center` is passed explicitly because the cropped hemisphere has a different geometry center.
 
@@ -31736,7 +31736,7 @@ The 3D view shows the original and reflected halves on opposite sides of the fix
 _ = plot_plane_in_3d(hemisphere, flipped, center=center)
 ```
 
-[![Example output from cell 37, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_light/cell_37_0_light.png#only-light>)[![Example output from cell 37, image 0](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/transforms_101_output_dark/cell_37_0_dark.png#only-dark>)
+[![Example output from cell 37, image 0](<https://confusius.tools/shared-assets/ae7557eea755f459289351ce0938682be378bbbcae3da486ad6e2eebe8c91f1e.png#only-light>)](<https://confusius.tools/shared-assets/ae7557eea755f459289351ce0938682be378bbbcae3da486ad6e2eebe8c91f1e.png#only-light>)[![Example output from cell 37, image 0](<https://confusius.tools/shared-assets/38f06e3ae60515583ff53be5e1355c7f039685834ce8e7e74068ae2dd86f94e2.png#only-dark>)](<https://confusius.tools/shared-assets/38f06e3ae60515583ff53be5e1355c7f039685834ce8e7e74068ae2dd86f94e2.png#only-dark>)
 
 ## Summary
 
@@ -33041,7 +33041,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)
 
 ---
 
@@ -33493,7 +33493,7 @@ _ = cf.plotting.plot_composite(
 )
 ```
 
-[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)
+[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/df16fad34a107205f730f8ceb38ee26f072694b48408cafb6a8199485c4a9b71.png#only-light>)](<https://confusius.tools/shared-assets/df16fad34a107205f730f8ceb38ee26f072694b48408cafb6a8199485c4a9b71.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/ec1e35a9c9a78925e342e7b8cb7cd0c8ebf8d4a0521fde8cb8961e790b2f9d3d.png#only-dark>)](<https://confusius.tools/shared-assets/ec1e35a9c9a78925e342e7b8cb7cd0c8ebf8d4a0521fde8cb8961e790b2f9d3d.png#only-dark>)
 
 We use an affine transform: on top of the rotation and translation a rigid transform would allow, it also captures small scale and shear differences between the recording and the template.
 
@@ -33511,7 +33511,7 @@ registered, affine, _ = cf.registration.register_volume(
 )
 ```
 
-[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_08_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_08_0_light.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_08_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_08_0_dark.png#only-dark>)
+[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/b48dac2183d7cabf28358ba16563969f307589d3e72310fe1b121202b65f2a35.png#only-light>)](<https://confusius.tools/shared-assets/b48dac2183d7cabf28358ba16563969f307589d3e72310fe1b121202b65f2a35.png#only-light>)[![Example output from cell 8, image 0](<https://confusius.tools/shared-assets/f5219e3de9f143a8677302c7d064ca5a540e8313b3f1418e83595bdf7d24b27a.png#only-dark>)](<https://confusius.tools/shared-assets/f5219e3de9f143a8677302c7d064ca5a540e8313b3f1418e83595bdf7d24b27a.png#only-dark>)
 
 The initialization was already close, so the refinement is small. Comparing the overlay before and after registration, alignment is slightly better after the affine refinement, most noticeably around the anterior choroidal arteries in the bottom part of the field of view.
 
@@ -33534,7 +33534,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Template (red) / recording (cyan)")
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/267096a659b112b68b62cd96f1ad2de04945cc335fdb84055999c2c0b637ee98.png#only-light>)](<https://confusius.tools/shared-assets/267096a659b112b68b62cd96f1ad2de04945cc335fdb84055999c2c0b637ee98.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/a11dfef172d614534a42edfc4b88c7ea65bcab27cf1cf47e2c227dd506d754e6.png#only-dark>)](<https://confusius.tools/shared-assets/a11dfef172d614534a42edfc4b88c7ea65bcab27cf1cf47e2c227dd506d754e6.png#only-dark>)
 
 ## Resample the Allen atlas onto the recording's native grid
 
@@ -34200,7 +34200,7 @@ We visualize the alignment with [`plot_composite`](<https://confusius.tools/dev/
 _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 ```
 
-[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)
+[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)
 
 ## Run the registration
 
@@ -34229,7 +34229,7 @@ registered, rigid_transform, diagnostics = cf.registration.register_volume(
 print(f"Rigid transform:\n{rigid_transform}")
 ```
 
-[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)
+[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)
 
 ```text
 Rigid transform:
@@ -34270,7 +34270,7 @@ ax.set_ylabel(f"Similarity metric ({diagnostics.metric})")
 _ = ax.set_title(diagnostics.stop_condition)
 ```
 
-[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)
+[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)
 
 The resulting rigid transform is encoded in physical units and can be reused, composed with other transforms, or applied to additional volumes from the same session with [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>").
 
@@ -34343,7 +34343,7 @@ File ~/work/confusius/confusius/src/confusius/registration/volume.py:976, in reg
 RuntimeError: SimpleITK could not compute valid optimizer scales for this registration. Some transform parameters have near-zero world effect, so the gradient-descent optimizer cannot choose a stable step size. This is most common for `transform_type='bspline'`, especially when the control-point grid is too fine for the image extent or overlap. Retry with a fixed `learning_rate` such as `0.1` or `0.01` instead of `"auto"`. If that still fails, use a coarser `mesh_size` or run affine/rigid registration first and pass the result as `initialization`.
 ```
 
-[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)
+[![Example output from cell 16, image 1](<https://confusius.tools/shared-assets/7ec6ee8bd2eedaa9a42564e4b77251c944fe7038aaf83b42db18fd45cc066e20.png#only-light>)](<https://confusius.tools/shared-assets/7ec6ee8bd2eedaa9a42564e4b77251c944fe7038aaf83b42db18fd45cc066e20.png#only-light>)[![Example output from cell 16, image 1](<https://confusius.tools/shared-assets/f96e43a675a8cc9e9f31e5d4622894f8213ea1e1e44384dfedfbb32669ed0564.png#only-dark>)](<https://confusius.tools/shared-assets/f96e43a675a8cc9e9f31e5d4622894f8213ea1e1e44384dfedfbb32669ed0564.png#only-dark>)
 
 ## Check the alignment after B-spline refinement
 
@@ -34394,7 +34394,7 @@ Cell In[11], line 5
 NameError: name 'registered_bspline' is not defined
 ```
 
-[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)
+[![Example output from cell 19, image 1](<https://confusius.tools/shared-assets/b120a44613e7849c1670d590234915dcec03cb21dfbec151423e57d03b273348.png#only-light>)](<https://confusius.tools/shared-assets/b120a44613e7849c1670d590234915dcec03cb21dfbec151423e57d03b273348.png#only-light>)[![Example output from cell 19, image 1](<https://confusius.tools/shared-assets/2e945f84a9db8654cce33c890f49f6ccec90e9e10c3a7448aa65af0392a5a8fd.png#only-dark>)](<https://confusius.tools/shared-assets/2e945f84a9db8654cce33c890f49f6ccec90e9e10c3a7448aa65af0392a5a8fd.png#only-dark>)
 
 ## Inspect B-spline convergence
 
@@ -34419,7 +34419,7 @@ Cell In[12], line 2
 NameError: name 'diagnostics_bspline' is not defined
 ```
 
-[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)
+[![Example output from cell 21, image 1](<https://confusius.tools/shared-assets/56f9c629b768ac62d38a1adc13e4601e32fdcff3ae2cb6d625fc3d0b9fb042a1.png#only-light>)](<https://confusius.tools/shared-assets/56f9c629b768ac62d38a1adc13e4601e32fdcff3ae2cb6d625fc3d0b9fb042a1.png#only-light>)[![Example output from cell 21, image 1](<https://confusius.tools/shared-assets/2564dfb5bb82801577186562472f260ab510f8e55f6365a1c191523245703b32.png#only-dark>)](<https://confusius.tools/shared-assets/2564dfb5bb82801577186562472f260ab510f8e55f6365a1c191523245703b32.png#only-dark>)
 
 ## Visualize the deformation
 
@@ -34508,7 +34508,7 @@ Cell In[14], line 4
 NameError: name 'composite_inverse_field' is not defined
 ```
 
-[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)
+[![Example output from cell 25, image 1](<https://confusius.tools/shared-assets/10f77877d0d0c16e3488fe6e9757dffd3983e1e7c7f046144307a49ae0dae283.png#only-light>)](<https://confusius.tools/shared-assets/10f77877d0d0c16e3488fe6e9757dffd3983e1e7c7f046144307a49ae0dae283.png#only-light>)[![Example output from cell 25, image 1](<https://confusius.tools/shared-assets/183641867d91354c603999cc0725956a49430c8a21fa3f12a4dd731c71fcbe68.png#only-dark>)](<https://confusius.tools/shared-assets/183641867d91354c603999cc0725956a49430c8a21fa3f12a4dd731c71fcbe68.png#only-dark>)
 
 ---
 
@@ -35046,7 +35046,7 @@ axs[1].set_title(f"Voxel at {xy_position}")
 _ = axs[1].legend(frameon=False, ncols=2)
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)
 
 ## Check the alignment over time
 
@@ -35085,7 +35085,7 @@ for ax, raster, title in [
 _ = axes[0].set_ylabel("y (mm)")
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)
 
 For a full visual check of the corrected movie, open the result in napari with [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") or inspect it in the ConfUSIus plugin. We intentionally do not embed a full before/after GIF here because it would make the rendered notebook unnecessarily heavy. For a full preprocessing workflow, you would usually run the same correction on the complete recording before downstream QC, decomposition, or connectivity analysis.
 

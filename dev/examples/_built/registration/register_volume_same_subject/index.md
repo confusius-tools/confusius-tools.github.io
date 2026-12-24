@@ -617,7 +617,7 @@ We visualize the alignment with [`plot_composite`](<https://confusius.tools/dev/
 _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 ```
 
-[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)
+[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)
 
 ## Run the registration
 
@@ -646,7 +646,7 @@ registered, rigid_transform, diagnostics = cf.registration.register_volume(
 print(f"Rigid transform:\n{rigid_transform}")
 ```
 
-[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)
+[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)
 
 ```text
 Rigid transform:
@@ -687,7 +687,7 @@ ax.set_ylabel(f"Similarity metric ({diagnostics.metric})")
 _ = ax.set_title(diagnostics.stop_condition)
 ```
 
-[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)
+[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)
 
 The resulting rigid transform is encoded in physical units and can be reused, composed with other transforms, or applied to additional volumes from the same session with [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>").
 
@@ -760,7 +760,7 @@ File ~/work/confusius/confusius/src/confusius/registration/volume.py:976, in reg
 RuntimeError: SimpleITK could not compute valid optimizer scales for this registration. Some transform parameters have near-zero world effect, so the gradient-descent optimizer cannot choose a stable step size. This is most common for `transform_type='bspline'`, especially when the control-point grid is too fine for the image extent or overlap. Retry with a fixed `learning_rate` such as `0.1` or `0.01` instead of `"auto"`. If that still fails, use a coarser `mesh_size` or run affine/rigid registration first and pass the result as `initialization`.
 ```
 
-[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_16_1_light.png#only-light>)[![Example output from cell 16, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_16_1_dark.png#only-dark>)
+[![Example output from cell 16, image 1](<https://confusius.tools/shared-assets/7ec6ee8bd2eedaa9a42564e4b77251c944fe7038aaf83b42db18fd45cc066e20.png#only-light>)](<https://confusius.tools/shared-assets/7ec6ee8bd2eedaa9a42564e4b77251c944fe7038aaf83b42db18fd45cc066e20.png#only-light>)[![Example output from cell 16, image 1](<https://confusius.tools/shared-assets/f96e43a675a8cc9e9f31e5d4622894f8213ea1e1e44384dfedfbb32669ed0564.png#only-dark>)](<https://confusius.tools/shared-assets/f96e43a675a8cc9e9f31e5d4622894f8213ea1e1e44384dfedfbb32669ed0564.png#only-dark>)
 
 ## Check the alignment after B-spline refinement
 
@@ -811,7 +811,7 @@ Cell In[11], line 5
 NameError: name 'registered_bspline' is not defined
 ```
 
-[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_19_1_light.png#only-light>)[![Example output from cell 19, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_19_1_dark.png#only-dark>)
+[![Example output from cell 19, image 1](<https://confusius.tools/shared-assets/b120a44613e7849c1670d590234915dcec03cb21dfbec151423e57d03b273348.png#only-light>)](<https://confusius.tools/shared-assets/b120a44613e7849c1670d590234915dcec03cb21dfbec151423e57d03b273348.png#only-light>)[![Example output from cell 19, image 1](<https://confusius.tools/shared-assets/2e945f84a9db8654cce33c890f49f6ccec90e9e10c3a7448aa65af0392a5a8fd.png#only-dark>)](<https://confusius.tools/shared-assets/2e945f84a9db8654cce33c890f49f6ccec90e9e10c3a7448aa65af0392a5a8fd.png#only-dark>)
 
 ## Inspect B-spline convergence
 
@@ -836,7 +836,7 @@ Cell In[12], line 2
 NameError: name 'diagnostics_bspline' is not defined
 ```
 
-[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_21_1_light.png#only-light>)[![Example output from cell 21, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_21_1_dark.png#only-dark>)
+[![Example output from cell 21, image 1](<https://confusius.tools/shared-assets/56f9c629b768ac62d38a1adc13e4601e32fdcff3ae2cb6d625fc3d0b9fb042a1.png#only-light>)](<https://confusius.tools/shared-assets/56f9c629b768ac62d38a1adc13e4601e32fdcff3ae2cb6d625fc3d0b9fb042a1.png#only-light>)[![Example output from cell 21, image 1](<https://confusius.tools/shared-assets/2564dfb5bb82801577186562472f260ab510f8e55f6365a1c191523245703b32.png#only-dark>)](<https://confusius.tools/shared-assets/2564dfb5bb82801577186562472f260ab510f8e55f6365a1c191523245703b32.png#only-dark>)
 
 ## Visualize the deformation
 
@@ -925,7 +925,7 @@ Cell In[14], line 4
 NameError: name 'composite_inverse_field' is not defined
 ```
 
-[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_25_1_light.png#only-light>)[![Example output from cell 25, image 1](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_25_1_dark.png#only-dark>)
+[![Example output from cell 25, image 1](<https://confusius.tools/shared-assets/10f77877d0d0c16e3488fe6e9757dffd3983e1e7c7f046144307a49ae0dae283.png#only-light>)](<https://confusius.tools/shared-assets/10f77877d0d0c16e3488fe6e9757dffd3983e1e7c7f046144307a49ae0dae283.png#only-light>)[![Example output from cell 25, image 1](<https://confusius.tools/shared-assets/183641867d91354c603999cc0725956a49430c8a21fa3f12a4dd731c71fcbe68.png#only-dark>)](<https://confusius.tools/shared-assets/183641867d91354c603999cc0725956a49430c8a21fa3f12a4dd731c71fcbe68.png#only-dark>)
 
 ---
 

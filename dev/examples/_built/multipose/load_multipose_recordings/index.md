@@ -846,7 +846,7 @@ plotter = cf.plotting.plot_volume(
 )
 ```
 
-[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_light/cell_21_0_light.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/multipose/load_multipose_recordings_output_dark/cell_21_0_dark.png#only-dark>)
+[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)](<https://confusius.tools/shared-assets/917bc611a4225f6ab45c6600d9fa862ff62bc24ccca7b945521f6b39a897eeb2.png#only-light>)[![Example output from cell 21, image 0](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)](<https://confusius.tools/shared-assets/aa37beef6eeb6600f26096123ea3d426c15b2d822f1b5bd8bd30bc54fdc664be.png#only-dark>)
 
 ---
 
