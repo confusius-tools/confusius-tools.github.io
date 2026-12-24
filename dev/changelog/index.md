@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0.dev0
+
+Current development version for the next ConfUSIus release.
+
 ## 0.11.2
 
 Released 2026-12-23.

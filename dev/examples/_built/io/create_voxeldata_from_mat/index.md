@@ -333,7 +333,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f2791df2c40>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff123d0ac40>
     ```
   - time
 
@@ -375,7 +375,7 @@ plotter = mean_doppler.fusi.plot.volume(
 )
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)](<https://confusius.tools/shared-assets/dd1845b94729cd5f24b88f05895f8aae8968fb0382cf24282c9127907cd59737.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)](<https://confusius.tools/shared-assets/65063d58421aba6e828377f232ce8d39b28710be1786c5be4e774805076126be.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Motion-correct, smooth, and fit a simple task GLM
 
@@ -616,7 +616,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f278098b8c0>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7ff11095b8c0>
     ```
 - [ ] Attributes: (6)
 
@@ -660,7 +660,7 @@ plotter = z_map.fusi.plot.stat_map(
 )
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)](<https://confusius.tools/shared-assets/301f33dea6191f42574082fb68f2e398c07e3bd4fcb1b684cfebbbefd0165c5b.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)](<https://confusius.tools/shared-assets/cb5f112c612097a6c214bc0c9922301e0f8f94cea9a5e776d45029a0f25b742c.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_14_0_dark.png#only-dark>)
 
 ## Plot the strongest task-positive voxels
 
@@ -688,11 +688,11 @@ ax.set_ylabel("Signal (% rest baseline)")
 _ = ax.legend(loc="upper left")
 ```
 
-[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)](<https://confusius.tools/shared-assets/1c11b964ddaa618eadfc4e6397bc8469871795871e321ffbce3dfe5a840f35cb.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)](<https://confusius.tools/shared-assets/1bd240d230c67da96436e7bb3337cc963be011251a85167d2d9c92e66004b861.png#only-dark>)
+[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_light/cell_16_0_light.png#only-light>)[![Example output from cell 16, image 0](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat_output_dark/cell_16_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 47.6 s
+**Total running time:** 55.0 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/01_io/02_create_voxeldata_from_mat.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/io/create_voxeldata_from_mat.ipynb>)
 

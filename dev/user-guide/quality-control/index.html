@@ -4108,8 +4108,8 @@ for fUSI; changing the estimator requires reviewing the threshold:</p>
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Threshold (</span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 </span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 </span></code></pre></div>
-<p><a class="glightbox" data-gallery="light" data-title="DVARS time series with threshold" data-type="image" href="../../../shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light"><img alt="DVARS time series with threshold" src="../../../shared-assets/de14eecfb03b77ebbd87174dec35c5d1f308e3b1ce87c6772164308c09340050.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="DVARS time series with threshold" data-type="image" href="../../../shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark"><img alt="DVARS time series with threshold" src="../../../shared-assets/ec4462f4b511f4867c31823eb593c9f17b215ed8676ea7e081db43b54c5e7054.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="DVARS time series with threshold" data-type="image" href="../../images/qc/qc-dvars-light.png#only-light"><img alt="DVARS time series with threshold" src="../../images/qc/qc-dvars-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="DVARS time series with threshold" data-type="image" href="../../images/qc/qc-dvars-dark.png#only-dark"><img alt="DVARS time series with threshold" src="../../images/qc/qc-dvars-dark.png#only-dark" /></a></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">flagged</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2"> outlier frames detected out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dvars</span><span class="p">)</span><span class="si">}</span><span class="s2"> total."</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Simply dropping flagged frames introduces discontinuities in the time series and can
@@ -4125,8 +4125,8 @@ may not fully characterize.</p>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_carpet</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">brain_mask</span><span class="p">)</span>
 </span></code></pre></div>
-<p><a class="glightbox" data-gallery="light" data-title="Carpet plot" data-type="image" href="../../../shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light"><img alt="Carpet plot" src="../../../shared-assets/ec0aee6f51d922d809f3335784a377cabe492a59cc6851af7d1ba0292432a684.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="Carpet plot" data-type="image" href="../../../shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark"><img alt="Carpet plot" src="../../../shared-assets/09ddb604cbc95d1175063fa028c35a2a4881680f02bcbb52f64a0ed5110c76a8.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="Carpet plot" data-type="image" href="../../images/qc/qc-carpet-light.png#only-light"><img alt="Carpet plot" src="../../images/qc/qc-carpet-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="Carpet plot" data-type="image" href="../../images/qc/qc-carpet-dark.png#only-dark"><img alt="Carpet plot" src="../../images/qc/qc-carpet-dark.png#only-dark" /></a></p>
 <p>Vertical streaks across voxels correspond to time points where many voxels change
 simultaneously. Horizontal banding can reveal spatially structured noise such as
 pulsatility or drift confined to specific voxel groups.</p>
@@ -4167,12 +4167,12 @@ appear as regions of elevated CV, while vascular structure appears with low CV.<
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input checked="checked" id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Mean Power Doppler</label><label for="__tabbed_1_2">CV</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><a class="glightbox" data-gallery="light" data-title="Mean power Doppler" data-type="image" href="../../../shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light"><img alt="Mean power Doppler" src="../../../shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="Mean power Doppler" data-type="image" href="../../../shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark"><img alt="Mean power Doppler" src="../../../shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="Mean power Doppler" data-type="image" href="../../images/qc/qc-mean-pwd-light.png#only-light"><img alt="Mean power Doppler" src="../../images/qc/qc-mean-pwd-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="Mean power Doppler" data-type="image" href="../../images/qc/qc-mean-pwd-dark.png#only-dark"><img alt="Mean power Doppler" src="../../images/qc/qc-mean-pwd-dark.png#only-dark" /></a></p>
 </div>
 <div class="tabbed-block">
-<p><a class="glightbox" data-gallery="light" data-title="Coefficient of variation spatial map" data-type="image" href="../../../shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light"><img alt="Coefficient of variation spatial map" src="../../../shared-assets/84a48348a84490400af562786c65493fac21ee9577c52adf48b73662e3fbf41e.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="Coefficient of variation spatial map" data-type="image" href="../../../shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark"><img alt="Coefficient of variation spatial map" src="../../../shared-assets/ff78a5fbf0ac09312f7099237ce13f28d01998d0b90f769f404c5e8090cd0ce0.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="Coefficient of variation spatial map" data-type="image" href="../../images/qc/qc-cv-light.png#only-light"><img alt="Coefficient of variation spatial map" src="../../images/qc/qc-cv-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="Coefficient of variation spatial map" data-type="image" href="../../images/qc/qc-cv-dark.png#only-dark"><img alt="Coefficient of variation spatial map" src="../../images/qc/qc-cv-dark.png#only-dark" /></a></p>
 </div>
 </div>
 </div>
@@ -4210,12 +4210,12 @@ variability.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input checked="checked" id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Mean Power Doppler</label><label for="__tabbed_2_2">tSNR</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><a class="glightbox" data-gallery="light" data-title="Mean power Doppler" data-type="image" href="../../../shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light"><img alt="Mean power Doppler" src="../../../shared-assets/5ee03ea347f7e12e7872899c3bbc7156ba0cef36cf20c282bd41808287bcc61c.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="Mean power Doppler" data-type="image" href="../../../shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark"><img alt="Mean power Doppler" src="../../../shared-assets/725f9ca041cd0ca9175ea51119bae88dd4fedbf7f18077ed9a7a06c018557283.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="Mean power Doppler" data-type="image" href="../../images/qc/qc-mean-pwd-light.png#only-light"><img alt="Mean power Doppler" src="../../images/qc/qc-mean-pwd-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="Mean power Doppler" data-type="image" href="../../images/qc/qc-mean-pwd-dark.png#only-dark"><img alt="Mean power Doppler" src="../../images/qc/qc-mean-pwd-dark.png#only-dark" /></a></p>
 </div>
 <div class="tabbed-block">
-<p><a class="glightbox" data-gallery="light" data-title="tSNR spatial map" data-type="image" href="../../../shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light"><img alt="tSNR spatial map" src="../../../shared-assets/14ac7fa787a35a18b7c6ce5ab950ce74d95007ff2eb04765d357266ab8788a89.png#only-light" /></a>
-<a class="glightbox" data-gallery="dark" data-title="tSNR spatial map" data-type="image" href="../../../shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark"><img alt="tSNR spatial map" src="../../../shared-assets/602e7601a6531c9c0d7d93413c71e49c6ca3fa37fd38055eb7ad61e3c16b16a1.png#only-dark" /></a></p>
+<p><a class="glightbox" data-gallery="light" data-title="tSNR spatial map" data-type="image" href="../../images/qc/qc-tsnr-light.png#only-light"><img alt="tSNR spatial map" src="../../images/qc/qc-tsnr-light.png#only-light" /></a>
+<a class="glightbox" data-gallery="dark" data-title="tSNR spatial map" data-type="image" href="../../images/qc/qc-tsnr-dark.png#only-dark"><img alt="tSNR spatial map" src="../../images/qc/qc-tsnr-dark.png#only-dark" /></a></p>
 </div>
 </div>
 </div>

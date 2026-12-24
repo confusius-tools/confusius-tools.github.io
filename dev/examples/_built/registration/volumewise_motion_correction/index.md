@@ -358,7 +358,7 @@ xarray.DataArray
     ☐ ☐
 
     ```
-    <voxeldata.index.VoxelToWorldIndex object at 0x7f4274c4a210>
+    <voxeldata.index.VoxelToWorldIndex object at 0x7f321df52210>
     ```
 - [ ] Attributes: (20)
 
@@ -467,10 +467,10 @@ motion_df.head()
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | time |  |  |  |  |  |  |  |  |  |  |  |  |
 | 88.401400 | 0.000000e+00 | \-0.000000e+00 | 0.000000 | 0.000000 | 0.000000 | 0.000000e+00 | 0.000988 | 0.002016 | 0.001064 | \-1.000000 | 31 | completed |
-| 88.801400 | \-1.719862e-21 | \-1.379504e-21 | \-0.000198 | 0.001800 | 0.000109 | \-1.800995e-20 | 0.036117 | 0.042061 | 0.036201 | \-0.950641 | 32 | completed |
-| 89.201400 | 5.060800e-21 | 1.657826e-21 | 0.000507 | 0.023651 | \-0.020930 | 5.297817e-20 | 0.038505 | 0.058450 | 0.039453 | \-0.973224 | 33 | completed |
-| 89.601425 | \-3.202291e-21 | 3.400277e-22 | 0.002885 | 0.025834 | \-0.046818 | \-3.353837e-20 | 0.003992 | 0.006048 | 0.004089 | \-0.971765 | 30 | completed |
-| 90.001425 | \-5.642973e-21 | 3.699684e-22 | 0.002614 | 0.032245 | \-0.045404 | \-5.909230e-20 | 0.008309 | 0.012347 | 0.008534 | \-0.969238 | 37 | completed |
+| 88.801400 | \-4.441134e-21 | \-2.322813e-21 | \-0.000198 | 0.001800 | 0.000109 | \-4.650384e-20 | 0.036117 | 0.042061 | 0.036201 | \-0.950641 | 32 | completed |
+| 89.201400 | \-2.287485e-21 | 1.893490e-21 | 0.000507 | 0.023651 | \-0.020930 | \-2.396020e-20 | 0.038505 | 0.058450 | 0.039453 | \-0.973224 | 33 | completed |
+| 89.601425 | \-2.064631e-21 | \-1.442767e-22 | 0.002885 | 0.025834 | \-0.046818 | \-2.161240e-20 | 0.003992 | 0.006048 | 0.004089 | \-0.971765 | 30 | completed |
+| 90.001425 | \-3.812090e-21 | \-1.622439e-21 | 0.002614 | 0.032245 | \-0.045404 | \-3.986836e-20 | 0.008309 | 0.012347 | 0.008534 | \-0.969238 | 37 | completed |
 
 ## Plot the motion diagnostics
 
@@ -484,7 +484,7 @@ ConfUSIus provides the function [`plot_motion_diagnostics`](<https://confusius.t
 fig, axes = cf.plotting.plot_motion_diagnostics(motion_df)
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)](<https://confusius.tools/shared-assets/e0e404688c1459c8d9b97980ee86803f8de27b8fece5ea4859748727dfcd023a.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)](<https://confusius.tools/shared-assets/06f5c4fac048ba1d2d7f51e571f3b76366fe65da1c2e700b455bacd39a6d6d65.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_10_0_dark.png#only-dark>)
 
 ## Compare a representative time series before and after registration
 
@@ -522,7 +522,7 @@ axs[1].set_title(f"Voxel at {xy_position}")
 _ = axs[1].legend(frameon=False, ncols=2)
 ```
 
-[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)](<https://confusius.tools/shared-assets/7b667b055857f69c3dcaccfa5df7b60581b6ba508a68727141e6feaad690fa89.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)](<https://confusius.tools/shared-assets/13d760d1fa63ec635df14a23feaca171bc22e318c92c6e13b8c5641f8a469d66.png#only-dark>)
+[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_12_0_light.png#only-light>)[![Example output from cell 12, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_12_0_dark.png#only-dark>)
 
 ## Check the alignment over time
 
@@ -561,13 +561,13 @@ for ax, raster, title in [
 _ = axes[0].set_ylabel("y (mm)")
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)](<https://confusius.tools/shared-assets/7d21586e143237fe3886d150c2c1d34e8df59dac23d25e8d10e90eba65dffdeb.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)](<https://confusius.tools/shared-assets/11bd30bb11696ce9e2cc687622648214dfc38f746a275a989ccf0de0e53cb915.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction_output_dark/cell_14_0_dark.png#only-dark>)
 
 For a full visual check of the corrected movie, open the result in napari with [`plot_napari`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_napari> "<span class=\"doc doc-object-name doc-function-name\">plot_napari</span>") or inspect it in the ConfUSIus plugin. We intentionally do not embed a full before/after GIF here because it would make the rendered notebook unnecessarily heavy. For a full preprocessing workflow, you would usually run the same correction on the complete recording before downstream QC, decomposition, or connectivity analysis.
 
 ---
 
-**Total running time:** 36.2 s
+**Total running time:** 40.8 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/04_registration/02_volumewise_motion_correction.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/registration/volumewise_motion_correction.ipynb>)
 

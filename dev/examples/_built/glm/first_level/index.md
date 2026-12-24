@@ -216,7 +216,7 @@ ax.set_ylabel("Response (a.u.)")
 _ = ax.set_title("Claron et al. 2021 fUSI HRF (beta=6.7)")
 ```
 
-[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/5ce5844ca7107c1955f684ad60eb9bb442c5a961b9059eeb9d72dc8d06cd79b5.png#only-light>)](<https://confusius.tools/shared-assets/5ce5844ca7107c1955f684ad60eb9bb442c5a961b9059eeb9d72dc8d06cd79b5.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/shared-assets/fff9e4cc5fea68255ccbf92fe9ea6b4b0e6bdd95b656a17a8b6a22ec2176b942.png#only-dark>)](<https://confusius.tools/shared-assets/fff9e4cc5fea68255ccbf92fe9ea6b4b0e6bdd95b656a17a8b6a22ec2176b942.png#only-dark>)
+[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_15_0_light.png#only-light>)[![Example output from cell 15, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_15_0_dark.png#only-dark>)
 
 ## Model physiological noise with CompCor
 
@@ -250,7 +250,7 @@ glm.fit(resampled_fusi_list, events=events, confounds=confounds)
 ```
 
 ```
-FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7f8623096770>, beta=6.7),
+FirstLevelModel(hrf_model=functools.partial(<function claron2021_hrf at 0x7ff600382770>, beta=6.7),
                 show_progress=True, smoothing_fwhm=0.3)
 ```
 
@@ -282,7 +282,7 @@ On GitHub, the HTML representation is unable to render, please try loading this 
 | Name | Type | Value |
 | --- | --- | --- |
 | design\_matrices\_ | list | \[ acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , acti...00 1.0 , ...\] |
-| results\_ | list | \[\<confusius.gl...x7f861f1ba350\>, \<confusius.gl...x7f86047dd350\>, \<confusius.gl...x7f86047ba210\>, \<confusius.gl...x7f86046787c0\>, ...\] |
+| results\_ | list | \[\<confusius.gl...x7ff5e8af1f90\>, \<confusius.gl...x7ff5e8969350\>, \<confusius.gl...x7ff5e8820830\>, \<confusius.gl...x7ff5e8804af0\>, ...\] |
 
 ## Inspect the design matrix
 
@@ -301,7 +301,7 @@ _ = cf.plotting.plot_design_matrix(
 )
 ```
 
-[![Example output from cell 22, image 0](<https://confusius.tools/shared-assets/a8b0b3c069a325997a8c3794490c018cc96cec86be12debb0a11e5ffbd1c81dc.png#only-light>)](<https://confusius.tools/shared-assets/a8b0b3c069a325997a8c3794490c018cc96cec86be12debb0a11e5ffbd1c81dc.png#only-light>)[![Example output from cell 22, image 0](<https://confusius.tools/shared-assets/7df4abd5927c9e16f5aee3b183ec5337b676682d782aa255a57fc03362eedfc8.png#only-dark>)](<https://confusius.tools/shared-assets/7df4abd5927c9e16f5aee3b183ec5337b676682d782aa255a57fc03362eedfc8.png#only-dark>)
+[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_22_0_light.png#only-light>)[![Example output from cell 22, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_22_0_dark.png#only-dark>)
 
 ## Compute and display the activation map
 
@@ -313,7 +313,7 @@ _ = cf.plotting.plot_contrast_matrix(
 )
 ```
 
-[![Example output from cell 24, image 0](<https://confusius.tools/shared-assets/30b624a72b3129be9ecadf70fda2c8107eb23e21b1fdae6d8586efb42f73eb95.png#only-light>)](<https://confusius.tools/shared-assets/30b624a72b3129be9ecadf70fda2c8107eb23e21b1fdae6d8586efb42f73eb95.png#only-light>)[![Example output from cell 24, image 0](<https://confusius.tools/shared-assets/66ad7079ebe8b92b51aa678f07db1bfb2b9c45b3b91a5f77eb8082fc2812eac8.png#only-dark>)](<https://confusius.tools/shared-assets/66ad7079ebe8b92b51aa678f07db1bfb2b9c45b3b91a5f77eb8082fc2812eac8.png#only-dark>)
+[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_24_0_light.png#only-light>)[![Example output from cell 24, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_24_0_dark.png#only-dark>)
 
 The `"active"` contrast then tests, at every voxel, whether that stimulation regressor has a non-zero effect, and returns a z-score map. We display it over a range of atlas slices with the region boundaries drawn on top for anatomical context.
 
@@ -339,7 +339,7 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 26, image 0](<https://confusius.tools/shared-assets/ebd46c58a825683f1badd2edcd4b4f4a68e944917cc4e52cfaa1f2d7e2c19c32.png#only-light>)](<https://confusius.tools/shared-assets/ebd46c58a825683f1badd2edcd4b4f4a68e944917cc4e52cfaa1f2d7e2c19c32.png#only-light>)[![Example output from cell 26, image 0](<https://confusius.tools/shared-assets/de347babf05f3042967bf70d26d84454ed0ad9936c791d32d14398bdb4f25470.png#only-dark>)](<https://confusius.tools/shared-assets/de347babf05f3042967bf70d26d84454ed0ad9936c791d32d14398bdb4f25470.png#only-dark>)
+[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_26_0_light.png#only-light>)[![Example output from cell 26, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_26_0_dark.png#only-dark>)
 
 ## Threshold for statistical significance
 
@@ -398,11 +398,11 @@ _ = plotter.add_contours(
 )
 ```
 
-[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)](<https://confusius.tools/shared-assets/5203d0e1d83f6849b0226bdff88f4420656ce07a9199d71c7efc3f381bd201cf.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)](<https://confusius.tools/shared-assets/00974b351d555f2c2d0bab2167583fe81f9823524309b3bf075ba55c38604d22.png#only-dark>)
+[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_light/cell_31_0_light.png#only-light>)[![Example output from cell 31, image 0](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/glm/first_level_output_dark/cell_31_0_dark.png#only-dark>)
 
 ---
 
-**Total running time:** 121.9 s
+**Total running time:** 105.9 s
 
 [![Launch in Binder](<https://mybinder.org/badge_logo.svg>)](<https://mybinder.org/v2/gh/confusius-tools/confusius/main?urlpath=lab/tree/docs/examples/07_glm/01_first_level.py>) [![Download .py](<https://img.shields.io/badge/download-.py-3776AB?logo=python&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.py>) [![Download .ipynb](<https://img.shields.io/badge/download-.ipynb-F37626?logo=jupyter&logoColor=white>)](<https://confusius.tools/dev/examples/_built/glm/first_level.ipynb>)
 
