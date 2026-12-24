@@ -362,7 +362,7 @@ for ax, (title, image, cmap, vmin, vmax, unit) in zip(axes.flat, panels, strict=
 plt.show()
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/iq/process_beamformed_iq_output_dark/cell_11_0_dark.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)](<https://confusius.tools/shared-assets/b47cfaf87b6e6baf889fae5bd17ed55230ad0e82852f333cac7624b6fcd84ae9.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)](<https://confusius.tools/shared-assets/1536078684af53bce955c3bdb8786438c00db32161bb5553f465a2952fca5535.png#only-dark>)
 
 ---
 

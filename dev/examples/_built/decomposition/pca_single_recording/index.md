@@ -606,7 +606,7 @@ axes_tc[-1].set_xlabel("Time (s)")
 _ = fig.suptitle("Temporal PCA maps and time courses (first 6 components)", fontsize=21)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/decomposition/pca_single_recording_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)](<https://confusius.tools/shared-assets/d1e96701137d73058f4643b0634fbc27cb8b754f643fc779c4fa696442eaf1cf.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)](<https://confusius.tools/shared-assets/1852d175889e23e75b33c10d77761b84d32a121d874a03d10647f16f5b6081d1.png#only-dark>)
 
 ## Spatial PCA (`mode="spatial"`)
 
