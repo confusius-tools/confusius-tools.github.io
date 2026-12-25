@@ -416,7 +416,7 @@ _ = cf.plotting.plot_composite(
 )
 ```
 
-[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_06_0_light.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_06_0_dark.png#only-dark>)
+[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/df16fad34a107205f730f8ceb38ee26f072694b48408cafb6a8199485c4a9b71.png#only-light>)](<https://confusius.tools/shared-assets/df16fad34a107205f730f8ceb38ee26f072694b48408cafb6a8199485c4a9b71.png#only-light>)[![Example output from cell 6, image 0](<https://confusius.tools/shared-assets/ec1e35a9c9a78925e342e7b8cb7cd0c8ebf8d4a0521fde8cb8961e790b2f9d3d.png#only-dark>)](<https://confusius.tools/shared-assets/ec1e35a9c9a78925e342e7b8cb7cd0c8ebf8d4a0521fde8cb8961e790b2f9d3d.png#only-dark>)
 
 We use an affine transform: on top of the rotation and translation a rigid transform would allow, it also captures small scale and shear differences between the recording and the template.
 
@@ -457,7 +457,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Template (red) / recording (cyan)")
 ```
 
-[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_10_0_light.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_10_0_dark.png#only-dark>)
+[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/267096a659b112b68b62cd96f1ad2de04945cc335fdb84055999c2c0b637ee98.png#only-light>)](<https://confusius.tools/shared-assets/267096a659b112b68b62cd96f1ad2de04945cc335fdb84055999c2c0b637ee98.png#only-light>)[![Example output from cell 10, image 0](<https://confusius.tools/shared-assets/a11dfef172d614534a42edfc4b88c7ea65bcab27cf1cf47e2c227dd506d754e6.png#only-dark>)](<https://confusius.tools/shared-assets/a11dfef172d614534a42edfc4b88c7ea65bcab27cf1cf47e2c227dd506d754e6.png#only-dark>)
 
 ## Resample the Allen atlas onto the recording's native grid
 
@@ -490,7 +490,7 @@ plotter = cf.plotting.plot_volume(
 _ = plotter.add_contours(resampled_atlas.annotation)
 ```
 
-[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_light/cell_14_0_light.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_output_dark/cell_14_0_dark.png#only-dark>)
+[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)[![Example output from cell 14, image 0](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)
 
 ---
 
