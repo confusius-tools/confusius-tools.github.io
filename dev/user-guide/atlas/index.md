@@ -144,7 +144,7 @@ plotter = cf.plotting.plot_volume(
 plotter.add_contours(atlas.atlas.annotation.sel(z=slice(6, 6)))
 ```
 
-[![Coronal template slice with Allen region annotation contours](<https://confusius.tools/shared-assets/89612d28de37c4ec0ac365a83c9fce9a6500a4530759f072fe7e346a8efa06c1.png#only-light>)](<https://confusius.tools/shared-assets/89612d28de37c4ec0ac365a83c9fce9a6500a4530759f072fe7e346a8efa06c1.png#only-light>) [![Coronal template slice with Allen region annotation contours](<https://confusius.tools/shared-assets/8ee7c45bf07f9070abc7f95bb3058bdddeb72ba4cd60d4e9f536f2302cecc155.png#only-dark>)](<https://confusius.tools/shared-assets/8ee7c45bf07f9070abc7f95bb3058bdddeb72ba4cd60d4e9f536f2302cecc155.png#only-dark>)
+[![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-light.png#only-light>) [![Coronal template slice with Allen region annotation contours](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)](<https://confusius.tools/dev/images/atlas/atlas-annotation-dark.png#only-dark>)
 
 ## Region Surface Meshes
 
@@ -164,7 +164,7 @@ import napari
 napari.Viewer(ndisplay=3).add_surface(atlas.atlas.get_meshes("root")["root"])
 ```
 
-[![Whole-brain surface mesh of the Allen mouse atlas in napari](<https://confusius.tools/shared-assets/9a8dde8157496defc3f6b56924781551513f478beb3674f23067a3b9810124b0.png>)](<https://confusius.tools/shared-assets/9a8dde8157496defc3f6b56924781551513f478beb3674f23067a3b9810124b0.png>)
+[![Whole-brain surface mesh of the Allen mouse atlas in napari](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)](<https://confusius.tools/dev/images/atlas/atlas-mesh-root.png>)
 
 Pass `sides="left"` or `sides="right"` to clip to one hemisphere, or a list of sides to choose one per region; single-hemisphere meshes come back under `_L`/`_R`-suffixed keys. Because meshes come back in the atlas's current world space, they stay aligned with the volumes after a resample (see below). All region meshes are downloaded together the first time an atlas is fetched, so they are available offline afterwards.
 

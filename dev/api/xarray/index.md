@@ -1588,7 +1588,7 @@ Returns:
 
 - `DataArray` –
 
-  Integer VoxelData array on the same voxel grid as the data. Zero values indicate background (unlabelled) voxels.
+  One integer VoxelData array on the original grid without the time dimension. Each voxel holds its painted label ID or zero for background.
 
 Examples:
 

@@ -6771,7 +6771,10 @@ Select one pose with <code>data.isel(pose=p)</code> before drawing labels.</p>
   <summary>Notes</summary>
   <p>The Labels layer is initialised with the same <code>scale</code> and <code>translate</code>
 parameters as the image layer so that the napari canvas shows a consistent
-world coordinate frame regardless of voxel spacing or data origin.</p>
+world space regardless of voxel spacing or data origin.</p>
+<p>Each voxel holds one label. Enable <strong>Preserve labels</strong> in napari to protect
+existing labels when painting another region. Use separate layers for
+overlapping regions.</p>
 <p>Oblique or sheared input is interpolated onto an axis-aligned grid for display;
 extraction then uses nearest-neighbor interpolation to return painted labels
 to the original grid. Thin regions and boundaries can change in this round trip.
@@ -6812,6 +6815,20 @@ resampling voxels; labels must be transformed consistently when changing frames.
 
             <span class="doc doc-backlink-crumb last">
       <a href="./#confusius.plotting.extract_labels_from_layer"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;extract_labels_from_layer</a>
+  </span>
+
+      </li>
+      <li class="doc doc-backlink">
+            <span class="doc doc-backlink-crumb">
+      <a href="../../changelog/#changelog">Changelog</a>
+  </span>
+
+            <span class="doc doc-backlink-crumb">
+      <a href="../../changelog/#0120dev0">0.12.0.dev0</a>
+  </span>
+
+            <span class="doc doc-backlink-crumb last">
+      <a href="../../changelog/#napari-plugin">Napari plugin</a>
   </span>
 
       </li>
@@ -6914,14 +6931,9 @@ label map is purely spatial.</p>
               <code><a class="autorefs autorefs-external" title="&lt;code&gt;xarray.DataArray&lt;/code&gt;" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray">DataArray</a></code>
           –
           <div class="doc-md-description">
-            <p>Stacked integer VoxelData array where the <code>mask</code> coordinate holds each unique
-non-zero label integer. Each layer has values <code>m</code> where the user painted label
-<code>m</code> and <code>0</code> elsewhere. This format is directly compatible with
-<a class="autorefs autorefs-external" href="https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels"><code>extract_with_labels</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;plot_contours&lt;/span&gt;" href="./#confusius.plotting.plot_contours"><code>plot_contours</code></a>, and
-<a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_contours&lt;/span&gt;" href="./#confusius.plotting.VolumePlotter.add_contours"><code>VolumePlotter.add_contours</code></a>,
-and can be sliced by label (e.g. <code>label_map.sel(mask=2)</code>) for per-label display.
-The <code>attrs</code> dict carries:</p>
+            <p>One integer VoxelData array on the reference grid, without a time
+dimension. Each voxel holds its painted label ID or zero for background.
+The following attributes describe the layer and its colors.</p>
 <ul>
 <li><code>"long_name"</code>: "Drawn label map"</li>
 <li><code>"labels_layer_name"</code>: name of the source napari layer.</li>
@@ -6965,9 +6977,9 @@ the default cyclic colormap and any <code>DirectLabelColormap</code> set on the 
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># … paint labels in the viewer …</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">label_map</span> <span class="o">=</span> <span class="n">extract_labels_from_layer</span><span class="p">(</span><span class="n">labels_layer</span><span class="p">,</span> <span class="n">pwd</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">"time"</span><span class="p">))</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">label_map</span><span class="o">.</span><span class="n">dims</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">('mask', 'k', 'j', 'i')</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Slice a single label for display alongside a seed map.</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">label_map</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">('k', 'j', 'i')</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Keep label 2 and set all other voxels to background.</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">label_map</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">label_map</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Use the label map for region-based analysis.</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">voxeldata.extract</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_with_labels</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">signals</span> <span class="o">=</span> <span class="n">extract_with_labels</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">label_map</span><span class="p">)</span>
@@ -6994,6 +7006,20 @@ the default cyclic colormap and any <code>DirectLabelColormap</code> set on the 
 
             <span class="doc doc-backlink-crumb last">
       <a href="./#confusius.plotting.draw_napari_labels"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;draw_napari_labels</a>
+  </span>
+
+      </li>
+      <li class="doc doc-backlink">
+            <span class="doc doc-backlink-crumb">
+      <a href="../../changelog/#changelog">Changelog</a>
+  </span>
+
+            <span class="doc doc-backlink-crumb">
+      <a href="../../changelog/#0120dev0">0.12.0.dev0</a>
+  </span>
+
+            <span class="doc doc-backlink-crumb last">
+      <a href="../../changelog/#breaking-changes">Breaking changes</a>
   </span>
 
       </li>
@@ -9115,7 +9141,7 @@ automatically from <code>bg_color</code> using the WCAG relative luminance formu
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes_1">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_2">Breaking changes</a>
   </span>
 
       </li>
@@ -9613,7 +9639,7 @@ bar with world coordinates and sets the scale bar unit.</p>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes_1">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_2">Breaking changes</a>
   </span>
 
       </li>
@@ -9625,7 +9651,7 @@ bar with world coordinates and sets the scale bar unit.</p>
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_1">Breaking changes</a>
   </span>
 
       </li>
@@ -9656,13 +9682,13 @@ bar with world coordinates and sets the scale bar unit.</p>
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes_2">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_3">Breaking changes</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#napari-plugin_4">Napari plugin</a>
+      <a href="../../changelog/#napari-plugin_5">Napari plugin</a>
   </span>
 
       </li>
@@ -10310,7 +10336,7 @@ manual control over the colormap and range.</p>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes_1">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_2">Breaking changes</a>
   </span>
 
       </li>
@@ -11037,7 +11063,7 @@ is provided, layout management is left to the caller.</p>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="../../changelog/#breaking-changes_1">Breaking changes</a>
+      <a href="../../changelog/#breaking-changes_2">Breaking changes</a>
   </span>
 
       </li>

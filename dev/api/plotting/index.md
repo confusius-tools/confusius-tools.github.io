@@ -925,7 +925,9 @@ Raises:
 >
 > **Notes**
 >
-> The Labels layer is initialised with the same `scale` and `translate` parameters as the image layer so that the napari canvas shows a consistent world coordinate frame regardless of voxel spacing or data origin.
+> The Labels layer is initialised with the same `scale` and `translate` parameters as the image layer so that the napari canvas shows a consistent world space regardless of voxel spacing or data origin.
+>
+> Each voxel holds one label. Enable **Preserve labels** in napari to protect existing labels when painting another region. Use separate layers for overlapping regions.
 >
 > Oblique or sheared input is interpolated onto an axis-aligned grid for display; extraction then uses nearest-neighbor interpolation to return painted labels to the original grid. Thin regions and boundaries can change in this round trip. Prefer drawing in an existing axis-aligned acquisition/scanner frame when available. A known world-space transform can be applied with [`.vd.apply_affine`](<https://confusius.tools/voxeldata/latest/api/accessors/#voxeldata.accessors.VoxelDataAccessor.apply_affine>) without resampling voxels; labels must be transformed consistently when changing frames.
 
@@ -970,7 +972,7 @@ Returns:
 
 - `DataArray` –
 
-  Stacked integer VoxelData array where the `mask` coordinate holds each unique non-zero label integer. Each layer has values `m` where the user painted label `m` and `0` elsewhere. This format is directly compatible with [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"), and can be sliced by label (e.g. `label_map.sel(mask=2)`) for per-label display. The `attrs` dict carries:
+  One integer VoxelData array on the reference grid, without a time dimension. Each voxel holds its painted label ID or zero for background. The following attributes describe the layer and its colors.
 
   - `"long_name"`: "Drawn label map"
   - `"labels_layer_name"`: name of the source napari layer.
@@ -999,9 +1001,9 @@ Examples:
 >>> # … paint labels in the viewer …
 >>> label_map = extract_labels_from_layer(labels_layer, pwd.mean("time"))
 >>> label_map.dims
-('mask', 'k', 'j', 'i')
->>> # Slice a single label for display alongside a seed map.
->>> label_map.sel(mask=2)
+('k', 'j', 'i')
+>>> # Keep label 2 and set all other voxels to background.
+>>> label_map.where(label_map == 2, 0)
 >>> # Use the label map for region-based analysis.
 >>> from voxeldata.extract import extract_with_labels
 >>> signals = extract_with_labels(pwd, label_map)

@@ -151,7 +151,7 @@ viewer, labels_layers = cf.plotting.plot_napari(
 )
 ```
 
-[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)](<https://confusius.tools/shared-assets/c0f99ef609f1fe5797b415dd6c4662b981f38391c575674c914aafdc46420ed2.png>)
+[![napari viewer with Allen atlas Labels layer overlaid](<https://confusius.tools/dev/images/visualization/napari-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-labels.png>)
 
 > [!TIP]
 >
@@ -199,16 +199,18 @@ viewer, labels_layer = cf.plotting.draw_napari_labels(
 
 The Labels layer shares the image layer's world coordinates, so painted labels line up with the image whatever its voxel size or origin.
 
-[![napari viewer with two painted ROI regions](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)](<https://confusius.tools/shared-assets/57a7fe5cf8f2e81f4ca5bf041b1a05b80f7d14ce109314850aa1484c9078d843.png>)
+[![napari viewer with two painted ROI regions](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)](<https://confusius.tools/dev/images/visualization/napari-draw-labels.png>)
 
-When you're done, [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") converts the Labels layer into a stacked integer DataArray for [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"):
+When you're done, [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") converts the Labels layer into an integer label map for [`extract_with_labels`](<https://confusius.tools/voxeldata/latest/api/extract/#voxeldata.extract.extract_with_labels>), [`plot_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_contours> "<span class=\"doc doc-object-name doc-function-name\">plot_contours</span>"), and [`VolumePlotter.add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>"):
 
 ```python
 from confusius.plotting import extract_labels_from_layer
 
-# Convert the painted layer to a stacked DataArray.
-# label_map has dims ("mask", "k", "j", "i"), one layer per painted label.
+# The map has dims ("k", "j", "i"). Zero is background.
 label_map = extract_labels_from_layer(labels_layer, mean_vol)
+
+# To display just one region, set the other labels to zero.
+label_2 = label_map.where(label_map == 2, 0)
 
 # Each label's color as painted in napari is stored in attrs["rgb_lookup"]
 # and will be reused automatically by plot_contours and add_contours.
@@ -245,7 +247,7 @@ plotter = mean_vol.fusi.plot.volume()
 
 It returns a [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>"), which holds the Matplotlib [`Figure`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure>) and [`Axes`](<https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes>) and can add overlays (see [Overlaying Contours](<#overlaying-contours>)).
 
-[![Mean power Doppler volume](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>)](<https://confusius.tools/shared-assets/ed07c030dcd38e84caae1f953dab3a6a18f0ec65d19390bbfad59dae959bffcf.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)](<https://confusius.tools/shared-assets/ee56de485f917d0f5e35c9e1d34557e9724c5fb1142adec6b97f560b6700cb53.png#only-dark>)
+[![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-light.png#only-light>) [![Mean power Doppler volume](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-volume-grid-dark.png#only-dark>)
 
 Several slices are laid out in a roughly square grid. Pass `slice_mode` to slice along another world axis:
 
@@ -280,7 +282,7 @@ plotter = angio.fusi.scale.db().fusi.plot.volume(
 )
 ```
 
-[![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>)](<https://confusius.tools/shared-assets/cfae32adc36e653e6e60560f43a587672c1d06c6e5357a2296ea9a7cc88f3443.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)](<https://confusius.tools/shared-assets/683a5c0ec242518caf414467217221e5a678454b3ecb412ce6f329a401930936.png#only-dark>)
+[![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-light.png#only-light>) [![Three selected elevation slices of the angiography volume](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/plot-sliced-volume-3d-dark.png#only-dark>)
 
 ### Slicing Over a Non-Spatial Dimension
 
@@ -358,7 +360,7 @@ Pass an explicit `cmap` to override the automatic choice, `auto_range=False` to 
 
 To add a statistical map to an existing plot, such as one from [`plot_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_volume> "<span class=\"doc doc-object-name doc-function-name\">plot_volume</span>"), call [`VolumePlotter.add_stat_map`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_stat_map> "<span class=\"doc doc-object-name doc-function-name\">add_stat_map</span>") on its plotter, which picks the colormap and range the same way. [`VolumePlotter.add_volume`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_volume> "<span class=\"doc doc-object-name doc-function-name\">add_volume</span>") leaves both to you.
 
-[![Seed-based connectivity maps](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>)](<https://confusius.tools/shared-assets/0fc4510ad96df2603798fbdeb620c3af1c7010c4f1b0a8d082c47127534bcece.png#only-light>) [![Seed-based connectivity maps](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)](<https://confusius.tools/shared-assets/e101930fe4c86203f925a3e75af948c0d47332752255d6a0c7569d61e8a33d58.png#only-dark>)
+[![Seed-based connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_light.png#only-light>) [![Seed-based connectivity maps](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map_thumb_dark.png#only-dark>)
 
 This figure comes from the [atlas-based seed connectivity maps example](<https://confusius.tools/dev/examples/_built/connectivity/atlas_seed_map/index.md>), which registers a recording to an Allen-space template, resamples the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") onto the recording's native grid, and computes voxel-wise seed-based correlation maps with [`SeedBasedMaps`](<https://confusius.tools/dev/api/connectivity/index.md#confusius.connectivity.SeedBasedMaps> "<span class=\"doc doc-object-name doc-class-name\">SeedBasedMaps</span>"). `SeedBasedMaps` stacks one map per seed along a `region` dimension, so the figure uses `slice_mode="region"` to draw one panel per seed (see [Slicing Over a Non-Spatial Dimension](<#slicing-over-a-non-spatial-dimension>)).
 
@@ -391,7 +393,7 @@ plotter = cf.plotting.plot_volume(mean_vol.fusi.scale.db(), show_colorbar=False)
 plotter.add_contours(atlas_fusi.annotation)
 ```
 
-[![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>)](<https://confusius.tools/shared-assets/057dad93a66e09307fc0e1d41d9ace7d710c6089de7f56a3047eff2a50ce4009.png#only-light>) [![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)](<https://confusius.tools/shared-assets/2bd7238e9eefba1fed77375715e5aa41a4b418a5124e27039e15cc7eda510757.png#only-dark>)
+[![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_light.png#only-light>) [![Power Doppler volume with Allen atlas region contours overlaid](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template_thumb_dark.png#only-dark>)
 
 This figure comes from the [register a recording to an Allen fUSI template example](<https://confusius.tools/dev/examples/_built/registration/register_to_allen_fusi_template/index.md>), which covers the full registration and atlas-resampling workflow.
 
@@ -432,7 +434,7 @@ plotter = angio.fusi.plot.composite(
 
 By default (`resample=True`), `angio_2` is resampled onto `angio`'s grid, so the volumes don't need the same coordinates, only the same [world units](<https://confusius.tools/dev/user-guide/voxeldata/index.md#world-units>). The returned [`VolumePlotter`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter> "<span class=\"doc doc-object-name doc-class-name\">VolumePlotter</span>") can draw atlas outlines over the composite with [`add_contours`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.VolumePlotter.add_contours> "<span class=\"doc doc-object-name doc-function-name\">add_contours</span>").
 
-[![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>)](<https://confusius.tools/shared-assets/9a880caceb69637198e1ab0d0a5501f42b62913fdb1ee413f1c0f2c948e8331e.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)](<https://confusius.tools/shared-assets/7f2837283be95202db469642fa52e31e69eee50d92522dda4bc2250fb81754d4.png#only-dark>)
+[![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/composite-light.png#only-light>) [![Red/cyan composite of two angiography sessions](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/composite-dark.png#only-dark>)
 
 ### Normalization Strategies
 
@@ -471,7 +473,7 @@ fig, ax = pwd.fusi.plot.carpet(mask=brain_mask)
 
 Without a `mask`, the plot shows every non-zero voxel. With one, it shows the voxels where the mask is `True`, or non-zero for an integer label map. See [`plot_carpet`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.plot_carpet> "<span class=\"doc doc-object-name doc-function-name\">plot_carpet</span>") for other options.
 
-[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>)](<https://confusius.tools/shared-assets/b659dc7a83751928b65b7e699ffa3f48ba17199cef7123ea6975c6abb6c37fda.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)](<https://confusius.tools/shared-assets/402dab076ef7923f1c4e97f1cdc915674d74c8b2f11a3a1fd3bebc5fdfb8a5f8.png#only-dark>)
+[![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>)](<https://confusius.tools/dev/images/visualization/carpet-plot-light.png#only-light>) [![Carpet plot of power Doppler voxel time-series](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)](<https://confusius.tools/dev/images/visualization/carpet-plot-dark.png#only-dark>)
 
 ## Matrix Plots
 
@@ -490,7 +492,7 @@ fig, ax = cf.plotting.plot_matrix(
 )
 ```
 
-[![Region correlation matrix](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>)](<https://confusius.tools/shared-assets/2f28c3b2aa13f5af902e09f110744522d3d9977ccf635e3233eeed0e4598430d.png#only-light>) [![Region correlation matrix](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)](<https://confusius.tools/shared-assets/ca09a3c23778700e4892b85ca21146783d193774690778d358509bbc429543ec.png#only-dark>)
+[![Region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_light.png#only-light>) [![Region correlation matrix](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix_thumb_dark.png#only-dark>)
 
 This figure comes from the [atlas-based region correlation matrix example](<https://confusius.tools/dev/examples/_built/connectivity/atlas_correlation_matrix/index.md>), which registers a recording to an Allen-space template, resamples the [Allen Mouse Brain Atlas](<https://confusius.tools/dev/api/datasets/index.md#confusius.datasets.fetch_brainglobe_atlas> "<span class=\"doc doc-object-name doc-function-name\">fetch_brainglobe_atlas</span>") onto the recording's native grid, and extracts region signals. Its `group_colors` come from the atlas, so each area has its official Allen color.
 

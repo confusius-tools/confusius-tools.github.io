@@ -4,6 +4,14 @@
 
 Current development version for the next ConfUSIus release.
 
+### 💥 Breaking changes
+
+- [`extract_labels_from_layer`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.extract_labels_from_layer> "<span class=\"doc doc-object-name doc-function-name\">extract_labels_from_layer</span>") now returns a single integer label map matching the saved layer. The extra `mask` dimension is gone. Replace `labels.sel(mask=2)` with `labels.where(labels == 2, 0)` to isolate label 2 ([\#652](<https://github.com/confusius-tools/confusius/pull/652>)).
+
+### 🖼 Napari plugin
+
+- Saving a Labels layer created by [`draw_napari_labels`](<https://confusius.tools/dev/api/plotting/index.md#confusius.plotting.draw_napari_labels> "<span class=\"doc doc-object-name doc-function-name\">draw_napari_labels</span>") from the napari UI now writes the painted integer labels on the background's original grid, even when the layer itself is selected under **Coordinates from**. The saved map excludes the background image and its acquisition timing ([\#652](<https://github.com/confusius-tools/confusius/pull/652>)).
+
 ## 0.11.2
 
 Released 2026-12-23.

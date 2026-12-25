@@ -617,7 +617,7 @@ We visualize the alignment with [`plot_composite`](<https://confusius.tools/dev/
 _ = cf.plotting.plot_composite(fixed, moving, bg_color=bg_color)
 ```
 
-[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)](<https://confusius.tools/shared-assets/0a6da5c93231b9d130e952ba2242bd05bd5eec40d17d9e6c858708b316fd4990.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)](<https://confusius.tools/shared-assets/6f412f6e7c26d3652f230dcb3a8bbc552e3f1f68f58231ee0be56ad6ff13c861.png#only-dark>)
+[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_07_0_light.png#only-light>)[![Example output from cell 7, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_07_0_dark.png#only-dark>)
 
 ## Run the registration
 
@@ -646,7 +646,7 @@ registered, rigid_transform, diagnostics = cf.registration.register_volume(
 print(f"Rigid transform:\n{rigid_transform}")
 ```
 
-[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)](<https://confusius.tools/shared-assets/d012371b3bc498fbf0be12a00d8bb4cfe5f661ec5100b5d3ce18c3cce72f378d.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)](<https://confusius.tools/shared-assets/93557f7b2a7db0b3120eaab1cf3994eb0f8a9437a31450a1c1301bdb9bdec790.png#only-dark>)
+[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_09_0_light.png#only-light>)[![Example output from cell 9, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_09_0_dark.png#only-dark>)
 
 ```text
 Rigid transform:
@@ -673,7 +673,7 @@ for ax, moving_view, title in [
 _ = fig.suptitle("Fixed (red) / moving (cyan)")
 ```
 
-[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)](<https://confusius.tools/shared-assets/b0c681020682f5ea98aca6c8e2ef8d3d5c0b9ae50e27e4000172c3b390dda2cb.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)](<https://confusius.tools/shared-assets/f50b67611a14f6f8e335cd05d167a87816bb39b40a91e8591cfa898041bc837e.png#only-dark>)
+[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_11_0_light.png#only-light>)[![Example output from cell 11, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_11_0_dark.png#only-dark>)
 
 ## Inspect convergence with the registration diagnostics
 
@@ -687,7 +687,7 @@ ax.set_ylabel(f"Similarity metric ({diagnostics.metric})")
 _ = ax.set_title(diagnostics.stop_condition)
 ```
 
-[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)](<https://confusius.tools/shared-assets/3d841825466122cc8ee99648001bc1efd48182affe4ffac03fae2e81c5a79b9d.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)](<https://confusius.tools/shared-assets/cd3d5b080e2979d7d37c689d2798a160a539b95b577f3a988137e5849d55f5ed.png#only-dark>)
+[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_light/cell_13_0_light.png#only-light>)[![Example output from cell 13, image 0](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)](<https://confusius.tools/dev/examples/_built/registration/register_volume_same_subject_output_dark/cell_13_0_dark.png#only-dark>)
 
 The resulting rigid transform is encoded in physical units and can be reused, composed with other transforms, or applied to additional volumes from the same session with [`resample_volume`](<https://confusius.tools/dev/api/registration/index.md#confusius.registration.resample_volume> "<span class=\"doc doc-object-name doc-function-name\">resample_volume</span>").
 
